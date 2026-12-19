@@ -76,18 +76,46 @@ export function createRevisionTools({ disorderEngine, clinicalLayer }) {
       });
     }
 
-    // 3. Auto-generated flashcards from Psychiatric Circuits
+    // 3. Auto-generated flashcards from Psychiatric & Neuroanatomical Pathways (routes, states & viva Q&A)
     for (const circ of clinData.circuits || []) {
+      const routeSummary = (circ.route || []).length
+        ? circ.route.map((h) => `${h.step}. ${h.structure} (${h.transmitter})`).join(' → ')
+        : (circ.brainStructures || []).join(', ');
       cards.push({
         id: `circuit:${circ.id}`,
         starKey: `circuits:${circ.id}`,
         parentStarKey: `circuits:${circ.id}`,
         category: 'circuits',
-        tag: `Neurocircuitry · ${circ.tierCode || 'Pathway'}`,
-        front: `Outline the core structures and clinical function of the ${circ.name}.`,
-        back: `Structures: ${(circ.brainStructures || []).join(', ')}. Function: ${circ.function || circ.description}`,
+        tag: `Pathway · ${circ.categoryLabel || circ.tierCode || 'Circuit'}`,
+        front: `Trace the route and core clinical function of the ${circ.name}.`,
+        back: `Route: ${routeSummary}. Function: ${circ.function || circ.description}${circ.mnemonic ? ` | Memory Anchor: ${circ.mnemonic}` : ''}`,
         sourceIds: [],
       });
+      if (circ.hyperactivityEffect && circ.hypoactivityEffect) {
+        cards.push({
+          id: `circuit-state:${circ.id}`,
+          starKey: `circuits:${circ.id}`,
+          parentStarKey: `circuits:${circ.id}`,
+          category: 'circuits',
+          tag: `Hyper vs Hypo · ${circ.name}`,
+          front: `Contrast excess (hyperactivity) versus reduced/blocked tone (hypoactivity) in the ${circ.name}.`,
+          back: `Excess: ${circ.hyperactivityEffect} | Low/Blocked: ${circ.hypoactivityEffect}`,
+          sourceIds: [],
+        });
+      }
+      for (let vi = 0; vi < (circ.vivaQuestions || []).length; vi++) {
+        const vq = circ.vivaQuestions[vi];
+        cards.push({
+          id: `circuit-viva:${circ.id}:${vi}`,
+          starKey: `circuits:${circ.id}`,
+          parentStarKey: `circuits:${circ.id}`,
+          category: 'circuits',
+          tag: `DNB Viva · ${circ.name}`,
+          front: vq.q,
+          back: vq.a,
+          sourceIds: [],
+        });
+      }
     }
 
     deck = cards;

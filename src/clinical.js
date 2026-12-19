@@ -25,7 +25,7 @@ function classifyDrugBucket(drugClass = '') {
   return 'adhd_other';
 }
 
-export function createClinicalLayer({ viewer, circuitEngine, onNavigateDisorder, onOpenPrint, onCompareDrug }) {
+export function createClinicalLayer({ viewer, circuitEngine, onNavigateDisorder, onOpenPrint, onCompareDrug, onOpenPathwayGuide }) {
   let loaded = false;
   let loadingPromise = null;
   let drugClassFilter = 'all';
@@ -321,25 +321,157 @@ export function createClinicalLayer({ viewer, circuitEngine, onNavigateDisorder,
 
     if (layer === 'circuits') {
       const c3d = circuitEngine.getCircuits().find((c) => c.id === item.id);
-      kicker.innerHTML = `<span>Psychiatric Circuit</span><span aria-hidden="true">·</span><span>${escHtml(item.tierCode || 'Circuit')}</span>`;
+      kicker.innerHTML = `<span>${escHtml(item.categoryLabel || 'Psychiatric Pathway')}</span><span aria-hidden="true">·</span><span>${escHtml(item.tierCode || 'Circuit')}</span>`;
       title.textContent = item.name;
       const omittedHtml = c3d?.omitted?.length
-        ? `<div class="omitted-note"><strong>Omitted — not in source 3D model:</strong> ${escHtml(c3d.omitted.join('; '))}. Shown in text rather than approximated.</div>`
+        ? `<div class="omitted-note"><strong>Omitted — not in source 3D model:</strong> ${escHtml(c3d.omitted.join('; '))}. Disclosed in text rather than approximated.</div>`
+        : '';
+
+      const routeHtml = (item.route || []).length
+        ? `
+          <div class="inspector-section">
+            <div class="section-label">Step-by-Step Signal Route (${item.route.length} Hops)</div>
+            <ol class="pathway-route">
+              ${item.route
+                .map(
+                  (hop) => `
+                <li class="pathway-hop">
+                  <span class="hop-num">${escHtml(hop.step)}</span>
+                  <div class="hop-body">
+                    <div class="hop-head">
+                      ${
+                        hop.atlasLabel
+                          ? `<button type="button" class="hop-link" data-jump-label="${escHtml(hop.atlasLabel)}" title="Jump to ${escHtml(hop.atlasLabel)} on 3D brain">${escHtml(hop.structure)} ↗</button>`
+                          : `<span class="hop-title">${escHtml(hop.structure)}</span>`
+                      }
+                    </div>
+                    <div class="hop-meta">${escHtml(hop.transmitter || '')}${hop.action ? ` · ${escHtml(hop.action)}` : ''}</div>
+                    <p class="inspector-prose">${escHtml(hop.role || '')}</p>
+                  </div>
+                </li>`,
+                )
+                .join('')}
+            </ol>
+          </div>`
+        : '';
+
+      const statesHtml =
+        item.hyperactivityEffect || item.hypoactivityEffect
+          ? `
+          <div class="inspector-section">
+            <div class="section-label">Clinical States — Hyper vs Hypo Activity</div>
+            <div class="state-grid">
+              <div class="state-card state-hyper">
+                <div class="state-card-head">▲ Hyperactive / Excess</div>
+                <p class="inspector-prose">${escHtml(item.hyperactivityEffect || 'Not specified')}</p>
+              </div>
+              <div class="state-card state-hypo">
+                <div class="state-card-head">▼ Hypoactive / Blockade</div>
+                <p class="inspector-prose">${escHtml(item.hypoactivityEffect || 'Not specified')}</p>
+              </div>
+            </div>
+          </div>`
+          : '';
+
+      const tractsHtml = (item.majorTracts || []).length
+        ? `
+          <div class="inspector-section">
+            <div class="section-label">White-Matter Carrier Tracts (Click for 3D)</div>
+            <div class="chip-bar">
+              ${item.majorTracts
+                .map((tr) =>
+                  tr.atlasLabel
+                    ? `<button type="button" class="link-chip" data-jump-label="${escHtml(tr.atlasLabel)}">${escHtml(tr.name)} ↗</button>`
+                    : `<span class="metric-key">${escHtml(tr.name)}</span>`,
+                )
+                .join('')}
+            </div>
+          </div>`
+        : '';
+
+      const drugMechsHtml = (item.drugMechanisms || []).length
+        ? `
+          <div class="inspector-section">
+            <div class="section-label">How Medications Modulate This Pathway</div>
+            <div class="pathway-drug-list">
+              ${item.drugMechanisms
+                .map(
+                  (dm) => `
+                <div class="claim-block">
+                  <button type="button" class="link-chip primary-chip" data-clin-nav="drugs:${escHtml(dm.drugId)}" style="margin-bottom:5px">${escHtml(labelFor('drugs', dm.drugId))}</button>
+                  <p class="inspector-prose">${escHtml(dm.mechanism)}</p>
+                </div>`,
+                )
+                .join('')}
+            </div>
+          </div>`
+        : '';
+
+      const pearlsHtml =
+        (item.clinicalPearls || []).length || item.mnemonic || item.differentialContrast
+          ? `
+          <div class="inspector-section">
+            <div class="section-label">Resident High-Yield Pearls &amp; Memory Anchor</div>
+            ${
+              item.mnemonic
+                ? `<div class="pathway-mnemonic"><strong>Memory Anchor:</strong> ${escHtml(item.mnemonic)}</div>`
+                : ''
+            }
+            ${
+              (item.clinicalPearls || []).length
+                ? `<ul class="source-list" style="margin-top:8px">${item.clinicalPearls
+                    .map((p) => `<li class="inspector-prose">• ${escHtml(p)}</li>`)
+                    .join('')}</ul>`
+                : ''
+            }
+            ${
+              item.differentialContrast
+                ? `<div class="pathway-contrast"><strong>Contrast:</strong> ${escHtml(item.differentialContrast)}</div>`
+                : ''
+            }
+          </div>`
+          : '';
+
+      const vivaHtml = (item.vivaQuestions || []).length
+        ? `
+          <div class="inspector-section">
+            <div class="section-label">Active-Recall Viva Check</div>
+            <div class="pathway-viva-list">
+              ${item.vivaQuestions
+                .map(
+                  (vq, idx) => `
+                <details class="pathway-viva">
+                  <summary><span class="viva-tag">Q${idx + 1}</span> ${escHtml(vq.q)}</summary>
+                  <p class="inspector-prose viva-answer">${escHtml(vq.a)}</p>
+                </details>`,
+                )
+                .join('')}
+            </div>
+          </div>`
         : '';
 
       body.innerHTML = `
         <div class="inspector-section">
           <div class="chip-bar">
-            ${c3d ? `<button type="button" class="link-chip primary-chip" id="btn-show-circuit-3d">Show on 3D brain</button>` : ''}
-            <button type="button" class="link-chip" id="btn-clear-3d-hl">Reset 3D overlay</button>
+            ${c3d ? `<button type="button" class="link-chip primary-chip" id="btn-show-circuit-3d">Show on 3D Brain</button>` : ''}
+            <button type="button" class="link-chip" id="btn-clear-3d-hl">Reset Overlay</button>
+            <button type="button" class="link-chip amber-chip" id="btn-open-all-pathways">All 19 Pathways Guide ↗</button>
           </div>
+          ${item.originToTarget ? `<div class="pathway-flow-strip">${escHtml(item.originToTarget)}</div>` : ''}
+          ${item.primaryTransmitter ? `<div class="metric-key" style="margin-top:6px">Primary Signals: <strong style="color:var(--text-primary)">${escHtml(item.primaryTransmitter)}</strong></div>` : ''}
           ${omittedHtml}
         </div>
         <div class="inspector-section">
-          <div class="section-label">Core Function</div>
+          <div class="section-label">Core Function &amp; Overview</div>
           <p class="inspector-prose">${escHtml(item.function)}</p>
           ${!isQuick ? `<p class="inspector-prose" style="margin-top:8px">${escHtml(item.description)}</p>` : ''}
         </div>
+        ${routeHtml}
+        ${statesHtml}
+        ${tractsHtml}
+        ${!isQuick ? drugMechsHtml : ''}
+        ${!isQuick ? pearlsHtml : ''}
+        ${!isQuick ? vivaHtml : ''}
         <div class="inspector-section">
           <div class="section-label">Member Brain Structures</div>
           <div class="chip-bar">
@@ -365,6 +497,7 @@ export function createClinicalLayer({ viewer, circuitEngine, onNavigateDisorder,
 
       document.getElementById('btn-show-circuit-3d')?.addEventListener('click', () => circuitEngine.activateCircuitById(item.id));
       document.getElementById('btn-clear-3d-hl')?.addEventListener('click', () => circuitEngine.clearCircuit());
+      document.getElementById('btn-open-all-pathways')?.addEventListener('click', () => onOpenPathwayGuide?.(item.id));
     } else if (layer === 'transmitters') {
       kicker.innerHTML = `<span>Neurotransmitter System</span><span aria-hidden="true">·</span><span>${escHtml(item.symbol || '')}</span>`;
       title.textContent = item.name;

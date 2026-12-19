@@ -26,6 +26,7 @@ let clinicalLayer;
 let disorderEngine;
 let revisionTools;
 let residentLab;
+let pathwayCatFilter = 'all';
 
 // Last inspected structure, used to re-render the medical-knowledge panel
 // when the Resident / Quick Rev depth toggle changes.
@@ -84,7 +85,7 @@ async function renderStructureInspector(anat, mesh) {
             `<button type="button" class="link-chip primary-chip" data-open-circuit="${escHtml(c.id)}">${escHtml(c.name)}</button>`,
         )
         .join('')}</div>`
-    : '<p class="inspector-prose">Not directly mapped to one of the 7 highlighted 3D psychiatric circuits.</p>';
+    : '<p class="inspector-prose">Not directly mapped to one of the 19 highlighted 3D psychiatric pathways.</p>';
 
   // Reverse receptor expression lookup from cited receptors.json
   const expressedReceptors = clinicalLayer.getReceptorsForStructureLabel(anat.label);
@@ -325,14 +326,30 @@ function renderPathwaysDock() {
   if (!strip) return;
 
   const circuits = circuitEngine.getCircuits();
+  const clinCircuits = clinicalLayer.getData().circuits || [];
+  const clinById = new Map(clinCircuits.map((x) => [x.id, x]));
   const active = circuitEngine.getActiveCircuit();
+  const q = (document.getElementById('search-pathways')?.value || '').trim().toLowerCase();
+
+  const matches = (c, meta) => {
+    const cat = meta?.category || c.category || '';
+    if (pathwayCatFilter !== 'all' && cat !== pathwayCatFilter) return false;
+    if (!q) return true;
+    const hay = `${c.name} ${meta?.primaryTransmitter || ''} ${meta?.originToTarget || ''} ${c.function || ''} ${(meta?.linkedSyndromes || []).join(' ')}`.toLowerCase();
+    return hay.includes(q);
+  };
 
   strip.innerHTML = '';
+  let renderedCount = 0;
+
   for (const c of circuits) {
+    const meta = clinById.get(c.id);
+    if (!matches(c, meta)) continue;
+    renderedCount++;
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = `ctrl-btn${active?.id === c.id ? ' is-active' : ''}`;
-    btn.innerHTML = `<span class="swatch-tiny" style="background:${escHtml(c.color || '#14b8a6')}"></span>${escHtml(c.name)}`;
+    btn.innerHTML = `<span class="swatch-tiny" style="background:${escHtml(c.color || '#0f766e')}"></span>${escHtml(c.name)}`;
     btn.addEventListener('click', async () => {
       circuitEngine.activateCircuitById(c.id);
       renderPathwaysDock();
@@ -345,10 +362,11 @@ function renderPathwaysDock() {
     strip.appendChild(btn);
   }
 
-  const clinCircuits = clinicalLayer.getData().circuits || [];
   const ids3d = new Set(circuits.map((c) => c.id));
   for (const cc of clinCircuits) {
     if (ids3d.has(cc.id)) continue;
+    if (!matches(cc, cc)) continue;
+    renderedCount++;
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = `ctrl-btn${appState.activeClinical?.layer === 'circuits' && appState.activeClinical?.id === cc.id ? ' is-active' : ''}`;
@@ -360,6 +378,10 @@ function renderPathwaysDock() {
       document.getElementById('btn-toggle-inspector')?.classList.add('active');
     });
     strip.appendChild(btn);
+  }
+
+  if (!renderedCount) {
+    strip.innerHTML = '<span class="metric-key" style="padding:6px">No matching pathways.</span>';
   }
 
   if (omittedEl) {
@@ -648,6 +670,7 @@ async function init() {
     },
     onOpenPrint: (payload) => revisionTools.openPrintSummary(payload),
     onCompareDrug: (drugId) => residentLab.openResidentLab('compare', { compareDrugId: drugId }),
+    onOpenPathwayGuide: () => residentLab.openResidentLab('pathways'),
   });
   disorderEngine = createDisorderEngine({
     viewer,
@@ -760,12 +783,28 @@ async function init() {
   });
 
   // Resident Study Hub Dock Panel Launchers
+  document.getElementById('btn-dock-pathways-guide')?.addEventListener('click', () => residentLab.openResidentLab('pathways'));
   document.getElementById('btn-dock-cases')?.addEventListener('click', () => residentLab.openResidentLab('cases'));
   document.getElementById('btn-dock-pinpoint')?.addEventListener('click', () => residentLab.startPinpointDrill('all'));
   document.getElementById('btn-dock-compare')?.addEventListener('click', () => residentLab.openResidentLab('compare'));
   document.getElementById('btn-dock-receptors')?.addEventListener('click', () => residentLab.openResidentLab('receptors'));
   document.getElementById('btn-dock-flashcards')?.addEventListener('click', () => revisionTools.openRevisionModal());
   document.getElementById('btn-dock-dashboard')?.addEventListener('click', () => residentLab.openResidentLab('dashboard'));
+
+  // Pathways Dock Search, Category Filter & Guide Launcher
+  document.getElementById('btn-open-pathways-guide')?.addEventListener('click', () => residentLab.openResidentLab('pathways'));
+  document.getElementById('search-pathways')?.addEventListener(
+    'input',
+    debounce(() => renderPathwaysDock(), 120),
+  );
+  document.querySelectorAll('[data-pathway-cat]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      pathwayCatFilter = btn.dataset.pathwayCat || 'all';
+      document.querySelectorAll('[data-pathway-cat]').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderPathwaysDock();
+    });
+  });
 
   // Left Drawer Global System Buttons + Slicing Controls
   document.getElementById('btn-sys-show-all')?.addEventListener('click', () => {

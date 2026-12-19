@@ -3,316 +3,980 @@
     "id": "cstc_loop",
     "name": "Cortico-Striatal-Thalamic-Cortical (CSTC) Loop",
     "tierCode": "CIRC-CSTC-01",
+    "category": "dopamine_motor",
+    "categoryLabel": "Dopamine & Motor Loops",
+    "primaryTransmitter": "Glutamate · GABA · Dopamine · Serotonin",
+    "originToTarget": "PFC / OFC → Striatum → Globus Pallidus → Thalamus → Cortex",
     "brainStructures": [
-      "DLPFC",
-      "vmPFC",
-      "OFC",
-      "Caudate/Putamen",
-      "Thalamus",
-      "SNc"
+      "Middle frontal gyrus",
+      "Orbital gyri",
+      "Caudate nucleus",
+      "Putamen",
+      "Globus pallidus internal",
+      "Mediodorsal nucleus",
+      "Anterior nuclei of thalamus",
+      "Substantia nigra"
     ],
-    "function": "Motor gating, executive filtering, cognitive sequencing, obsessions, and worry modulation",
-    "description": "Topographically segregated recursive loops connecting the neocortex, basal ganglia, and thalamus. In OCD and GAD, disinhibition of thalamocortical reverberation leads to intrusive thoughts and compulsive motor/cognitive rituals.",
-    "keyNodes": [
-      "dlpfc",
-      "ofc",
-      "caudate",
-      "thalamus"
+    "function": "Motor gating, executive filtering, cognitive sequencing, obsessions, and worry modulation.",
+    "description": "Topographically segregated, parallel recursive loops connecting the prefrontal neocortex, basal ganglia, and thalamus before returning to cortex. Four key psychiatric loops operate in parallel: motor (SMA/putamen), associative/executive (DLPFC/dorsal caudate), orbitofrontal/compulsive (OFC/ventral caudate), and affective/limbic (ACC/ventral striatum). In OCD and GAD, disinhibition of thalamocortical reverberation drives intrusive error signals and compulsive rituals.",
+    "keyNodes": ["dlpfc", "ofc", "caudate", "thalamus"],
+    "route": [
+      { "step": 1, "structure": "Prefrontal & Orbitofrontal Cortex (DLPFC / OFC / dACC)", "atlasLabel": "Orbital gyri", "transmitter": "Glutamate (+)", "action": "Excitatory", "role": "Initiates cognitive plans, error detection, or motor intention." },
+      { "step": 2, "structure": "Striatum (Caudate head & Putamen)", "atlasLabel": "Caudate nucleus", "transmitter": "GABA (−) + Substance P / Enkephalin", "action": "Inhibitory", "role": "Integrates cortical drive with dopaminergic modulation from SNc; gates direct vs indirect pathways." },
+      { "step": 3, "structure": "Globus Pallidus / Substantia Nigra reticulata", "atlasLabel": "Globus pallidus internal", "transmitter": "GABA (−)", "action": "Inhibitory", "role": "Acts as the basal ganglia brake on the thalamus (tonically active at rest)." },
+      { "step": 4, "structure": "Thalamus (Mediodorsal & Ventral Anterior nuclei)", "atlasLabel": "Mediodorsal nucleus", "transmitter": "Glutamate (+)", "action": "Excitatory", "role": "Relays gated cognitive, emotional, or motor signal back up to cortex." },
+      { "step": 5, "structure": "Return to Prefrontal / Motor Cortex", "atlasLabel": "Middle frontal gyrus", "transmitter": "Glutamate (+)", "action": "Feedback", "role": "Closes the reverberating loop to update action selection or extinguish the worry signal." }
     ],
-    "linkedTransmitters": [
-      "dopamine",
-      "glutamate",
-      "gaba",
-      "serotonin"
+    "majorTracts": [
+      { "name": "Corticostriatal tract (anterior)", "atlasLabel": "Corticostriatal tract (anterior)" },
+      { "name": "Anterior thalamic radiation", "atlasLabel": "Anterior thalamic radiation" },
+      { "name": "Corticostriatal tract (superior)", "atlasLabel": "Corticostriatal tract (superior)" }
     ],
-    "linkedSyndromes": [
-      "ocd",
-      "gad",
-      "schizophrenia",
-      "adhd"
+    "hyperactivityEffect": "Excess direct-pathway reverberation in the OFC–caudate–thalamus loop produces persistent error signals, intrusive obsessions, compulsive checking, worry loops (GAD), and tics (Tourette syndrome).",
+    "hypoactivityEffect": "Hypoactivity in the DLPFC–caudate executive loop drives poor working memory, psychomotor slowing, avolition, and impaired problem-solving in ADHD, MDD, and negative-symptom schizophrenia.",
+    "drugMechanisms": [
+      { "drugId": "sertraline", "mechanism": "Enhances 5-HT transmission across OFC–caudate projections to dampen compulsive error signalling in OCD (typically requiring higher sustained exposure and longer trial duration)." },
+      { "drugId": "clomipramine", "mechanism": "Potent serotonin reuptake inhibition targeting serotonergic modulation of orbitofrontal–striatal loops in refractory OCD." },
+      { "drugId": "aripiprazole", "mechanism": "Low-dose D2 partial agonism modulates striatal output as augmentation in SSRI-resistant OCD and tics." },
+      { "drugId": "risperidone", "mechanism": "Striatal D2 + cortical 5-HT2A antagonism tempers aberrant thalamocortical gating in augmentation for refractory OCD and psychosis." }
     ],
-    "linkedDrugs": [
-      "sertraline",
-      "escitalopram",
-      "aripiprazole",
-      "clomipramine",
-      "risperidone"
-    ]
+    "clinicalPearls": [
+      "Think of CSTC as four parallel highways: OFC loop = compulsions/OCD, DLPFC loop = problem-solving/executive worry, ACC loop = emotional conflict/error detection, Motor loop = tics/EPS.",
+      "Deep brain stimulation (DBS) targets for severe refractory OCD (ALIC, ventral capsule/ventral striatum, STN) interrupt pathological CSTC reverberation.",
+      "Exposure and Response Prevention (ERP) normalizes functional hyperactivity along the OFC–caudate–thalamus axis over time."
+    ],
+    "differentialContrast": "Unlike the unidirectional monoamine projections, CSTC loops are closed, somatotopically organized cortico-subcortical feedback rings where glutamate excites and GABA inhibits in alternating relays.",
+    "mnemonic": "C-S-P-T-C: Cortex Sends Plans Through Central relays (Glu → GABA → GABA → Glu).",
+    "vivaQuestions": [
+      { "q": "Which CSTC sub-loop is classically hyperactive in OCD, and which cortical node anchors it?", "a": "The orbitofrontal (affective/compulsive) CSTC loop linking the OFC, ventral caudate, globus pallidus/SNr, and mediodorsal thalamus." },
+      { "q": "Why does disinhibition of the thalamus occur when the direct CSTC pathway fires?", "a": "Cortical glutamate excites GABAergic striatal neurons, which inhibit GABAergic GPi/SNr neurons—double inhibition (disinhibition) releases the thalamus to excite cortex." }
+    ],
+    "linkedTransmitters": ["dopamine", "glutamate", "gaba", "serotonin"],
+    "linkedSyndromes": ["ocd", "gad", "schizophrenia", "adhd"],
+    "linkedDrugs": ["sertraline", "escitalopram", "aripiprazole", "clomipramine", "risperidone"]
+  },
+  {
+    "id": "direct_indirect_basal_ganglia",
+    "name": "Direct (Go) & Indirect (No-Go) Basal Ganglia Pathways",
+    "tierCode": "CIRC-BG-02",
+    "category": "dopamine_motor",
+    "categoryLabel": "Dopamine & Motor Loops",
+    "primaryTransmitter": "Dopamine (D1/D2) · GABA · Glutamate",
+    "originToTarget": "Cortex → Striatum → GPi/GPe/STN → Thalamus → Cortex",
+    "brainStructures": [
+      "Caudate nucleus",
+      "Putamen",
+      "Globus pallidus internal",
+      "Globus pallidus external",
+      "Subthalamic nucleus",
+      "Substantia nigra",
+      "Ventral anterior nucleus",
+      "Ventral lateroventral nucleus"
+    ],
+    "function": "Balances movement facilitation (D1 Direct 'Go') against suppression of unwanted movements and thoughts (D2 Indirect 'No-Go').",
+    "description": "Inside every CSTC loop sits an opposing pair of striatal output circuits tuned by Substantia Nigra dopamine. Dopamine stimulates D1 medium spiny neurons (Direct pathway → disinhibits thalamus → 'Go') and inhibits D2 medium spiny neurons (Indirect pathway → suppresses brake → also promotes 'Go'). Net result: dopamine always shifts the balance toward movement and cognitive flexibility.",
+    "keyNodes": ["caudate", "putamen", "snc", "thalamus"],
+    "route": [
+      { "step": 1, "structure": "Direct ('Go'): Striatum (D1 MSNs) → GPi/SNr", "atlasLabel": "Globus pallidus internal", "transmitter": "GABA (−) / Substance P", "action": "Inhibitory (disinhibits thalamus)", "role": "Excited by nigral DA via D1 (Gs); shuts off the GPi brake so thalamus activates desired action." },
+      { "step": 2, "structure": "Indirect ('No-Go'): Striatum (D2 MSNs) → GPe", "atlasLabel": "Globus pallidus external", "transmitter": "GABA (−) / Enkephalin", "action": "Inhibitory", "role": "Inhibited by nigral DA via D2 (Gi); when DA drops or is blocked, D2 MSNs over-fire and suppress GPe." },
+      { "step": 3, "structure": "Indirect Relay: GPe → Subthalamic Nucleus (STN)", "atlasLabel": "Subthalamic nucleus", "transmitter": "GABA (−)", "action": "Disinhibition of STN", "role": "Loss of GPe restraint lets STN fire strongly (STN lesion causes contralateral hemiballismus)." },
+      { "step": 4, "structure": "STN → GPi/SNr → Thalamus (VA/VL)", "atlasLabel": "Ventral anterior nucleus", "transmitter": "Glutamate (+) then GABA (−)", "action": "Stronger braking", "role": "Exaggerated GPi/SNr output clamps down the thalamus, producing bradykinesia and rigidity." }
+    ],
+    "majorTracts": [
+      { "name": "Corticostriatal tract (superior)", "atlasLabel": "Corticostriatal tract (superior)" },
+      { "name": "Corticostriatal tract (posterior)", "atlasLabel": "Corticostriatal tract (posterior)" }
+    ],
+    "hyperactivityEffect": "Excessive Direct / reduced Indirect drive produces hyperkinetic syndromes: chorea (Huntington disease — early loss of D2 indirect MSNs), dyskinesias, tics, and tardive dyskinesia after chronic D2 receptor supersensitivity.",
+    "hypoactivityEffect": "Reduced Direct / unopposed Indirect drive produces hypokinetic parkinsonism: bradykinesia, cogwheel rigidity, masked facies, and catatonic rigidity.",
+    "drugMechanisms": [
+      { "drugId": "haloperidol", "mechanism": "Potent D2 blockade lifts inhibition on D2 indirect-pathway MSNs → excessive STN/GPi braking → drug-induced parkinsonism." },
+      { "drugId": "clozapine", "mechanism": "Low striatal D2 occupancy with rapid dissociation and strong 5-HT2A antagonism spares the Direct/Indirect balance, minimizing EPS and tardive dyskinesia." },
+      { "drugId": "aripiprazole", "mechanism": "Partial D2 agonism buffers extreme swings between Direct and Indirect tone." }
+    ],
+    "clinicalPearls": [
+      "Master this single rule for exams: DA excites D1 (Gs → Direct Go) AND inhibits D2 (Gi → stops Indirect No-Go). Both actions promote movement!",
+      "Early Huntington disease selectively kills D2 indirect-pathway striatal neurons, releasing unwanted choreiform movements.",
+      "Contralateral Subthalamic Nucleus (STN) infarction classically causes violent flinging hemiballismus because GPi loses its excitatory brake driver."
+    ],
+    "differentialContrast": "Whereas the Nigrostriatal pathway simply describes the dopaminergic input axon bundle (SNc → Striatum), the Direct/Indirect model explains the downstream striatal-pallidal-STN computation that converts DA levels into 'Go' vs 'No-Go'.",
+    "mnemonic": "D1 = Direct = Drive (Gs, Go). D2 = inDirect = Dampen (Gi, releases the brake).",
+    "vivaQuestions": [
+      { "q": "Why does dopamine blockade at D2 receptors cause parkinsonism?", "a": "Blocking Gi-coupled D2 receptors disinhibits indirect-pathway MSNs, which suppress GPe, disinhibit the excitatory STN, over-drive GPi/SNr, and excessively inhibit the VA/VL thalamus." },
+      { "q": "A sudden stroke in the Subthalamic Nucleus (STN) produces what classic movement disorder?", "a": "Contralateral hemiballismus, because the GPi loses excitatory STN drive and can no longer restrain the thalamus." }
+    ],
+    "linkedTransmitters": ["dopamine", "gaba", "glutamate", "acetylcholine"],
+    "linkedSyndromes": ["parkinsonism", "schizophrenia", "ocd"],
+    "linkedDrugs": ["haloperidol", "risperidone", "clozapine", "aripiprazole"]
   },
   {
     "id": "mesolimbic_pathway",
     "name": "Mesolimbic Reward & Incentive Salience Pathway",
     "tierCode": "CIRC-MESO-02",
+    "category": "dopamine_motor",
+    "categoryLabel": "Dopamine & Motor Loops",
+    "primaryTransmitter": "Dopamine (D2 / D3)",
+    "originToTarget": "VTA (midbrain) → Nucleus Accumbens → Amygdala / Hippocampus",
     "brainStructures": [
       "Ventral Tegmental Area (VTA)",
-      "Nucleus Accumbens",
-      "Amygdala",
+      "Nucleus accumbens",
+      "Basolateral complex",
       "Hippocampus"
     ],
-    "function": "Reinforcement learning, reward anticipation, incentive salience ('wanting'), positive psychotic symptoms",
-    "description": "Dopaminergic projection from VTA to Nucleus Accumbens. Excessive phasic DA release causes aberrant assignment of salience (delusions/hallucinations in schizophrenia), while hypofunction mediates anhedonia and substance dependence.",
-    "keyNodes": [
-      "vta",
-      "nacc",
-      "amygdala",
-      "hippocampus"
+    "function": "Reinforcement learning, reward prediction error, incentive salience ('wanting'), and positive psychotic symptoms.",
+    "description": "Dopaminergic projection ascending from the midbrain Ventral Tegmental Area (VTA) through the medial forebrain bundle to the ventral striatum (Nucleus Accumbens), with limbic collaterals to amygdala and hippocampus. Phasic DA bursts encode reward prediction error and assign motivational salience. Excessive chaotic firing causes aberrant salience—turning neutral stimuli into delusions and hallucinations.",
+    "keyNodes": ["vta", "nacc", "amygdala", "hippocampus"],
+    "route": [
+      { "step": 1, "structure": "Ventral Tegmental Area (VTA, A10 cell group)", "atlasLabel": null, "transmitter": "Dopamine (origin)", "action": "Phasic & tonic firing", "role": "Midbrain pacemaker regulated by prefrontal glutamate, cholinergic PPT, and GABAergic interneurons (not segmented in source 3D mesh)." },
+      { "step": 2, "structure": "Nucleus Accumbens (Ventral Striatum)", "atlasLabel": "Nucleus accumbens", "transmitter": "Dopamine (D2/D3)", "action": "Reward & salience gating", "role": "Primary target coding 'wanting' and reward prediction error; hyperactive DA signalling underlies delusions and hallucinations." },
+      { "step": 3, "structure": "Amygdala (Basolateral & Central complexes)", "atlasLabel": "Basolateral complex", "transmitter": "Dopamine + Glutamate", "action": "Emotional tagging", "role": "Binds emotional urgency to reward or threat cues, driving craving and affective psychosis." },
+      { "step": 4, "structure": "Hippocampus", "atlasLabel": "Hippocampus", "transmitter": "Glutamate / DA", "action": "Context & memory", "role": "Associates salient cues with context; hippocampal over-drive in schizophrenia disinhibits VTA dopaminergic tone." }
     ],
-    "linkedTransmitters": [
-      "dopamine",
-      "glutamate",
-      "gaba"
+    "majorTracts": [
+      { "name": "Uncinate fasciculus (limbic-frontal relay)", "atlasLabel": "Uncinate fasciculus" }
     ],
-    "linkedSyndromes": [
-      "schizophrenia",
-      "bipolar1",
-      "mdd",
-      "aud"
+    "hyperactivityEffect": "Aberrant incentive salience leading to positive psychotic symptoms (delusions, hallucinations, disorganized salience), acute manic grandiosity, and cue-induced substance craving/addiction.",
+    "hypoactivityEffect": "Anhedonia, diminished reward anticipation, motivational apathy, and dysphoria (seen in melancholic MDD and over-blocked D2 states).",
+    "drugMechanisms": [
+      { "drugId": "risperidone", "mechanism": "D2 antagonism in Nucleus Accumbens dampens phasic aberrant salience to reduce positive psychotic symptoms." },
+      { "drugId": "aripiprazole", "mechanism": "D2/D3 partial agonism stabilizes excessive mesolimbic transmission while preserving baseline reward tone." },
+      { "drugId": "olanzapine", "mechanism": "Mesolimbic D2 blockade combined with 5-HT2A antagonism lowers hallucinations and agitation." },
+      { "drugId": "bupropion", "mechanism": "Weak DAT/NET inhibition gently elevates ventral striatal DA tone, countering anhedonia and smoking craving." }
     ],
-    "linkedDrugs": [
-      "aripiprazole",
-      "risperidone",
-      "olanzapine",
-      "bupropion",
-      "methylphenidate"
-    ]
+    "clinicalPearls": [
+      "Remember the distinction: Mesolimbic DA mediates 'wanting' (incentive salience), whereas endogenous opioids/hedonic hotspots contribute more to 'liking' (pleasure).",
+      "Substances of abuse (stimulants, alcohol, opioids via disinhibition of VTA GABA interneurons) converge on spiking DA in the Nucleus Accumbens shell.",
+      "Modern neuroimaging (Howes & Kapur) clarifies that presynaptic dopamine synthesis/release capacity is elevated most strongly in the associative striatum as well as mesolimbic relays."
+    ],
+    "differentialContrast": "Shares its VTA origin with the Mesocortical pathway, but carries opposite functional states in untreated schizophrenia: hyperactive in subcortical/mesolimbic targets (positive symptoms) vs hypoactive in prefrontal targets (negative/cognitive symptoms).",
+    "mnemonic": "Meso-LIMBIC = Positive/Pleasure/Addiction (Too much = Delusions & Craving).",
+    "vivaQuestions": [
+      { "q": "How does Kapur's aberrant salience hypothesis link mesolimbic dopamine to delusions?", "a": "Dysregulated phasic DA release in the ventral striatum erroneously flags neutral everyday events as intensely meaningful; delusions arise as the cortex constructs a narrative to explain that feeling." },
+      { "q": "How do opioids increase Nucleus Accumbens dopamine indirectly?", "a": "Opioids bind mu-opioid receptors on inhibitory GABAergic interneurons inside the VTA, disinhibiting VTA dopaminergic neurons so they release more DA into the NAcc." }
+    ],
+    "linkedTransmitters": ["dopamine", "glutamate", "gaba"],
+    "linkedSyndromes": ["schizophrenia", "bipolar1", "mdd", "aud"],
+    "linkedDrugs": ["aripiprazole", "risperidone", "olanzapine", "bupropion", "methylphenidate"]
   },
   {
     "id": "mesocortical_pathway",
     "name": "Mesocortical Cognitive & Affective Pathway",
     "tierCode": "CIRC-MESO-03",
+    "category": "dopamine_motor",
+    "categoryLabel": "Dopamine & Motor Loops",
+    "primaryTransmitter": "Dopamine (D1) · Norepinephrine",
+    "originToTarget": "VTA (midbrain) → DLPFC (cognitive) & vmPFC (affective)",
     "brainStructures": [
       "Ventral Tegmental Area (VTA)",
-      "DLPFC",
-      "vmPFC"
+      "Middle frontal gyrus",
+      "Superior frontal gyrus",
+      "Straight gyrus (Gyrus rectus)",
+      "Orbital gyri"
     ],
-    "function": "Working memory, executive drive, social cognition, negative symptoms and cognitive deficits",
-    "description": "Dopaminergic fibers projecting from midbrain VTA to the prefrontal cortex. Hypoactivity in this tract is responsible for the negative (flat affect, avolition) and cognitive symptoms of schizophrenia.",
-    "keyNodes": [
-      "vta",
-      "dlpfc",
-      "vmpfc"
+    "function": "Working memory, sustained attention, executive drive (DLPFC branch), and affective expression / emotional motivation (vmPFC branch).",
+    "description": "Dopaminergic fibers originating in the VTA projecting to two functionally distinct prefrontal zones: the Dorsolateral Prefrontal Cortex (DLPFC — cognitive symptoms) and Ventromedial Prefrontal Cortex (vmPFC — negative and affective symptoms). Prefrontal cortex lacks dense dopamine transporters (DAT), so DA clearance relies heavily on NET and COMT enzymes.",
+    "keyNodes": ["vta", "dlpfc", "vmpfc"],
+    "route": [
+      { "step": 1, "structure": "Ventral Tegmental Area (VTA, A10)", "atlasLabel": null, "transmitter": "Dopamine (origin)", "action": "Tonic baseline tuning", "role": "Sends distinct parallel branches to dorsolateral and ventromedial frontal zones (VTA unsegmented in source mesh)." },
+      { "step": 2, "structure": "DLPFC Branch (Middle & Superior Frontal Gyri)", "atlasLabel": "Middle frontal gyrus", "transmitter": "Dopamine (D1) + NE (α2A)", "action": "Signal-to-noise tuning", "role": "Sustains working memory, set-shifting, and executive focus; hypoactivity yields cognitive deficits." },
+      { "step": 3, "structure": "vmPFC Branch (Gyrus Rectus / Medial OFC)", "atlasLabel": "Straight gyrus (Gyrus rectus)", "transmitter": "Dopamine (D1)", "action": "Affective & motivational drive", "role": "Regulates emotional expressiveness, social cognition, and mood; hypoactivity yields negative symptoms (avolition, alogia, flat affect)." }
     ],
-    "linkedTransmitters": [
-      "dopamine",
-      "norepinephrine"
+    "majorTracts": [
+      { "name": "Anterior thalamic radiation (frontal projections)", "atlasLabel": "Anterior thalamic radiation" }
     ],
-    "linkedSyndromes": [
-      "schizophrenia",
-      "adhd",
-      "mdd"
+    "hyperactivityEffect": "Excessive prefrontal DA (above the optimal inverted-U peak) can cause agitation, scattered thought, and impaired working memory under acute severe stress.",
+    "hypoactivityEffect": "Primary negative symptoms of schizophrenia (avolition, alogia, affective flattening, asociality), cognitive impairment (working memory/executive dysfunction), and inattention in ADHD.",
+    "drugMechanisms": [
+      { "drugId": "aripiprazole", "mechanism": "Partial D2 agonism plus 5-HT1A partial agonism and 5-HT2A blockade helps boost prefrontal DA tone rather than further blunting it." },
+      { "drugId": "clozapine", "mechanism": "5-HT2A antagonism and alpha-2 blockade elevate prefrontal DA/NE release, aiding cognition and negative symptoms." },
+      { "drugId": "methylphenidate", "mechanism": "Blocks NET (the primary DA clearance transporter in PFC!) to boost both DA and NE into the optimal prefrontal working-memory window." },
+      { "drugId": "bupropion", "mechanism": "NET/DAT reuptake inhibition improves prefrontal executive energy and reduces depressive psychomotor retardation." }
     ],
-    "linkedDrugs": [
-      "aripiprazole",
-      "clozapine",
-      "bupropion",
-      "methylphenidate"
-    ]
+    "clinicalPearls": [
+      "Crucial exam fact: Prefrontal cortex has very few DAT transporters. Synaptic DA is cleared mainly by NET and enzymatic breakdown via COMT (hence Val158Met polymorphism effects on working memory).",
+      "First-generation antipsychotics (FGAs) block D2 receptors indiscriminately, risking 'secondary negative symptoms' (neuroleptic-induced dysphoria/deficits) in the mesocortical tract.",
+      "5-HT2A antagonism on pyramidal neurons lifts the serotonergic brake on cortical DA release—one reason SGAs are conceptually kinder to cognition and negative symptoms."
+    ],
+    "differentialContrast": "Two branches to know cold for DNB viva: DLPFC = Cognitive symptoms (executive, working memory); vmPFC = Affective/Negative symptoms (apathy, flat affect).",
+    "mnemonic": "Meso-CORTICAL = Cognition & Negative symptoms (Low DA = Flat, Slow, Foggy).",
+    "vivaQuestions": [
+      { "q": "Why does atomoxetine (a selective NET inhibitor) increase dopamine in the prefrontal cortex without causing addiction in the Nucleus Accumbens?", "a": "PFC has almost no DAT, so NET clears both NE and DA there; the Nucleus Accumbens relies on DAT, so atomoxetine leaves reward-pathway DA largely unchanged." },
+      { "q": "Differentiate the roles of the DLPFC vs vmPFC branches of the mesocortical pathway.", "a": "The DLPFC branch governs working memory and executive function (cognitive symptoms); the vmPFC branch governs emotional drive and affect (negative and affective symptoms)." }
+    ],
+    "linkedTransmitters": ["dopamine", "norepinephrine"],
+    "linkedSyndromes": ["schizophrenia", "adhd", "mdd"],
+    "linkedDrugs": ["aripiprazole", "clozapine", "bupropion", "methylphenidate", "atomoxetine"]
   },
   {
-    "id": "default_mode_network",
-    "name": "Default Mode Network (DMN)",
-    "tierCode": "CIRC-DMN-04",
+    "id": "nigrostriatal_pathway",
+    "name": "Nigrostriatal Dopamine Pathway",
+    "tierCode": "CIRC-DA-NS",
+    "category": "dopamine_motor",
+    "categoryLabel": "Dopamine & Motor Loops",
+    "primaryTransmitter": "Dopamine (D2 / D1) · Acetylcholine",
+    "originToTarget": "Substantia Nigra pars compacta (A9) → Dorsal Striatum (Caudate / Putamen)",
     "brainStructures": [
-      "vmPFC",
-      "Posterior Cingulate Cortex (PCC)",
-      "Precuneus",
-      "Angular Gyrus",
-      "Hippocampus"
+      "Substantia nigra",
+      "Caudate nucleus",
+      "Putamen",
+      "Globus pallidus internal"
     ],
-    "function": "Self-referential thought, autobiographical memory, mind-wandering, theory of mind",
-    "description": "Active during passive rest and internally directed attention. In Major Depressive Disorder, hyperconnectivity and failure of task-induced DMN suppression directly drives depressive rumination and negative self-schemas.",
-    "keyNodes": [
-      "vmpfc",
-      "pcc",
-      "hippocampus"
+    "function": "Extrapyramidal motor regulation, smooth initiation of movement, and procedural habit learning via DA–ACh antagonism.",
+    "description": "Originates in pigmented neuromelanin neurons of the Substantia Nigra pars compacta (SNc, A9 group) and terminates in the dorsal striatum (caudate and putamen). Dopamine keeps striatal cholinergic interneurons in check; when DA drops or is blocked by antipsychotics, unopposed acetylcholine triggers acute extrapyramidal symptoms (EPS). Chronic D2 blockade induces receptor upregulation and supersensitivity, risking tardive dyskinesia.",
+    "keyNodes": ["snc", "caudate", "putamen"],
+    "route": [
+      { "step": 1, "structure": "Substantia Nigra pars compacta (SNc, A9)", "atlasLabel": "Substantia nigra", "transmitter": "Dopamine (origin)", "action": "Tonic pacemaker", "role": "Midbrain pigmented nucleus whose degeneration produces idiopathic Parkinson disease." },
+      { "step": 2, "structure": "Caudate Nucleus (Associative Striatum)", "atlasLabel": "Caudate nucleus", "transmitter": "Dopamine (D1/D2)", "action": "Habit & cognitive gating", "role": "Links cortical planning with motor execution and procedural routines." },
+      { "step": 3, "structure": "Putamen (Sensorimotor Striatum)", "atlasLabel": "Putamen", "transmitter": "Dopamine vs ACh balance", "action": "Motor execution", "role": "Excessive D2 occupancy precipitates tremor, rigidity, bradykinesia, and acute dystonia." },
+      { "step": 4, "structure": "Globus Pallidus Internal (Downstream Output)", "atlasLabel": "Globus pallidus internal", "transmitter": "GABA (−)", "action": "Thalamic motor brake", "role": "Relays final motor command suppression/release through VA/VL thalamus." }
     ],
-    "linkedTransmitters": [
-      "serotonin",
-      "glutamate",
-      "gaba"
+    "majorTracts": [
+      { "name": "Corticostriatal tract (superior)", "atlasLabel": "Corticostriatal tract (superior)" }
     ],
-    "linkedSyndromes": [
-      "mdd",
-      "trd",
-      "ptsd",
-      "bpd"
+    "hyperactivityEffect": "D2 receptor supersensitivity (chronic blockade) or excess levodopa precipitates choreoathetoid tardive dyskinesia, buccolingual-masticatory movements, and motor tics.",
+    "hypoactivityEffect": "Parkinson disease (neurodegeneration) or antipsychotic-induced EPS: acute dystonia (hours–days), akathisia (days–weeks), drug-induced parkinsonism (weeks–months), and rabbit syndrome.",
+    "drugMechanisms": [
+      { "drugId": "haloperidol", "mechanism": "High-affinity, slow-dissociation D2 antagonism produces high striatal D2 occupancy, strongly provoking EPS and long-term TD risk." },
+      { "drugId": "risperidone", "mechanism": "Dose-related striatal D2 blockade produces EPS when 5-HT2A protective buffering is overwhelmed." },
+      { "drugId": "quetiapine", "mechanism": "Rapidly dissociating ('hit-and-run') D2 antagonism avoids sustained high striatal occupancy, making it preferred in Parkinson disease psychosis." },
+      { "drugId": "clozapine", "mechanism": "Minimal nigrostriatal D2 blockade and strong antimuscarinic balance yield the lowest EPS/TD liability." }
     ],
-    "linkedDrugs": [
-      "esketamine",
-      "sertraline",
-      "escitalopram",
-      "venlafaxine"
-    ]
+    "clinicalPearls": [
+      "The classic PET therapeutic window rule: antipsychotic efficacy correlates with moderate striatal D2 occupancy (~65%), whereas EPS spikes steeply above ~80% occupancy (Kapurs/Farde PET studies).",
+      "DA–ACh seesaw: DA normally inhibits striatal cholinergic interneurons. Blocking D2 → ACh dominates → EPS! Adding anticholinergics (trihexyphenidyl/benztropine) restores the seesaw for acute dystonia & parkinsonism — BUT worsens Tardive Dyskinesia!",
+      "Time course mnemonic for EPS: Dystonia (Hours/Days) → Akathisia (Days/Weeks) → Parkinsonism (Weeks/Months) → Tardive Dyskinesia (Months/Years)."
+    ],
+    "differentialContrast": "Unlike the Mesolimbic (VTA → NAcc) pathway that treats psychosis, Nigrostriatal (SNc → Caudate/Putamen) blockade is purely an unwanted motor side-effect liability for antipsychotics.",
+    "mnemonic": "NIGRO-striatal = 'No Movement' when blocked (EPS: Dystonia → Akathisia → Parkinsonism → TD).",
+    "vivaQuestions": [
+      { "q": "Why should anticholinergics generally be avoided or tapered in Tardive Dyskinesia (TD)?", "a": "TD reflects relative dopaminergic supersensitivity/excess vs ACh; blocking ACh further tips the seesaw toward dopamine dominance and worsens abnormal involuntary movements." },
+      { "q": "Explain how 5-HT2A antagonism reduces EPS in second-generation antipsychotics.", "a": "Serotonin normally inhibits nigrostriatal dopamine release via 5-HT2A receptors; blocking 5-HT2A releases a little endogenous DA that competes with the drug at striatal D2 receptors, easing motor blockade." }
+    ],
+    "linkedTransmitters": ["dopamine", "acetylcholine"],
+    "linkedSyndromes": ["parkinsonism", "schizophrenia"],
+    "linkedDrugs": ["haloperidol", "risperidone", "aripiprazole", "quetiapine", "clozapine"]
+  },
+  {
+    "id": "tuberoinfundibular_pathway",
+    "name": "Tuberoinfundibular Dopamine Pathway",
+    "tierCode": "CIRC-DA-TI",
+    "category": "monoamines_ach",
+    "categoryLabel": "Monoamines, ACh & Arousal",
+    "primaryTransmitter": "Dopamine (D2) · Serotonin (5-HT2A)",
+    "originToTarget": "Arcuate / Tuberal Hypothalamus (A12) → Median Eminence → Anterior Pituitary",
+    "brainStructures": [
+      "Tuberal hypothalamus",
+      "Adenohypophysis",
+      "Neurohypophysis"
+    ],
+    "function": "Tonic dopaminergic inhibition of anterior pituitary lactotroph cells to suppress prolactin secretion.",
+    "description": "A very short neuroendocrine tract originating in the arcuate nucleus (tuberal hypothalamus, A12 group) and terminating in the median eminence, releasing dopamine directly into the hypophyseal portal veins. Pituitary lactotrophs lie outside the blood-brain barrier (BBB), making them uniquely exposed to hydrophilic antipsychotics like risperidone and paliperidone.",
+    "keyNodes": ["hypothalamus"],
+    "route": [
+      { "step": 1, "structure": "Arcuate Nucleus (Tuberal Hypothalamus, A12)", "atlasLabel": "Tuberal hypothalamus", "transmitter": "Dopamine (origin)", "action": "Tonic inhibitory brake", "role": "Continuously synthesizes DA ('prolactin-inhibiting factor') to hold prolactin levels low." },
+      { "step": 2, "structure": "Median Eminence / Portal Capillary Bed", "atlasLabel": "Neurohypophysis", "transmitter": "Dopamine via portal blood", "action": "Neuroendocrine transport", "role": "Delivers DA across the pituitary stalk directly to lactotrophs outside the BBB." },
+      { "step": 3, "structure": "Anterior Pituitary (Adenohypophysis) Lactotrophs", "atlasLabel": "Adenohypophysis", "transmitter": "D2 (inhibitory) vs 5-HT2A (stimulatory)", "action": "Prolactin brake", "role": "D2 blockade removes the brake → hyperprolactinemia → suppresses hypothalamic GnRH → hypogonadism." }
+    ],
+    "majorTracts": [],
+    "hyperactivityEffect": "Excess hypothalamic dopamine activity suppresses prolactin (generally asymptomatic unless affecting lactation).",
+    "hypoactivityEffect": "Hyperprolactinemia: galactorrhea, amenorrhea, oligomenorrhea, gynecomastia, sexual dysfunction, infertility, and long-term osteoporosis risk via GnRH/estrogen/testosterone suppression.",
+    "drugMechanisms": [
+      { "drugId": "risperidone", "mechanism": "High peripheral D2 exposure (especially via active metabolite 9-OH-risperidone/paliperidone outside the BBB) causes marked prolactin elevation." },
+      { "drugId": "haloperidol", "mechanism": "Direct D2 receptor antagonism on anterior pituitary lactotrophs lifts tonic inhibition." },
+      { "drugId": "aripiprazole", "mechanism": "Acts as a functional D2 agonist at hypophyseal lactotrophs (high receptor reserve), actively lowering elevated prolactin—often used as low-dose rescue." },
+      { "drugId": "olanzapine", "mechanism": "Lower prolactin liability than risperidone/haloperidol due to moderate D2 occupancy and 5-HT2A opposition." }
+    ],
+    "clinicalPearls": [
+      "Why do risperidone and amisulpride raise prolactin MORE than other antipsychotics? Their low brain-to-plasma ratio concentrates drug right outside the BBB—where the anterior pituitary sits!",
+      "5-HT opposes DA on lactotrophs: serotonin (via 5-HT2A) stimulates prolactin release, so SGAs with strong 5-HT2A antagonism partially counterbalance D2 blockade.",
+      "Chronic hyperprolactinemia isn't just uncomfortable—it suppresses pulsatile GnRH, lowering estrogen/testosterone and increasing long-term osteopenia/osteoporosis risk."
+    ],
+    "differentialContrast": "Uniquely short hypothalamic-portal neuroendocrine tract with NO synaptic cleft at the pituitary—dopamine behaves as a circulating portal hormone.",
+    "mnemonic": "TUBERO-infundibular = 'Tubes/Lactation' (Block DA → Prolactin goes UP → Milk & Missed periods).",
+    "vivaQuestions": [
+      { "q": "Why does low-dose aripiprazole often normalize risperidone-induced hyperprolactinemia?", "a": "Anterior pituitary lactotrophs have high D2 receptor reserve and low baseline endogenous competition; aripiprazole's partial agonism supplies sufficient D2 tone to restore prolactin inhibition." },
+      { "q": "Why does paliperidone/risperidone raise prolactin disproportionately relative to its EPS risk?", "a": "Its active metabolite crosses the blood-brain barrier relatively poorly, yielding higher relative D2 exposure at the pituitary (outside the BBB) than inside the striatum." }
+    ],
+    "linkedTransmitters": ["dopamine", "serotonin"],
+    "linkedSyndromes": ["schizophrenia"],
+    "linkedDrugs": ["haloperidol", "risperidone", "aripiprazole", "olanzapine", "clozapine"]
+  },
+  {
+    "id": "serotonergic_raphe_pathway",
+    "name": "Serotonergic (5-HT) Ascending Raphe Projections",
+    "tierCode": "CIRC-5HT-01",
+    "category": "monoamines_ach",
+    "categoryLabel": "Monoamines, ACh & Arousal",
+    "primaryTransmitter": "Serotonin (5-HT1A / 5-HT2A / 5-HT2C / 5-HT3)",
+    "originToTarget": "Dorsal & Median Raphe (Brainstem) → Cortex, Striatum, Amygdala, Hippocampus, Hypothalamus",
+    "brainStructures": [
+      "Middle frontal gyrus",
+      "Orbital gyri",
+      "Caudate nucleus",
+      "Basolateral complex",
+      "Hippocampus",
+      "Insula (Subcentral gyrus and ant. and post. sulci)",
+      "Anterior hypothalamus"
+    ],
+    "function": "Global tuning of mood, anxiety, impulse control, obsessive worry, sleep–wake architecture, appetite, pain gating, and sexual reflexes.",
+    "description": "Originating in brainstem midline Dorsal (B7/B8) and Median Raphe nuclei, ascending serotonergic projections fan across virtually the entire forebrain. Crucially, each target projection explains a distinct clinical effect—AND a distinct side effect—of SSRIs and SNRIs depending on whether 5-HT binds 5-HT1A (calming/antidepressant), 5-HT2A/2C (sexual dysfunction/agitation/insomnia), or 5-HT3 (nausea/GI motility).",
+    "keyNodes": ["raphe_nuclei", "dlpfc", "ofc", "amygdala", "hippocampus", "caudate"],
+    "route": [
+      { "step": 1, "structure": "Dorsal & Median Raphe Nuclei (Midbrain / Pons)", "atlasLabel": null, "transmitter": "5-HT (5-HT1A autoreceptors)", "action": "Pacemaker & brake", "role": "Somatodendritic 5-HT1A autoreceptors restrain firing early in SSRI therapy; their gradual desensitization explains the 2–6 week antidepressant lag (nuclei unsegmented in source mesh)." },
+      { "step": 2, "structure": "Raphe → Prefrontal & Orbitofrontal Cortex", "atlasLabel": "Middle frontal gyrus", "transmitter": "5-HT (1A / 2A / 2C)", "action": "Mood & worry modulation", "role": "Therapeutic locus for MDD and GAD; also mediates cortical DA/NE fine-tuning via 5-HT2A/2C." },
+      { "step": 3, "structure": "Raphe → Basal Ganglia (Striatum)", "atlasLabel": "Caudate nucleus", "transmitter": "5-HT (2A)", "action": "Motor & compulsion gate", "role": "Dampens compulsive rituals in OCD; excess 5-HT2A tone inhibits DA → SSRI-related akathisia/restlessness or tremor." },
+      { "step": 4, "structure": "Raphe → Amygdala, Hippocampus & Limbic Cortex", "atlasLabel": "Basolateral complex", "transmitter": "5-HT (1A / 2A)", "action": "Threat dampening", "role": "Reduces panic, social anxiety, and fear reactivity; promotes hippocampal BDNF/neurogenesis over weeks." },
+      { "step": 5, "structure": "Raphe → Hypothalamus & Descending Spinal Tract", "atlasLabel": "Anterior hypothalamus", "transmitter": "5-HT (2C / 2A / 3)", "action": "Homeostasis & reflexes", "role": "Appetite satiety (2C), sleep fragmentation (2A), descending pain inhibition, and delayed orgasm/anorgasmia (2A in spinal cord)." }
+    ],
+    "majorTracts": [
+      { "name": "Uncinate fasciculus (limbic-OFC pathway)", "atlasLabel": "Uncinate fasciculus" }
+    ],
+    "hyperactivityEffect": "Serotonin syndrome (hyperthermia, clonus, hyperreflexia, agitation, autonomic instability — typically from combined serotonergic agents such as MAOI + SSRI); milder excess causes nausea (5-HT3), insomnia/agitation (5-HT2A), and sexual dysfunction.",
+    "hypoactivityEffect": "Vulnerability to depressed mood, obsessive rumination, impulsivity, irritability, panic attacks, altered pain sensitivity, and disrupted circadian/sleep homeostasis.",
+    "drugMechanisms": [
+      { "drugId": "sertraline", "mechanism": "SERT blockade elevates synaptic 5-HT across raphe terminals; lag reflects somatodendritic 5-HT1A autoreceptor downregulation before firing rebounds." },
+      { "drugId": "buspirone", "mechanism": "5-HT1A partial agonism accelerates desensitization of raphe autoreceptors and acts postsynaptically in limbic hubs for GAD without GABAergic dependence." },
+      { "drugId": "mirtazapine", "mechanism": "Antagonizes 5-HT2A (less insomnia/sexual dysfunction), 5-HT2C (weight gain, disinhibits PFC DA/NE), and 5-HT3 (antiemetic), channeling 5-HT mainly to 5-HT1A." },
+      { "drugId": "trazodone", "mechanism": "5-HT2A antagonism + weak SERT inhibition promotes slow-wave sleep without causing SSRI-style insomnia or sexual dysfunction." }
+    ],
+    "clinicalPearls": [
+      "Receptor map for every SSRI side effect: 5-HT3 in gut/area postrema = nausea; 5-HT2A in brainstem/cortex = insomnia & agitation; 5-HT2A in spinal cord = sexual dysfunction; 5-HT2A in basal ganglia = rare akathisia/tremor.",
+      "Why the 2–4 week therapeutic delay? Immediate SERT blockade raises 5-HT at the raphe cell body → activates inhibitory 5-HT1A autoreceptors → slows firing. Only after 5-HT1A autoreceptors desensitize does terminal 5-HT surge!",
+      "Hunter Criteria diagnose Serotonin Syndrome cleanly: inducible/spontaneous clonus (distinguishes it from lead-pipe rigidity of NMS)."
+    ],
+    "differentialContrast": "Unlike DA (4 narrow tracts), 5-HT is a diffuse neuromodulatory umbrella originating in midline brainstem raphe whose clinical effect depends entirely on which postsynaptic receptor subtype receives the signal.",
+    "mnemonic": "5-HT sides: 2A = Agitation/Arousal/Anorgasmia; 2C = Calories (block = gain); 3 = Three-alarm nausea.",
+    "vivaQuestions": [
+      { "q": "Why does mirtazapine cause far less nausea and sexual dysfunction than SSRIs?", "a": "It selectively blocks 5-HT3 (preventing GI/CTZ nausea) and 5-HT2A/2C (preventing spinal sexual dysfunction and agitation), leaving beneficial 5-HT1A stimulation intact." },
+      { "q": "Explain the classic 2–6 week lag in SSRI antidepressant response at the raphe neuron level.", "a": "Acute SERT blockade pools 5-HT around somatodendritic 5-HT1A autoreceptors in the raphe, braking neuronal firing; clinical improvement tracks their slow downregulation and restored terminal firing." }
+    ],
+    "linkedTransmitters": ["serotonin"],
+    "linkedSyndromes": ["mdd", "gad", "ocd", "panic_disorder", "ptsd", "social_anxiety"],
+    "linkedDrugs": ["sertraline", "escitalopram", "fluoxetine", "paroxetine", "mirtazapine", "buspirone", "clomipramine", "trazodone"]
+  },
+  {
+    "id": "noradrenergic_lc_pathway",
+    "name": "Noradrenergic (NE) Locus Coeruleus Projections",
+    "tierCode": "CIRC-NE-01",
+    "category": "monoamines_ach",
+    "categoryLabel": "Monoamines, ACh & Arousal",
+    "primaryTransmitter": "Norepinephrine (α1 / α2A / β1)",
+    "originToTarget": "Locus Coeruleus (Pons, A6) → PFC, dACC, Amygdala, Hippocampus, Thalamus, Cerebellum",
+    "brainStructures": [
+      "Middle frontal gyrus",
+      "Cingulate gyrus and sulcus (Middle anterior part)",
+      "Basolateral complex",
+      "Hippocampus",
+      "Mediodorsal nucleus",
+      "Pons"
+    ],
+    "function": "Arousal, vigilance, sustained attention, stress-alarm responsiveness, mood energy, and descending pain gating.",
+    "description": "The paired pontine Locus Coeruleus (LC, A6 group) houses over half of the brain's noradrenergic neurons. It broadcasts NE widely to align cognitive focus with threat or novelty following an inverted-U (Yerkes-Dodson) curve: moderate NE engages high-affinity α2A receptors in PFC to sharpen attention; excessive stress-level NE spills onto lower-affinity α1 and β1 receptors to hijack cognition into panic and hypervigilance.",
+    "keyNodes": ["locus_coeruleus", "dlpfc", "dacc", "amygdala", "hippocampus", "thalamus"],
+    "route": [
+      { "step": 1, "structure": "Locus Coeruleus (Dorsal Pons, A6)", "atlasLabel": "Pons", "transmitter": "NE (α2A autoreceptors)", "action": "Arousal pacemaker", "role": "Fires lowest in sleep, tonic in wakefulness, phasic bursts to novel/salient stimuli (LC nucleus itself unsegmented in source mesh)." },
+      { "step": 2, "structure": "LC → Prefrontal Cortex (DLPFC)", "atlasLabel": "Middle frontal gyrus", "transmitter": "NE (high-affinity α2A)", "action": "Network tuning", "role": "Closes HCN channels on dendritic spines to strengthen working memory and filter distractions in ADHD." },
+      { "step": 3, "structure": "LC → Amygdala & Hippocampus", "atlasLabel": "Basolateral complex", "transmitter": "NE (α1 / β1)", "action": "Threat & trauma consolidation", "role": "Drives autonomic hyperarousal, exaggerated startle, and emotional engraving of traumatic memories in PTSD." },
+      { "step": 4, "structure": "LC → Thalamus & dACC", "atlasLabel": "Cingulate gyrus and sulcus (Middle anterior part)", "transmitter": "NE (α1)", "action": "Vigilance & alarm", "role": "Shifts Salience Network into alert mode; links with autonomic outflow in panic attacks." }
+    ],
+    "majorTracts": [
+      { "name": "Anterior thalamic radiation", "atlasLabel": "Anterior thalamic radiation" }
+    ],
+    "hyperactivityEffect": "Panic attacks, severe hypervigilance, nightmares/flashbacks in PTSD, insomnia, hypertension, tachycardia, diaphoresis, and tremor (plus opioid withdrawal storm!).",
+    "hypoactivityEffect": "Anergia, fatigue, poor concentration, low vigilance, sluggish information processing, and ADHD inattention.",
+    "drugMechanisms": [
+      { "drugId": "venlafaxine", "mechanism": "Dual SERT + NET inhibition elevates NE in PFC and descending spinal cord, boosting energy and treating neuropathic pain." },
+      { "drugId": "guanfacine", "mechanism": "Selective postsynaptic α2A agonism in PFC strengthens dendritic spine connectivity for ADHD and trauma-related hyperarousal." },
+      { "drugId": "prazosin", "mechanism": "Central α1 antagonist blunts exaggerated nocturnal LC noradrenergic surges to alleviate PTSD trauma nightmares." },
+      { "drugId": "mirtazapine", "mechanism": "Blocks α2 autoreceptors on NE terminals (and heteroceptors on 5-HT terminals) to accelerate both NE and 5-HT release." },
+      { "drugId": "propranolol", "mechanism": "β-adrenergic blockade dampens somatic tremors/tachycardia in performance anxiety and akathisia." }
+    ],
+    "clinicalPearls": [
+      "The Inverted-U Receptor Switch: Moderate NE binds high-affinity α2A (sharpens PFC focus). High stress NE spills onto low-affinity α1/β1 (takes PFC 'offline' and turns on the amygdala alarm).",
+      "Opioid withdrawal is largely a Locus Coeruleus firing storm (mu-opioid brakes suddenly removed) — which is why α2 agonists (clonidine/lofexidine) calm autonomic withdrawal symptoms.",
+      "Descending bulbospinal NE projections (paired with 5-HT) inhibit dorsal-horn pain transmission — why SNRIs (duloxetine, venlafaxine) help diabetic neuropathy and fibromyalgia."
+    ],
+    "differentialContrast": "Compare α1 vs α2A for psychopharmacology exams: α1 blockade = orthostasis/sedation/less nightmares (prazosin, quetiapine); α2A agonism = calm PFC focus & reduced sympathetic outflow (guanfacine, clonidine).",
+    "mnemonic": "LC = 'Locus of Crisis' (α2A = calm Alert focus; α1/β1 = Alarm & Nightmares).",
+    "vivaQuestions": [
+      { "q": "How does stress impair prefrontal executive function at the noradrenergic receptor level?", "a": "Low-to-moderate NE activates high-affinity α2A receptors that stabilize PFC networks, whereas high stress NE recruits lower-affinity α1/β1 receptors that dampen PFC firing while amplifying amygdalar reactivity." },
+      { "q": "Why does blocking central α2 receptors (mirtazapine) paradoxically increase norepinephrine release?", "a": "Presynaptic α2A receptors act as inhibitory autoreceptors ('brakes') on NE terminals; antagonizing them cuts the brake line, accelerating NE (and heteroceptor-regulated 5-HT) release." }
+    ],
+    "linkedTransmitters": ["norepinephrine", "dopamine", "serotonin"],
+    "linkedSyndromes": ["gad", "ptsd", "panic_disorder", "adhd", "mdd"],
+    "linkedDrugs": ["venlafaxine", "duloxetine", "bupropion", "mirtazapine", "guanfacine", "prazosin", "atomoxetine", "propranolol"]
+  },
+  {
+    "id": "cholinergic_memory_arousal",
+    "name": "Cholinergic (ACh) Basal Forebrain & Septohippocampal Pathways",
+    "tierCode": "CIRC-ACH-01",
+    "category": "monoamines_ach",
+    "categoryLabel": "Monoamines, ACh & Arousal",
+    "primaryTransmitter": "Acetylcholine (M1 / M2 / M4 / α7 & α4β2 nAChR)",
+    "originToTarget": "Basal Forebrain (NBM & Septal Nuclei) → Neocortex & Hippocampus; PPT/LDT → Thalamus",
+    "brainStructures": [
+      "Septal nuclei",
+      "Fornix",
+      "Hippocampus",
+      "Middle frontal gyrus",
+      "Mediodorsal nucleus",
+      "Caudate nucleus"
+    ],
+    "function": "Cortical arousal, sustained attention, episodic memory encoding, hippocampal theta rhythm, sensory gating, and REM sleep induction.",
+    "description": "Three anatomically distinct central cholinergic systems matter in psychiatry: (1) Nucleus Basalis of Meynert (NBM) → diffuse neocortex (attention & memory — lost in Alzheimer disease); (2) Medial Septal Nucleus → Fornix → Hippocampus (theta rhythm & new memory consolidation); and (3) Pontomesencephalotegmental (PPT/LDT) → Thalamus (arousal & REM sleep). Local striatal cholinergic interneurons balance nigrostriatal dopamine.",
+    "keyNodes": ["hippocampus", "dlpfc", "thalamus", "caudate"],
+    "route": [
+      { "step": 1, "structure": "Nucleus Basalis of Meynert (Basal Forebrain)", "atlasLabel": null, "transmitter": "ACh (M1 / nAChR)", "action": "Cortical arousal", "role": "Projects diffusely to neocortex for attention and executive processing; early degeneration in Alzheimer disease (NBM unsegmented in source mesh)." },
+      { "step": 2, "structure": "Medial Septal Nuclei → Fornix → Hippocampus", "atlasLabel": "Septal nuclei", "transmitter": "ACh (M1 / α7 nAChR)", "action": "Theta oscillation & LTP", "role": "Generates hippocampal theta rhythm essential for encoding new episodic memories via the fornix." },
+      { "step": 3, "structure": "PPT / LDT Brainstem Nuclei → Thalamus", "atlasLabel": "Mediodorsal nucleus", "transmitter": "ACh (nicotinic / muscarinic)", "action": "Wakefulness & REM gate", "role": "Activates thalamocortical relay neurons to trigger cortical desynchronization during wakefulness and REM sleep." },
+      { "step": 4, "structure": "Local Striatal Cholinergic Interneurons", "atlasLabel": "Caudate nucleus", "transmitter": "ACh (M1 / M4)", "action": "DA seesaw counterweight", "role": "Opposes nigrostriatal dopamine; unopposed ACh after D2 blockade causes acute EPS." }
+    ],
+    "majorTracts": [
+      { "name": "Fornix (septohippocampal highway)", "atlasLabel": "Fornix" },
+      { "name": "Superior thalamic radiation", "atlasLabel": "Superior thalamic radiation" }
+    ],
+    "hyperactivityEffect": "Cholinergic excess (e.g., AChEI toxicity, organophosphates): SLUDGE/DUMBBELSS peripheral syndrome, vivid nightmares/REM rebound, bradycardia, depression/dysphoria vulnerability, and tremor.",
+    "hypoactivityEffect": "Anticholinergic delirium (visual hallucinations, confusion, dry/flushed/tachycardic/'mad as a hatter'), accelerated Alzheimer/dementia cognitive decline, dry mouth, constipation, urinary retention, and narrow-angle glaucoma precipitation.",
+    "drugMechanisms": [
+      { "drugId": "clozapine", "mechanism": "Potent M1 antagonism causes sedation, constipation, dry mouth/paradoxical sialorrhea (M4 partial agonism + M3 blockade), and cognitive drag; also spares EPS." },
+      { "drugId": "olanzapine", "mechanism": "Significant M1 antagonism lowers EPS liability but increases anticholinergic burden in older adults." },
+      { "drugId": "xanomeline-trospium", "mechanism": "Central M1/M4 muscarinic agonism (xanomeline) paired with peripheral antagonist (trospium) offers an antipsychotic mechanism independent of direct D2 blockade." },
+      { "drugId": "amitriptyline", "mechanism": "Strong muscarinic blockade causes classic TCA anticholinergic toxicity (delirium, retention, ileus) in elderly or overdose settings." }
+    ],
+    "clinicalPearls": [
+      "Anticholinergic cognitive burden (ACB) is one of the most preventable causes of delirium and worsening dementia in geriatric psychiatry.",
+      "High smoking rates in schizophrenia are partly linked to α7 nicotinic receptor signalling, which transiently restores deficient P50 auditory sensory gating in the hippocampus.",
+      "Clozapine's paradoxical hypersalivation (sialorrhea) reflects M4 agonism on salivary glands plus impaired swallowing reflex despite systemic antimuscarinic effects."
+    ],
+    "differentialContrast": "Notice the classic clinical trade-off: muscarinic blockade protects against EPS in the striatum (good for movement) but damages memory in the hippocampus/cortex (bad for cognition & delirium).",
+    "mnemonic": "3 Cholinergic Highways: NBM = Neocortex (Alzheimer); Septum = Hippocampus (Memory); PPT/LDT = REM & Thalamus.",
+    "vivaQuestions": [
+      { "q": "Why is central M1/M4 agonism (e.g. xanomeline-trospium) able to treat psychosis without directly blocking D2 receptors?", "a": "Stimulating inhibitory M4 autoreceptors/interneurons and cortical M1 receptors modulates presynaptic midbrain dopamine and glutamatergic firing downstream, dampening aberrant striatal DA release indirectly." },
+      { "q": "Why are anticholinergic medications strongly discouraged in older adults with neurocognitive disorders?", "a": "They directly antagonize dwindling basal-forebrain NBM and septohippocampal M1 signalling, precipitating acute delirium, worsening episodic memory, constipation, and urinary retention." }
+    ],
+    "linkedTransmitters": ["acetylcholine", "dopamine"],
+    "linkedSyndromes": ["schizophrenia", "mdd", "insomnia", "parkinsonism"],
+    "linkedDrugs": ["clozapine", "olanzapine", "quetiapine", "amitriptyline", "xanomeline-trospium"]
+  },
+  {
+    "id": "sleep_circadian_pathway",
+    "name": "Circadian & Sleep–Wake Flip-Flop Circuit",
+    "tierCode": "CIRC-CIRC-01",
+    "category": "monoamines_ach",
+    "categoryLabel": "Monoamines, ACh & Arousal",
+    "primaryTransmitter": "GABA/Galanin · Histamine · Orexin · Melatonin",
+    "originToTarget": "Retina / Optic Chiasm → SCN → Hypothalamus (VLPO ↔ TMN/Orexin) → Pineal Gland",
+    "brainStructures": [
+      "Optic chiasm",
+      "Anterior hypothalamus",
+      "Preoptic hypothalamus",
+      "Lateral hypothalamus",
+      "Posterior hypothalamus",
+      "Pineal gland"
+    ],
+    "function": "Maintains crisp bistable switching between wakefulness and sleep, synchronized to the solar light–dark cycle via melatonin.",
+    "description": "Two coupled mechanisms govern sleep in psychiatry: (1) The Circadian Process C (retinohypothalamic tract from optic chiasm → suprachiasmatic nucleus [SCN] → pineal melatonin secretion in darkness); and (2) The Saper 'Flip-Flop' Switch between the sleep-promoting Ventrolateral Preoptic Nucleus (VLPO — GABA/galanin) and the wake-promoting Tuberomammillary Nucleus (TMN — Histamine), stabilized by Lateral Hypothalamic Orexin (hypocretin) neurons.",
+    "keyNodes": ["hypothalamus"],
+    "route": [
+      { "step": 1, "structure": "Retinohypothalamic Tract → Optic Chiasm → SCN", "atlasLabel": "Optic chiasm", "transmitter": "Glutamate / PACAP", "action": "Light entrainment", "role": "Intrinsically photosensitive retinal ganglion cells carry blue-light cues directly to the SCN master clock." },
+      { "step": 2, "structure": "Anterior / Preoptic Hypothalamus (VLPO)", "atlasLabel": "Preoptic hypothalamus", "transmitter": "GABA (−) / Galanin", "action": "Sleep ON switch", "role": "Turns off wake-promoting monoamine hubs (TMN, LC, Raphe) to initiate and sustain NREM sleep." },
+      { "step": 3, "structure": "Lateral Hypothalamus (Orexin / Hypocretin)", "atlasLabel": "Lateral hypothalamus", "transmitter": "Orexin (OX1R/OX2R)", "action": "Wake stabilizer", "role": "Prevents erratic bouncing between sleep and wake; lost in narcolepsy type 1." },
+      { "step": 4, "structure": "Posterior Hypothalamus (TMN — Histamine)", "atlasLabel": "Posterior hypothalamus", "transmitter": "Histamine (H1)", "action": "Wakefulness drive", "role": "Sole neuronal source of brain histamine; H1 receptor blockade causes potent sedation and appetite/weight gain." },
+      { "step": 5, "structure": "Pineal Gland (via SCG sympathetic loop)", "atlasLabel": "Pineal gland", "transmitter": "Melatonin (MT1 / MT2)", "action": "Darkness signal", "role": "Light inhibits pineal melatonin via SCN; darkness permits nocturnal melatonin rise to cue sleep onset." }
+    ],
+    "majorTracts": [
+      { "name": "Optic chiasm & Optic tract", "atlasLabel": "Optic chiasm" },
+      { "name": "Stria medullaris thalami", "atlasLabel": "Stria medullaris thalami" }
+    ],
+    "hyperactivityEffect": "Hyperarousal/overactive wake drive produces chronic insomnia, decreased need for sleep in bipolar mania, and phase-delayed sleep-wake disorder (evening screen blue light suppressing SCN–pineal melatonin).",
+    "hypoactivityEffect": "Orexin loss causes narcolepsy with cataplexy (instability of the flip-flop switch); H1 antagonism produces excessive daytime sedation, grogginess, and increased appetite.",
+    "drugMechanisms": [
+      { "drugId": "melatonin", "mechanism": "Acts on SCN MT1 (sleep promotion) and MT2 (circadian phase shifting) receptors to realign delayed/irregular circadian rhythms." },
+      { "drugId": "quetiapine", "mechanism": "At low doses, high-affinity H1 antagonism in TMN projections drives potent sedation (not true antipsychotic activity!)." },
+      { "drugId": "hydroxyzine", "mechanism": "Central H1 histamine blockade suppresses wake-drive signalling for short-term anxiety and sleep initiation." },
+      { "drugId": "mirtazapine", "mechanism": "Strong H1 antagonism makes low-dose mirtazapine notably more sedating than higher doses where rising NE counteracts sedation." },
+      { "drugId": "lithium", "mechanism": "Modulates GSK-3β / clock-gene oscillations in the SCN, helping stabilize circadian phase cycling in bipolar disorder." }
+    ],
+    "clinicalPearls": [
+      "Remember the Saper Flip-Flop Switch: like a light switch, VLPO (sleep) and TMN/LC/Raphe (wake) mutually inhibit each other so we are cleanly asleep OR awake—orexin acts as the thumb holding the switch steady.",
+      "Light → Optic Chiasm → SCN → inhibits PVN → inhibits SCG → shuts off Pineal Melatonin. Beta-blockers at night can also suppress pineal melatonin (causing nightmares/insomnia).",
+      "In psychiatry, disrupted circadian sleep architecture is not just a symptom of Bipolar Disorder and MDD—it is often a direct prodromal trigger of manic relapse."
+    ],
+    "differentialContrast": "Distinguish H1 sedation (quetiapine/mirtazapine/hydroxyzine blocking posterior-hypothalamus TMN wake drive) from GABA-A sleep induction (benzodiazepines/Z-drugs mimicking VLPO inhibition).",
+    "mnemonic": "VLPO = 'Very Low Power On' (sleep); TMN = 'Totally Motivated Now' (histamine wake); Orexin = 'Stabilizer thumb'.",
+    "vivaQuestions": [
+      { "q": "Why is low-dose mirtazapine often more sedating than higher doses?", "a": "H1 blockade saturates at low doses producing maximal sedation, whereas higher doses recruit α2-autoreceptor antagonism and increased noradrenergic tone that partly counteracts sedation." },
+      { "q": "Which hypothalamic peptide loss destabilizes the sleep–wake flip-flop switch in narcolepsy type 1?", "a": "Orexin (hypocretin) synthesized in the lateral hypothalamus." }
+    ],
+    "linkedTransmitters": ["gaba", "norepinephrine", "serotonin", "acetylcholine"],
+    "linkedSyndromes": ["insomnia", "bipolar1", "mdd"],
+    "linkedDrugs": ["melatonin", "quetiapine", "mirtazapine", "hydroxyzine", "trazodone", "lithium"]
+  },
+  {
+    "id": "papez_circuit",
+    "name": "Papez Limbic Memory & Emotion Circuit",
+    "tierCode": "CIRC-PAPZ-01",
+    "category": "limbic_stress",
+    "categoryLabel": "Limbic, Memory & Stress",
+    "primaryTransmitter": "Glutamate · Acetylcholine",
+    "originToTarget": "Hippocampus → Fornix → Mamillary Body → Anterior Thalamus → Cingulate → Parahippocampal Gyrus",
+    "brainStructures": [
+      "Hippocampus",
+      "Fornix",
+      "Mamillary body",
+      "Anterior nuclei of thalamus",
+      "Cingulate gyrus (Posteroventral part)",
+      "Cingulate gyrus and sulcus (Middle anterior part)",
+      "Medial occipitotemporal gyrus (Parahippocampal)"
+    ],
+    "function": "Episodic memory consolidation (declarative memory), emotional coloring of experience, and spatial/contextual orientation.",
+    "description": "Described by James Papez in 1937 as the anatomical substrate of emotion, and later recognized as the core loop for **declarative/episodic memory consolidation**. Every single node in this classic textbook ring is segmented in the 3D atlas—making it ideal to trace visually from Hippocampus through the arching Fornix down to the Mamillary bodies, up to the Anterior Thalamus, around the Cingulate Gyrus, and back via the Parahippocampal/Entorhinal cortex.",
+    "keyNodes": ["hippocampus", "thalamus"],
+    "route": [
+      { "step": 1, "structure": "Hippocampus (Subiculum / CA1)", "atlasLabel": "Hippocampus", "transmitter": "Glutamate (+)", "action": "Memory encoder", "role": "Binds new contextual and episodic events; damaged early in Alzheimer disease, hypoxia, and chronic stress." },
+      { "step": 2, "structure": "Fornix (Major Arching White-Matter Output)", "atlasLabel": "Fornix", "transmitter": "Glutamate (+)", "action": "Conduit tract", "role": "Carries hippocampal fibers anteriorly and down beneath the corpus callosum to the mamillary bodies." },
+      { "step": 3, "structure": "Mamillary Bodies (Posterior Hypothalamus)", "atlasLabel": "Mamillary body", "transmitter": "Glutamate (+)", "action": "Relay node", "role": "Hemorrhagic necrosis here (thiamine deficiency) produces Wernicke–Korsakoff anterograde amnesia & confabulation." },
+      { "step": 4, "structure": "Anterior Nuclei of Thalamus (via Mamillothalamic tract)", "atlasLabel": "Anterior nuclei of thalamus", "transmitter": "Glutamate (+)", "action": "Thalamic relay", "role": "Diencephalic amnesia hub receiving mamillary input and projecting to cingulate cortex." },
+      { "step": 5, "structure": "Cingulate Gyrus → Parahippocampal / Entorhinal Cortex", "atlasLabel": "Cingulate gyrus (Posteroventral part)", "transmitter": "Glutamate (+)", "action": "Cortical loop closure", "role": "Loops emotional and contextual associations back through the cingulum and entorhinal perforant path to the hippocampus." }
+    ],
+    "majorTracts": [
+      { "name": "Fornix", "atlasLabel": "Fornix" },
+      { "name": "Hippocampal commissure", "atlasLabel": "Hippocampal commissure" },
+      { "name": "Anterior thalamic radiation", "atlasLabel": "Anterior thalamic radiation" }
+    ],
+    "hyperactivityEffect": "Temporal lobe seizure spread along the Papez ring generates intense déjà vu, jamais vu, affective auras, and postictal confusion; hyper-associative affective memory rumination in trauma/MDD.",
+    "hypoactivityEffect": "Profound anterograde amnesia (inability to lay down new declarative memories) with preserved procedural/implicit memory and immediate working memory — seen in Wernicke–Korsakoff syndrome, Alzheimer disease, herpes encephalitis, and bilateral hippocampal lesions.",
+    "drugMechanisms": [
+      { "drugId": "esketamine", "mechanism": "Glutamatergic NMDA modulation stimulates AMPA throughput and BDNF/synaptogenesis in hippocampal–cortical circuits." },
+      { "drugId": "lithium", "mechanism": "Long-term neurotrophic/neuroprotective actions associated with preserved hippocampal volume and plasticity in bipolar disorder." }
+    ],
+    "clinicalPearls": [
+      "Classic DNB/USMLE viva link: Thiamine (B1) deficiency in Alcohol Use Disorder damages the **mamillary bodies** (and dorsomedial thalamus), breaking the Papez loop → Korsakoff syndrome (anterograde amnesia + confabulation). ALWAYS give thiamine BEFORE glucose!",
+      "Notice the **preserved** memories in Papez lesions: immediate digit span (PFC working memory) and motor habits (basal ganglia/cerebellum procedural memory) remain intact.",
+      "Every single main cortical and subcortical landmark of Papez is visibly clickable in this 3D brain—use the Explode or Left-Hemisphere view to trace the arching C-shape of the Fornix!"
+    ],
+    "differentialContrast": "Papez governs *declarative memory consolidation* (Hippocampus–Fornix–Mamillary–Ant Thalamus–Cingulate), whereas the *Amygdala/BNST Fear Circuit* governs emotional threat conditioning and autonomic alarm.",
+    "mnemonic": "H-F-M-A-C-P: Hippo Finds Many Apples; Chews Pears (Hippocampus → Fornix → Mamillary → Ant. Thalamus → Cingulate → Parahippocampal).",
+    "vivaQuestions": [
+      { "q": "Name the exact tract connecting the hippocampus to the mamillary body and the tract connecting the mamillary body to the anterior thalamus.", "a": "The fornix connects the hippocampus to the mamillary body; the mamillothalamic tract (tract of Vicq d'Azyr) connects the mamillary body to the anterior thalamic nuclei." },
+      { "q": "In Korsakoff syndrome, which specific memory subtype fails vs which remains relatively spared?", "a": "Anterograde episodic/declarative memory consolidation fails severely (with confabulation), while immediate working memory and procedural/motor skill memory are relatively preserved." }
+    ],
+    "linkedTransmitters": ["glutamate", "acetylcholine"],
+    "linkedSyndromes": ["aud", "mdd", "ptsd"],
+    "linkedDrugs": ["esketamine", "lithium"]
   },
   {
     "id": "frontolimbic_circuit",
     "name": "Fronto-Limbic Emotion Regulation Circuit",
     "tierCode": "CIRC-FLIM-05",
+    "category": "limbic_stress",
+    "categoryLabel": "Limbic, Memory & Stress",
+    "primaryTransmitter": "Serotonin · Norepinephrine · GABA · Glutamate",
+    "originToTarget": "vmPFC / DLPFC / ACC ↔ Amygdala & Hippocampus",
     "brainStructures": [
-      "vmPFC",
-      "DLPFC",
-      "dACC",
-      "Amygdala",
+      "Straight gyrus (Gyrus rectus)",
+      "Middle frontal gyrus",
+      "Cingulate gyrus and sulcus (Middle anterior part)",
+      "Basolateral complex",
+      "Central nucleus",
       "Hippocampus",
-      "Raphe Nuclei"
+      "Uncinate fasciculus"
     ],
-    "function": "Top-down appraisal and suppression of emotional and threat responses, mood stabilization",
-    "description": "Bidirectional connections between prefrontal inhibitory hubs and the hyperreactive amygdala. Deficits in prefrontal inhibition allow excessive limbic activation, precipitating panic attacks, trauma re-experiencing, and affective lability.",
-    "keyNodes": [
-      "vmpfc",
-      "dlpfc",
-      "amygdala",
-      "hippocampus",
-      "raphe_nuclei"
+    "function": "Top-down cognitive appraisal, emotional down-regulation, suppression of impulsive reactivity, and mood stabilization.",
+    "description": "Bidirectional regulatory bridge linking prefrontal inhibitory control hubs (vmPFC, DLPFC, subgenual/rostral ACC) via the **uncinate fasciculus** to the emotional engine (amygdala and hippocampus). Healthy mood regulation requires strong top-down prefrontal braking of limbic distress. Hypoactive prefrontal control paired with a hyperreactive amygdala characterizes MDD, BPD, Bipolar depression, PTSD, and severe anxiety.",
+    "keyNodes": ["vmpfc", "dlpfc", "amygdala", "hippocampus", "raphe_nuclei"],
+    "route": [
+      { "step": 1, "structure": "DLPFC (Cognitive Reappraisal Hub)", "atlasLabel": "Middle frontal gyrus", "transmitter": "Glutamate (+)", "action": "Voluntary regulation", "role": "Deliberately reinterprets threat/distress during CBT; engages vmPFC indirectly since DLPFC lacks strong direct amygdala connections." },
+      { "step": 2, "structure": "vmPFC & Rostral ACC (Automatic Brake)", "atlasLabel": "Straight gyrus (Gyrus rectus)", "transmitter": "Glutamate (+) onto GABAergic ITC", "action": "Top-down inhibition", "role": "Sends direct uncinate-fasciculus projections to amygdalar intercalated GABA interneurons to extinguish emotional alarm." },
+      { "step": 3, "structure": "Amygdala (Basolateral & Central Nuclei)", "atlasLabel": "Basolateral complex", "transmitter": "GABA (−) / Glutamate (+)", "action": "Emotional amplifier", "role": "Generates negative affect, threat urgency, and autonomic arousal when unrestrained by vmPFC." },
+      { "step": 4, "structure": "Hippocampus (Contextual Filter)", "atlasLabel": "Hippocampus", "transmitter": "Glutamate (+)", "action": "Safety context", "role": "Distinguishes safe present environments from past threat memories." }
     ],
-    "linkedTransmitters": [
-      "serotonin",
-      "norepinephrine",
-      "gaba",
-      "glutamate"
+    "majorTracts": [
+      { "name": "Uncinate fasciculus", "atlasLabel": "Uncinate fasciculus" },
+      { "name": "Anterior thalamic radiation", "atlasLabel": "Anterior thalamic radiation" }
     ],
-    "linkedSyndromes": [
-      "mdd",
-      "gad",
-      "panic_disorder",
-      "ptsd",
-      "bpd"
+    "hyperactivityEffect": "Bottom-up limbic dominance (over-active amygdala, under-recruited vmPFC/DLPFC): affective lability (BPD), panic attacks, severe distress intolerance, irritability, and depressive anguish.",
+    "hypoactivityEffect": "Blunted emotional responsiveness or impaired empathy/moral valuation when vmPFC/amygdala coupling is severely weakened (frontotemporal pathology, psychopathy traits).",
+    "drugMechanisms": [
+      { "drugId": "sertraline", "mechanism": "Blunts exaggerated amygdalar reactivity to emotional faces while strengthening top-down prefrontal coupling over weeks." },
+      { "drugId": "lamotrigine", "mechanism": "Reduces excessive presynaptic glutamate release across fronto-limbic circuits, stabilizing depressive/affective swings." },
+      { "drugId": "venlafaxine", "mechanism": "Enhances dual 5-HT/NE resilience across prefrontal regulatory nodes and limbic threat relays." },
+      { "drugId": "buspirone", "mechanism": "5-HT1A partial agonism softens limbic excitability in generalized worry." }
     ],
-    "linkedDrugs": [
-      "sertraline",
-      "escitalopram",
-      "venlafaxine",
-      "lamotrigine",
-      "buspirone"
-    ]
+    "clinicalPearls": [
+      "Psychotherapy directly maps onto this circuit: **CBT cognitive reappraisal** recruits DLPFC → vmPFC; **DBT distress tolerance** trains rapid down-regulation of acute amygdalar surges.",
+      "The **Uncinate Fasciculus** is the signature hooked white-matter tract joining orbitofrontal/vmPFC cortex to anterior temporal lobe & amygdala—frequently showing reduced FA (integrity) in bipolar disorder, MDD, and severe trauma.",
+      "Remember the key anatomical quirk: **DLPFC** regulates the amygdala *indirectly* through the **vmPFC / ACC**."
+    ],
+    "differentialContrast": "Broader emotional-valence regulation across mood disorders and BPD; contrast with the more specialized *Fear Conditioning & Extinction Circuit* focused tightly on conditioned threat, BNST, and PTSD exposure therapy.",
+    "mnemonic": "Top-down brake: DLPFC (think) → vmPFC (relay via Uncinate) → GABA brake on Amygdala (feel).",
+    "vivaQuestions": [
+      { "q": "Which major white-matter tract connects the vmPFC/orbitofrontal cortex directly to the amygdala and anterior temporal pole?", "a": "The uncinate fasciculus." },
+      { "q": "Does the DLPFC mainly project directly to the amygdala, or indirectly?", "a": "Indirectly — the DLPFC recruits the vmPFC / rostral ACC, which then projects via the uncinate fasciculus to inhibit the amygdala through GABAergic intercalated neurons." }
+    ],
+    "linkedTransmitters": ["serotonin", "norepinephrine", "gaba", "glutamate"],
+    "linkedSyndromes": ["mdd", "gad", "panic_disorder", "ptsd", "bpd"],
+    "linkedDrugs": ["sertraline", "escitalopram", "venlafaxine", "lamotrigine", "buspirone"]
   },
   {
-    "id": "salience_network",
-    "name": "Salience Network",
-    "tierCode": "CIRC-SALI-06",
+    "id": "fear_extinction_circuit",
+    "name": "Fear Conditioning, Extinction & BNST Anxiety Circuit",
+    "tierCode": "CIRC-FEAR-01",
+    "category": "limbic_stress",
+    "categoryLabel": "Limbic, Memory & Stress",
+    "primaryTransmitter": "Glutamate (NMDA) · GABA · Norepinephrine · Corticotropin",
+    "originToTarget": "BLA → Central Amygdala (Phasic Fear) / BNST via Stria Terminalis (Sustained Anxiety)",
     "brainStructures": [
-      "Anterior Insula",
-      "Dorsal Anterior Cingulate (dACC)",
-      "Thalamus",
-      "Locus Coeruleus"
+      "Basolateral complex",
+      "Central nucleus",
+      "Lateral nucleus",
+      "Stria terminalis",
+      "Hippocampus",
+      "Straight gyrus (Gyrus rectus)",
+      "Anterior hypothalamus"
     ],
-    "function": "Detecting biologically salient homeostatic stimuli, switching between Central Executive Network and DMN",
-    "description": "Coordinated by the anterior insula and dACC. Aberrant salience switching underlies somatic anxiety, chronic pain syndromes, emotional hypervigilance in PTSD, and dissociation.",
-    "keyNodes": [
-      "insula",
-      "dacc",
-      "thalamus",
-      "locus_coeruleus"
+    "function": "Rapid acquisition of threat conditioning (fear), sustained anticipatory vigilance (anxiety via BNST), and context-dependent fear extinction.",
+    "description": "Separates **acute fear** from **sustained anxiety** with striking anatomical precision. The Basolateral Amygdala (BLA) learns stimulus-threat associations; the Central Nucleus (CeA) fires short bursts for immediate fight-or-flight fear, while the Bed Nucleus of the Stria Terminalis (BNST, part of the 'extended amygdala') drives prolonged, diffuse anticipatory anxiety. Extinction is NOT erasure—it is **new NMDA-dependent safety learning** by the vmPFC + Hippocampus suppressing the amygdala.",
+    "keyNodes": ["amygdala", "hippocampus", "vmpfc"],
+    "route": [
+      { "step": 1, "structure": "Lateral & Basolateral Amygdala (LA / BLA)", "atlasLabel": "Basolateral complex", "transmitter": "Glutamate (NMDA)", "action": "Association hub", "role": "Pairs sensory cues (CS) with threat (US) via NMDA-dependent long-term potentiation." },
+      { "step": 2, "structure": "Central Nucleus of Amygdala (CeA)", "atlasLabel": "Central nucleus", "transmitter": "GABA / CRH / Peptides", "action": "Phasic fear output", "role": "Triggers acute freezing, tachycardia, hyperventilation, and startle via PAG, LC, and hypothalamus." },
+      { "step": 3, "structure": "Stria Terminalis → BNST ('Extended Amygdala')", "atlasLabel": "Stria terminalis", "transmitter": "CRH / NE / GABA", "action": "Sustained anxiety", "role": "Maintains diffuse, long-duration anticipatory dread even when no immediate threat cue is present (GAD, PTSD)." },
+      { "step": 4, "structure": "vmPFC & Hippocampus (Extinction Recall)", "atlasLabel": "Straight gyrus (Gyrus rectus)", "transmitter": "Glutamate → Amygdala ITC GABA", "action": "New safety memory", "role": "Overrides the original fear trace in safe contexts; impaired recall causes PTSD relapse and avoidance." }
     ],
-    "linkedTransmitters": [
-      "norepinephrine",
-      "serotonin",
-      "dopamine"
+    "majorTracts": [
+      { "name": "Stria terminalis", "atlasLabel": "Stria terminalis" },
+      { "name": "Uncinate fasciculus", "atlasLabel": "Uncinate fasciculus" }
     ],
-    "linkedSyndromes": [
-      "ptsd",
-      "gad",
-      "panic_disorder",
-      "schizophrenia"
+    "hyperactivityEffect": "Persistent exaggerated startle, flashbacks, cue-triggered panic, rapid generalization of fear, and sustained hypervigilance in PTSD, Specific Phobia, and Panic Disorder.",
+    "hypoactivityEffect": "Impaired danger learning and flattened autonomic fear conditioning (classic bilateral amygdala lesions like Urbach-Wiethe disease).",
+    "drugMechanisms": [
+      { "drugId": "sertraline", "mechanism": "First-line PTSD/panic pharmacotherapy reducing CeA/BNST reactivity and supporting long-term extinction retention." },
+      { "drugId": "prazosin", "mechanism": "Blocks α1-adrenergic trauma surges downstream of CeA–LC alarm signalling during REM sleep." },
+      { "drugId": "diazepam", "mechanism": "Acute GABA-A potentiation dampens acute panic/amygdala firing—but chronic benzodiazepines can actually **impair** fear extinction learning during exposure therapy!" },
+      { "drugId": "propranolol", "mechanism": "Blocks peripheral/central β-receptors during reactivation; studied for autonomic dampening and fear reconsolidation modulation." }
     ],
-    "linkedDrugs": [
-      "venlafaxine",
-      "quetiapine",
-      "clonazepam",
-      "aripiprazole"
-    ]
+    "clinicalPearls": [
+      "Core psychotherapy neuroscience pearl: **Fear extinction does NOT erase the original fear memory** in the amygdala—it builds a *competing* vmPFC-to-ITC inhibitory safety memory. That is why spontaneous recovery and renewal occur under stress!",
+      "Crucial clinical caveat: Benzodiazepines during Prolonged Exposure / ERP can blunt optimal arousal and impair new NMDA-dependent extinction consolidation, lowering long-term CBT efficacy.",
+      "High-yield distinction: **Central Amygdala (CeA)** = acute phasic *fear*; **BNST (via Stria Terminalis)** = prolonged *anxiety*."
+    ],
+    "differentialContrast": "Sharp distinction for DNB viva: CeA drives immediate, cue-locked fear (freezing/panic); BNST (connected via the arching *stria terminalis*) drives sustained, uncertain anxiety.",
+    "mnemonic": "CeA = 'Current Alarm' (fear); BNST = 'Brooding Nervousness' (sustained anxiety).",
+    "vivaQuestions": [
+      { "q": "Why does extinguished fear sometimes return after a stressful event or in a new environment?", "a": "Extinction does not erase the BLA fear memory; it builds a new, context-dependent vmPFC/hippocampal inhibitory trace that can fail under stress (reinstatement/renewal)." },
+      { "q": "Why can routine benzodiazepine use right before exposure therapy undermine long-term CBT outcomes?", "a": "By excessively dampening arousal and memory encoding, benzodiazepines reduce the prediction-error learning needed to consolidate new vmPFC-mediated safety/extinction traces." }
+    ],
+    "linkedTransmitters": ["glutamate", "gaba", "norepinephrine", "serotonin"],
+    "linkedSyndromes": ["ptsd", "panic_disorder", "gad", "social_anxiety"],
+    "linkedDrugs": ["sertraline", "paroxetine", "venlafaxine", "prazosin", "diazepam", "propranolol"]
   },
   {
     "id": "hpa_axis",
     "name": "Hypothalamic-Pituitary-Adrenal (HPA) Axis",
     "tierCode": "CIRC-HPA-07",
+    "category": "limbic_stress",
+    "categoryLabel": "Limbic, Memory & Stress",
+    "primaryTransmitter": "CRH · ACTH · Cortisol · GABA / NE",
+    "originToTarget": "PVN Hypothalamus → Anterior Pituitary → Adrenal Cortex ↺ Hippocampus / Amygdala",
     "brainStructures": [
-      "PVN of Hypothalamus",
-      "Anterior Pituitary",
-      "Adrenal Cortex",
+      "Anterior hypothalamus",
+      "Tuberal hypothalamus",
+      "Adenohypophysis",
       "Hippocampus",
-      "Amygdala"
+      "Central nucleus",
+      "Basolateral complex"
     ],
-    "function": "Neuroendocrine stress response, cortisol feedback, autonomic tone, immune modulation",
-    "description": "Stress triggers hypothalamic CRH release -> pituitary ACTH -> adrenal cortisol. Chronic hyperactivity induces hippocampal glucocorticoid receptor downregulation, dendritic atrophy, and impaired neurogenesis in treatment-resistant depression.",
-    "keyNodes": [
-      "hypothalamus",
-      "amygdala",
-      "hippocampus"
+    "function": "Neuroendocrine stress-response cascade, diurnal cortisol pacing, immune modulation, and glucocorticoid negative feedback.",
+    "description": "Perceived threat activates the amygdala (driving HPA ON) while the hippocampus normally applies the glucocorticoid brake (HPA OFF). The hypothalamic PVN releases CRH and AVP into portal blood → Anterior Pituitary secretes ACTH → Adrenal Cortex releases Cortisol. In chronic severe stress and melancholic MDD, sustained hypercortisolemia downregulates hippocampal glucocorticoid receptors, causing dendritic atrophy and loss of negative feedback. Conversely, PTSD classically exhibits *hypocortisolemia with heightened receptor sensitivity*.",
+    "keyNodes": ["hypothalamus", "amygdala", "hippocampus"],
+    "route": [
+      { "step": 1, "structure": "Amygdala Drive vs Hippocampal Brake", "atlasLabel": "Central nucleus", "transmitter": "CRH / GABA / NE", "action": "Limbic trigger", "role": "Central amygdala excites the PVN during threat; hippocampus normally restrains it via glucocorticoid receptors." },
+      { "step": 2, "structure": "Paraventricular Nucleus (PVN) of Hypothalamus", "atlasLabel": "Anterior hypothalamus", "transmitter": "CRH + AVP", "action": "Hypothalamic command", "role": "Releases corticotropin-releasing hormone into the hypophyseal portal system." },
+      { "step": 3, "structure": "Anterior Pituitary (Adenohypophysis)", "atlasLabel": "Adenohypophysis", "transmitter": "ACTH", "action": "Pituitary relay", "role": "Synthesizes and secretes adrenocorticotropic hormone into systemic circulation." },
+      { "step": 4, "structure": "Adrenal Cortex (Zona Fasciculata — outside brain)", "atlasLabel": null, "transmitter": "Cortisol", "action": "Systemic effector", "role": "Mobilizes glucose, modulates inflammation, and loops back to inhibit PVN & pituitary (outside brain model)." },
+      { "step": 5, "structure": "Hippocampal Negative Feedback", "atlasLabel": "Hippocampus", "transmitter": "Glucocorticoid Receptors (GR)", "action": "Brake & plasticity", "role": "Excess chronic cortisol damages CA3 dendritic spines, suppresses BDNF, and weakens the shut-off brake." }
     ],
-    "linkedTransmitters": [
-      "norepinephrine",
-      "gaba",
-      "serotonin"
+    "majorTracts": [
+      { "name": "Stria terminalis (amygdala → hypothalamus)", "atlasLabel": "Stria terminalis" }
     ],
-    "linkedSyndromes": [
-      "mdd",
-      "trd",
-      "ptsd",
-      "insomnia"
+    "hyperactivityEffect": "Chronic melancholic MDD & severe stress: elevated baseline cortisol, flattened diurnal curve, dexamethasone non-suppression (DST), hippocampal volume loss, visceral adiposity, insulin resistance, and immune dysregulation.",
+    "hypoactivityEffect": "PTSD paradox: classically lower basal cortisol with **enhanced** glucocorticoid receptor sensitivity and exaggerated negative feedback suppression — paired with persistently high CRH and noradrenergic reactivity.",
+    "drugMechanisms": [
+      { "drugId": "sertraline", "mechanism": "Chronic antidepressant therapy restores hippocampal GR sensitivity and BDNF expression, normalizing HPA negative feedback over weeks." },
+      { "drugId": "mirtazapine", "mechanism": "Blunts exaggerated cortisol responses via 5-HT2/5-HT3 modulation and improved restorative sleep." },
+      { "drugId": "esketamine", "mechanism": "Rapidly promotes synaptogenesis and BDNF signalling counteracting chronic stress-induced dendritic retraction." },
+      { "drugId": "lithium", "mechanism": "Exhibits neuroprotective/neurotrophic effects in hippocampus and dampens stress-axis dysregulation." }
     ],
-    "linkedDrugs": [
-      "esketamine",
-      "mirtazapine",
-      "sertraline",
-      "lithium"
-    ]
+    "clinicalPearls": [
+      "Classic Psychiatry Board Comparison: **Melancholic MDD** = High cortisol + DEX non-suppression (broken brake). **PTSD** = Low/normal basal cortisol + DEX *supersuppression* (hypersensitive brake) + high CSF CRH.",
+      "High-yield structural finding: Bilateral **hippocampal volume reduction** in chronic recurrent MDD and PTSD correlates with illness duration and chronic glucocorticoid neurotoxicity.",
+      "The Amygdala and Hippocampus push the HPA axis in opposite directions: **Amygdala = Accelerator (CRH ON)**; **Hippocampus = Brake (GR feedback OFF)**."
+    ],
+    "differentialContrast": "Systemic neuroendocrine hormone cascade with a multi-hour negative-feedback loop, distinct from rapid millisecond synaptic circuits.",
+    "mnemonic": "A-H push-pull: Amygdala Accelerates PVN; Hippocampus Halts cortisol (MDD = High/Non-suppress; PTSD = Low/Hyper-suppress).",
+    "vivaQuestions": [
+      { "q": "Contrast basal cortisol and dexamethasone suppression test (DST) findings in classic melancholic MDD versus PTSD.", "a": "Melancholic MDD shows elevated cortisol and DEX non-suppression (impaired GR negative feedback), whereas PTSD classically shows low-to-normal basal cortisol with exaggerated DEX suppression (hypersensitive GR feedback)." },
+      { "q": "How do the amygdala and hippocampus differentially regulate hypothalamic PVN CRH release?", "a": "The amygdala stimulates PVN CRH release (activating the stress response), whereas the hippocampus inhibits it via glucocorticoid receptor feedback (shutting the response down)." }
+    ],
+    "linkedTransmitters": ["norepinephrine", "gaba", "serotonin"],
+    "linkedSyndromes": ["mdd", "trd", "ptsd", "insomnia"],
+    "linkedDrugs": ["esketamine", "mirtazapine", "sertraline", "lithium"]
   },
   {
-    "id": "nigrostriatal_pathway",
-    "name": "Nigrostriatal Dopamine Pathway",
-    "tierCode": "LEGACY-DA-NS",
+    "id": "habenula_aversion_pathway",
+    "name": "Lateral Habenula (LHb) Aversion & Anti-Reward Pathway",
+    "tierCode": "CIRC-LHB-01",
+    "category": "limbic_stress",
+    "categoryLabel": "Limbic, Memory & Stress",
+    "primaryTransmitter": "Glutamate · GABA (via RMTg) · Dopamine / 5-HT inhibition",
+    "originToTarget": "Limbic Forebrain / GPi → Stria Medullaris Thalami → Habenula → RMTg → VTA / Raphe Braking",
     "brainStructures": [
-      "Substantia nigra",
-      "Caudate nucleus",
-      "Putamen"
+      "Habenula",
+      "Stria medullaris thalami",
+      "Septal nuclei",
+      "Globus pallidus internal",
+      "Nucleus accumbens"
     ],
-    "function": "Extrapyramidal motor regulation via dorsal striatal D1/D2 balance.",
-    "description": "Dopaminergic projection from Substantia Nigra pars compacta to the dorsal striatum (caudate and putamen). Degeneration causes Parkinsonism; excessive postsynaptic D2 blockade precipitates drug-induced extrapyramidal symptoms.",
-    "keyNodes": [
-      "snc",
-      "caudate",
-      "putamen"
+    "function": "Encodes disappointment, punishment, and absence of expected reward; serves as the brain's master brake on dopamine and serotonin reward neurons.",
+    "description": "Tucked in the posterior epithalamus right beside the pineal gland, the Lateral Habenula (LHb) acts as an **'anti-reward' / disappointment hub**. Whenever an expected reward fails to arrive—or stress/punishment strikes—the LHb bursts and excites GABAergic neurons in the rostromedial tegmental nucleus (RMTg), which slam the brakes on BOTH the VTA (dopamine) and Dorsal Raphe (serotonin). Persistent LHb burst firing is a landmark mechanism in treatment-resistant depression and anhedonia.",
+    "keyNodes": ["hippocampus", "nacc"],
+    "route": [
+      { "step": 1, "structure": "Septal Nuclei & Limbic Forebrain / GPi border", "atlasLabel": "Septal nuclei", "transmitter": "Glutamate / GABA", "action": "Negative-value signal", "role": "Conveys stress, pain, and 'worse-than-expected' reward prediction error." },
+      { "step": 2, "structure": "Stria Medullaris Thalami", "atlasLabel": "Stria medullaris thalami", "transmitter": "Glutamate", "action": "Afferent highway", "role": "Clearly visible epithalamic white-matter bundle streaming straight back to the habenula." },
+      { "step": 3, "structure": "Lateral Habenula (Epithalamus)", "atlasLabel": "Habenula", "transmitter": "Glutamate (+)", "action": "Bursting anti-reward hub", "role": "Fires in bursts during helplessness and loss of reward; drives behavioral despair." },
+      { "step": 4, "structure": "RMTg ('Tail of VTA') → VTA & Dorsal Raphe", "atlasLabel": null, "transmitter": "GABA (−)", "action": "Double-brake shutdown", "role": "Inhibits dopaminergic VTA (causing anhedonia) and serotonergic raphe (worsening dysphoria); RMTg unsegmented in source mesh." }
     ],
-    "linkedTransmitters": [
-      "dopamine",
-      "acetylcholine"
+    "majorTracts": [
+      { "name": "Stria medullaris thalami", "atlasLabel": "Stria medullaris thalami" }
     ],
-    "linkedSyndromes": [
-      "parkinsonism",
-      "schizophrenia"
+    "hyperactivityEffect": "Pathological burst firing drives severe anhedonia, learned helplessness, pessimism, psychomotor withdrawal, and treatment-resistant depression (TRD).",
+    "hypoactivityEffect": "Reduced sensitivity to negative outcomes/punishment and altered avoidance learning.",
+    "drugMechanisms": [
+      { "drugId": "esketamine", "mechanism": "Rapidly blocks NMDA-dependent bursting inside the Lateral Habenula (Hu/Cui paradigm), lifting the RMTg brake on VTA dopamine and raphe serotonin within hours." }
     ],
-    "linkedDrugs": [
-      "haloperidol",
-      "risperidone",
-      "aripiprazole"
+    "clinicalPearls": [
+      "Cutting-edge depression neurobiology pearl (frequently asked in modern MD/DNB/academic viva): Ketamine's ultra-rapid antidepressant action is linked not just to prefrontal AMPA synaptogenesis, but also to **silencing pathological NMDA-driven burst firing in the Lateral Habenula**!",
+      "LHb is literally the mirror image of the VTA: when an outcome is *better* than expected, VTA fires and LHb goes silent; when *worse* than expected, LHb fires and VTA goes silent.",
+      "Deep brain stimulation of the lateral habenula is an active investigational target for severe refractory MDD."
     ],
-    "legacyMigrated": true
+    "differentialContrast": "Exact functional opponent to the Mesolimbic Reward Pathway (VTA → NAcc): VTA teaches you to approach reward; LHb teaches you to avoid disappointment/punishment.",
+    "mnemonic": "Habenula = 'Have-No-Reward' (anti-reward brake that turns down DA & 5-HT).",
+    "vivaQuestions": [
+      { "q": "Through which brainstem GABAergic relay does the Lateral Habenula suppress VTA dopamine firing?", "a": "The rostromedial tegmental nucleus (RMTg, or 'tail of the VTA'), which converts excitatory LHb glutamate into strong GABAergic inhibition of VTA and raphe neurons." },
+      { "q": "What is the proposed role of the Lateral Habenula in ketamine's rapid antidepressant mechanism?", "a": "Ketamine blocks NMDA-dependent burst firing inside the LHb, rapidly releasing VTA dopamine and raphe serotonin centers from tonic anti-reward inhibition." }
+    ],
+    "linkedTransmitters": ["glutamate", "gaba", "dopamine", "serotonin"],
+    "linkedSyndromes": ["mdd", "trd", "aud"],
+    "linkedDrugs": ["esketamine"]
   },
   {
-    "id": "tuberoinfundibular_pathway",
-    "name": "Tuberoinfundibular Dopamine Pathway",
-    "tierCode": "LEGACY-DA-TI",
+    "id": "default_mode_network",
+    "name": "Default Mode Network (DMN)",
+    "tierCode": "CIRC-DMN-04",
+    "category": "networks_tracts",
+    "categoryLabel": "Large-Scale Networks & Loops",
+    "primaryTransmitter": "Glutamate · GABA · Serotonin",
+    "originToTarget": "vmPFC ↔ Posterior Cingulate / Precuneus ↔ Angular Gyrus ↔ Hippocampus",
     "brainStructures": [
-      "Hypothalamus",
-      "Adenohypophysis"
+      "Straight gyrus (Gyrus rectus)",
+      "Orbital gyri",
+      "Cingulate gyrus (Posteroventral part)",
+      "Cingulate gyrus and sulcus (Posterior dorsal part)",
+      "Precuneus",
+      "Angular gyrus",
+      "Hippocampus"
     ],
-    "function": "Tonic dopaminergic inhibition of anterior pituitary prolactin release.",
-    "description": "Short dopaminergic tract from arcuate/tuberal hypothalamus to the median eminence and anterior pituitary lactotrophs. Antipsychotic D2 antagonism removes this inhibitory brake and elevates serum prolactin.",
-    "keyNodes": [
-      "hypothalamus"
+    "function": "Self-referential thought, autobiographical memory, mind-wandering, social mentalizing ('theory of mind'), and rest-state processing.",
+    "description": "One of the three pillars of Menon's **Triple Network Model**. Active during passive wakeful rest and internally directed reflection, and normally *suppressed* ('anti-correlated') whenever the Central Executive Network engages an external task. In MDD and TRD, hyperconnectivity—especially with the subgenual ACC—and failure to switch off DMN lock patients into painful depressive rumination and negative self-schemas.",
+    "keyNodes": ["vmpfc", "pcc", "hippocampus"],
+    "route": [
+      { "step": 1, "structure": "Medial PFC / vmPFC (Anterior Hub)", "atlasLabel": "Straight gyrus (Gyrus rectus)", "transmitter": "Glutamate / GABA", "action": "Self-valuation", "role": "Generates self-referential judgments and links closely with subgenual ACC affect in MDD." },
+      { "step": 2, "structure": "Posterior Cingulate Cortex (PCC) & Precuneus (Core Hub)", "atlasLabel": "Precuneus", "transmitter": "Glutamate / GABA", "action": "Global integration", "role": "Highest resting metabolic hub in the brain; coordinates autobiographical narrative and internal focus." },
+      { "step": 3, "structure": "Angular Gyrus (Inferior Parietal Hub)", "atlasLabel": "Angular gyrus", "transmitter": "Glutamate", "action": "Mentalizing & semantics", "role": "Supports perspective-taking, language meaning, and theory of mind." },
+      { "step": 4, "structure": "Hippocampus / Parahippocampal Gyrus", "atlasLabel": "Hippocampus", "transmitter": "Glutamate", "action": "Autobiographical memory", "role": "Supplies past episodic scenes for mental time travel and rumination." }
     ],
-    "linkedTransmitters": [
-      "dopamine"
+    "majorTracts": [
+      { "name": "Corpus callosum (interhemispheric midline sync)", "atlasLabel": "Corpus callosum" },
+      { "name": "Posterior thalamic radiation", "atlasLabel": "Posterior thalamic radiation" }
     ],
-    "linkedSyndromes": [
-      "schizophrenia"
+    "hyperactivityEffect": "Persistent brooding/depressive rumination (MDD/TRD), intrusive self-critical thoughts, excessive worry, and blurred self-other boundary/reduced anti-correlation with task networks in schizophrenia.",
+    "hypoactivityEffect": "Reduced narrative self-coherence and impaired autobiographical/theory-of-mind integration (noted in autism spectrum neuroconnectivity heterogeneity and Alzheimer disease early PCC hypometabolism).",
+    "drugMechanisms": [
+      { "drugId": "esketamine", "mechanism": "Disrupts rigid pathological DMN–subgenual ACC hyperconnectivity in TRD, resetting network flexibility." },
+      { "drugId": "sertraline", "mechanism": "Chronic SSRI treatment lowers resting-state DMN hyperactivity in medial prefrontal hubs." },
+      { "drugId": "escitalopram", "mechanism": "Attenuates excessive self-referential processing and negative-bias rumination." },
+      { "drugId": "venlafaxine", "mechanism": "Improves task-induced DMN suppression during cognitive engagement." }
     ],
-    "linkedDrugs": [
-      "haloperidol",
-      "risperidone",
-      "aripiprazole"
+    "clinicalPearls": [
+      "Master **Menon's Triple Network Model** for MD/DNB exams: **DMN** (internal self/rest) ↔ **CEN** (external task focus), with the **Salience Network** acting as the dynamic toggle switch between them!",
+      "Subgenual ACC (Brodmann area 25) hyperconnectivity with the DMN is one of the most replicated neuroimaging biomarkers of severe TRD (target for DBS and accelerated TMS!).",
+      "Early **PCC / Precuneus** hypometabolism on FDG-PET is one of the earliest imaging hallmarks of Alzheimer disease."
     ],
-    "legacyMigrated": true
+    "differentialContrast": "Normally *anti-correlated* with the Central Executive Network (CEN): healthy brains turn DMN down when solving math/external tasks; depressed and psychotic brains fail to flip that switch cleanly.",
+    "mnemonic": "DMN = 'Daydreaming Me Network' (vmPFC + PCC/Precuneus + Angular Gyrus).",
+    "vivaQuestions": [
+      { "q": "In Menon's Triple Network Model, what is the healthy relationship between DMN and CEN, and which network switches between them?", "a": "DMN and CEN are anti-correlated (one deactivates when the other engages). The Salience Network (anterior insula + dACC) acts as the dynamic switch between them." },
+      { "q": "Which two DMN nodes anchor its anterior and posterior midline core?", "a": "Anterior: ventromedial prefrontal cortex (vmPFC). Posterior: posterior cingulate cortex (PCC) / precuneus." }
+    ],
+    "linkedTransmitters": ["serotonin", "glutamate", "gaba"],
+    "linkedSyndromes": ["mdd", "trd", "ptsd", "bpd"],
+    "linkedDrugs": ["esketamine", "sertraline", "escitalopram", "venlafaxine"]
+  },
+  {
+    "id": "salience_network",
+    "name": "Salience Network (SN)",
+    "tierCode": "CIRC-SALI-06",
+    "category": "networks_tracts",
+    "categoryLabel": "Large-Scale Networks & Loops",
+    "primaryTransmitter": "Norepinephrine · Serotonin · Dopamine",
+    "originToTarget": "Anterior Insula ↔ dACC ↔ Mediodorsal Thalamus & Amygdala / LC",
+    "brainStructures": [
+      "Insula (Subcentral gyrus and ant. and post. sulci)",
+      "Circular sulcus of insula",
+      "Cingulate gyrus and sulcus (Middle anterior part)",
+      "Mediodorsal nucleus",
+      "Intralaminar and lateral posterior nuclei"
+    ],
+    "function": "Detects biologically salient internal (visceral) and external stimuli; dynamically switches brain activity between DMN and CEN.",
+    "description": "Anchored by the **Anterior Insula** (interoceptive 'feeling of the body') and **Dorsal Anterior Cingulate Cortex (dACC)** (conflict monitoring & response selection), enriched with rare **von Economo spindle neurons** for rapid long-range signalling. Functions as the traffic controller of Menon's Triple Network Model—switching the brain OUT of inward DMN daydreaming and INTO focused CEN action whenever something urgent appears.",
+    "keyNodes": ["insula", "dacc", "thalamus", "locus_coeruleus"],
+    "route": [
+      { "step": 1, "structure": "Anterior Insula (Interoception Hub)", "atlasLabel": "Insula (Subcentral gyrus and ant. and post. sulci)", "transmitter": "Glutamate / NE / DA", "action": "Bodily-state integrator", "role": "Reads heartbeat, dyspnea, gut cues, and pain; translates visceral signals into subjective anxiety or disgust." },
+      { "step": 2, "structure": "Dorsal Anterior Cingulate Cortex (dACC)", "atlasLabel": "Cingulate gyrus and sulcus (Middle anterior part)", "transmitter": "Glutamate / DA", "action": "Conflict & urgency hub", "role": "Flags errors, resolves competition, and initiates autonomic mobilization." },
+      { "step": 3, "structure": "Mediodorsal & Intralaminar Thalamus", "atlasLabel": "Mediodorsal nucleus", "transmitter": "Glutamate", "action": "Network toggle relay", "role": "Relays salience flags to prefrontal executive cortex and subcortical arousal hubs." },
+      { "step": 4, "structure": "Subcortical Arousal Link (LC / Amygdala)", "atlasLabel": "Basolateral complex", "transmitter": "NE / DA", "action": "Switch trigger", "role": "Mobilizes vigilance to disengage DMN and recruit CEN." }
+    ],
+    "majorTracts": [
+      { "name": "Frontal aslant tract", "atlasLabel": "Frontal aslant tract" },
+      { "name": "Uncinate fasciculus", "atlasLabel": "Uncinate fasciculus" }
+    ],
+    "hyperactivityEffect": "Catastrophic misreading of normal palpitations/breathing (Panic Disorder), somatic hypervigilance (PTSD/GAD), chronic pain amplification, and aberrant salience tagging in psychosis.",
+    "hypoactivityEffect": "Impaired empathy/emotional awareness, apathy, and blunted behavioral switching — classically linked to von Economo neuron degeneration in behavioral-variant Frontotemporal Dementia (bvFTD).",
+    "drugMechanisms": [
+      { "drugId": "venlafaxine", "mechanism": "Normalizes exaggerated interoceptive and dACC threat sensitivity across somatic anxiety syndromes." },
+      { "drugId": "aripiprazole", "mechanism": "Stabilizes dopaminergic salience attribution across insula–striatal–dACC interfaces." },
+      { "drugId": "quetiapine", "mechanism": "Dampens hypervigilant autonomic arousal and somatic distress via α1/H1/5-HT2A effects." },
+      { "drugId": "clonazepam", "mechanism": "Rapidly suppresses acute autonomic/salience alarm signalling in panic crises." }
+    ],
+    "clinicalPearls": [
+      "**Von Economo neurons (spindle neurons)** sit predominantly in Anterior Insula and dACC — enabling ultra-fast switching; early selective loss occurs in **bvFTD** (loss of empathy & social salience).",
+      "In **Panic Disorder**, an hypersensitive Anterior Insula misinterprets a harmless benign heartbeat shift as impending doom ('interoceptive false alarm').",
+      "The Salience Network is the 'conductor' in the Triple Network Model — structural or functional breakdown leaves a patient stuck either in internal rumination (DMN) or unmoored psychosis."
+    ],
+    "differentialContrast": "Sits *between* the DMN (internal reflection) and CEN (external problem solving): Insula = *'how my body feels about it'*; dACC = *'what alarm action to trigger'*.",
+    "mnemonic": "Salience = 'Siren & Switch' (Insula = Interoception; dACC = Alarm/Conflict).",
+    "vivaQuestions": [
+      { "q": "Which specialized large cortical neurons characterize the Anterior Insula and dACC, and in which dementia do they degenerate early?", "a": "Von Economo (spindle) neurons; they degenerate early in behavioral-variant frontotemporal dementia (bvFTD)." },
+      { "q": "What role does the Anterior Insula play in Panic Disorder?", "a": "It serves as the interoceptive hub that monitors visceral signals (heart rate, respiration); hypersensitivity here fuels catastrophic misinterpretation of benign somatic sensations." }
+    ],
+    "linkedTransmitters": ["norepinephrine", "serotonin", "dopamine"],
+    "linkedSyndromes": ["ptsd", "gad", "panic_disorder", "schizophrenia"],
+    "linkedDrugs": ["venlafaxine", "quetiapine", "clonazepam", "aripiprazole"]
+  },
+  {
+    "id": "central_executive_network",
+    "name": "Central Executive Network (CEN / Frontoparietal)",
+    "tierCode": "CIRC-CEN-01",
+    "category": "networks_tracts",
+    "categoryLabel": "Large-Scale Networks & Loops",
+    "primaryTransmitter": "Dopamine (D1) · Norepinephrine (α2A) · Glutamate",
+    "originToTarget": "DLPFC ↔ Superior Longitudinal Fasciculus ↔ Posterior Parietal Cortex",
+    "brainStructures": [
+      "Middle frontal gyrus",
+      "Superior frontal gyrus",
+      "Superior parietal lobule",
+      "Angular gyrus",
+      "Supramarginal gyrus",
+      "Superior longitudinal fasciculus I",
+      "Superior longitudinal fasciculus II"
+    ],
+    "function": "Goal-directed working memory, problem solving, cognitive flexibility, selective attention, and top-down suppression of distracting thoughts.",
+    "description": "The task-positive workhorse of Menon's **Triple Network Model**. Connects the Dorsolateral Prefrontal Cortex (DLPFC) to Posterior Parietal Cortex (superior parietal lobule & inferior parietal/supramarginal regions) via the long arching **Superior Longitudinal Fasciculus (SLF)**. Engages externally demanding tasks while the Salience Network switches the Default Mode Network off.",
+    "keyNodes": ["dlpfc"],
+    "route": [
+      { "step": 1, "structure": "DLPFC (Middle & Superior Frontal Gyri)", "atlasLabel": "Middle frontal gyrus", "transmitter": "DA (D1) / NE (α2A) / Glu", "action": "Executive manipulator", "role": "Holds rules online, plans sequences, suppresses impulsive responses, and anchors standard rTMS targets for MDD." },
+      { "step": 2, "structure": "Superior Longitudinal Fasciculus (SLF I / II)", "atlasLabel": "Superior longitudinal fasciculus II", "transmitter": "Glutamate (long-range)", "action": "Frontoparietal highway", "role": "High-speed white-matter superhighway coupling prefrontal rules with parietal spatial attention." },
+      { "step": 3, "structure": "Posterior Parietal Cortex (SPL / Supramarginal)", "atlasLabel": "Superior parietal lobule", "transmitter": "Glutamate", "action": "Spatial & attentional buffer", "role": "Tracks task targets and manipulates visuospatial working memory." }
+    ],
+    "majorTracts": [
+      { "name": "Superior longitudinal fasciculus I", "atlasLabel": "Superior longitudinal fasciculus I" },
+      { "name": "Superior longitudinal fasciculus II", "atlasLabel": "Superior longitudinal fasciculus II" },
+      { "name": "Superior longitudinal fasciculus III", "atlasLabel": "Superior longitudinal fasciculus III" }
+    ],
+    "hyperactivityEffect": "Rigid hyper-control or cognitive over-monitoring during rest (less commonly pathological alone; failure of flexible switching produces perseveration).",
+    "hypoactivityEffect": "Executive dysfunction, poor working memory, distractibility, dysexecutive syndrome, difficulty silencing depressive rumination (MDD), and core cognitive impairment in ADHD and schizophrenia.",
+    "drugMechanisms": [
+      { "drugId": "methylphenidate", "mechanism": "Optimizes both D1 (dopamine) and α2A (norepinephrine) tone inside DLPFC to stabilize sustained attention and working memory." },
+      { "drugId": "atomoxetine", "mechanism": "Selective NET inhibition elevates PFC NE and DA inside the frontoparietal attention loop without striatal abuse potential." },
+      { "drugId": "lisdexamfetamine", "mechanism": "Enhances presynaptic catecholamine availability, improving task-positive CEN efficiency in ADHD." },
+      { "drugId": "guanfacine", "mechanism": "Postsynaptic α2A agonism strengthens recurrent DLPFC pyramidal firing for impulse control and working memory." }
+    ],
+    "clinicalPearls": [
+      "Left **DLPFC** is the FDA-approved cortical target for high-frequency rTMS in treatment-resistant depression—specifically choosing spots most anti-correlated with the **subgenual ACC** (DMN)!",
+      "ADHD is best framed not as a single-spot lesion, but as delayed maturation and under-recruitment of frontoparietal CEN vs persistent DMN intrusion ('mind-wandering during tasks').",
+      "Look at the **Arcuate Fasciculus** right beside SLF: both are classic frontoparietal/temporal white-matter corridors linking language, executive control, and working memory."
+    ],
+    "differentialContrast": "Opposite state to DMN: CEN activates for *external goal-directed tasks*, DMN activates for *internal daydreaming/self-focus*. Optimal cognition depends on clean Salience-driven toggling.",
+    "mnemonic": "CEN = 'Cold Executive Network' (DLPFC + Parietal via SLF — external focus & rTMS target).",
+    "vivaQuestions": [
+      { "q": "Why does modern personalized rTMS targeting in depression examine connectivity between left DLPFC and subgenual ACC?", "a": "The most effective left DLPFC rTMS sites show the strongest functional anti-correlation with the hyperactive subgenual ACC/DMN, helping restore healthy CEN dominance over rumination." },
+      { "q": "Name the primary long association tract linking the DLPFC and posterior parietal cortex in the CEN.", "a": "The Superior Longitudinal Fasciculus (SLF)." }
+    ],
+    "linkedTransmitters": ["dopamine", "norepinephrine", "glutamate"],
+    "linkedSyndromes": ["adhd", "schizophrenia", "mdd", "trd"],
+    "linkedDrugs": ["methylphenidate", "atomoxetine", "lisdexamfetamine", "guanfacine", "bupropion"]
+  },
+  {
+    "id": "cerebello_thalamo_cortical",
+    "name": "Cerebello-Thalamo-Cortical Loop (Cognitive Dysmetria)",
+    "tierCode": "CIRC-CTC-01",
+    "category": "networks_tracts",
+    "categoryLabel": "Large-Scale Networks & Loops",
+    "primaryTransmitter": "Glutamate · GABA (Purkinje cells)",
+    "originToTarget": "Cerebellum (Dentate) → SCP / Red Nucleus → VL Thalamus → DLPFC (→ Pons → Cerebellum)",
+    "brainStructures": [
+      "Dentatorubrothalamic tract",
+      "Superior cerebellar peduncle",
+      "Middle cerebellar peduncle",
+      "Red nucleus",
+      "Ventral lateroventral nucleus",
+      "Middle frontal gyrus",
+      "Pons"
+    ],
+    "function": "Coordinates timing, smoothing, and error-correction not just of movement, but of *thought, language, and emotion* (Schmahmann's CCAS & Andreasen's Cognitive Dysmetria).",
+    "description": "Far beyond balance and gait, the lateral posterior cerebellum connects bidirectionally to the prefrontal cortex through a massive **closed crossed loop** (cortico-ponto-cerebello-thalamo-cortical). Disruption in timing and error smoothing produces **Cerebellar Cognitive Affective Syndrome (CCAS)**—executive blunting, language dysregulation, and affective flattening—and underpins Nancy Andreasen's influential **Cognitive Dysmetria** model of schizophrenia as well as core connectivity findings in ASD.",
+    "keyNodes": ["dlpfc", "thalamus"],
+    "route": [
+      { "step": 1, "structure": "Prefrontal Cortex → Pons → Middle Cerebellar Peduncle", "atlasLabel": "Middle cerebellar peduncle", "transmitter": "Glutamate (+)", "action": "Efference copy", "role": "Sends a copy of the planned thought/movement to the cerebellum for error-smoothing." },
+      { "step": 2, "structure": "Cerebellar Cortex (Purkinje Cells) → Deep Nuclei", "atlasLabel": "Superior cerebellar peduncle", "transmitter": "GABA (−) → Glutamate (+)", "action": "Error correction", "role": "Dentate nucleus outputs the timing-corrected signal through the Superior Cerebellar Peduncle (decussates in midbrain!)." },
+      { "step": 3, "structure": "Dentatorubrothalamic Tract → Red Nucleus & VL Thalamus", "atlasLabel": "Dentatorubrothalamic tract", "transmitter": "Glutamate (+)", "action": "Crossed relay", "role": "Directly segmented tract in this 3D brain ascending to the contralateral thalamus." },
+      { "step": 4, "structure": "Thalamus (VL) → Prefrontal / Motor Cortex", "atlasLabel": "Ventral lateroventral nucleus", "transmitter": "Glutamate (+)", "action": "Smooth execution", "role": "Delivers paced, synchronized cognitive and motor throughput back to frontal cortex." }
+    ],
+    "majorTracts": [
+      { "name": "Dentatorubrothalamic tract", "atlasLabel": "Dentatorubrothalamic tract" },
+      { "name": "Superior cerebellar peduncle", "atlasLabel": "Superior cerebellar peduncle" },
+      { "name": "Middle cerebellar peduncle", "atlasLabel": "Middle cerebellar peduncle" },
+      { "name": "Corticopontine tract (frontal)", "atlasLabel": "Corticopontine tract (frontal)" }
+    ],
+    "hyperactivityEffect": "Excessive error-prediction signalling contributes to somatic/movement awkwardness and repetitive sensorimotor rigidity in neurodevelopmental conditions.",
+    "hypoactivityEffect": "Dysmetria of thought & emotion (**Schmahmann's CCAS**): impaired executive sequencing, flattened/inappropriate affect, prosody loss, and 'cognitive dysmetria' (uncoordinated mental timing in schizophrenia and ASD).",
+    "drugMechanisms": [
+      { "drugId": "lithium", "mechanism": "Acute toxicity classically targets cerebellar Purkinje cells causing coarse tremor, dysarthria, and truncal ataxia (monitor clinically!)." },
+      { "drugId": "clozapine", "mechanism": "Modulates cortico-cerebellar-thalamic synchronization in refractory psychosis." }
+    ],
+    "clinicalPearls": [
+      "Remember the decussation pearl: the **Superior Cerebellar Peduncle** crosses the midline in the midbrain, so *each cerebellar hemisphere coordinates the CONTRALATERAL prefrontal cortex* (right cerebellum ↔ left language/executive cortex!).",
+      "**Schmahmann's Cerebellar Cognitive Affective Syndrome (CCAS)** affects 4 domains: Executive, Spatial, Linguistic, and Affective regulation.",
+      "**Lithium toxicity** and **phenytoin/valproate/alcohol** cerebellar injury present early with gait ataxia, scanning dysarthria, and nystagmus — making cerebellar clinical signs a vital psychopharmacology safety check."
+    ],
+    "differentialContrast": "While **CSTC (Basal Ganglia)** selects *which* action/thought to gate ('Go/No-Go'), **Cerebello-Thalamo-Cortical** fine-tunes the *timing, rhythm, and smoothness* of that action or thought.",
+    "mnemonic": "CCAS = 'Cerebellum Checks All Smoothness' (Movement + Thought + Affect). Basal ganglia = What; Cerebellum = When & How smoothly.",
+    "vivaQuestions": [
+      { "q": "What is Nancy Andreasen's 'cognitive dysmetria' hypothesis of schizophrenia?", "a": "Disruption of the cortico-cerebello-thalamo-cortical loop impairs the temporal synchronization of thought and perception, analogous to cerebellar dysmetria of movement." },
+      { "q": "Which white-matter peduncle carries cerebellar output upward toward the red nucleus and contralateral thalamus?", "a": "The Superior Cerebellar Peduncle (via the dentatorubrothalamic tract), which decussates in the midbrain." }
+    ],
+    "linkedTransmitters": ["glutamate", "gaba"],
+    "linkedSyndromes": ["schizophrenia", "adhd"],
+    "linkedDrugs": ["lithium", "clozapine"]
   }
 ]

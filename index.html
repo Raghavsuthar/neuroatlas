@@ -164,7 +164,7 @@
       <section class="bottom-dock hud-surface" aria-label="Explorer control dock">
         <div class="dock-header-row">
           <div class="dock-tabs" role="tablist" aria-label="Explorer tabs">
-            <button type="button" class="dock-tab active" role="tab" aria-selected="true" data-tab="pathways">Pathways</button>
+            <button type="button" class="dock-tab active" role="tab" aria-selected="true" data-tab="pathways">Pathways (19)</button>
             <button type="button" class="dock-tab" role="tab" aria-selected="false" data-tab="transmitters">Transmitters</button>
             <button type="button" class="dock-tab" role="tab" aria-selected="false" data-tab="syndromes">Syndromes</button>
             <button type="button" class="dock-tab" role="tab" aria-selected="false" data-tab="drugs">Pharmacology (39)</button>
@@ -175,8 +175,19 @@
           <div id="dock-summary" class="dock-summary">Loading 3D atlas…</div>
         </div>
 
-        <!-- Pathways / Circuits Panel -->
+        <!-- Pathways / Circuits Panel (19 Pathways + Category Filter + Guide) -->
         <div id="panel-pathways" class="dock-panel active" role="tabpanel">
+          <div class="dock-filter-row">
+            <input type="search" id="search-pathways" class="dock-search" placeholder="Filter 19 pathways or transmitters…" aria-label="Filter pathways" />
+            <div style="display:flex;gap:4px;flex-wrap:wrap" role="group" aria-label="Pathway category filter">
+              <button type="button" class="mini-btn active" data-pathway-cat="all">All (19)</button>
+              <button type="button" class="mini-btn" data-pathway-cat="dopamine_motor">Dopamine &amp; Motor</button>
+              <button type="button" class="mini-btn" data-pathway-cat="monoamines_ach">Monoamines &amp; ACh</button>
+              <button type="button" class="mini-btn" data-pathway-cat="limbic_stress">Limbic &amp; Stress</button>
+              <button type="button" class="mini-btn" data-pathway-cat="networks_tracts">Networks &amp; Loops</button>
+            </div>
+            <button type="button" class="mini-btn active" id="btn-open-pathways-guide" style="margin-left:auto">Pathways Guide (19) ↗</button>
+          </div>
           <div id="pathways-strip" class="dock-strip"></div>
           <div class="dock-filter-row">
             <button type="button" class="ctrl-btn is-active" id="btn-circuit-play">Pause Pulse</button>
@@ -234,6 +245,7 @@
         <!-- Resident Study Hub Panel -->
         <div id="panel-study" class="dock-panel" role="tabpanel">
           <div class="dock-strip">
+            <button type="button" class="ctrl-btn is-active" id="btn-dock-pathways-guide">All 19 Pathways Guide</button>
             <button type="button" class="ctrl-btn is-active" id="btn-dock-cases">Clinical Case Rounds (10)</button>
             <button type="button" class="ctrl-btn is-amber" id="btn-dock-pinpoint">3D Anatomy Pinpoint Drill (18)</button>
             <button type="button" class="ctrl-btn" id="btn-dock-compare">Side-by-Side Drug Comparator</button>

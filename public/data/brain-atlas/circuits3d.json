@@ -1,11 +1,12 @@
 {
-  "_note": "Psychiatric circuits overlaid on the sourced 437-structure atlas. Each node group lists label substrings matched (case-insensitive) against manifest labels. Groups with no match in the model are listed under omitted (e.g. VTA, locus coeruleus and raphe nuclei are not segmented in the source model) and left out rather than approximated.",
+  "_note": "Psychiatric & neuroanatomical pathways overlaid on the sourced 437-structure atlas. Every match substring corresponds to real labels in public/data/brain-atlas/models/manifest.json. Nuclei absent from the source model (e.g., VTA, dorsal/median raphe, locus coeruleus, NBM, RMTg, adrenal cortex) are transparently disclosed under omitted rather than approximated.",
   "circuits": [
     {
       "id": "cstc_loop",
       "name": "Cortico-Striatal-Thalamic-Cortical (CSTC) Loop",
       "tierCode": "CIRC-CSTC-01",
-      "color": "#38BDF8",
+      "category": "dopamine_motor",
+      "color": "#0284c7",
       "function": "Motor gating, executive filtering, obsessions and worry modulation.",
       "nodes": [
         { "key": "dlpfc", "match": ["Middle frontal gyrus"] },
@@ -18,10 +19,28 @@
       "omitted": []
     },
     {
+      "id": "direct_indirect_basal_ganglia",
+      "name": "Direct (Go) & Indirect (No-Go) Basal Ganglia Pathways",
+      "tierCode": "CIRC-BG-02",
+      "category": "dopamine_motor",
+      "color": "#1d4ed8",
+      "function": "Balances movement facilitation (D1 Go) vs suppression (D2 No-Go).",
+      "nodes": [
+        { "key": "striatum", "match": ["Caudate nucleus", "Putamen"] },
+        { "key": "gpe", "match": ["Globus pallidus external"] },
+        { "key": "stn", "match": ["Subthalamic nucleus"] },
+        { "key": "gpi", "match": ["Globus pallidus internal"] },
+        { "key": "thalamus", "match": ["Ventral anterior nucleus", "Ventral lateroventral nucleus"] },
+        { "key": "snc", "match": ["Substantia nigra"] }
+      ],
+      "omitted": []
+    },
+    {
       "id": "mesolimbic_pathway",
-      "name": "Mesolimbic Reward Pathway",
+      "name": "Mesolimbic Reward & Incentive Salience Pathway",
       "tierCode": "CIRC-MESO-02",
-      "color": "#F472B6",
+      "category": "dopamine_motor",
+      "color": "#be185d",
       "function": "Reinforcement, reward anticipation, incentive salience; positive psychotic symptoms.",
       "nodes": [
         { "key": "accumbens", "match": ["Nucleus accumbens"] },
@@ -32,9 +51,10 @@
     },
     {
       "id": "mesocortical_pathway",
-      "name": "Mesocortical Pathway",
+      "name": "Mesocortical Cognitive & Affective Pathway",
       "tierCode": "CIRC-MESO-03",
-      "color": "#A3E635",
+      "category": "dopamine_motor",
+      "color": "#4d7c0f",
       "function": "Working memory, executive drive; negative and cognitive symptoms.",
       "nodes": [
         { "key": "dlpfc", "match": ["Middle frontal gyrus", "Superior frontal gyrus"] },
@@ -43,10 +63,187 @@
       "omitted": ["VTA (not segmented in source model)"]
     },
     {
+      "id": "nigrostriatal_pathway",
+      "name": "Nigrostriatal Dopamine Pathway",
+      "tierCode": "CIRC-DA-NS",
+      "category": "dopamine_motor",
+      "color": "#0369a1",
+      "function": "Extrapyramidal motor regulation and DA–ACh balance; drug-induced EPS.",
+      "nodes": [
+        { "key": "snc", "match": ["Substantia nigra"] },
+        { "key": "caudate", "match": ["Caudate nucleus"] },
+        { "key": "putamen", "match": ["Putamen"] },
+        { "key": "gpi", "match": ["Globus pallidus internal"] }
+      ],
+      "omitted": []
+    },
+    {
+      "id": "tuberoinfundibular_pathway",
+      "name": "Tuberoinfundibular Dopamine Pathway",
+      "tierCode": "CIRC-DA-TI",
+      "category": "monoamines_ach",
+      "color": "#9f1239",
+      "function": "Tonic inhibition of anterior pituitary prolactin release.",
+      "nodes": [
+        { "key": "tuberal", "match": ["Tuberal hypothalamus"] },
+        { "key": "neurohypo", "match": ["Neurohypophysis"] },
+        { "key": "adenohypo", "match": ["Adenohypophysis"] }
+      ],
+      "omitted": []
+    },
+    {
+      "id": "serotonergic_raphe_pathway",
+      "name": "Serotonergic (5-HT) Ascending Raphe Projections",
+      "tierCode": "CIRC-5HT-01",
+      "category": "monoamines_ach",
+      "color": "#a21caf",
+      "function": "Mood, anxiety, OCD, appetite, sleep, and pain/sexual modulation.",
+      "nodes": [
+        { "key": "dlpfc", "match": ["Middle frontal gyrus"] },
+        { "key": "ofc", "match": ["Orbital gyri"] },
+        { "key": "striatum", "match": ["Caudate nucleus"] },
+        { "key": "amygdala", "match": ["Basolateral complex"] },
+        { "key": "hippocampus", "match": ["Hippocampus"] },
+        { "key": "insula", "match": ["Insula (Subcentral gyrus and ant. and post. sulci)"] },
+        { "key": "hypothalamus", "match": ["Anterior hypothalamus"] }
+      ],
+      "omitted": ["Dorsal & Median Raphe nuclei (not segmented in source model)"]
+    },
+    {
+      "id": "noradrenergic_lc_pathway",
+      "name": "Noradrenergic (NE) Locus Coeruleus Projections",
+      "tierCode": "CIRC-NE-01",
+      "category": "monoamines_ach",
+      "color": "#c2410c",
+      "function": "Arousal, vigilance, inverted-U focus, PTSD hyperarousal, and pain gating.",
+      "nodes": [
+        { "key": "pons", "match": ["Pons"] },
+        { "key": "thalamus", "match": ["Mediodorsal nucleus"] },
+        { "key": "dacc", "match": ["Cingulate gyrus and sulcus (Middle anterior part)"] },
+        { "key": "dlpfc", "match": ["Middle frontal gyrus"] },
+        { "key": "amygdala", "match": ["Basolateral complex"] },
+        { "key": "hippocampus", "match": ["Hippocampus"] }
+      ],
+      "omitted": ["Locus coeruleus nucleus itself (represented by dorsal Pons)"]
+    },
+    {
+      "id": "cholinergic_memory_arousal",
+      "name": "Cholinergic (ACh) Basal Forebrain & Septohippocampal Pathways",
+      "tierCode": "CIRC-ACH-01",
+      "category": "monoamines_ach",
+      "color": "#15803d",
+      "function": "Cortical arousal, episodic memory theta rhythm, REM sleep, DA–ACh balance.",
+      "nodes": [
+        { "key": "septal", "match": ["Septal nuclei"] },
+        { "key": "fornix", "match": ["Fornix"] },
+        { "key": "hippocampus", "match": ["Hippocampus"] },
+        { "key": "thalamus", "match": ["Mediodorsal nucleus"] },
+        { "key": "dlpfc", "match": ["Middle frontal gyrus"] },
+        { "key": "caudate", "match": ["Caudate nucleus"] }
+      ],
+      "omitted": ["Nucleus Basalis of Meynert & PPT/LDT (not segmented in source model)"]
+    },
+    {
+      "id": "sleep_circadian_pathway",
+      "name": "Circadian & Sleep–Wake Flip-Flop Circuit",
+      "tierCode": "CIRC-CIRC-01",
+      "category": "monoamines_ach",
+      "color": "#4338ca",
+      "function": "VLPO–TMN/Orexin flip-flop switching and SCN–pineal melatonin pacing.",
+      "nodes": [
+        { "key": "optic_chiasm", "match": ["Optic chiasm"] },
+        { "key": "preoptic", "match": ["Preoptic hypothalamus", "Anterior hypothalamus"] },
+        { "key": "lateral_h", "match": ["Lateral hypothalamus"] },
+        { "key": "posterior_h", "match": ["Posterior hypothalamus"] },
+        { "key": "pineal", "match": ["Pineal gland"] }
+      ],
+      "omitted": ["Suprachiasmatic (SCN) & TMN micro-nuclei (shown via hypothalamic subregions)"]
+    },
+    {
+      "id": "papez_circuit",
+      "name": "Papez Limbic Memory & Emotion Circuit",
+      "tierCode": "CIRC-PAPZ-01",
+      "category": "limbic_stress",
+      "color": "#0e7490",
+      "function": "Declarative/episodic memory consolidation and contextual limbic emotion.",
+      "nodes": [
+        { "key": "hippocampus", "match": ["Hippocampus"] },
+        { "key": "fornix", "match": ["Fornix"] },
+        { "key": "mamillary", "match": ["Mamillary body"] },
+        { "key": "ant_thalamus", "match": ["Anterior nuclei of thalamus"] },
+        { "key": "cingulate", "match": ["Cingulate gyrus (Posteroventral part)", "Cingulate gyrus and sulcus (Middle anterior part)"] },
+        { "key": "parahipp", "match": ["Medial occipitotemporal gyrus (Parahippocampal)"] }
+      ],
+      "omitted": []
+    },
+    {
+      "id": "frontolimbic_circuit",
+      "name": "Fronto-Limbic Emotion Regulation Circuit",
+      "tierCode": "CIRC-FLIM-05",
+      "category": "limbic_stress",
+      "color": "#b45309",
+      "function": "Top-down appraisal and suppression of threat responses, mood stabilization.",
+      "nodes": [
+        { "key": "vmpfc_dlpfc", "match": ["Straight gyrus (Gyrus rectus)", "Middle frontal gyrus"] },
+        { "key": "uncinate", "match": ["Uncinate fasciculus"] },
+        { "key": "acc", "match": ["Cingulate gyrus and sulcus (Middle anterior part)"] },
+        { "key": "amygdala", "match": ["Basolateral complex", "Central nucleus", "Lateral nucleus", "Corticomedial group"] },
+        { "key": "hippocampus", "match": ["Hippocampus"] }
+      ],
+      "omitted": []
+    },
+    {
+      "id": "fear_extinction_circuit",
+      "name": "Fear Conditioning, Extinction & BNST Anxiety Circuit",
+      "tierCode": "CIRC-FEAR-01",
+      "category": "limbic_stress",
+      "color": "#b91c1c",
+      "function": "Acute fear (CeA) vs sustained anxiety (BNST/stria terminalis) and extinction learning.",
+      "nodes": [
+        { "key": "bla", "match": ["Basolateral complex", "Lateral nucleus"] },
+        { "key": "cea", "match": ["Central nucleus"] },
+        { "key": "stria_term", "match": ["Stria terminalis"] },
+        { "key": "vmpfc", "match": ["Straight gyrus (Gyrus rectus)"] },
+        { "key": "hippocampus", "match": ["Hippocampus"] }
+      ],
+      "omitted": ["BNST & PAG micro-nuclei (not separately segmented; represented via stria terminalis)"]
+    },
+    {
+      "id": "hpa_axis",
+      "name": "Hypothalamic-Pituitary-Adrenal (HPA) Axis",
+      "tierCode": "CIRC-HPA-07",
+      "category": "limbic_stress",
+      "color": "#be123c",
+      "function": "Neuroendocrine stress response, cortisol feedback, autonomic tone.",
+      "nodes": [
+        { "key": "amygdala", "match": ["Central nucleus", "Basolateral complex"] },
+        { "key": "hypothalamus", "match": ["Anterior hypothalamus", "Tuberal hypothalamus"] },
+        { "key": "pituitary", "match": ["Adenohypophysis", "Neurohypophysis"] },
+        { "key": "hippocampus", "match": ["Hippocampus"] }
+      ],
+      "omitted": ["Adrenal cortex (outside the brain model)"]
+    },
+    {
+      "id": "habenula_aversion_pathway",
+      "name": "Lateral Habenula (LHb) Aversion & Anti-Reward Pathway",
+      "tierCode": "CIRC-LHB-01",
+      "category": "limbic_stress",
+      "color": "#6d28d9",
+      "function": "Encodes disappointment and applies a brake to VTA dopamine and raphe serotonin.",
+      "nodes": [
+        { "key": "septal", "match": ["Septal nuclei"] },
+        { "key": "stria_med", "match": ["Stria medullaris thalami"] },
+        { "key": "habenula", "match": ["Habenula"] },
+        { "key": "nacc", "match": ["Nucleus accumbens"] }
+      ],
+      "omitted": ["RMTg ('tail of VTA') & VTA (not segmented in source model)"]
+    },
+    {
       "id": "default_mode_network",
       "name": "Default Mode Network (DMN)",
       "tierCode": "CIRC-DMN-04",
-      "color": "#A855F7",
+      "category": "networks_tracts",
+      "color": "#7e22ce",
       "function": "Self-referential thought, autobiographical memory, rumination.",
       "nodes": [
         { "key": "vmpfc", "match": ["Straight gyrus (Gyrus rectus)", "Orbital gyri"] },
@@ -57,24 +254,11 @@
       "omitted": []
     },
     {
-      "id": "frontolimbic_circuit",
-      "name": "Fronto-Limbic Emotion Regulation Circuit",
-      "tierCode": "CIRC-FLIM-05",
-      "color": "#F59E0B",
-      "function": "Top-down appraisal and suppression of threat responses, mood stabilization.",
-      "nodes": [
-        { "key": "vmpfc_dlpfc", "match": ["Straight gyrus (Gyrus rectus)", "Middle frontal gyrus"] },
-        { "key": "acc", "match": ["Cingulate gyrus and sulcus (Middle anterior part)"] },
-        { "key": "amygdala", "match": ["Basolateral complex", "Central nucleus", "Lateral nucleus", "Corticomedial group"] },
-        { "key": "hippocampus", "match": ["Hippocampus"] }
-      ],
-      "omitted": []
-    },
-    {
       "id": "salience_network",
-      "name": "Salience Network",
+      "name": "Salience Network (SN)",
       "tierCode": "CIRC-SALI-06",
-      "color": "#2DD4BF",
+      "category": "networks_tracts",
+      "color": "#0f766e",
       "function": "Detecting salient stimuli; switching between executive and default-mode networks.",
       "nodes": [
         { "key": "insula", "match": ["Insula (Subcentral gyrus and ant. and post. sulci)", "Circular sulcus of insula"] },
@@ -84,18 +268,35 @@
       "omitted": ["Locus coeruleus (not segmented in source model)"]
     },
     {
-      "id": "hpa_axis",
-      "name": "HPA Axis",
-      "tierCode": "CIRC-HPA-07",
-      "color": "#FB7185",
-      "function": "Neuroendocrine stress response, cortisol feedback, autonomic tone.",
+      "id": "central_executive_network",
+      "name": "Central Executive Network (CEN / Frontoparietal)",
+      "tierCode": "CIRC-CEN-01",
+      "category": "networks_tracts",
+      "color": "#047857",
+      "function": "Goal-directed working memory, executive focus, rTMS target network.",
       "nodes": [
-        { "key": "hypothalamus", "match": ["Anterior hypothalamus", "Lateral hypothalamus", "Posterior hypothalamus", "Preoptic hypothalamus", "Tuberal hypothalamus"] },
-        { "key": "pituitary", "match": ["Adenohypophysis", "Neurohypophysis"] },
-        { "key": "amygdala", "match": ["Central nucleus", "Basolateral complex"] },
-        { "key": "hippocampus", "match": ["Hippocampus"] }
+        { "key": "dlpfc", "match": ["Middle frontal gyrus", "Superior frontal gyrus"] },
+        { "key": "slf", "match": ["Superior longitudinal fasciculus I", "Superior longitudinal fasciculus II"] },
+        { "key": "ppc", "match": ["Superior parietal lobule", "Supramarginal gyrus"] }
       ],
-      "omitted": ["Adrenal cortex (outside the brain model)"]
+      "omitted": []
+    },
+    {
+      "id": "cerebello_thalamo_cortical",
+      "name": "Cerebello-Thalamo-Cortical Loop (Cognitive Dysmetria)",
+      "tierCode": "CIRC-CTC-01",
+      "category": "networks_tracts",
+      "color": "#334155",
+      "function": "Synchronizes timing and smoothness of thought, emotion, and movement.",
+      "nodes": [
+        { "key": "pons", "match": ["Pons"] },
+        { "key": "mcp", "match": ["Middle cerebellar peduncle"] },
+        { "key": "scp", "match": ["Superior cerebellar peduncle"] },
+        { "key": "drtt", "match": ["Dentatorubrothalamic tract", "Red nucleus"] },
+        { "key": "vl_thalamus", "match": ["Ventral lateroventral nucleus"] },
+        { "key": "dlpfc", "match": ["Middle frontal gyrus"] }
+      ],
+      "omitted": []
     }
   ]
 }

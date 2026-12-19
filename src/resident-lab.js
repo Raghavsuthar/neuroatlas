@@ -218,6 +218,11 @@ export function createResidentLab({ viewer, circuitEngine, clinicalLayer, disord
   let receptorCluster = 'all';
   let receptorQuery = '';
 
+  // Pathways Guide state
+  let pathwayCat = 'all';
+  let pathwayQuery = '';
+  let pathwayViewMode = 'cards'; // 'cards' | 'table'
+
   // 3D Anatomy Pinpoint Drill state
   let drillTier = 'all'; // 'all' | 'PGY-1' | 'PGY-2' | 'DNB Viva'
   let drillQueue = [...PINPOINT_PROMPTS];
@@ -859,12 +864,127 @@ export function createResidentLab({ viewer, circuitEngine, clinicalLayer, disord
     `;
   }
 
+  function renderPathwaysGuideTab() {
+    const circuits = clinicalLayer.getData().circuits || [];
+    const c3dMap = new Map(circuitEngine.getCircuits().map((c) => [c.id, c]));
+    const q = pathwayQuery.trim().toLowerCase();
+    const filtered = circuits.filter((c) => {
+      if (pathwayCat !== 'all' && c.category !== pathwayCat) return false;
+      if (!q) return true;
+      const hay = `${c.name} ${c.primaryTransmitter || ''} ${c.originToTarget || ''} ${c.function || ''} ${c.hyperactivityEffect || ''} ${c.hypoactivityEffect || ''} ${c.mnemonic || ''} ${(c.linkedSyndromes || []).join(' ')} ${(c.linkedDrugs || []).join(' ')}`.toLowerCase();
+      return hay.includes(q);
+    });
+
+    const catButtons = [
+      ['all', `All (${circuits.length})`],
+      ['dopamine_motor', 'Dopamine & Motor'],
+      ['monoamines_ach', 'Monoamines & ACh'],
+      ['limbic_stress', 'Limbic & Stress'],
+      ['networks_tracts', 'Networks & Loops'],
+    ]
+      .map(
+        ([k, lbl]) =>
+          `<button type="button" class="mini-btn${pathwayCat === k ? ' active' : ''}" data-pg-cat="${k}">${lbl}</button>`,
+      )
+      .join('');
+
+    let bodyHtml = '';
+    if (!filtered.length) {
+      bodyHtml = '<p class="inspector-prose">No pathways match your filter.</p>';
+    } else if (pathwayViewMode === 'table') {
+      const rows = filtered
+        .map((c) => {
+          const c3d = c3dMap.get(c.id);
+          return `
+            <tr>
+              <td>
+                <div style="display:flex;align-items:center;gap:6px">
+                  <span class="swatch-tiny" style="background:${escHtml(c3d?.color || '#0f766e')}"></span>
+                  <strong>${escHtml(c.name)}</strong>
+                </div>
+                <div class="metric-key" style="margin-top:2px">${escHtml(c.categoryLabel || '')}</div>
+              </td>
+              <td><code>${escHtml(c.originToTarget || '—')}</code><div class="metric-key" style="margin-top:4px">${escHtml(c.primaryTransmitter || '')}</div></td>
+              <td><span class="pg-state-label-hi">▲</span> ${escHtml(c.hyperactivityEffect || '—')}</td>
+              <td><span class="pg-state-label-lo">▼</span> ${escHtml(c.hypoactivityEffect || '—')}</td>
+              <td>
+                <div style="display:flex;flex-direction:column;gap:4px">
+                  ${c3d ? `<button type="button" class="mini-btn active" data-pg-3d="${escHtml(c.id)}">3D View</button>` : ''}
+                  <button type="button" class="mini-btn" data-pg-open="${escHtml(c.id)}">Full Sheet</button>
+                </div>
+              </td>
+            </tr>
+          `;
+        })
+        .join('');
+      bodyHtml = `
+        <div class="matrix-scroll" style="max-height:58vh">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th style="min-width:190px">Pathway</th>
+                <th style="min-width:200px">Route &amp; Primary Signals</th>
+                <th style="min-width:185px">Hyperactive / Excess</th>
+                <th style="min-width:185px">Hypoactive / Blockade</th>
+                <th style="min-width:96px">Explore</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      `;
+    } else {
+      bodyHtml = `<div class="pathway-guide-cards" style="max-height:58vh;overflow-y:auto;padding-right:4px">
+        ${filtered
+          .map((c) => {
+            const c3d = c3dMap.get(c.id);
+            return `
+              <article class="pg-card">
+                <div class="pg-card-head">
+                  <span class="swatch-tiny" style="background:${escHtml(c3d?.color || '#0f766e')};margin-top:5px"></span>
+                  <div>
+                    <div class="pg-card-title">${escHtml(c.name)}</div>
+                    <div class="pg-card-cat">${escHtml(c.categoryLabel || '')} · ${escHtml(c.primaryTransmitter || '')}</div>
+                  </div>
+                </div>
+                <div class="pg-card-route">${escHtml(c.originToTarget || '')}</div>
+                <p class="inspector-prose">${escHtml(c.function || '')}</p>
+                <div class="pg-state-row">
+                  <div><span class="pg-state-label-hi">▲ Excess:</span> ${escHtml((c.hyperactivityEffect || '').slice(0, 130))}${(c.hyperactivityEffect || '').length > 130 ? '…' : ''}</div>
+                  <div><span class="pg-state-label-lo">▼ Low / Blocked:</span> ${escHtml((c.hypoactivityEffect || '').slice(0, 130))}${(c.hypoactivityEffect || '').length > 130 ? '…' : ''}</div>
+                </div>
+                ${c.mnemonic ? `<div class="pathway-mnemonic" style="font-size:0.74rem;padding:6px 9px">${escHtml(c.mnemonic)}</div>` : ''}
+                <div class="chip-bar" style="margin-top:auto">
+                  ${c3d ? `<button type="button" class="link-chip primary-chip" data-pg-3d="${escHtml(c.id)}">Show on 3D Brain</button>` : ''}
+                  <button type="button" class="link-chip" data-pg-open="${escHtml(c.id)}">Full Study Sheet (${(c.route || []).length} hops)</button>
+                </div>
+              </article>
+            `;
+          })
+          .join('')}
+      </div>`;
+    }
+
+    return `
+      <div class="dock-filter-row" style="flex-wrap:wrap;gap:8px;margin-bottom:10px">
+        <input type="search" id="input-pg-search" class="dock-search" style="min-width:220px" placeholder="Search pathway, transmitter, drug, or syndrome…" value="${escHtml(pathwayQuery)}" aria-label="Search pathways guide" />
+        <div style="display:flex;gap:4px;flex-wrap:wrap">${catButtons}</div>
+        <div style="display:flex;gap:4px;margin-left:auto" role="group" aria-label="Pathways view mode">
+          <button type="button" class="mini-btn${pathwayViewMode === 'cards' ? ' active' : ''}" data-pg-view="cards">Cards</button>
+          <button type="button" class="mini-btn${pathwayViewMode === 'table' ? ' active' : ''}" data-pg-view="table">Master Table</button>
+        </div>
+      </div>
+      ${bodyHtml}
+    `;
+  }
+
   function renderLabModal() {
     const body = document.getElementById('resident-lab-body');
     if (!body) return;
 
     const tabsHtml = `
       <div class="subtabs-bar" role="tablist" aria-label="Resident Study Lab sections" style="margin-bottom:4px">
+        <button type="button" class="subtab-btn${activeTab === 'pathways' ? ' active' : ''}" data-lab-tab="pathways">Pathways Guide (19)</button>
         <button type="button" class="subtab-btn${activeTab === 'cases' ? ' active' : ''}" data-lab-tab="cases">Clinical Case Rounds (10)</button>
         <button type="button" class="subtab-btn${activeTab === 'compare' ? ' active' : ''}" data-lab-tab="compare">Drug Comparator (39)</button>
         <button type="button" class="subtab-btn${activeTab === 'receptors' ? ' active' : ''}" data-lab-tab="receptors">Receptor → Side-Effect Map</button>
@@ -874,7 +994,8 @@ export function createResidentLab({ viewer, circuitEngine, clinicalLayer, disord
     `;
 
     let contentHtml = '';
-    if (activeTab === 'cases') contentHtml = renderCasesTab();
+    if (activeTab === 'pathways') contentHtml = renderPathwaysGuideTab();
+    else if (activeTab === 'cases') contentHtml = renderCasesTab();
     else if (activeTab === 'compare') contentHtml = renderDrugComparatorTab();
     else if (activeTab === 'receptors') contentHtml = renderReceptorLookupTab();
     else contentHtml = renderDashboardTab();
@@ -889,6 +1010,43 @@ export function createResidentLab({ viewer, circuitEngine, clinicalLayer, disord
       });
     });
     document.getElementById('btn-lab-launch-drill')?.addEventListener('click', () => startPinpointDrill('all'));
+
+    // Pathways Guide handlers
+    body.querySelectorAll('[data-pg-cat]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        pathwayCat = btn.dataset.pgCat;
+        renderLabModal();
+      });
+    });
+    body.querySelectorAll('[data-pg-view]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        pathwayViewMode = btn.dataset.pgView;
+        renderLabModal();
+      });
+    });
+    const pgInp = document.getElementById('input-pg-search');
+    pgInp?.addEventListener('input', () => {
+      pathwayQuery = pgInp.value;
+      const pos = pgInp.selectionStart;
+      renderLabModal();
+      const next = document.getElementById('input-pg-search');
+      if (next) {
+        next.focus();
+        next.setSelectionRange(pos, pos);
+      }
+    });
+    body.querySelectorAll('[data-pg-3d]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.getElementById('resident-lab-modal')?.classList.remove('open');
+        onJumpEntity?.(`circuits:${btn.dataset.pg3d}`);
+      });
+    });
+    body.querySelectorAll('[data-pg-open]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.getElementById('resident-lab-modal')?.classList.remove('open');
+        onJumpEntity?.(`circuits:${btn.dataset.pgOpen}`);
+      });
+    });
 
     // Cases tab handlers
     body.querySelectorAll('[data-case-diff]').forEach((btn) => {
