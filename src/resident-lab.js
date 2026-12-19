@@ -597,7 +597,7 @@ export function createResidentLab({ viewer, circuitEngine, clinicalLayer, disord
       .map(
         (d) => `
           <th>
-            <div style="font-weight:700;color:#f8fafc">${escHtml(d.clin?.genericName || d.reg?.generic || d.id)}</div>
+            <div style="font-weight:700;color:var(--text-primary)">${escHtml(d.clin?.genericName || d.reg?.generic || d.id)}</div>
             <div class="metric-key" style="font-weight:400">${escHtml(d.clin?.drugClass || d.reg?.classes?.[0] || '')} · ATC ${escHtml(
           d.clin?.atcCode || d.reg?.atc || 'N/A',
         )}</div>
@@ -633,7 +633,7 @@ export function createResidentLab({ viewer, circuitEngine, clinicalLayer, disord
                   <span class="badge ${badgeCls}">${escHtml(rp.action)}</span>
                   ${rp.relevance ? `<span class="metric-key">${escHtml(rp.relevance)}</span>` : ''}
                 </div>
-                <div style="font-size:0.75rem;color:#cbd5e1">${escHtml(rp.effect?.text || '')}</div>
+                <div style="font-size:0.77rem;color:var(--text-secondary)">${escHtml(rp.effect?.text || '')}</div>
               </td>
             `;
           })
@@ -722,7 +722,7 @@ export function createResidentLab({ viewer, circuitEngine, clinicalLayer, disord
           <div class="receptor-card">
             <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
               <div>
-                <div class="claim-title">${escHtml(rec.name)} <span class="metric-val" style="color:#5eead4">${escHtml(rec.id)}</span></div>
+                <div class="claim-title">${escHtml(rec.name)} <span class="metric-val" style="color:var(--turquoise-ink)">${escHtml(rec.id)}</span></div>
                 <div class="metric-key">${escHtml(rec.family || 'Receptor')} · Sites: ${escHtml(sites.join(', ') || 'Diffuse / schematic')}</div>
               </div>
               <div class="chip-bar" style="margin-top:0">
@@ -803,7 +803,7 @@ export function createResidentLab({ viewer, circuitEngine, clinicalLayer, disord
             ([key, text]) => `
               <div class="claim-block">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-                  <span class="metric-val" style="color:#5eead4">${escHtml(key)}</span>
+                  <span class="metric-val" style="color:var(--turquoise-ink)">${escHtml(key)}</span>
                   <button type="button" class="mini-btn" data-dash-jump="${escHtml(key)}">Open</button>
                 </div>
                 <p class="inspector-prose" style="margin-top:4px">${escHtml(text)}</p>
@@ -869,7 +869,7 @@ export function createResidentLab({ viewer, circuitEngine, clinicalLayer, disord
         <button type="button" class="subtab-btn${activeTab === 'compare' ? ' active' : ''}" data-lab-tab="compare">Drug Comparator (39)</button>
         <button type="button" class="subtab-btn${activeTab === 'receptors' ? ' active' : ''}" data-lab-tab="receptors">Receptor → Side-Effect Map</button>
         <button type="button" class="subtab-btn${activeTab === 'dashboard' ? ' active' : ''}" data-lab-tab="dashboard">DNB Readiness &amp; Notebook</button>
-        <button type="button" class="subtab-btn" id="btn-lab-launch-drill" style="margin-left:auto;color:#fcd34d">3D Pinpoint Drill ↗</button>
+        <button type="button" class="subtab-btn" id="btn-lab-launch-drill" style="margin-left:auto;color:var(--amber-ink)">3D Pinpoint Drill ↗</button>
       </div>
     `;
 

@@ -14,18 +14,18 @@ const FALLBACK_URL = '/data/brain-atlas/procedural-fallback.json';
 const DRACO_PATH = '/vendor/draco/';
 
 export const CATEGORY_META = {
-  cortex: { label: 'Cerebral Cortex', color: 0xc29a8c, roughness: 0.56, defaultOpacity: 0.88 },
-  deep_grey: { label: 'Deep Nuclei', color: 0x14b8a6, roughness: 0.42, defaultOpacity: 0.96 },
-  diencephalon: { label: 'Diencephalon', color: 0x38bdf8, roughness: 0.44, defaultOpacity: 0.96 },
-  tracts: { label: 'White-Matter Tracts', color: 0xe2e8f0, roughness: 0.48, defaultOpacity: 0.9 },
-  white_matter: { label: 'White Matter', color: 0xdbeafe, roughness: 0.52, defaultOpacity: 0.85 },
-  ventricles: { label: 'Ventricles', color: 0x60a5fa, roughness: 0.25, defaultOpacity: 0.72 },
-  brainstem: { label: 'Brainstem', color: 0xd4b59e, roughness: 0.5, defaultOpacity: 0.95 },
-  cerebellum: { label: 'Cerebellum', color: 0xb88f7e, roughness: 0.58, defaultOpacity: 0.92 },
-  arteries: { label: 'Circle of Willis / Arteries', color: 0xef4444, roughness: 0.35, defaultOpacity: 0.92 },
-  veins_sinuses: { label: 'Dural Sinuses / Veins', color: 0x3b82f6, roughness: 0.38, defaultOpacity: 0.86 },
-  meninges_dura: { label: 'Meninges / Dura', color: 0x94a3b8, roughness: 0.5, defaultOpacity: 0.28 },
-  cranial_nerves: { label: 'Cranial Nerves', color: 0xfacc15, roughness: 0.4, defaultOpacity: 0.92 },
+  cortex: { label: 'Cerebral Cortex', color: 0xb88979, roughness: 0.56, defaultOpacity: 0.88 },
+  deep_grey: { label: 'Deep Nuclei', color: 0x0f766e, roughness: 0.42, defaultOpacity: 0.96 },
+  diencephalon: { label: 'Diencephalon', color: 0x1d5b8a, roughness: 0.44, defaultOpacity: 0.96 },
+  tracts: { label: 'White-Matter Tracts', color: 0x8d8274, roughness: 0.48, defaultOpacity: 0.92 },
+  white_matter: { label: 'White Matter', color: 0xa69b8d, roughness: 0.52, defaultOpacity: 0.86 },
+  ventricles: { label: 'Ventricles', color: 0x3b82b6, roughness: 0.25, defaultOpacity: 0.72 },
+  brainstem: { label: 'Brainstem', color: 0xa8866c, roughness: 0.5, defaultOpacity: 0.95 },
+  cerebellum: { label: 'Cerebellum', color: 0x9c7260, roughness: 0.58, defaultOpacity: 0.92 },
+  arteries: { label: 'Circle of Willis / Arteries', color: 0xb9383c, roughness: 0.35, defaultOpacity: 0.92 },
+  veins_sinuses: { label: 'Dural Sinuses / Veins', color: 0x2b5e9c, roughness: 0.38, defaultOpacity: 0.86 },
+  meninges_dura: { label: 'Meninges / Dura', color: 0x857b70, roughness: 0.5, defaultOpacity: 0.28 },
+  cranial_nerves: { label: 'Cranial Nerves', color: 0xc98f18, roughness: 0.4, defaultOpacity: 0.92 },
 };
 
 export const LOBE_COLORS = {
@@ -95,8 +95,8 @@ export function createBrainViewer({ mountEl, labelsLayerEl, onSelectStructure, o
   });
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x0b132b);
-  scene.fog = new THREE.FogExp2(0x0b132b, 0.035);
+  scene.background = new THREE.Color(0xefe8da);
+  scene.fog = new THREE.FogExp2(0xefe8da, 0.026);
 
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
@@ -110,17 +110,17 @@ export function createBrainViewer({ mountEl, labelsLayerEl, onSelectStructure, o
   controls.autoRotate = false;
   controls.autoRotateSpeed = 0.85;
 
-  // Clinical 3-point + hemisphere studio rig
-  scene.add(new THREE.HemisphereLight(0xdbeafe, 0x0f172a, 0.95));
-  const keyLight = new THREE.DirectionalLight(0xfff5e6, 1.35);
+  // Warm archival studio 3-point + hemisphere lighting rig
+  scene.add(new THREE.HemisphereLight(0xfffaf0, 0x8f7d69, 1.05));
+  const keyLight = new THREE.DirectionalLight(0xfff8ec, 1.3);
   keyLight.position.set(4.5, 5.5, 4.2);
   scene.add(keyLight);
 
-  const rimLight = new THREE.DirectionalLight(0x5eead4, 0.95);
+  const rimLight = new THREE.DirectionalLight(0x7ab8b0, 0.55);
   rimLight.position.set(-4.6, 2.4, -4.2);
   scene.add(rimLight);
 
-  const fillLight = new THREE.DirectionalLight(0x93c5fd, 0.55);
+  const fillLight = new THREE.DirectionalLight(0xf3e8d6, 0.65);
   fillLight.position.set(-2.5, -3.0, 3.0);
   scene.add(fillLight);
 
@@ -136,9 +136,9 @@ export function createBrainViewer({ mountEl, labelsLayerEl, onSelectStructure, o
   // Subtle solid cut-cap visual plane indicator when slicing
   const cutCapPlaneGeo = new THREE.RingGeometry(0.95, 1.0, 72);
   const cutCapPlaneMat = new THREE.MeshBasicMaterial({
-    color: 0x14b8a6,
+    color: 0x0f766e,
     transparent: true,
-    opacity: 0.28,
+    opacity: 0.32,
     side: THREE.DoubleSide,
     depthWrite: false,
   });
@@ -212,7 +212,7 @@ export function createBrainViewer({ mountEl, labelsLayerEl, onSelectStructure, o
         '#include <dithering_fragment>',
         `
         if (!gl_FrontFacing) {
-          gl_FragColor.rgb = mix(gl_FragColor.rgb * 0.45, vec3(0.08, 0.16, 0.28), 0.42);
+          gl_FragColor.rgb = mix(gl_FragColor.rgb * 0.52, vec3(0.32, 0.27, 0.22), 0.38);
         }
         #include <dithering_fragment>
         `,
@@ -248,20 +248,20 @@ export function createBrainViewer({ mountEl, labelsLayerEl, onSelectStructure, o
     return funcMats.get(sysId);
   }
 
-  const selectMat = makeTissueMaterial(0xf59e0b, 0.28, 1.0, false);
-  selectMat.emissive = new THREE.Color(0xb45309);
-  selectMat.emissiveIntensity = 0.65;
+  const selectMat = makeTissueMaterial(0xb45309, 0.3, 1.0, false);
+  selectMat.emissive = new THREE.Color(0x92400e);
+  selectMat.emissiveIntensity = 0.42;
 
-  const hoverMat = makeTissueMaterial(0x14b8a6, 0.3, 1.0, false);
-  hoverMat.emissive = new THREE.Color(0x0f766e);
-  hoverMat.emissiveIntensity = 0.55;
+  const hoverMat = makeTissueMaterial(0x0f766e, 0.32, 1.0, false);
+  hoverMat.emissive = new THREE.Color(0x0c5953);
+  hoverMat.emissiveIntensity = 0.35;
 
   const ghostMat = new THREE.MeshPhysicalMaterial({
-    color: 0x64748b,
-    roughness: 0.45,
+    color: 0x9c8e7c,
+    roughness: 0.52,
     metalness: 0.02,
     transparent: true,
-    opacity: 0.08,
+    opacity: 0.11,
     depthWrite: false,
     side: THREE.DoubleSide,
     clippingPlanes: [slicePlane],
@@ -893,9 +893,11 @@ export function createBrainViewer({ mountEl, labelsLayerEl, onSelectStructure, o
     const tw = ctx.measureText(wm).width;
     const bx = out.width - tw - pad * 2.4;
     const by = out.height - fontSize - pad * 2.2;
-    ctx.fillStyle = 'rgba(11, 19, 43, 0.82)';
+    ctx.fillStyle = 'rgba(252, 249, 243, 0.9)';
     ctx.fillRect(bx, by, tw + pad * 1.6, fontSize + pad * 1.2);
-    ctx.fillStyle = '#cbd5e1';
+    ctx.strokeStyle = 'rgba(120, 99, 75, 0.3)';
+    ctx.strokeRect(bx, by, tw + pad * 1.6, fontSize + pad * 1.2);
+    ctx.fillStyle = '#2b241d';
     ctx.textBaseline = 'top';
     ctx.fillText(wm, bx + pad * 0.8, by + pad * 0.55);
 

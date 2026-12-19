@@ -56,16 +56,16 @@ export function createCircuitEngine(viewer) {
     if (pointsList.length < 2) return;
 
     tubeGroup = new THREE.Group();
-    const color = new THREE.Color(colorHex || '#14b8a6');
+    const color = new THREE.Color(colorHex || '#0f766e');
     const radius = Math.max(0.0025, viewer.getModelSize() * 0.0068);
     const mat = new THREE.MeshStandardMaterial({
       color,
       emissive: color,
-      emissiveIntensity: 0.72,
-      roughness: 0.25,
-      metalness: 0.1,
+      emissiveIntensity: 0.32,
+      roughness: 0.28,
+      metalness: 0.08,
       transparent: true,
-      opacity: 0.88,
+      opacity: 0.9,
       clippingPlanes: [viewer.slicePlane],
     });
 
@@ -93,7 +93,7 @@ export function createCircuitEngine(viewer) {
     const pRadius = radius * 2.1;
     const pGeo = new THREE.SphereGeometry(pRadius, 10, 8);
     const pMat = new THREE.MeshBasicMaterial({
-      color: color.clone().lerp(new THREE.Color(0xffffff), 0.55),
+      color: color.clone().lerp(new THREE.Color(0x2b241d), 0.38),
       transparent: true,
       opacity: 0.96,
       clippingPlanes: [viewer.slicePlane],

@@ -375,11 +375,11 @@ export function createDisorderEngine({ viewer, circuitEngine, clinicalLayer, onO
           <div class="metric-row">
             <div class="metric-cell">
               <span class="metric-key">ICD-11 Code</span>
-              <span class="metric-val">${d.icd11?.url ? `<a href="${escHtml(d.icd11.url)}" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc">${escHtml(d.icd11.code)}</a>` : escHtml(d.icd11?.code || 'Not available')}</span>
+              <span class="metric-val">${d.icd11?.url ? `<a href="${escHtml(d.icd11.url)}" target="_blank" rel="noopener noreferrer" style="color:var(--sky-ink)">${escHtml(d.icd11.code)}</a>` : escHtml(d.icd11?.code || 'Not available')}</span>
             </div>
             <div class="metric-cell">
               <span class="metric-key">DSM-5-TR Code</span>
-              <span class="metric-val">${d.dsm5tr?.url ? `<a href="${escHtml(d.dsm5tr.url)}" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc">${escHtml(d.dsm5tr.code)}</a>` : escHtml(d.dsm5tr?.code || 'Not available')}</span>
+              <span class="metric-val">${d.dsm5tr?.url ? `<a href="${escHtml(d.dsm5tr.url)}" target="_blank" rel="noopener noreferrer" style="color:var(--sky-ink)">${escHtml(d.dsm5tr.code)}</a>` : escHtml(d.dsm5tr?.code || 'Not available')}</span>
             </div>
           </div>
           <div class="chip-bar" style="margin-top:10px">

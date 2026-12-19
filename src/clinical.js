@@ -225,36 +225,36 @@ export function createClinicalLayer({ viewer, circuitEngine, onNavigateDisorder,
 
     titleEl.textContent = drugName ? `${drugName} → ${recName}` : `${recName} — Synaptic Zoom`;
     bodyEl.innerHTML = `
-      <svg viewBox="0 0 600 220" width="100%" role="img" aria-label="Conceptual synaptic schematic for ${escHtml(recName)}" style="background:#070d1f;border-radius:10px;border:1px solid rgba(148,163,184,0.2)">
+      <svg viewBox="0 0 600 220" width="100%" role="img" aria-label="Conceptual synaptic schematic for ${escHtml(recName)}" style="background:#f6f1e8;border-radius:10px;border:1px solid rgba(120,99,75,0.28)">
         <defs>
           <marker id="synArrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 1 L 10 5 L 0 9 z" fill="#14b8a6" />
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e" />
           </marker>
         </defs>
-        <rect x="20" y="24" width="122" height="172" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
-        <text x="81" y="50" text-anchor="middle" fill="#7dd3fc" font-size="11" font-weight="700">1. Presynaptic</text>
-        <circle cx="64" cy="96" r="11" fill="#14b8a6" fill-opacity="0.35" stroke="#14b8a6"/>
-        <circle cx="98" cy="112" r="11" fill="#14b8a6" fill-opacity="0.35" stroke="#14b8a6"/>
-        <circle cx="76" cy="140" r="11" fill="#14b8a6" fill-opacity="0.35" stroke="#14b8a6"/>
-        <text x="81" y="176" text-anchor="middle" fill="#cbd5e1" font-size="10">Vesicular release</text>
+        <rect x="20" y="24" width="122" height="172" rx="12" fill="#fcf9f3" stroke="#1d5b8a" stroke-width="1.5"/>
+        <text x="81" y="50" text-anchor="middle" fill="#16466b" font-size="11" font-weight="700">1. Presynaptic</text>
+        <circle cx="64" cy="96" r="11" fill="#0f766e" fill-opacity="0.22" stroke="#0f766e"/>
+        <circle cx="98" cy="112" r="11" fill="#0f766e" fill-opacity="0.22" stroke="#0f766e"/>
+        <circle cx="76" cy="140" r="11" fill="#0f766e" fill-opacity="0.22" stroke="#0f766e"/>
+        <text x="81" y="176" text-anchor="middle" fill="#4a3f33" font-size="10">Vesicular release</text>
 
-        <line x1="146" y1="110" x2="188" y2="110" stroke="#14b8a6" stroke-width="2" marker-end="url(#synArrow)"/>
+        <line x1="146" y1="110" x2="188" y2="110" stroke="#0f766e" stroke-width="2" marker-end="url(#synArrow)"/>
 
-        <rect x="194" y="24" width="136" height="172" rx="12" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5"/>
-        <text x="262" y="50" text-anchor="middle" fill="#fcd34d" font-size="11" font-weight="700">2. Receptor Target</text>
-        <rect x="224" y="80" width="76" height="44" rx="8" fill="#f59e0b" fill-opacity="0.22" stroke="#f59e0b"/>
-        <text x="262" y="106" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700">${escHtml(receptorId || 'Target')}</text>
-        <text x="262" y="150" text-anchor="middle" fill="#cbd5e1" font-size="10">${escHtml(family)}</text>
-        <text x="262" y="174" text-anchor="middle" fill="#94a3b8" font-size="9">${escHtml(drugName || 'Modulation site')}</text>
+        <rect x="194" y="24" width="136" height="172" rx="12" fill="#fcf9f3" stroke="#b45309" stroke-width="1.5"/>
+        <text x="262" y="50" text-anchor="middle" fill="#8f4207" font-size="11" font-weight="700">2. Receptor Target</text>
+        <rect x="224" y="80" width="76" height="44" rx="8" fill="#b45309" fill-opacity="0.14" stroke="#b45309"/>
+        <text x="262" y="106" text-anchor="middle" fill="#2b241d" font-size="11" font-weight="700">${escHtml(receptorId || 'Target')}</text>
+        <text x="262" y="150" text-anchor="middle" fill="#4a3f33" font-size="10">${escHtml(family)}</text>
+        <text x="262" y="174" text-anchor="middle" fill="#6c5e4e" font-size="9">${escHtml(drugName || 'Modulation site')}</text>
 
-        <line x1="334" y1="110" x2="376" y2="110" stroke="#14b8a6" stroke-width="2" marker-end="url(#synArrow)"/>
+        <line x1="334" y1="110" x2="376" y2="110" stroke="#0f766e" stroke-width="2" marker-end="url(#synArrow)"/>
 
-        <rect x="382" y="24" width="198" height="172" rx="12" fill="#0f172a" stroke="#14b8a6" stroke-width="1.5"/>
-        <text x="481" y="50" text-anchor="middle" fill="#5eead4" font-size="11" font-weight="700">3. Signalling &amp; Circuit</text>
+        <rect x="382" y="24" width="198" height="172" rx="12" fill="#fcf9f3" stroke="#0f766e" stroke-width="1.5"/>
+        <text x="481" y="50" text-anchor="middle" fill="#0c5953" font-size="11" font-weight="700">3. Signalling &amp; Circuit</text>
         <foreignObject x="394" y="64" width="174" height="122">
-          <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:10.5px;color:#cbd5e1;line-height:1.42;font-family:Plus Jakarta Sans,sans-serif">
+          <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:10.5px;color:#4a3f33;line-height:1.45;font-family:Plus Jakarta Sans,sans-serif">
             <div style="margin-bottom:6px">${escHtml(signalling.slice(0, 145))}${signalling.length > 145 ? '…' : ''}</div>
-            <div style="color:#94a3b8;font-size:9.5px">Atlas sites: ${escHtml(sites.join(', ') || 'See receptor card')}</div>
+            <div style="color:#6c5e4e;font-size:9.5px">Atlas sites: ${escHtml(sites.join(', ') || 'See receptor card')}</div>
           </div>
         </foreignObject>
       </svg>
