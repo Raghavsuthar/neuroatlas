@@ -1,0 +1,1615 @@
+{
+  "system": "arteries",
+  "label": "Arteries (circle of Willis)",
+  "lastReviewed": "2026-12-19",
+  "structures": [
+    {
+      "id": "internal-carotid-artery",
+      "label": "Internal carotid artery",
+      "system": "arteries",
+      "category": "arteries",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Internal carotid artery"],
+      "synonyms": ["arteria carotis interna", "ICA"],
+      "ta2": ["Central nervous system", "Brain", "Arteries", "Neck"],
+      "anatomy": {
+        "summary": "Anterior-circulation source feeding the anterior and middle cerebral arteries; ascends in the neck and enters the skull via the carotid canal.",
+        "details": [
+          {
+            "id": "ica-anat-1",
+            "text": "The internal carotid artery ascends in the neck, enters the cranial cavity via the carotid canal, and terminates by dividing into the anterior and middle cerebral arteries; it contributes to the circle of Willis.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Supplies most of the anterior circulation: frontal, parietal and lateral temporal cortex, deep ganglia and internal capsule.",
+        "details": [
+          {
+            "id": "ica-phys-1",
+            "text": "The ICA provides anterior circulation blood flow to the cerebral cortex, basal ganglia and internal capsule via the ACA and MCA.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Anterior circulation stroke can present with cognitive, mood and behavioural changes (vascular psychiatry).",
+        "details": [
+          {
+            "id": "ica-psych-1",
+            "text": "Anterior circulation (ICA territory) strokes can cause vascular cognitive impairment and post-stroke depression; cerebral blood flow is studied in depression and schizophrenia.",
+            "evidence": "moderate",
+            "sourceIds": ["enigma-mdd-dti-2020", "canmat-depression-2023"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "ICA stenosis/carotid artery disease causes stroke; carotid endarterectomy/stenting; ICA dissection causes Horner syndrome.",
+        "details": [
+          {
+            "id": "ica-clin-1",
+            "text": "ICA atherosclerosis causes ischaemic stroke (treated with endarterectomy/stenting when severe); ICA dissection can cause Horner syndrome (ptosis, miosis, anhidrosis) with head/neck pain.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["anterior-cerebral-artery", "middle-cerebral-artery-m1", "circle-of-willis", "common-carotid-artery"],
+      "disorderLinks": [],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "anterior-cerebral-artery",
+      "label": "Anterior cerebral artery",
+      "system": "arteries",
+      "category": "arteries",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Anterior cerebral artery"],
+      "synonyms": ["arteria cerebri anterior", "ACA"],
+      "ta2": ["Central nervous system", "Brain", "Arteries"],
+      "anatomy": {
+        "summary": "Supplies the medial frontal and parietal lobes, including leg motor/sensory areas; branches include orbitofrontal branches and pericallosal artery.",
+        "details": [
+          {
+            "id": "aca-anat-1",
+            "text": "The ACA runs forward and medially above the corpus callosum, supplying the medial frontal and parietal lobes (leg motor/sensory homunculus) and connecting to the opposite ACA via the anterior communicating artery.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Blood supply to the medial cerebral hemispheres (leg area, frontal executive regions).",
+        "details": [
+          {
+            "id": "aca-phys-1",
+            "text": "ACA perfusion supports the medial frontal/parietal cortex including leg movement/sensation and prefrontal executive regions.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "ACA territory stroke can cause abulia, apathy and frontal executive changes (frontal lobe syndrome).",
+        "details": [
+          {
+            "id": "aca-psych-1",
+            "text": "ACA territory infarction can cause frontal lobe syndrome with abulia, apathy, poor judgement and urinary incontinence — relevant to vascular psychiatry.",
+            "evidence": "moderate",
+            "sourceIds": ["canmat-depression-2023", "enigma-cross-disorder-2020"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "ACA stroke = contralateral leg > arm weakness/sensory loss, urinary incontinence, frontal behavioural changes.",
+        "details": [
+          {
+            "id": "aca-clin-1",
+            "text": "ACA infarction causes contralateral leg-predominant weakness and sensory loss, with frontal behavioural changes (abulia, apathy) and sometimes urinary incontinence.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["internal-carotid-artery", "anterior-communicating-artery", "orbitofrontal-branches-aca", "pericallosal-artery", "paracentral-gyrus-sulcus", "superior-frontal-gyrus"],
+      "disorderLinks": [],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "anterior-communicating-artery",
+      "label": "Anterior communicating artery",
+      "system": "arteries",
+      "category": "arteries",
+      "side": "midline",
+      "precision": "exact",
+      "atlasLabels": ["Anterior communicating artery"],
+      "synonyms": ["arteria communicans anterior", "ACom"],
+      "ta2": ["Central nervous system", "Brain", "Arteries"],
+      "anatomy": {
+        "summary": "Bridge between the two anterior cerebral arteries; the most common site of circle of Willis aneurysm (anterior communicating artery aneurysm).",
+        "details": [
+          {
+            "id": "acom-anat-1",
+            "text": "The anterior communicating artery connects the right and left anterior cerebral arteries across the midline, completing the anterior part of the circle of Willis.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Collateral flow between anterior cerebral arteries; part of the circle of Willis.",
+        "details": [
+          {
+            "id": "acom-phys-1",
+            "text": "The ACom allows collateral flow between the two ACA territories and completes the anterior circle of Willis.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "ACom aneurysm rupture causes subarachnoid haemorrhage with cognitive/behavioural sequelae.",
+        "details": [
+          {
+            "id": "acom-psych-1",
+            "text": "ACom aneurysm subarachnoid haemorrhage can cause cognitive, behavioural and mood changes after the acute event.",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "ACom aneurysm is the most common circle of Willis aneurysm; rupture causes subarachnoid haemorrhage and can injure the optic chiasm or hypothalamus.",
+        "details": [
+          {
+            "id": "acom-clin-1",
+            "text": "ACom artery aneurysm is the most common circle of Willis aneurysm; rupture causes subarachnoid haemorrhage (sudden thunderclap headache) and may compress the optic chiasm or hypothalamus.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["anterior-cerebral-artery", "circle-of-willis", "optic-chiasm", "hypothalamus"],
+      "disorderLinks": [],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "middle-cerebral-artery-m1",
+      "label": "Middle cerebral artery (M1-segment)",
+      "system": "arteries",
+      "category": "arteries",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Middle cerebral artery (M1-segment)"],
+      "synonyms": ["arteria cerebri media", "MCA", "M1 segment"],
+      "ta2": ["Central nervous system", "Brain", "Arteries"],
+      "anatomy": {
+        "summary": "Largest cerebral artery; supplies lateral cortex including language areas — the most common stroke territory; M1 is the horizontal sphenoidal segment.",
+        "details": [
+          {
+            "id": "mca-anat-1",
+            "text": "The MCA is the largest cerebral artery, running in the Sylvian fissure; the M1 segment gives off lenticulostriate (striate) branches to the basal ganglia/internal capsule and cortical branches to lateral frontal, parietal and temporal cortex.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Supplies lateral cerebral cortex including motor (face/arm), somatosensory, language (Broca/Wernicke) and auditory areas, plus deep striatum via lenticulostriate branches.",
+        "details": [
+          {
+            "id": "mca-phys-1",
+            "text": "MCA perfusion covers the lateral convexity (motor face/arm, sensory, language) and, via lenticulostriate perforators, the caudate, putamen and internal capsule.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "MCA stroke commonly causes aphasia (dominant) or neglect (non-dominant) and post-stroke depression; vascular cognitive impairment.",
+        "details": [
+          {
+            "id": "mca-psych-1",
+            "text": "MCA territory stroke frequently causes aphasia (dominant hemisphere) or spatial neglect (non-dominant), with high rates of post-stroke depression — central to liaison and stroke psychiatry.",
+            "evidence": "strong",
+            "sourceIds": ["canmat-depression-2023", "enigma-cross-disorder-2020"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "MCA stroke = contralateral face/arm > leg hemiparesis, hemisensory loss, gaze preference; dominant = aphasia, non-dominant = neglect.",
+        "details": [
+          {
+            "id": "mca-clin-1",
+            "text": "MCA infarction causes contralateral face- and arm-predominant hemiparesis, hemisensory loss, and conjugate gaze deviation toward the lesion; dominant hemisphere → aphasia, non-dominant → neglect.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["internal-carotid-artery", "distal-lateral-striate-branches", "proximal-lateral-striate-branches", "insular-branches-mca-m2", "parietal-branches-mca", "temporal-branches-mca", "central-sulcus", "lateral-sulcus-sylvian"],
+      "disorderLinks": [],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "posterior-cerebral-artery",
+      "label": "Posterior cerebral artery",
+      "system": "arteries",
+      "category": "arteries",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Posterior cerebral artery"],
+      "synonyms": ["arteria cerebri posterior", "PCA"],
+      "ta2": ["Central nervous system", "Brain", "Arteries"],
+      "anatomy": {
+        "summary": "Supplies the occipital lobe and medial temporal lobe (vision and memory); arises from the basilar artery via the posterior communicating artery.",
+        "details": [
+          {
+            "id": "pca-anat-1",
+            "text": "The PCA arises from the basilar artery (usually joined by the posterior communicating artery from the ICA) and supplies the occipital lobe, inferior temporal lobe and medial temporal lobe including the hippocampus.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Posterior circulation supply to visual cortex (calcarine) and medial temporal memory structures.",
+        "details": [
+          {
+            "id": "pca-phys-1",
+            "text": "PCA perfusion supports primary and associative visual cortex (calcarine, cuneus, lingual) and medial temporal memory structures.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "PCA stroke can cause visual field defects, memory impairment and visual agnosia; posterior cerebral artery territory relevant to visual hallucinations.",
+        "details": [
+          {
+            "id": "pca-psych-1",
+            "text": "PCA infarction can cause visual field defects, memory impairment and visual agnosia; occipital involvement is relevant to visual hallucination differential.",
+            "evidence": "moderate",
+            "sourceIds": ["pgc3-2022", "enigma-mdd-cortical-2017"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "PCA stroke = contralateral homonymous hemianopia with macular sparing (calcarine), memory impairment if medial temporal involved.",
+        "details": [
+          {
+            "id": "pca-clin-1",
+            "text": "PCA infarction causes contralateral homonymous hemianopia (often macular-sparing), and medial temporal involvement causes anterograde memory impairment.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["basilar-artery", "posterior-communicating-artery", "calcarine-sulcus", "cuneus", "lingual-gyrus", "occipital-pole", "medial-occipitotemporal-gyrus"],
+      "disorderLinks": ["mdd", "ptsd"],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "posterior-communicating-artery",
+      "label": "Posterior communicating artery",
+      "system": "arteries",
+      "category": "arteries",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Posterior communicating artery"],
+      "synonyms": ["arteria communicans posterior", "PCom"],
+      "ta2": ["Central nervous system", "Brain", "Arteries"],
+      "anatomy": {
+        "summary": "Links carotid and posterior-cerebral systems; common aneurysm site; communicates between internal carotid and posterior cerebral arteries.",
+        "details": [
+          {
+            "id": "pcom-anat-1",
+            "text": "The PCom connects the internal carotid artery to the posterior cerebral artery, linking anterior and posterior circulations and contributing to the circle of Willis.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Collateral flow between anterior and posterior circulation; part of the circle of Willis.",
+        "details": [
+          {
+            "id": "pcom-phys-1",
+            "text": "The PCom allows collateral flow between the ICA and basilar/PCA systems and completes the circle of Willis.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "PCom aneurysm can compress the oculomotor nerve (pupil-involving third nerve palsy).",
+        "details": [
+          {
+            "id": "pcom-psych-1",
+            "text": "PCom aneurysm rupture causes subarachnoid haemorrhage and may compress CN III causing pupil-involving third nerve palsy.",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "PCom aneurysm is a common circle of Willis aneurysm site; rupture causes subarachnoid haemorrhage.",
+        "details": [
+          {
+            "id": "pcom-clin-1",
+            "text": "PCom artery aneurysm is a common site for circle of Willis aneurysm; rupture causes subarachnoid haemorrhage and may cause a pupil-involving third nerve palsy.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["internal-carotid-artery", "posterior-cerebral-artery", "basilar-artery", "oculomotor-nerve", "circle-of-willis"],
+      "disorderLinks": [],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "basilar-artery",
+      "label": "Basilar artery",
+      "system": "arteries",
+      "category": "arteries",
+      "side": "midline",
+      "precision": "exact",
+      "atlasLabels": ["Basilar artery"],
+      "synonyms": ["arteria basilaris"],
+      "ta2": ["Central nervous system", "Brain", "Arteries", "Brainstem"],
+      "anatomy": {
+        "summary": "Midline brainstem artery feeding pons, cerebellum and, via posterior cerebrals, the occipital lobes; formed by union of the two vertebral arteries.",
+        "details": [
+          {
+            "id": "bas-anat-1",
+            "text": "The basilar artery is formed by the union of the two vertebral arteries at the pontomedullary junction, runs along the clivus in front of the pons, and terminates by dividing into the two posterior cerebral arteries.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Posterior circulation supply to pons, cerebellum (via AICA/PICA/SCA) and occipital lobe (via PCAs).",
+        "details": [
+          {
+            "id": "bas-phys-1",
+            "text": "The basilar artery supplies the brainstem and cerebellum via pontine, cerebellar (AICA, PICA, SCA) branches and the occipital lobe via the posterior cerebral arteries.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Basilar artery occlusion causes top-of-the-basilar syndrome with visual, behavioural and consciousness changes.",
+        "details": [
+          {
+            "id": "bas-psych-1",
+            "text": "Top-of-the-basilar syndrome (basilar artery occlusion) causes visual disturbances, behavioural changes, altered consciousness and coma — relevant to neuropsychiatric differential.",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Basilar artery occlusion is devastating (locked-in syndrome, coma); basilar migraine; vertebral artery dissection.",
+        "details": [
+          {
+            "id": "bas-clin-1",
+            "text": "Basilar artery occlusion causes 'top-of-the-basilar' syndrome with visual, behavioural and consciousness disturbances, or locked-in syndrome from pontine infarction.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["vertebral-artery", "posterior-cerebral-artery", "anterior-inferior-cerebellar-artery", "posterior-inferior-cerebellar-artery", "superior-cerebellar-artery", "pons"],
+      "disorderLinks": [],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "vertebral-artery",
+      "label": "Vertebral artery",
+      "system": "arteries",
+      "category": "arteries",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Vertebral artery"],
+      "synonyms": ["arteria vertebralis", "VA"],
+      "ta2": ["Central nervous system", "Brain", "Arteries", "Neck"],
+      "anatomy": {
+        "summary": "Posterior-circulation artery ascending to merge into the basilar artery; passes through the cervical vertebral transverse foramina.",
+        "details": [
+          {
+            "id": "va-anat-1",
+            "text": "Each vertebral artery ascends through the cervical transverse foramina, enters the skull via the foramen magnum, and unites at the pontomedullary junction to form the basilar artery.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Posterior circulation blood supply to the brainstem, cerebellum and posterior cerebral hemispheres.",
+        "details": [
+          {
+            "id": "va-phys-1",
+            "text": "Vertebral arteries supply the upper spinal cord, brainstem, cerebellum and (via the basilar artery) the posterior cerebral hemispheres.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Vertebrobasilar insufficiency can cause dizziness, visual and brainstem symptoms with psychiatric overlap.",
+        "details": [
+          {
+            "id": "va-psych-1",
+            "text": "Vertebrobasilar insufficiency can cause dizziness, diplopia and brainstem symptoms that may mimic or comorbid with anxiety and panic presentations.",
+            "evidence": "moderate",
+            "sourceIds": ["panic-pgs-2024", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Vertebral artery dissection can cause posterior circulation stroke and Horner syndrome; subclavian steal syndrome.",
+        "details": [
+          {
+            "id": "va-clin-1",
+            "text": "Vertebral artery dissection can cause posterior circulation stroke; subclavian steal syndrome causes arm-exertion-related vertigo and brainstem symptoms.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["basilar-artery", "posterior-inferior-cerebellar-artery", "anterior-spinal-artery"],
+      "disorderLinks": [],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "anterior-inferior-cerebellar-artery",
+      "label": "Anterior inferior cerebellar artery",
+      "system": "arteries",
+      "category": "arteries",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Anterior inferior cerebellar artery"],
+      "synonyms": ["AICA"],
+      "ta2": ["Central nervous system", "Brain", "Arteries", "Brainstem"],
+      "anatomy": {
+        "summary": "Cerebellar and brainstem perfusion artery; branch of the basilar artery to the cerebellum and lateral pons.",
+        "details": [
+          {
+            "id": "aica-anat-1",
+            "text": "AICA is a basilar branch supplying the lateral pons and the anteroinferior cerebellum (including the flocculus); occlusion causes lateral pontine syndrome.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Blood supply to the lateral pons and anterior-inferior cerebellum.",
+        "details": [
+          {
+            "id": "aica-phys-1",
+            "text": "AICA perfuses the lateral pons and anterior inferior cerebellum, including vestibular and cochlear nuclei regions.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "AICA territory infarction causes vertigo, hearing loss and facial palsy (lateral pontine syndrome).",
+        "details": [
+          {
+            "id": "aica-psych-1",
+            "text": "AICA infarction (lateral pontine syndrome) causes vertigo, ipsilateral facial palsy and contralateral sensory loss — a brainstem differential for dizziness presentations.",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Lateral pontine (AICA) syndrome: ipsilateral facial paralysis, deafness, Horner, ataxia; contralateral loss of pain/temperature.",
+        "details": [
+          {
+            "id": "aica-clin-1",
+            "text": "AICA occlusion causes lateral pontine (Marie-Foix) syndrome: ipsilateral facial palsy, deafness, Horner syndrome and ataxia, with contralateral body pain/temperature loss.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["basilar-artery", "pons", "cerebellar-hemisphere-cortex", "vestibular-nuclei", "facial-nerve"],
+      "disorderLinks": [],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "posterior-inferior-cerebellar-artery",
+      "label": "Posterior inferior cerebellar artery",
+      "system": "arteries",
+      "category": "arteries",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Posterior inferior cerebellar artery"],
+      "synonyms": ["PICA"],
+      "ta2": ["Central nervous system", "Brain", "Arteries", "Medulla oblongata"],
+      "anatomy": {
+        "summary": "Cerebellar and brainstem perfusion artery; largest branch of the vertebral artery; supplies the medulla and inferior cerebellum.",
+        "details": [
+          {
+            "id": "pica-anat-1",
+            "text": "PICA is the largest branch of the vertebral artery, supplying the lateral medulla and the posteroinferior cerebellum; occlusion causes lateral medullary (Wallenberg) syndrome.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Blood supply to the medulla and inferior cerebellum.",
+        "details": [
+          {
+            "id": "pica-phys-1",
+            "text": "PICA perfuses the lateral medulla (including nucleus tractus solitarius, vestibular and spinothalamic pathways) and the inferior cerebellum.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "PICA occlusion causes Wallenberg syndrome with vertigo, dysphagia and sensory abnormalities relevant to differential diagnosis.",
+        "details": [
+          {
+            "id": "pica-psych-1",
+            "text": "Wallenberg syndrome (PICA) causes vertigo, dysphagia, Horner syndrome and crossed sensory loss — a brainstem differential for acute dizziness and neurological presentations.",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Lateral medullary (Wallenberg) syndrome from PICA infarction.",
+        "details": [
+          {
+            "id": "pica-clin-1",
+            "text": "PICA occlusion causes lateral medullary (Wallenberg) syndrome: ipsilateral Horner syndrome, facial pain/temperature loss, vertigo, ataxia, dysphagia, with contralateral body pain/temperature loss.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["vertebral-artery", "medulla-oblongata", "cerebellar-vermis", "vestibular-nuclei"],
+      "disorderLinks": ["panic"],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "superior-cerebellar-artery",
+      "label": "Superior cerebellar artery",
+      "system": "arteries",
+      "category": "arteries",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Superior cerebellar artery"],
+      "synonyms": ["SCA"],
+      "ta2": ["Central nervous system", "Brain", "Arteries", "Brainstem"],
+      "anatomy": {
+        "summary": "Posterior-circulation artery supplying the superior cerebellum; arises near the basilar artery termination.",
+        "details": [
+          {
+            "id": "sca-anat-1",
+            "text": "The SCA arises near the basilar bifurcation and supplies the superior cerebellum, wrapping around the brainstem to the posterior cerebral artery region.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Blood supply to the superior cerebellum.",
+        "details": [
+          {
+            "id": "sca-phys-1",
+            "text": "SCA perfuses the superior cerebellar hemisphere and vermis.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "SCA territory infarction causes cerebellar signs (ataxia) relevant to cerebellar cognitive affective presentations.",
+        "details": [
+          {
+            "id": "sca-psych-1",
+            "text": "SCA infarction causes cerebellar ataxia and can contribute to cerebellar cognitive affective syndrome presentations.",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "enigma-asd-2018"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "SCA occlusion causes ipsilateral cerebellar ataxia, nystagmus and dysarthria.",
+        "details": [
+          {
+            "id": "sca-clin-1",
+            "text": "SCA occlusion causes ipsilateral cerebellar ataxia, nystagmus and dysarthria.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["basilar-artery", "cerebellar-hemisphere-cortex", "cerebellar-vermis", "superior-cerebellar-peduncle"],
+      "disorderLinks": [],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "anterior-spinal-artery",
+      "label": "Anterior spinal artery",
+      "system": "arteries",
+      "category": "arteries",
+      "side": "midline",
+      "precision": "exact",
+      "atlasLabels": ["Anterior spinal artery"],
+      "synonyms": ["arteria spinalis anterior"],
+      "ta2": ["Central nervous system", "Brain", "Arteries", "Spinal cord"],
+      "anatomy": {
+        "summary": "Supplies the anterior spinal cord motor tracts; formed by branches of the vertebral arteries.",
+        "details": [
+          {
+            "id": "asa-anat-1",
+            "text": "The anterior spinal artery is formed by vertebral artery branches and runs down the anterior spinal cord, supplying the anterior two-thirds of the cord (motor tracts).",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Blood supply to the anterior spinal cord including the corticospinal tracts.",
+        "details": [
+          {
+            "id": "asa-phys-1",
+            "text": "The anterior spinal artery supplies the anterior two-thirds of the spinal cord, including the corticospinal (motor) tracts.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "No isolated psychiatric syndrome; spinal cord blood supply relevant to neurological differential.",
+        "details": [
+          {
+            "id": "asa-psych-1",
+            "text": "No isolated psychiatric syndrome; anterior spinal artery supply is relevant to neurological differential diagnosis.",
+            "evidence": "hypothesis",
+            "sourceIds": ["duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Anterior spinal artery syndrome = bilateral motor loss and loss of pain/temperature below the lesion with preserved proprioception.",
+        "details": [
+          {
+            "id": "asa-clin-1",
+            "text": "Anterior spinal artery syndrome causes bilateral flaccid weakness and loss of pain/temperature below the lesion with preserved proprioception (anterior cord syndrome).",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["vertebral-artery", "pyramid-of-medulla-oblongata", "corticospinal-tract"],
+      "disorderLinks": [],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "ophthalmic-artery",
+      "label": "Ophthalmic artery",
+      "system": "arteries",
+      "category": "arteries",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Ophthalmic artery"],
+      "synonyms": ["arteria ophthalmica"],
+      "ta2": ["Central nervous system", "Brain", "Arteries", "Head"],
+      "anatomy": {
+        "summary": "Branch of the internal carotid artery supplying the eye and orbit; gives the central retinal artery.",
+        "details": [
+          {
+            "id": "ophtha-anat-1",
+            "text": "The ophthalmic artery is the first intracranial branch of the ICA, entering the orbit through the optic canal to supply the eye, orbit and adjacent structures, including the central retinal artery.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Blood supply to the retina and orbit.",
+        "details": [
+          {
+            "id": "ophtha-phys-1",
+            "text": "The ophthalmic artery via the central retinal artery perfuses the retina; ocular perfusion pressure is relevant to glaucoma and retinal ischaemia.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Retinal/ocular findings can be associated with antipsychotic and systemic medication effects.",
+        "details": [
+          {
+            "id": "ophtha-psych-1",
+            "text": "Retinal changes and ocular side effects are monitored with some psychotropic medications (e.g., hydroxychloroquine retinal screening).",
+            "evidence": "moderate",
+            "sourceIds": ["wfsbp-longterm-2012"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Ophthalmic artery/central retinal artery occlusion causes sudden painless monocular vision loss (ocular emergency).",
+        "details": [
+          {
+            "id": "ophtha-clin-1",
+            "text": "Central retinal artery occlusion causes sudden painless monocular vision loss — an ocular emergency requiring immediate intervention.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["internal-carotid-artery", "central-retinal-artery", "optic-nerve", "retina"],
+      "disorderLinks": [],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "callosomarginal-artery",
+      "label": "Callosomarginal artery",
+      "system": "arteries",
+      "category": "arteries",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Callosomarginal artery"],
+      "synonyms": ["arteria callosomarginalis"],
+      "ta2": ["Central nervous system", "Brain", "Arteries"],
+      "anatomy": {
+        "summary": "Branch supplying the medial frontal surface; continuation of the ACA along the cingulate sulcus.",
+        "details": [
+          {
+            "id": "cma-anat-1",
+            "text": "The callosomarginal artery (often a distal ACA branch) runs in the cingulate sulcus supplying the medial frontal surface and cingulate gyrus.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Blood supply to the medial frontal and cingulate cortex.",
+        "details": [
+          {
+            "id": "cma-phys-1",
+            "text": "Callosomarginal branches perfuse the medial frontal cortex and anterior cingulate gyrus.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Medial frontal/cingulate perfusion relevant to executive and mood circuits.",
+        "details": [
+          {
+            "id": "cma-psych-1",
+            "text": "Callosomarginal/ACA medial frontal perfusion supports cingulate and executive networks implicated in depression and OCD.",
+            "evidence": "moderate",
+            "sourceIds": ["enigma-mdd-cortical-2017", "ocd-neurocircuit-taxonomy-2021"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Callosomarginal territory infarction causes medial frontal/cingulate deficits (abulia, abulia, leg weakness).",
+        "details": [
+          {
+            "id": "cma-clin-1",
+            "text": "Callosomarginal artery infarction causes medial frontal/cingulate deficits including abulia and contralateral leg weakness.",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["anterior-cerebral-artery", "cingulate-gyrus-anterior", "superior-frontal-gyrus", "middle-frontal-gyrus", "pericallosal-artery"],
+      "disorderLinks": ["mdd", "ocd"],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "pericallosal-artery",
+      "label": "Pericallosal artery",
+      "system": "arteries",
+      "category": "arteries",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Pericallosal artery"],
+      "synonyms": ["arteria pericallosa"],
+      "ta2": ["Central nervous system", "Brain", "Arteries"],
+      "anatomy": {
+        "summary": "Terminal ACA branch running above the corpus callosum; supplies medial parietal and frontal cortex (precuneus, paracentral lobule).",
+        "details": [
+          {
+            "id": "pcall-anat-1",
+            "text": "The pericallosal artery is the terminal ACA branch running above the corpus callosum, supplying the medial parietal and frontal cortex including the precuneus and paracentral lobule.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Blood supply to the medial superior parietal/frontal cortex (precuneus, paracentral lobule).",
+        "details": [
+          {
+            "id": "pcall-phys-1",
+            "text": "Pericallosal branches perfuse the medial frontal and parietal cortex, including the precuneus (DMN hub) and paracentral lobule (leg motor/sensory).",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Precuneus/DMN perfusion relevant to depression rumination and Alzheimer's imaging.",
+        "details": [
+          {
+            "id": "pcall-psych-1",
+            "text": "Pericallosal/precuneus perfusion is relevant to default mode network function in depression rumination and early Alzheimer's disease.",
+            "evidence": "moderate",
+            "sourceIds": ["enigma-mdd-cortical-2017", "pgc3-2022"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Pericallosal territory infarction causes medial parietal/frontal deficits (contralateral leg weakness, apraxia, visuospatial impairment).",
+        "details": [
+          {
+            "id": "pcall-clin-1",
+            "text": "Pericallosal artery infarction causes medial frontal/parietal deficits including contralateral leg weakness, apraxia and visuospatial impairment.",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["anterior-cerebral-artery", "precuneus", "paracentral-gyrus-sulcus", "callosomarginal-artery"],
+      "disorderLinks": ["mdd"],
+      "circuitLinks": ["default_mode_network"],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "distal-lateral-striate-branches",
+      "label": "Distal lateral striate branches (lenticulostriate)",
+      "system": "arteries",
+      "category": "arteries",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Distal lateral striate branches"],
+      "synonyms": ["lenticulostriate arteries", "deep perforators"],
+      "ta2": ["Central nervous system", "Brain", "Arteries"],
+      "anatomy": {
+        "summary": "Deep perforators feeding the striatum; occlusion causes lacunar stroke syndromes.",
+        "details": [
+          {
+            "id": "lsb-anat-1",
+            "text": "Distal lateral striate (lenticulostriate) branches arise from the MCA M1 segment and penetrate the basal ganglia/internal capsule to supply the striatum.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "End-artery blood supply to the caudate, putamen and internal capsule.",
+        "details": [
+          {
+            "id": "lsb-phys-1",
+            "text": "Lenticulostriate perforators are end-arteries supplying the caudate, putamen, globus pallidus and internal capsule.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Lacunar striate strokes cause vascular depression and executive dysfunction (subcortical vascular cognitive impairment).",
+        "details": [
+          {
+            "id": "lsb-psych-1",
+            "text": "Lenticulostriate (deep perforator) lacunar strokes in the basal ganglia cause vascular depression and subcortical vascular cognitive impairment with executive dysfunction.",
+            "evidence": "moderate",
+            "sourceIds": ["canmat-depression-2023", "enigma-cross-disorder-2020"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Lenticulostriate occlusion causes lacunar syndromes: pure motor hemiparesis, pure sensory stroke, ataxic hemiparesis, clumsy hand/dysarthria.",
+        "details": [
+          {
+            "id": "lsb-clin-1",
+            "text": "Lenticulostriate branch occlusion causes lacunar stroke syndromes (pure motor hemiparesis, pure sensory stroke, ataxic hemiparesis, dysarthria-clumsy hand syndrome), classically from hypertension.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["middle-cerebral-artery-m1", "caudate-nucleus", "putamen", "internal-capsule", "proximal-lateral-striate-branches"],
+      "disorderLinks": [],
+      "circuitLinks": ["cstc_loop"],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "proximal-lateral-striate-branches",
+      "label": "Proximal lateral striate branches",
+      "system": "arteries",
+      "category": "arteries",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Proximal lateral striate branches"],
+      "synonyms": ["proximal lenticulostriate branches"],
+      "ta2": ["Central nervous system", "Brain", "Arteries"],
+      "anatomy": {
+        "summary": "Deep striate perforators arising proximal in the MCA feeding the striatum.",
+        "details": [
+          {
+            "id": "plsb-anat-1",
+            "text": "Proximal lateral striate branches are lenticulostriate perforators from the proximal MCA M1 supplying the lateral striatum (putamen).",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Blood supply to the putamen and lateral internal capsule.",
+        "details": [
+          {
+            "id": "plsb-phys-1",
+            "text": "Proximal lenticulostriate branches perfuse the putamen and adjacent internal capsule.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Striatal perfusion relevant to movement and reward circuits.",
+        "details": [
+          {
+            "id": "plsb-psych-1",
+            "text": "Putaminal perfusion supports motor and reward circuitry relevant to Parkinson's disease, ADHD and addiction models.",
+            "evidence": "moderate",
+            "sourceIds": ["hoogman-adhd-sub-2017", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Occlusion causes lacunar putamenal stroke with contralateral hemiparesis.",
+        "details": [
+          {
+            "id": "plsb-clin-1",
+            "text": "Proximal lenticulostriate occlusion causes a lacunar putamenal infarct with contralateral hemiparesis (face/arm > leg).",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["middle-cerebral-artery-m1", "putamen", "distal-lateral-striate-branches"],
+      "disorderLinks": [],
+      "circuitLinks": ["cstc_loop"],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "lateral-pontine-branches-basilar",
+      "label": "Lateral pontine branches of basilar artery",
+      "system": "arteries",
+      "category": "arteries",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Lateral pontine branches of basilar artery"],
+      "synonyms": ["lateral pontine branches"],
+      "ta2": ["Central nervous system", "Brain", "Arteries", "Brainstem"],
+      "anatomy": {
+        "summary": "Small pontine perforators from the basilar artery supplying the lateral pons.",
+        "details": [
+          {
+            "id": "lpb-anat-1",
+            "text": "Lateral pontine branches arise from the basilar artery to supply the lateral pons, including the corticospinal tract, facial nucleus and vestibular/auditory regions.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Blood supply to the lateral pons.",
+        "details": [
+          {
+            "id": "lpb-phys-1",
+            "text": "Lateral pontine branches perfuse the lateral pons including facial/vestibular structures and corticospinal fibres.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Lateral pontine infarction causes Millard-Gubler/Foville syndromes with facial palsy and gaze palsy.",
+        "details": [
+          {
+            "id": "lpb-psych-1",
+            "text": "Lateral pontine infarction causes Millard–Gubler or Foville syndromes (facial palsy, abducens palsy, gaze palsy, contralateral hemiparesis) — brainstem differentials.",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Lateral pontine syndrome from small vessel disease (hypertension, diabetes).",
+        "details": [
+          {
+            "id": "lpb-clin-1",
+            "text": "Lateral pontine branch occlusion causes lateral pontine syndrome with ipsilateral cranial nerve palsies (VI/VII) and contralateral hemiparesis.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["basilar-artery", "pons", "facial-nerve", "abducens-nerve", "vestibular-nuclei"],
+      "disorderLinks": [],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "medial-pontine-branches-basilar",
+      "label": "Medial pontine branches of basilar artery",
+      "system": "arteries",
+      "category": "arteries",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Medial pontine branches of basilar artery"],
+      "synonyms": ["medial pontine branches"],
+      "ta2": ["Central nervous system", "Brain", "Arteries", "Brainstem"],
+      "anatomy": {
+        "summary": "Small pontine perforators from the basilar artery supplying the medial pons.",
+        "details": [
+          {
+            "id": "mpb-anat-1",
+            "text": "Medial pontine branches arise from the basilar artery to supply the medial pons, including the corticospinal tract, abducens nucleus and medial lemniscus.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Blood supply to the medial pons.",
+        "details": [
+          {
+            "id": "mpb-phys-1",
+            "text": "Medial pontine branches perfuse the medial pons including corticospinal fibres and the abducens nucleus.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Medial pontine infarction causes Millard-Gubler syndrome; brainstem stroke differential.",
+        "details": [
+          {
+            "id": "mpb-psych-1",
+            "text": "Medial pontine infarction causes Millard–Gubler syndrome (abducens + facial palsy with contralateral hemiparesis) — a brainstem differential.",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Medial pontine syndrome from small-vessel disease.",
+        "details": [
+          {
+            "id": "mpb-clin-1",
+            "text": "Medial pontine branch occlusion causes medial pontine syndrome: ipsilateral abducens palsy with contralateral hemiparesis.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["basilar-artery", "pons", "abducens-nerve", "corticospinal-tract", "medial-lemniscus"],
+      "disorderLinks": [],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "insular-branches-mca-m2",
+      "label": "Insular branches of middle cerebral artery (M2)",
+      "system": "arteries",
+      "category": "arteries",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Insular branches of middle cerebral artery (M2)", "Insular branches of middle cerebral artery (M2-segment)"],
+      "synonyms": ["MCA insular branches", "M2 segment insular branches"],
+      "ta2": ["Central nervous system", "Brain", "Arteries"],
+      "anatomy": {
+        "summary": "Branches supplying the insula; from the MCA M2 segment in the Sylvian fissure.",
+        "details": [
+          {
+            "id": "iba-anat-1",
+            "text": "Insular branches of the MCA M2 segment supply the insular cortex within the Sylvian fissure.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Blood supply to the insular interoceptive cortex.",
+        "details": [
+          {
+            "id": "iba-phys-1",
+            "text": "Insular branches perfuse the insula, supporting interoceptive, pain and autonomic cortical functions.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Insular perfusion relevant to interoception, anxiety and addiction.",
+        "details": [
+          {
+            "id": "iba-psych-1",
+            "text": "Insular perfusion supports interoceptive processing implicated in anxiety, PTSD and addiction craving circuits.",
+            "evidence": "moderate",
+            "sourceIds": ["ocd-neurocircuit-taxonomy-2021", "logue-ptsd-2018"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Insular MCA branch infarction causes insular sensory deficits and interoceptive impairment.",
+        "details": [
+          {
+            "id": "iba-clin-1",
+            "text": "MCA insular branch infarction causes insular cortex sensory deficits and impaired interoceptive awareness.",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["middle-cerebral-artery-m1", "insula", "circular-sulcus-insula"],
+      "disorderLinks": ["ocd", "ptsd"],
+      "circuitLinks": ["frontolimbic_circuit"],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "parietal-branches-mca",
+      "label": "Parietal branches of middle cerebral artery",
+      "system": "arteries",
+      "category": "arteries",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Parietal branches of middle cerebral artery"],
+      "synonyms": ["MCA parietal branches"],
+      "ta2": ["Central nervous system", "Brain", "Arteries"],
+      "anatomy": {
+        "summary": "Branches supplying the lateral parietal cortex (somatosensory and superior parietal lobule).",
+        "details": [
+          {
+            "id": "pba-anat-1",
+            "text": "Parietal branches of the MCA supply the lateral parietal cortex including the postcentral somatosensory cortex and superior parietal lobule.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Blood supply to parietal somatosensory and spatial association cortex.",
+        "details": [
+          {
+            "id": "pba-phys-1",
+            "text": "MCA parietal branches perfuse somatosensory cortex (S1) and superior parietal spatial association cortex.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Parietal perfusion relevant to spatial neglect, attention and body representation.",
+        "details": [
+          {
+            "id": "pba-psych-1",
+            "text": "Parietal perfusion supports spatial attention and body representation networks implicated in neglect, ADHD and PTSD body-image disturbance.",
+            "evidence": "moderate",
+            "sourceIds": ["hoogman-adhd-cort-2019", "logue-ptsd-2018"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Parietal MCA branch infarction causes contralateral hemisensory loss and neglect (right-sided lesions).",
+        "details": [
+          {
+            "id": "pba-clin-1",
+            "text": "Parietal branch infarction causes contralateral hemisensory loss; right parietal lesions cause hemispatial neglect.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["middle-cerebral-artery-m1", "postcentral-gyrus", "superior-parietal-lobule", "intraparietal-sulcus"],
+      "disorderLinks": ["adhd", "ptsd"],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "temporal-branches-mca",
+      "label": "Temporal branches of middle cerebral artery",
+      "system": "arteries",
+      "category": "arteries",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Temporal branches of middle cerebral artery"],
+      "synonyms": ["MCA temporal branches"],
+      "ta2": ["Central nervous system", "Brain", "Arteries"],
+      "anatomy": {
+        "summary": "Branches supplying the lateral temporal cortex (auditory and language areas).",
+        "details": [
+          {
+            "id": "tba-anat-1",
+            "text": "Temporal branches of the MCA supply the lateral temporal cortex including auditory association and Wernicke's language areas.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Blood supply to temporal auditory and language cortex.",
+        "details": [
+          {
+            "id": "tba-phys-1",
+            "text": "MCA temporal branches perfuse auditory cortex and Wernicke's language comprehension area.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Temporal perfusion relevant to auditory hallucinations and language abnormalities in schizophrenia.",
+        "details": [
+          {
+            "id": "tba-psych-1",
+            "text": "Temporal perfusion supports auditory-language networks implicated in auditory verbal hallucinations and schizophrenia language dysfunction.",
+            "evidence": "moderate",
+            "sourceIds": ["howes-kapur-2009", "pgc3-2022"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Temporal MCA branch infarction causes Wernicke aphasia (dominant) or auditory agnosia.",
+        "details": [
+          {
+            "id": "tba-clin-1",
+            "text": "Dominant temporal branch infarction causes Wernicke receptive aphasia; non-dominant lesions can impair prosody and auditory processing.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["middle-cerebral-artery-m1", "superior-temporal-gyrus", "transverse-temporal-gyri", "wernicke-area"],
+      "disorderLinks": ["schizophrenia"],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "frontal-branches-callosomarginal",
+      "label": "Frontal branches of callosomarginal artery",
+      "system": "arteries",
+      "category": "arteries",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Frontal branches of callosomarginal artery"],
+      "synonyms": ["callosomarginal frontal branches"],
+      "ta2": ["Central nervous system", "Brain", "Arteries"],
+      "anatomy": {
+        "summary": "Frontal branches supplying the medial frontal cortex via the callosomarginal artery.",
+        "details": [
+          {
+            "id": "fcb-anat-1",
+            "text": "Frontal branches of the callosomarginal artery supply the medial frontal cortex including the supplementary motor area and prefrontal regions.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Blood supply to medial frontal executive and motor areas.",
+        "details": [
+          {
+            "id": "fcb-phys-1",
+            "text": "Callosomarginal frontal branches perfuse the medial frontal cortex including executive and supplementary motor areas.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Medial frontal perfusion relevant to depression, abulia and executive function.",
+        "details": [
+          {
+            "id": "fcb-psych-1",
+            "text": "Medial frontal perfusion supports executive networks implicated in depression (abulia, poor concentration) and OCD.",
+            "evidence": "moderate",
+            "sourceIds": ["enigma-mdd-cortical-2017", "ocd-neurocircuit-taxonomy-2021"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Frontal branch infarction causes contralateral leg weakness and frontal behavioural changes.",
+        "details": [
+          {
+            "id": "fcb-clin-1",
+            "text": "Callosomarginal frontal branch infarction causes contralateral leg weakness and frontal behavioural changes (abulia, apathy).",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["callosomarginal-artery", "superior-frontal-gyrus", "middle-frontal-gyrus", "paracentral-gyrus-sulcus"],
+      "disorderLinks": ["mdd", "ocd"],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "orbitofrontal-branches-aca",
+      "label": "Orbitofrontal branches of anterior cerebral artery",
+      "system": "arteries",
+      "category": "arteries",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Orbitofrontal branches of anterior cerebral artery"],
+      "synonyms": ["ACA orbitofrontal branches"],
+      "ta2": ["Central nervous system", "Brain", "Arteries"],
+      "anatomy": {
+        "summary": "Branches supplying the orbitofrontal cortex from the ACA.",
+        "details": [
+          {
+            "id": "ofba-anat-1",
+            "text": "Orbitofrontal branches of the ACA supply the orbital gyri and straight gyrus (orbitofrontal/ventromedial prefrontal cortex).",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Blood supply to orbitofrontal reward and impulse-control cortex.",
+        "details": [
+          {
+            "id": "ofba-phys-1",
+            "text": "ACA orbitofrontal branches perfuse the orbitofrontal cortex involved in reward value, impulse control and social decision-making.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Orbitofrontal perfusion relevant to OCD, depression and impulsivity.",
+        "details": [
+          {
+            "id": "ofba-psych-1",
+            "text": "Orbitofrontal perfusion supports networks implicated in OCD, depression and impulsive behaviour.",
+            "evidence": "moderate",
+            "sourceIds": ["ocd-neurocircuit-taxonomy-2021", "enigma-mdd-cortical-2017"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Orbitofrontal branch infarction causes disinhibition, impulsivity and frontal behavioural changes.",
+        "details": [
+          {
+            "id": "ofba-clin-1",
+            "text": "Orbitofrontal branch infarction causes disinhibition, impulsivity and poor judgement (frontal behavioural syndrome).",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["anterior-cerebral-artery", "orbital-gyri", "straight-gyrus", "nucleus-accumbens"],
+      "disorderLinks": ["ocd", "mdd"],
+      "circuitLinks": ["frontolimbic_circuit", "cstc_loop"],
+      "lastReviewed": "2026-12-19"
+    }
+  ]
+}

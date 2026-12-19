@@ -1,0 +1,62 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://raghavsuthar.github.io/neuroatlas/content/schema/structure.schema.json",
+  "title": "NeuroAtlas structure medical content file",
+  "description": "Machine-readable contract for one brain structure's whole medical knowledge: anatomy, physiology, psychiatry, and clinical correlation. Every factual claim carries an evidence level and sourceIds resolved in content/registries/sources.json. atlasLabels must match a label in public/data/brain-atlas/models/manifest.json (or a markerId in content/markers.json for schematic nuclei).",
+  "type": "object",
+  "required": ["id", "label", "system", "category", "anatomy", "physiology", "psychiatry", "clinical"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+$", "description": "Stable structure id, e.g. hippocampus, dlpfc, vta" },
+    "label": { "type": "string", "minLength": 1, "description": "Display label matching manifest.json or a markers.json label" },
+    "system": { "type": "string", "description": "One of the 12 atlas anatomical systems" },
+    "category": {
+      "type": "string",
+      "enum": ["cortex","deep_grey","diencephalon","brainstem","cerebellum","white_matter","tracts","ventricles","arteries","veins_sinuses","cranial_nerves","meninges_dura"],
+      "description": "Manifest category of the structure"
+    },
+    "side": { "type": "string", "enum": ["left","right","both","midline"], "description": "Laterality" },
+    "precision": { "enum": ["exact","proxy","schematic"], "description": "How precisely the atlas resolves this structure" },
+    "atlasLabels": { "type": "array", "items": { "type": "string" }, "description": "Manifest labels this entry refers to" },
+    "markerId": { "type": "string", "description": "Schematic marker id (vta, raphe-drn, lc, raphe-medial) when no mesh exists" },
+    "synonyms": { "type": "array", "items": { "type": "string" } },
+    "ta2": { "type": "array", "items": { "type": "string" }, "description": "TA2 classification path from manifest" },
+    "anatomy": { "$ref": "#/$defs/knowledgeBlock" },
+    "physiology": { "$ref": "#/$defs/knowledgeBlock" },
+    "psychiatry": { "$ref": "#/$defs/knowledgeBlock" },
+    "clinical": { "$ref": "#/$defs/knowledgeBlock" },
+    "relatedStructures": { "type": "array", "items": { "type": "string" }, "description": "ids of related structure entries" },
+    "disorderLinks": { "type": "array", "items": { "type": "string" }, "description": "disorder ids from content/index.json" },
+    "circuitLinks": { "type": "array", "items": { "type": "string" }, "description": "circuit ids from circuits3d.json / disorders" },
+    "lastReviewed": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" }
+  },
+  "$defs": {
+    "knowledgeBlock": {
+      "type": "object",
+      "required": ["summary", "details"],
+      "properties": {
+        "summary": { "type": "string", "minLength": 1, "description": "One-sentence plain-language summary" },
+        "details": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/claim" },
+          "description": "Cited details, each a sourced claim"
+        }
+      }
+    },
+    "claim": {
+      "type": "object",
+      "required": ["id", "text", "evidence", "sourceIds", "lastReviewed"],
+      "properties": {
+        "id": { "type": "string" },
+        "text": { "type": "string", "minLength": 1 },
+        "evidence": { "enum": ["established","strong","moderate","emerging","hypothesis","unsourced","anatomy-textbook"] },
+        "sourceIds": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "lastReviewed": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "domain": {
+          "type": "string",
+          "enum": ["anatomy","physiology","psychiatry","clinical","histology","development","vascular","lesion","imaging"],
+          "description": "Sub-domain of the claim"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,3488 @@
+{
+  "system": "cortex",
+  "label": "Cortex – gyri, sulci & lobes",
+  "lastReviewed": "2026-12-19",
+  "structures": [
+    {
+      "id": "middle-frontal-gyrus",
+      "label": "Middle frontal gyrus",
+      "system": "cortex",
+      "category": "cortex",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Middle frontal gyrus"],
+      "synonyms": ["gyrus frontalis medius", "DLPFC territory"],
+      "ta2": ["Central nervous system", "Brain", "Cerebrum", "Frontal lobe", "Telencephalon"],
+      "anatomy": {
+        "summary": "Lateral frontal cortex between the superior and inferior frontal gyri; a core dorsolateral prefrontal cortex (DLPFC) area.",
+        "details": [
+          {
+            "id": "mfg-anat-1",
+            "text": "The middle frontal gyrus lies on the lateral frontal lobe, bounded by the superior frontal sulcus (above) and inferior frontal sulcus (below); it is part of Brodmann areas 9, 46 and 8 (DLPFC and frontal eye fields).",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          },
+          {
+            "id": "mfg-anat-2",
+            "text": "Six-layered neocortex (granular association cortex) with dense pyramidal cells in layers III and V projecting to thalamus, striatum and contralateral cortex.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["paxinos-human-brain-atlas", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "histology"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Working memory, planning, executive control, attention and the frontal eye fields for saccades.",
+        "details": [
+          {
+            "id": "mfg-phys-1",
+            "text": "Dorsolateral prefrontal middle frontal gyrus sustains working memory through persistent pyramidal firing and organizes goal-directed behaviour, planning and cognitive flexibility.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "pgc-depression-2019"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          },
+          {
+            "id": "mfg-phys-2",
+            "text": "The frontal eye fields (Brodmann 8, rostral middle frontal gyrus) generate voluntary saccades and visual attention shifts.",
+            "evidence": "strong",
+            "sourceIds": ["openstax-a-p", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "DLPFC dysfunction underlies cognitive symptoms in depression, schizophrenia and ADHD; rTMS target for depression.",
+        "details": [
+          {
+            "id": "mfg-psych-1",
+            "text": "Reduced DLPFC activation and dorsolateral prefrontal thinning are associated with depression cognitive symptoms (poor concentration, executive dysfunction) and schizophrenia negative/cognitive symptoms.",
+            "evidence": "strong",
+            "sourceIds": ["enigma-mdd-cortical-2017", "pgc3-2022", "enigma-cross-disorder-2020"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          },
+          {
+            "id": "mfg-psych-2",
+            "text": "Left DLPFC is the established rTMS target for treatment-resistant depression; DLPFC volume/function correlate with ADHD attentional deficits.",
+            "evidence": "strong",
+            "sourceIds": ["lefaucheur-2020-rtms", "canmat-depression-2023", "hoogman-adhd-cort-2019"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "DLPFC lesions cause executive dysfunction, abulia and impaired working memory; rTMS target.",
+        "details": [
+          {
+            "id": "mfg-clin-1",
+            "text": "Dorsolateral prefrontal lesions produce dysexecutive syndrome: poor planning, set-shifting and working memory, with reduced spontaneity (abulia).",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["superior-frontal-gyrus", "inferior-frontal-gyrus-opercular", "precentral-gyrus", "anterior-cingulate"],
+      "disorderLinks": ["mdd", "schizophrenia", "adhd"],
+      "circuitLinks": ["mesocortical_pathway", "default_mode_network", "frontolimbic_circuit"],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "superior-frontal-gyrus",
+      "label": "Superior frontal gyrus",
+      "system": "cortex",
+      "category": "cortex",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Superior frontal gyrus"],
+      "synonyms": ["gyrus frontalis superior", "medial prefrontal territory"],
+      "ta2": ["Central nervous system", "Brain", "Cerebrum", "Frontal lobe", "Telencephalon"],
+      "anatomy": {
+        "summary": "Superomedial frontal cortex above the superior frontal sulcus; includes medial prefrontal and supplementary motor areas.",
+        "details": [
+          {
+            "id": "sfg-anat-1",
+            "text": "The superior frontal gyrus lies on the medial and superior lateral frontal lobe above the superior frontal sulcus; contains medial prefrontal cortex and the paracentral lobule (supplementary motor area medially).",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Self-referential thought, movement initiation (SMA), mood regulation and cognitive control.",
+        "details": [
+          {
+            "id": "sfg-phys-1",
+            "text": "Medial superior frontal cortex supports self-referential processing and mood monitoring; the supplementary motor area (paracentral lobule) plans and sequences movements.",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Medial prefrontal/superior frontal implicated in depression rumination, self-referential processing and ADHD.",
+        "details": [
+          {
+            "id": "sfg-psych-1",
+            "text": "Superior/medial prefrontal thinning and abnormal self-referential activation are reported in depression and ADHD; part of the default mode network.",
+            "evidence": "moderate",
+            "sourceIds": ["enigma-mdd-cortical-2017", "hoogman-adhd-cort-2019"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Medial frontal lesions cause abulia, akinetic mutism and gait apraxia.",
+        "details": [
+          {
+            "id": "sfg-clin-1",
+            "text": "Bilateral medial frontal/superior frontal lesions cause abulia and akinetic mutism; supplementary motor area lesions cause contralateral gait apraxia and transient mutism.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["middle-frontal-gyrus", "precentral-gyrus", "paracentral-gyrus-sulcus", "cingulate-gyrus-anterior"],
+      "disorderLinks": ["mdd", "adhd"],
+      "circuitLinks": ["default_mode_network"],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "precentral-gyrus",
+      "label": "Precentral gyrus",
+      "system": "cortex",
+      "category": "cortex",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Precentral gyrus"],
+      "synonyms": ["gyrus precentralis", "primary motor cortex (M1, area 4)", "motor homunculus"],
+      "ta2": ["Central nervous system", "Brain", "Cerebrum", "Frontal lobe", "Telencephalon"],
+      "anatomy": {
+        "summary": "Anterior wall of the central sulcus; primary motor cortex (M1, Brodmann area 4) with a somatotopic motor homunculus.",
+        "details": [
+          {
+            "id": "pcg-anat-1",
+            "text": "The precentral gyrus forms the anterior bank of the central sulcus and is the primary motor cortex (Brodmann area 4), with a somatotopic motor homunculus (large face/hand representation).",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          },
+          {
+            "id": "pcg-anat-2",
+            "text": "Layer V contains giant pyramidal (Betz) cells whose axons form the corticospinal tract; medial continuation on the paracentral lobule serves the leg and perineum.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["paxinos-human-brain-atlas", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "histology"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Executes voluntary movement via the corticospinal tract; contralateral body control.",
+        "details": [
+          {
+            "id": "pcg-phys-1",
+            "text": "Primary motor cortex pyramidal neurons initiate voluntary movement; the motor homunculus maps body parts with disproportionate face/hand areas, and signals descend via the corticospinal tract.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Motor cortex involvement in psychomotor symptoms and catatonia; transcranial magnetic stimulation target.",
+        "details": [
+          {
+            "id": "pcg-psych-1",
+            "text": "Primary motor cortex excitability is altered in depression, schizophrenia and catatonia; TMS over motor cortex measures corticospinal excitability and is used therapeutically over DLPFC.",
+            "evidence": "moderate",
+            "sourceIds": ["canmat-depression-2023", "nice-cg178"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Lesions cause contralateral face/arm/leg weakness (hemiparesis) with upper motor neuron signs.",
+        "details": [
+          {
+            "id": "pcg-clin-1",
+            "text": "Precentral gyrus/stroke of the middle cerebral artery territory causes contralateral hemiparesis (face-arm-leg), with upper motor neuron signs (spasticity, hyperreflexia, Babinski).",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["postcentral-gyrus", "central-sulcus", "middle-frontal-gyrus", "paracentral-gyrus-sulcus", "corticospinal-tract"],
+      "disorderLinks": ["schizophrenia", "mdd"],
+      "circuitLinks": ["cstc_loop"],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "postcentral-gyrus",
+      "label": "Postcentral gyrus",
+      "system": "cortex",
+      "category": "cortex",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Postcentral gyrus"],
+      "synonyms": ["gyrus postcentralis", "primary somatosensory cortex (S1, areas 3,1,2)"],
+      "ta2": ["Central nervous system", "Brain", "Cerebrum", "Parietal lobe", "Telencephalon"],
+      "anatomy": {
+        "summary": "Posterior bank of the central sulcus; primary somatosensory cortex (S1, Brodmann 3,1,2) with a somatotopic sensory homunculus.",
+        "details": [
+          {
+            "id": "posg-anat-1",
+            "text": "The postcentral gyrus forms the posterior bank of the central sulcus and is primary somatosensory cortex (Brodmann areas 3, 1, 2), receiving the medial lemniscus via the ventral posterior thalamus.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          },
+          {
+            "id": "posg-anat-2",
+            "text": "Somatotopically organized sensory homunculus with large lips/face/hands representations; area 3 = primary sensory, areas 1–2 = texture/shape/proprioception.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["paxinos-human-brain-atlas", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "histology"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Conscious perception of touch, pressure, vibration, proprioception, pain and temperature from the contralateral body.",
+        "details": [
+          {
+            "id": "posg-phys-1",
+            "text": "Primary somatosensory cortex processes discriminative touch, proprioception, vibration and pain/temperature from the contralateral body, with cortical plasticity after amputation (phantom limb).",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Somatosensory processing abnormalities in PTSD and body-focused repetitive behaviour; body representation in eating disorders.",
+        "details": [
+          {
+            "id": "posg-psych-1",
+            "text": "Altered somatosensory processing and body representation are reported in PTSD, eating disorders and body dysmorphic disorder, often involving parietal–insula networks.",
+            "evidence": "moderate",
+            "sourceIds": ["logue-ptsd-2018", "ocd-asymmetry-2020"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Lesions cause contralateral hemisensory loss; cortical sensory extinction and phantom limb after amputation.",
+        "details": [
+          {
+            "id": "posg-clin-1",
+            "text": "Postcentral gyrus infarction causes contralateral hemisensory loss (touch, proprioception, pain/temperature) with possible sensory extinction and cortical sensory loss.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["precentral-gyrus", "central-sulcus", "medial-lemniscus", "superior-parietal-lobule"],
+      "disorderLinks": ["ptsd"],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "inferior-frontal-gyrus-opercular",
+      "label": "Opercular part of inferior frontal gyrus (Broca)",
+      "system": "cortex",
+      "category": "cortex",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Opercular part of inferior frontal gyrus"],
+      "synonyms": ["pars opercularis (BA44)", "Broca's area (posterior part)"],
+      "ta2": ["Central nervous system", "Brain", "Cerebrum", "Frontal lobe", "Telencephalon"],
+      "anatomy": {
+        "summary": "Inferior frontal gyrus opercular part (Brodmann 44), posterior inferior frontal cortex; core of Broca's speech production area (usually left).",
+        "details": [
+          {
+            "id": "ifgop-anat-1",
+            "text": "The opercular part of the inferior frontal gyrus (Brodmann area 44) lies above the anterior ramus of the Sylvian fissure; together with the triangular part (BA45) it forms Broca's area, typically left-lateralised.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Speech production, articulation, phonological processing and syntactic sequencing.",
+        "details": [
+          {
+            "id": "ifgop-phys-1",
+            "text": "Broca's area (BA44/45) programs speech articulation and phonological/syntactic sequencing; damage causes non-fluent (expressive/Broca) aphasia with relatively preserved comprehension.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Speech and language abnormalities in schizophrenia (formal thought disorder) and ADHD (speech/language comorbidity).",
+        "details": [
+          {
+            "id": "ifgop-psych-1",
+            "text": "Broca's area and left perisylvian language networks are implicated in schizophrenia formal thought disorder and in developmental language/ADHD comorbidity.",
+            "evidence": "moderate",
+            "sourceIds": ["pgc3-2022", "hoogman-adhd-cort-2019"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Lesion causes expressive (non-fluent/Broca) aphasia; often co-involves the face area causing right facial weakness (MCA superior division).",
+        "details": [
+          {
+            "id": "ifgop-clin-1",
+            "text": "Left inferior frontal (Broca) stroke causes non-fluent expressive aphasia (effortful, telegraphic speech) with preserved comprehension; may accompany right lower-face weakness.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["inferior-frontal-gyrus-triangular", "superior-temporal-gyrus", "arcuate-fasciculus", "transverse-temporal-gyri"],
+      "disorderLinks": ["schizophrenia", "adhd"],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "inferior-frontal-gyrus-triangular",
+      "label": "Triangular part of inferior frontal gyrus (Broca)",
+      "system": "cortex",
+      "category": "cortex",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Triangular part of inferior frontal gyrus"],
+      "synonyms": ["pars triangularis (BA45)", "Broca's area (anterior part)"],
+      "ta2": ["Central nervous system", "Brain", "Cerebrum", "Frontal lobe", "Telencephalon"],
+      "anatomy": {
+        "summary": "Inferior frontal gyrus triangular part (Brodmann 45), anterior inferior frontal cortex; semantic and syntactic language processing.",
+        "details": [
+          {
+            "id": "ifgtr-anat-1",
+            "text": "The triangular part of the inferior frontal gyrus (Brodmann area 45) lies between the anterior and ascending rami of the Sylvian fissure, anterior to BA44; part of Broca's area (usually left).",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Semantic retrieval, syntactic processing and language comprehension–production integration.",
+        "details": [
+          {
+            "id": "ifgtr-phys-1",
+            "text": "BA45 supports semantic retrieval and syntactic integration; BA44/45 together translate thought into articulated speech via connections to Wernicke's area through the arcuate fasciculus.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Language network node implicated in schizophrenia thought disorder and depression psychomotor speech changes.",
+        "details": [
+          {
+            "id": "ifgtr-psych-1",
+            "text": "Left inferior frontal language cortex is part of the perisylvian network implicated in schizophrenia language abnormalities (formal thought disorder, auditory hallucination inner speech).",
+            "evidence": "moderate",
+            "sourceIds": ["howes-kapur-2009", "pgc3-2022"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Lesion contributes to transcortical motor or mixed aphasia depending on extent.",
+        "details": [
+          {
+            "id": "ifgtr-clin-1",
+            "text": "Inferior frontal (BA45) lesions can cause transcortical motor aphasia or contribute to Broca/Wernicke spectrum aphasias depending on involvement of the arcuate fasciculus and temporal cortex.",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["inferior-frontal-gyrus-opercular", "superior-temporal-gyrus", "arcuate-fasciculus"],
+      "disorderLinks": ["schizophrenia"],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "orbital-part-inferior-frontal-gyrus",
+      "label": "Orbital part of inferior frontal gyrus",
+      "system": "cortex",
+      "category": "cortex",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Orbital part of inferior frontal gyrus"],
+      "synonyms": ["pars orbitalis (BA47)", "ventrolateral prefrontal cortex"],
+      "ta2": ["Central nervous system", "Brain", "Cerebrum", "Frontal lobe", "Telencephalon"],
+      "anatomy": {
+        "summary": "Orbital part of inferior frontal gyrus (Brodmann 47), ventrolateral prefrontal/orbitofrontal transition; semantic and episodic retrieval, language.",
+        "details": [
+          {
+            "id": "ifgo-anat-1",
+            "text": "The orbital part of the inferior frontal gyrus (Brodmann 47) lies above the orbit, forming the ventrolateral prefrontal/orbitofrontal transition cortex.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Semantic and episodic memory retrieval, language comprehension and impulse regulation.",
+        "details": [
+          {
+            "id": "ifgo-phys-1",
+            "text": "BA47 supports semantic retrieval and episodic encoding/retrieval, with left-lateralised language comprehension and semantic selection roles.",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Orbitofrontal/ventrolateral prefrontal implicated in OCD, depression and impulse control.",
+        "details": [
+          {
+            "id": "ifgo-psych-1",
+            "text": "Ventrolateral/orbitofrontal prefrontal dysfunction is reported in OCD and depression, contributing to impaired inhibition, rumination and semantic/retrieval abnormalities.",
+            "evidence": "moderate",
+            "sourceIds": ["ocd-neurocircuit-taxonomy-2021", "enigma-mdd-cortical-2017"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Orbitofrontal lesions cause disinhibition and impulsivity.",
+        "details": [
+          {
+            "id": "ifgo-clin-1",
+            "text": "Orbitofrontal/inferior frontal lesions produce disinhibition, impulsivity, poor judgement and socially inappropriate behaviour.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["orbital-gyri", "straight-gyrus", "cingulate-gyrus-anterior", "nucleus-accumbens"],
+      "disorderLinks": ["ocd", "mdd"],
+      "circuitLinks": ["frontolimbic_circuit", "cstc_loop"],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "orbital-gyri",
+      "label": "Orbital gyri (orbitofrontal cortex)",
+      "system": "cortex",
+      "category": "cortex",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Orbital gyri"],
+      "synonyms": ["gyri orbitales", "orbitofrontal cortex (OFC)"],
+      "ta2": ["Central nervous system", "Brain", "Cerebrum", "Frontal lobe", "Telencephalon"],
+      "anatomy": {
+        "summary": "Orbitofrontal cortex on the orbital surface of the frontal lobe above the olfactory tract; medial and lateral orbital gyri.",
+        "details": [
+          {
+            "id": "og-anat-1",
+            "text": "The orbital gyri lie on the orbital (inferior) frontal surface above the olfactory tract and bulbs; include medial (gyrus rectus adjacent) and lateral orbital gyri, agranular orbital prefrontal cortex.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Reward value, impulse control, social decision-making and affective regulation; outcome expectancy and reversal learning.",
+        "details": [
+          {
+            "id": "og-phys-1",
+            "text": "Orbitofrontal cortex represents reward and punishment value, guides reversal learning and impulse control, and integrates visceral/limbic signals with decision-making.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "paxinos-human-brain-atlas"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "OFC hyperactivity/dysconnectivity in OCD; OFC thinning in depression; central to impulsivity and reward-based decisions.",
+        "details": [
+          {
+            "id": "og-psych-1",
+            "text": "Orbitofrontal hyperactivity and OFC–striatal (CSTC) dysconnectivity are central to OCD (obsessions/compulsions); OFC thinning is reported in depression.",
+            "evidence": "strong",
+            "sourceIds": ["ocd-neurocircuit-taxonomy-2021", "enigma-mdd-cortical-2017"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Orbitofrontal lesions cause disinhibition, impulsivity, poor social judgement (Phineas Gage phenotype).",
+        "details": [
+          {
+            "id": "og-clin-1",
+            "text": "Orbitofrontal lesions cause disinhibition, impulsivity, poor judgement and emotional lability (the classic frontal personality change).",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["straight-gyrus", "orbital-part-inferior-frontal-gyrus", "cingulate-gyrus-anterior", "nucleus-accumbens", "olfactory-sulcus"],
+      "disorderLinks": ["ocd", "mdd"],
+      "circuitLinks": ["frontolimbic_circuit", "cstc_loop"],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "straight-gyrus",
+      "label": "Straight gyrus (Gyrus rectus)",
+      "system": "cortex",
+      "category": "cortex",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Straight gyrus (Gyrus rectus)"],
+      "synonyms": ["gyrus rectus", "medial orbital frontal cortex"],
+      "ta2": ["Central nervous system", "Brain", "Cerebrum", "Frontal lobe", "Telencephalon"],
+      "anatomy": {
+        "summary": "Medial orbital frontal gyrus on the midline orbital surface, above the olfactory tract; ventromedial prefrontal cortex.",
+        "details": [
+          {
+            "id": "sg-anat-1",
+            "text": "The straight gyrus (gyrus rectus) is the medial orbital frontal gyrus on the midline inferior frontal surface, continuous with the orbital gyri and cingulate; part of ventromedial prefrontal cortex.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Ventromedial prefrontal value-based decision-making, emotion regulation and social behaviour.",
+        "details": [
+          {
+            "id": "sg-phys-1",
+            "text": "Straight gyrus/ventromedial prefrontal cortex integrates emotional value with decisions and supports empathy, moral judgement and mood regulation.",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "paxinos-human-brain-atlas"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "VMpf/OFC implicated in depression (rumination, anhedonia), OCD and PTSD fear extinction.",
+        "details": [
+          {
+            "id": "sg-psych-1",
+            "text": "Ventromedial prefrontal/orbitofrontal dysfunction is reported in depression (rumination, anhedonia), PTSD (impaired fear extinction) and OCD.",
+            "evidence": "moderate",
+            "sourceIds": ["enigma-mdd-cortical-2017", "logue-ptsd-2018", "ocd-neurocircuit-taxonomy-2021"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Ventromedial frontal lesions cause impaired decision-making, empathy and social conduct.",
+        "details": [
+          {
+            "id": "sg-clin-1",
+            "text": "Ventromedial frontal (straight gyrus/OFC) lesions impair decision-making, empathy and socially appropriate behaviour, sometimes with pseudopsychopathic features.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["orbital-gyri", "orbital-part-inferior-frontal-gyrus", "cingulate-gyrus-anterior", "nucleus-accumbens"],
+      "disorderLinks": ["mdd", "ocd", "ptsd"],
+      "circuitLinks": ["frontolimbic_circuit"],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "cingulate-gyrus-anterior",
+      "label": "Cingulate gyrus and sulcus (Middle anterior part)",
+      "system": "cortex",
+      "category": "cortex",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Cingulate gyrus and sulcus (Middle anterior part)"],
+      "synonyms": ["anterior cingulate cortex (ACC), Brodmann 24/32/33"],
+      "ta2": ["Central nervous system", "Brain", "Cerebrum", "Limbic lobe", "Telencephalon"],
+      "anatomy": {
+        "summary": "Anterior cingulate cortex around the genu of the corpus callosum; limbic cortex for affect, pain and error monitoring.",
+        "details": [
+          {
+            "id": "acc-anat-1",
+            "text": "The anterior cingulate cortex (Brodmann 24, 32, 33) surrounds the genu of the corpus callosum on the medial frontal/parietal surface; agranular to dysgranular limbic cortex.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Affective pain, error detection, conflict monitoring, autonomic control and motivated behaviour.",
+        "details": [
+          {
+            "id": "acc-phys-1",
+            "text": "ACC monitors conflict and errors, processes affective pain, regulates autonomic responses (heart rate, blood pressure) and links cognition to emotion via prefrontal–amygdala connections.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "ACC hyperactivity in OCD; ACC thinning/dysfunction in depression, PTSD and schizophrenia.",
+        "details": [
+          {
+            "id": "acc-psych-1",
+            "text": "Anterior cingulate hyperactivity is implicated in OCD (error-related anxiety, compulsions), and ACC thinning/activation abnormalities occur in depression, PTSD and schizophrenia.",
+            "evidence": "strong",
+            "sourceIds": ["ocd-neurocircuit-taxonomy-2021", "enigma-mdd-cortical-2017", "logue-ptsd-2018"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "ACC lesions cause akinetic mutism, reduced pain affect and autonomic dysregulation.",
+        "details": [
+          {
+            "id": "acc-clin-1",
+            "text": "Anterior cingulate lesions can cause akinetic mutism, reduced affective response to pain (pain asymbolia) and autonomic changes.",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["cingulate-gyrus-posterior", "cingulate-posterodorsal", "corpus-callosum", "mediodorsal-nucleus", "amygdala"],
+      "disorderLinks": ["ocd", "mdd", "ptsd", "schizophrenia"],
+      "circuitLinks": ["frontolimbic_circuit", "default_mode_network", "cstc_loop"],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "cingulate-gyrus-posterior",
+      "label": "Cingulate gyrus and sulcus (Middle posterior part)",
+      "system": "cortex",
+      "category": "cortex",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Cingulate gyrus and sulcus (Middle posterior part)"],
+      "synonyms": ["posterior cingulate cortex (PCC), Brodmann 23/31"],
+      "ta2": ["Central nervous system", "Brain", "Cerebrum", "Limbic lobe", "Telencephalon"],
+      "anatomy": {
+        "summary": "Posterior cingulate cortex around the splenium/body of the corpus callosum; default mode network hub.",
+        "details": [
+          {
+            "id": "pcc-anat-1",
+            "text": "The posterior cingulate cortex (Brodmann 23, 31) lies above and around the splenium of the corpus callosum; a core default mode network node with precuneus.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Autobiographical memory, self-referential thought, internally directed cognition and DMN activity.",
+        "details": [
+          {
+            "id": "pcc-phys-1",
+            "text": "Posterior cingulate/precuneus form the default mode network core, active during rest, self-referential thought and autobiographical memory, deactivated during goal-directed tasks.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "DMN abnormalities (PCC/precuneus) in depression rumination, Alzheimer's and schizophrenia.",
+        "details": [
+          {
+            "id": "pcc-psych-1",
+            "text": "Default mode network (PCC/precuneus) hyperconnectivity is linked to depression rumination; PCC hypometabolism is an early Alzheimer's sign; DMN dysconnectivity is reported in schizophrenia.",
+            "evidence": "strong",
+            "sourceIds": ["enigma-mdd-cortical-2017", "pgc3-2022", "enigma-cross-disorder-2020"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "PCC/precuneus hypometabolism in Alzheimer's; lesions cause visuospatial and memory deficits.",
+        "details": [
+          {
+            "id": "pcc-clin-1",
+            "text": "Posterior cingulate/precuneus hypometabolism on FDG-PET is an early Alzheimer's disease biomarker; lesions cause visuospatial disorientation and memory impairment.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "clinical"
+          }
+        ]
+      },
+      "relatedStructures": ["precuneus", "cingulate-gyrus-anterior", "corpus-callosum", "hippocampus"],
+      "disorderLinks": ["mdd", "schizophrenia"],
+      "circuitLinks": ["default_mode_network"],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "cingulate-posterodorsal",
+      "label": "Cingulate gyrus and sulcus (Posterior dorsal part)",
+      "system": "cortex",
+      "category": "cortex",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Cingulate gyrus and sulcus (Posterior dorsal part)"],
+      "synonyms": ["dorsal posterior cingulate", "Brodmann 31"],
+      "ta2": ["Central nervous system", "Brain", "Cerebrum", "Limbic lobe", "Telencephalon"],
+      "anatomy": {
+        "summary": "Dorsal posterior cingulate cortex; visuospatial and episodic memory integration with precuneus.",
+        "details": [
+          {
+            "id": "dpcc-anat-1",
+            "text": "The dorsal posterior cingulate (Brodmann 31) lies superior to the retrosplenial region and connects with the precuneus, parietal and retrosplenial cortex.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "paxinos-human-brain-atlas"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Visuospatial imagery, episodic memory and self-referential processing within the default mode network.",
+        "details": [
+          {
+            "id": "dpcc-phys-1",
+            "text": "Dorsal posterior cingulate supports visuospatial imagery and episodic memory retrieval as part of the posterior DMN with the precuneus.",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "DMN node; involved in depression rumination and autobiographical memory in PTSD.",
+        "details": [
+          {
+            "id": "dpcc-psych-1",
+            "text": "Dorsal posterior cingulate DMN activity is linked to rumination in depression and to intrusive autobiographical memory in PTSD.",
+            "evidence": "moderate",
+            "sourceIds": ["enigma-mdd-cortical-2017", "logue-ptsd-2018"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Posterior cingulate lesions cause visuospatial and memory impairment.",
+        "details": [
+          {
+            "id": "dpcc-clin-1",
+            "text": "Dorsal posterior cingulate lesions can impair visuospatial orientation and episodic recall, often with parietal involvement.",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["precuneus", "cingulate-gyrus-posterior", "corpus-callosum", "retrosplenial-cortex"],
+      "disorderLinks": ["mdd", "ptsd"],
+      "circuitLinks": ["default_mode_network"],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "precuneus",
+      "label": "Precuneus",
+      "system": "cortex",
+      "category": "cortex",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Precuneus"],
+      "synonyms": ["lobulus praecuneus", "Brodmann 7/31"],
+      "ta2": ["Central nervous system", "Brain", "Cerebrum", "Parietal lobe", "Telencephalon"],
+      "anatomy": {
+        "summary": "Medial parietal cortex anterior to the cuneus; association cortex and default mode network hub.",
+        "details": [
+          {
+            "id": "prec-anat-1",
+            "text": "The precuneus is the medial parietal cortex on the superomedial hemisphere surface, anterior to the cuneus and below the parieto-occipital sulcus; association cortex (Brodmann 7, 31).",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Visuospatial imagery, episodic memory, self-consciousness and DMN hub; one of the brain's most metabolically active regions.",
+        "details": [
+          {
+            "id": "prec-phys-1",
+            "text": "Precuneus supports visuospatial imagery, episodic memory retrieval and first-person perspective taking; it is a core DMN hub with very high resting metabolism.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Precuneus DMN involvement in depression rumination, Alzheimer's, schizophrenia and PTSD.",
+        "details": [
+          {
+            "id": "prec-psych-1",
+            "text": "Precuneus DMN abnormalities are reported in depression rumination, early Alzheimer's disease, schizophrenia and PTSD autobiographical memory disturbances.",
+            "evidence": "strong",
+            "sourceIds": ["enigma-mdd-cortical-2017", "pgc3-2022", "logue-ptsd-2018"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Precuneus hypometabolism in Alzheimer's; lesions cause visuospatial and constructional deficits.",
+        "details": [
+          {
+            "id": "prec-clin-1",
+            "text": "Precuneus/parietal lesions cause visuospatial disorientation, constructional apraxia and impaired episodic recall; precuneus hypometabolism is an early Alzheimer's biomarker.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "clinical"
+          }
+        ]
+      },
+      "relatedStructures": ["cingulate-posterodorsal", "cingulate-gyrus-posterior", "cuneus", "superior-parietal-lobule"],
+      "disorderLinks": ["mdd", "schizophrenia", "ptsd"],
+      "circuitLinks": ["default_mode_network"],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "insula",
+      "label": "Insula (Subcentral gyrus and ant. and post. sulci)",
+      "system": "cortex",
+      "category": "cortex",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Insula (Subcentral gyrus and ant. and post. sulci)"],
+      "synonyms": ["insula lobe", "insula of Reil"],
+      "ta2": ["Central nervous system", "Brain", "Cerebrum", "Temporal lobe", "Telencephalon"],
+      "anatomy": {
+        "summary": "Deep cortical island within the Sylvian fissure, hidden beneath frontal, parietal and temporal opercula; interoceptive and limbic cortex.",
+        "details": [
+          {
+            "id": "ins-anat-1",
+            "text": "The insula lies deep within the lateral (Sylvian) fissure, covered by the frontal, parietal and temporal opercula; divided into anterior agranular (limbic) and posterior granular (sensory) parts.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          },
+          {
+            "id": "ins-anat-2",
+            "text": "Borders include the circular sulcus of the insula; separated from the opercula by the extreme capsule and external capsule white matter.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["paxinos-human-brain-atlas", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "histology"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Interoception (bodily awareness), taste, pain, empathy, emotional salience and autonomic regulation.",
+        "details": [
+          {
+            "id": "ins-phys-1",
+            "text": "The insula is the primary interoceptive cortex representing internal body states (hunger, thirst, heartbeat, breath, pain, taste) and generates emotional salience and autonomic responses.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          },
+          {
+            "id": "ins-phys-2",
+            "text": "Anterior insula is involved in empathy, disgust, risk and craving; posterior insula in sensory-discriminative pain and touch.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "paxinos-human-brain-atlas"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Insula implicated in addiction craving, anxiety, PTSD, OCD and depression interoceptive symptoms.",
+        "details": [
+          {
+            "id": "ins-psych-1",
+            "text": "Anterior insula activation to craving cues is reported in addiction; insula interoceptive abnormalities occur in anxiety, PTSD, OCD and depression (bodily awareness, disgust, somatic symptoms).",
+            "evidence": "strong",
+            "sourceIds": ["ocd-neurocircuit-taxonomy-2021", "logue-ptsd-2018", "enigma-cross-disorder-2020"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Insula lesions cause impaired interoception, pain asymbolia and are involved in cortical stroke (MCA insular branches).",
+        "details": [
+          {
+            "id": "ins-clin-1",
+            "text": "Insular cortex infarction (MCA insular branches) causes contralateral sensory loss and can impair interoceptive awareness and pain affect (pain asymbolia).",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["circular-sulcus-insula", "cingulate-gyrus-anterior", "amygdala", "orbitofrontal-cortex", "operculum"],
+      "disorderLinks": ["ocd", "mdd", "ptsd", "gad"],
+      "circuitLinks": ["frontolimbic_circuit"],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "superior-temporal-gyrus",
+      "label": "Superior temporal gyrus (Lateral part)",
+      "system": "cortex",
+      "category": "cortex",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Superior temporal gyrus (Lateral part)"],
+      "synonyms": ["gyrus temporalis superior", "auditory association cortex, Wernicke-adjacent"],
+      "ta2": ["Central nervous system", "Brain", "Cerebrum", "Temporal lobe", "Telencephalon"],
+      "anatomy": {
+        "summary": "Upper lateral temporal cortex containing primary auditory cortex (Heschl) medially and auditory association/Wernicke-adjacent areas laterally (usually left).",
+        "details": [
+          {
+            "id": "stg-anat-1",
+            "text": "The superior temporal gyrus (lateral part) lies above the Sylvian fissure; medially it contains Heschl's gyri (primary auditory cortex, BA41/42) and laterally auditory association areas (BA22) including Wernicke's area posteriorly on the left.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Auditory perception, speech comprehension (Wernicke), auditory object and language processing.",
+        "details": [
+          {
+            "id": "stg-phys-1",
+            "text": "Primary auditory cortex (Heschl) first processes sound; posterior left superior temporal gyrus (Wernicke's area, BA22) supports speech comprehension and auditory verbal processing.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Wernicke's area and auditory association implicated in auditory verbal hallucinations and schizophrenia language abnormalities.",
+        "details": [
+          {
+            "id": "stg-psych-1",
+            "text": "Left superior temporal gyrus/Wernicke's area dysfunction is implicated in auditory verbal hallucinations and receptive language abnormalities in schizophrenia.",
+            "evidence": "strong",
+            "sourceIds": ["howes-kapur-2009", "pgc3-2022"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Lesion causes Wernicke (receptive) aphasia — fluent but meaningless speech with poor comprehension.",
+        "details": [
+          {
+            "id": "stg-clin-1",
+            "text": "Left posterior superior temporal gyrus (Wernicke) infarction causes receptive/Wernicke aphasia: fluent, paraphasic speech with impaired comprehension and repetition.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["transverse-temporal-gyri", "middle-temporal-gyrus", "inferior-frontal-gyrus-opercular", "arcuate-fasciculus"],
+      "disorderLinks": ["schizophrenia"],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "middle-temporal-gyrus",
+      "label": "Middle temporal gyrus",
+      "system": "cortex",
+      "category": "cortex",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Middle temporal gyrus"],
+      "synonyms": ["gyrus temporalis medius", "semantic processing"],
+      "ta2": ["Central nervous system", "Brain", "Cerebrum", "Temporal lobe", "Telencephalon"],
+      "anatomy": {
+        "summary": "Lateral temporal cortex between superior and inferior temporal gyri; semantic memory and multimodal association.",
+        "details": [
+          {
+            "id": "mtg-anat-1",
+            "text": "The middle temporal gyrus lies between the superior and inferior temporal gyri; a higher-order association cortex for semantic processing and visual word/form recognition.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Semantic memory, conceptual knowledge, naming and cross-modal association.",
+        "details": [
+          {
+            "id": "mtg-phys-1",
+            "text": "Middle temporal gyrus supports semantic memory and conceptual knowledge, linking names, faces and concepts across modalities.",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Semantic abnormalities in schizophrenia (thought disorder) and semantic dementia; MTG thinning in mood disorders.",
+        "details": [
+          {
+            "id": "mtg-psych-1",
+            "text": "Middle temporal gyrus and temporal association cortex thinning are reported in depression and semantic abnormalities occur in schizophrenia thought disorder.",
+            "evidence": "moderate",
+            "sourceIds": ["enigma-mdd-cortical-2017", "pgc3-2022"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Lesions cause semantic and naming deficits; part of the ventral 'what' visual stream.",
+        "details": [
+          {
+            "id": "mtg-clin-1",
+            "text": "Middle/inferior temporal lesions cause anomia and semantic access deficits; dominant temporal lobe dysfunction contributes to aphasia syndromes.",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["superior-temporal-gyrus", "inferior-temporal-gyrus", "angular-gyrus", "inferior-longitudinal-fasciculus"],
+      "disorderLinks": ["mdd", "schizophrenia"],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "inferior-temporal-gyrus",
+      "label": "Inferior temporal gyrus",
+      "system": "cortex",
+      "category": "cortex",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Inferior temporal gyrus"],
+      "synonyms": ["gyrus temporalis inferior", "ventral visual stream (what pathway), face/object area"],
+      "ta2": ["Central nervous system", "Brain", "Cerebrum", "Temporal lobe", "Telencephalon"],
+      "anatomy": {
+        "summary": "Inferolateral temporal cortex; high-level visual association for object and face recognition (ventral 'what' stream).",
+        "details": [
+          {
+            "id": "itg-anat-1",
+            "text": "The inferior temporal gyrus lies on the inferior lateral temporal surface; part of the ventral visual stream for object and face recognition (fusiform/inferior temporal complex).",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Object and face recognition, visual agnosia substrate, visual long-term memory.",
+        "details": [
+          {
+            "id": "itg-phys-1",
+            "text": "Inferior temporal cortex supports high-level object and face recognition; damage causes visual agnosia and prosopagnosia (especially fusiform/inferior temporal).",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Face-processing abnormalities in autism and social anxiety; ventral stream in visual hallucinations.",
+        "details": [
+          {
+            "id": "itg-psych-1",
+            "text": "Inferior temporal/fusiform face-area hypoactivation is reported in autism spectrum disorder and social anxiety (reduced face processing); ventral stream involvement in visual hallucinations.",
+            "evidence": "moderate",
+            "sourceIds": ["enigma-asd-2018", "sad-neuroimaging-2014"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Lesions cause prosopagnosia and visual object agnosia.",
+        "details": [
+          {
+            "id": "itg-clin-1",
+            "text": "Bilateral inferior temporal/fusiform lesions cause prosopagnosia (face blindness) and object agnosia; unilateral right lesions impair face recognition more.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["middle-temporal-gyrus", "fusiform-gyrus", "lateral-occipitotemporal-gyrus", "inferior-longitudinal-fasciculus"],
+      "disorderLinks": ["asd", "sad"],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "transverse-temporal-gyri",
+      "label": "Transverse temporal gyri (Heschl)",
+      "system": "cortex",
+      "category": "cortex",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Transverse temporal gyri"],
+      "synonyms": ["gyri temporales transversales", "Heschl's gyri, primary auditory cortex (BA41/42)"],
+      "ta2": ["Central nervous system", "Brain", "Cerebrum", "Temporal lobe", "Telencephalon"],
+      "anatomy": {
+        "summary": "Medial superior temporal gyrus gyri running transversely; primary auditory cortex.",
+        "details": [
+          {
+            "id": "ttg-anat-1",
+            "text": "The transverse temporal gyri (Heschl's gyri) lie on the medial superior temporal gyrus within the Sylvian fissure and are the primary auditory cortex (Brodmann 41, 42).",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "First cortical stage of hearing; tonotopic sound frequency processing.",
+        "details": [
+          {
+            "id": "ttg-phys-1",
+            "text": "Heschl's gyri receive medial geniculate input and perform the first cortical sound processing with a tonotopic frequency map.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Primary auditory cortex implicated in auditory hallucination generation and sensory gating in schizophrenia.",
+        "details": [
+          {
+            "id": "ttg-psych-1",
+            "text": "Primary auditory cortex (Heschl) activation without external sound is proposed as the neural basis of auditory verbal hallucinations in schizophrenia.",
+            "evidence": "moderate",
+            "sourceIds": ["howes-kapur-2009", "pgc3-2022"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Bilateral lesions cause cortical deafness; unilateral lesions cause contralateral mild hearing impairment.",
+        "details": [
+          {
+            "id": "ttg-clin-1",
+            "text": "Bilateral Heschl's gyrus lesions cause cortical deafness; unilateral lesions typically cause minimal hearing loss due to bilateral auditory projections.",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["superior-temporal-gyrus", "medial-geniculate-body", "acoustic-radiation"],
+      "disorderLinks": ["schizophrenia"],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "angular-gyrus",
+      "label": "Angular gyrus",
+      "system": "cortex",
+      "category": "cortex",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Angular gyrus"],
+      "synonyms": ["gyrus angularis", "Brodmann 39", "semantic integration"],
+      "ta2": ["Central nervous system", "Brain", "Cerebrum", "Parietal lobe", "Telencephalon"],
+      "anatomy": {
+        "summary": "Inferior parietal lobule around the posterior end of the superior temporal sulcus; multimodal association for language, number and semantics.",
+        "details": [
+          {
+            "id": "ag-anat-1",
+            "text": "The angular gyrus (Brodmann 39) is at the posterior end of the superior temporal sulcus where parietal, temporal and occipital cortex meet; a multimodal association hub.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Semantic integration, reading, writing, arithmetic and cross-modal association.",
+        "details": [
+          {
+            "id": "ag-phys-1",
+            "text": "Angular gyrus integrates visual, auditory and somatosensory information for reading, writing, number processing and semantic comprehension; left angular gyrus lesions cause Gerstmann syndrome.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Angular gyrus implicated in reading disorders and schizophrenia language/semantic abnormalities.",
+        "details": [
+          {
+            "id": "ag-psych-1",
+            "text": "Left angular gyrus and temporoparietal junction abnormalities are reported in developmental reading disorder and schizophrenia semantic/language dysfunction.",
+            "evidence": "moderate",
+            "sourceIds": ["pgc3-2022", "enigma-cross-disorder-2020"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Left angular gyrus lesion = Gerstmann syndrome (agraphia, acalculia, finger agnosia, left-right disorientation).",
+        "details": [
+          {
+            "id": "ag-clin-1",
+            "text": "Dominant (usually left) angular gyrus infarction causes Gerstmann syndrome: agraphia, acalculia, finger agnosia and left-right disorientation.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["supramarginal-gyrus", "superior-temporal-gyrus", "middle-temporal-gyrus", "arcuate-fasciculus"],
+      "disorderLinks": ["schizophrenia"],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "supramarginal-gyrus",
+      "label": "Supramarginal gyrus",
+      "system": "cortex",
+      "category": "cortex",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Supramarginal gyrus"],
+      "synonyms": ["gyrus supramarginalis", "Brodmann 40", "phonological loop"],
+      "ta2": ["Central nervous system", "Brain", "Cerebrum", "Parietal lobe", "Telencephalon"],
+      "anatomy": {
+        "summary": "Inferior parietal cortex curving around the end of the Sylvian fissure; phonological processing and the phonological loop.",
+        "details": [
+          {
+            "id": "smg-anat-1",
+            "text": "The supramarginal gyrus (Brodmann 40) curves around the posterior end of the Sylvian fissure in the inferior parietal lobule; part of the phonological loop with Broca/Wernicke areas.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Phonological processing, sound–letter mapping and tactile/object manipulation (apraxia substrate).",
+        "details": [
+          {
+            "id": "smg-phys-1",
+            "text": "Supramarginal gyrus supports phonological short-term memory (phonological loop), sound-to-letter conversion and praxis (skilled movement representation).",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Phonological processing in developmental disorders and schizophrenia; implicated in dyslexia and auditory verbal processing.",
+        "details": [
+          {
+            "id": "smg-psych-1",
+            "text": "Supramarginal gyrus and temporoparietal phonological networks are implicated in dyslexia and in schizophrenia auditory-verbal processing abnormalities.",
+            "evidence": "moderate",
+            "sourceIds": ["pgc3-2022", "enigma-cross-disorder-2020"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Left parietal lesions cause conduction aphasia (arcuate) or ideomotor apraxia.",
+        "details": [
+          {
+            "id": "smg-clin-1",
+            "text": "Left inferior parietal (supramarginal/angular) lesions cause conduction aphasia (with arcuate involvement) or ideomotor apraxia (impaired skilled gestures).",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["angular-gyrus", "superior-temporal-gyrus", "arcuate-fasciculus", "inferior-parietal-lobule"],
+      "disorderLinks": ["schizophrenia"],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "superior-parietal-lobule",
+      "label": "Superior parietal lobule",
+      "system": "cortex",
+      "category": "cortex",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Superior parietal lobule"],
+      "synonyms": ["lobulus parietalis superior", "Brodmann 5/7", "dorsal stream (where/how)"],
+      "ta2": ["Central nervous system", "Brain", "Cerebrum", "Parietal lobe", "Telencephalon"],
+      "anatomy": {
+        "summary": "Superior posterior parietal cortex above the intraparietal sulcus; dorsal visual stream for spatial attention and visually guided reaching.",
+        "details": [
+          {
+            "id": "spl-anat-1",
+            "text": "The superior parietal lobule lies above the intraparietal sulcus behind the postcentral gyrus; Brodmann 5 and 7, part of the dorsal 'where/how' visual stream.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Spatial attention, visuomotor integration, reaching, grasping and proprioceptive body representation.",
+        "details": [
+          {
+            "id": "spl-phys-1",
+            "text": "Superior parietal lobule integrates vision, proprioception and touch for spatial attention, visually guided reaching and grasping (dorsal stream).",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Parietal attention deficits in ADHD and spatial abnormalities in schizophrenia.",
+        "details": [
+          {
+            "id": "spl-psych-1",
+            "text": "Superior parietal/intraparietal attention network abnormalities are reported in ADHD and spatial working memory deficits in schizophrenia.",
+            "evidence": "moderate",
+            "sourceIds": ["hoogman-adhd-cort-2019", "pgc3-2022"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Right superior parietal lesion causes contralateral neglect and dressing apraxia.",
+        "details": [
+          {
+            "id": "spl-clin-1",
+            "text": "Right superior parietal/inferior parietal infarction causes contralateral hemispatial neglect (ignoring the left side), with dressing apraxia and constructional difficulties.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["inferior-parietal-lobule", "intraparietal-sulcus", "postcentral-gyrus", "precuneus"],
+      "disorderLinks": ["adhd", "schizophrenia"],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "cuneus",
+      "label": "Cuneus",
+      "system": "cortex",
+      "category": "cortex",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Cuneus"],
+      "synonyms": ["lobulus cuneus", "Brodmann 17/18", "primary visual cortex adjacent"],
+      "ta2": ["Central nervous system", "Brain", "Cerebrum", "Occipital lobe", "Telencephalon"],
+      "anatomy": {
+        "summary": "Wedge-shaped medial occipital cortex above the calcarine sulcus; visual association cortex (BA17/18).",
+        "details": [
+          {
+            "id": "cun-anat-1",
+            "text": "The cuneus is the wedge-shaped medial occipital cortex above the calcarine sulcus and below the parieto-occipital sulcus; contains primary and secondary visual cortex (Brodmann 17/18).",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Early visual processing of the upper visual field and visual association.",
+        "details": [
+          {
+            "id": "cun-phys-1",
+            "text": "Cuneus visual cortex processes the upper visual field (retinal lower representation) and supports early visual association and visual memory.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Visual processing abnormalities in depression and PTSD; visual cortex in hallucinations.",
+        "details": [
+          {
+            "id": "cun-psych-1",
+            "text": "Occipital visual cortex activation abnormalities are reported in depression and PTSD (visual intrusive memories) and in visual hallucinations.",
+            "evidence": "moderate",
+            "sourceIds": ["enigma-mdd-cortical-2017", "logue-ptsd-2018"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Calcarine/cuneus stroke causes contralateral homonymous hemianopia with macular sparing.",
+        "details": [
+          {
+            "id": "cun-clin-1",
+            "text": "Posterior cerebral artery infarction of the calcarine cortex/cuneus causes congruent homonymous hemianopia, often with macular sparing.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["calcarine-sulcus", "lingual-gyrus", "occipital-pole", "pulvinar"],
+      "disorderLinks": ["mdd", "ptsd"],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "lingual-gyrus",
+      "label": "Lingual gyrus",
+      "system": "cortex",
+      "category": "cortex",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Lingual gyrus"],
+      "synonyms": ["gyrus lingualis", "Brodmann 17/18", "lower visual field"],
+      "ta2": ["Central nervous system", "Brain", "Cerebrum", "Occipital lobe", "Telencephalon"],
+      "anatomy": {
+        "summary": "Medial occipital cortex below the calcarine sulcus; visual cortex for the lower visual field and reading/word recognition.",
+        "details": [
+          {
+            "id": "lg-anat-1",
+            "text": "The lingual gyrus lies on the medial occipital surface below the calcarine sulcus, bordered by the collateral sulcus; visual association cortex (Brodmann 17/18) for the lower visual field.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Lower visual field processing, word recognition and visual memory.",
+        "details": [
+          {
+            "id": "lg-phys-1",
+            "text": "Lingual gyrus processes the lower visual field and contributes to reading and word-form recognition (visual word form area nearby in fusiform).",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Visual word/form processing in reading disorders; visual cortex in mood and trauma.",
+        "details": [
+          {
+            "id": "lg-psych-1",
+            "text": "Lingual/fusiform visual word-form areas are implicated in developmental reading disorder; occipital visual abnormalities occur in depression and PTSD.",
+            "evidence": "moderate",
+            "sourceIds": ["enigma-mdd-cortical-2017", "logue-ptsd-2018"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Lesions cause contralateral superior quadrantanopia (lower visual field loss).",
+        "details": [
+          {
+            "id": "lg-clin-1",
+            "text": "Lingual gyrus infarction causes contralateral superior quadrantanopia (loss of the upper visual field, 'pie in the sky').",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["calcarine-sulcus", "cuneus", "occipital-pole", "collateral-sulcus"],
+      "disorderLinks": ["mdd", "ptsd"],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "occipital-pole",
+      "label": "Occipital pole",
+      "system": "cortex",
+      "category": "cortex",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Occipital pole"],
+      "synonyms": ["polus occipitalis"],
+      "ta2": ["Central nervous system", "Brain", "Cerebrum", "Occipital lobe", "Telencephalon"],
+      "anatomy": {
+        "summary": "The posterior tip of the occipital lobe; early visual processing.",
+        "details": [
+          {
+            "id": "op-anat-1",
+            "text": "The occipital pole is the most posterior tip of the occipital lobe containing primary visual cortex (V1, BA17) for the far periphery of the visual field.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Early-stage visual processing of peripheral vision.",
+        "details": [
+          {
+            "id": "op-phys-1",
+            "text": "Occipital pole V1 cortex represents the far periphery of the contralateral visual field and initiates cortical visual processing.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "No isolated psychiatric syndrome; occipital cortex in visual hallucinations.",
+        "details": [
+          {
+            "id": "op-psych-1",
+            "text": "Occipital cortex (including pole) activation without visual input is linked to visual hallucinations across psychiatric and neurological conditions.",
+            "evidence": "hypothesis",
+            "sourceIds": ["pgc3-2022"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Posterior cerebral artery occipital pole infarction causes contralateral hemianopia involving the visual field periphery.",
+        "details": [
+          {
+            "id": "op-clin-1",
+            "text": "Occipital pole infarction produces contralateral homonymous hemianopia involving the peripheral visual field.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["cuneus", "lingual-gyrus", "calcarine-sulcus", "posterior-cerebral-artery"],
+      "disorderLinks": [],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "temporal-pole",
+      "label": "Temporal pole",
+      "system": "cortex",
+      "category": "cortex",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Temporal pole"],
+      "synonyms": ["polus temporalis", "anterior temporal cortex"],
+      "ta2": ["Central nervous system", "Brain", "Cerebrum", "Temporal lobe", "Telencephalon"],
+      "anatomy": {
+        "summary": "Anterior tip of the temporal lobe; limbic association cortex for social-emotional semantics and olfaction.",
+        "details": [
+          {
+            "id": "tp-anat-1",
+            "text": "The temporal pole is the anterior tip of the temporal lobe, above the Sylvian fissure; paralimbic association cortex connected to amygdala, orbitofrontal cortex and insula.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Social-emotional semantic processing, face/name association and olfaction integration.",
+        "details": [
+          {
+            "id": "tp-phys-1",
+            "text": "Temporal pole supports social-emotional knowledge, person/social semantics and integration of olfactory and auditory affective signals.",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Temporal pole atrophy in frontotemporal dementia and semantic variant; social cognition deficits.",
+        "details": [
+          {
+            "id": "tp-psych-1",
+            "text": "Anterior temporal (temporal pole) atrophy is characteristic of semantic variant primary progressive atrophy with loss of social-emotional semantic knowledge.",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Anterior temporal lobe resection (epilepsy) can affect memory and social-emotional processing.",
+        "details": [
+          {
+            "id": "tp-clin-1",
+            "text": "Anterior temporal lobe involvement in temporal lobe epilepsy and surgical resection can affect memory, emotion recognition and social behaviour.",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["amygdala", "hippocampus", "orbital-gyri", "insula", "middle-temporal-gyrus"],
+      "disorderLinks": [],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "medial-occipitotemporal-gyrus",
+      "label": "Medial occipitotemporal gyrus (Parahippocampal)",
+      "system": "cortex",
+      "category": "cortex",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Medial occipitotemporal gyrus (Parahippocampal)"],
+      "synonyms": ["parahippocampal gyrus", "gyrus parahippocampalis"],
+      "ta2": ["Central nervous system", "Brain", "Cerebrum", "Temporal lobe", "Limbic lobe", "Telencephalon"],
+      "anatomy": {
+        "summary": "Medial temporal cortex surrounding the hippocampus; parahippocampal gyrus with entorhinal cortex as the hippocampal gateway.",
+        "details": [
+          {
+            "id": "phg-anat-1",
+            "text": "The medial occipitotemporal/parahippocampal gyrus lies on the medial temporal surface above the collateral sulcus; its entorhinal cortex (Brodmann 28) is the main gateway between hippocampus and neocortex.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          },
+          {
+            "id": "phg-anat-2",
+            "text": "Perirhinal (BA35/36) and entorhinal cortex feed object and spatial information into the hippocampus via the perforant path.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["paxinos-human-brain-atlas", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "histology"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Episodic memory encoding/retrieval gateway (entorhinal–hippocampus), spatial context and scene perception.",
+        "details": [
+          {
+            "id": "phg-phys-1",
+            "text": "Entorhinal cortex (parahippocampal gyrus) relays cortical information to and from the hippocampus via the perforant path for episodic memory and spatial navigation; grid cells encode spatial location.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Parahippocampal/entorhinal involvement in PTSD, depression memory and Alzheimer's early pathology.",
+        "details": [
+          {
+            "id": "phg-psych-1",
+            "text": "Parahippocampal/entorhinal cortex is affected early in Alzheimer's and shows memory-related abnormalities in PTSD and depression.",
+            "evidence": "strong",
+            "sourceIds": ["logue-ptsd-2018", "enigma-mdd-subcort-2016"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Entorhinal cortex is an early Alzheimer's site; hippocampal sclerosis and mesial temporal sclerosis involve parahippocampal structures.",
+        "details": [
+          {
+            "id": "phg-clin-1",
+            "text": "Entorhinal cortex and transentorhinal region are among the earliest Alzheimer's pathology sites (Braak stages I–II); mesial temporal sclerosis involves hippocampus and parahippocampal gyrus in refractory epilepsy.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "clinical"
+          }
+        ]
+      },
+      "relatedStructures": ["hippocampus", "fornix", "collateral-sulcus", "amygdala", "entorhinal-cortex"],
+      "disorderLinks": ["mdd", "ptsd"],
+      "circuitLinks": ["default_mode_network"],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "lateral-occipitotemporal-gyrus",
+      "label": "Lateral occipitotemporal gyrus",
+      "system": "cortex",
+      "category": "cortex",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Lateral occipitotemporal gyrus"],
+      "synonyms": ["fusiform gyrus area", "ventral visual stream"],
+      "ta2": ["Central nervous system", "Brain", "Cerebrum", "Occipital lobe", "Temporal lobe", "Telencephalon"],
+      "anatomy": {
+        "summary": "Lateral occipitotemporal (fusiform-adjacent) cortex; ventral 'what' pathway for object, face and word recognition.",
+        "details": [
+          {
+            "id": "lotg-anat-1",
+            "text": "The lateral occipitotemporal gyrus is the fusiform-adjacent ventral temporal-occipital cortex, part of the ventral visual stream.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Object, face and word recognition; visual word form area.",
+        "details": [
+          {
+            "id": "lotg-phys-1",
+            "text": "Lateral occipitotemporal/fusiform cortex supports object, face and word recognition, including the visual word form area for reading.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Face/word processing in autism, social anxiety and reading disorders.",
+        "details": [
+          {
+            "id": "lotg-psych-1",
+            "text": "Fusiform/lateral occipitotemporal face and word processing is altered in autism spectrum disorder, social anxiety and developmental reading disorder.",
+            "evidence": "moderate",
+            "sourceIds": ["enigma-asd-2018", "sad-neuroimaging-2014"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Lesions cause prosopagnosia and pure alexia (with splenial involvement).",
+        "details": [
+          {
+            "id": "lotg-clin-1",
+            "text": "Fusiform/lateral occipitotemporal lesions cause prosopagnosia; with splenium involvement, pure alexia (inability to read with preserved writing).",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["inferior-temporal-gyrus", "fusiform-gyrus", "lingual-gyrus", "inferior-longitudinal-fasciculus"],
+      "disorderLinks": ["asd", "sad"],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "calcarine-sulcus",
+      "label": "Calcarine sulcus",
+      "system": "cortex",
+      "category": "cortex",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Calcarine sulcus"],
+      "synonyms": ["sulcus calcarinus"],
+      "ta2": ["Central nervous system", "Brain", "Cerebrum", "Occipital lobe", "Telencephalon"],
+      "anatomy": {
+        "summary": "Medial occipital sulcus whose banks contain the primary visual cortex (V1, Brodmann 17).",
+        "details": [
+          {
+            "id": "cal-anat-1",
+            "text": "The calcarine sulcus is a medial occipital sulcus; its banks (above = cuneus/lower field, below = lingual gyrus/upper field) house the primary visual cortex (V1, Brodmann 17).",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Primary visual cortex; first cortical visual processing with retinotopic map.",
+        "details": [
+          {
+            "id": "cal-phys-1",
+            "text": "V1 on the calcarine banks performs the first cortical visual processing with a detailed retinotopic map (more cortex for the fovea/macula).",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Visual cortex implicated in hallucinations and visual processing abnormalities.",
+        "details": [
+          {
+            "id": "cal-psych-1",
+            "text": "Primary visual cortex (calcarine) activation abnormalities are reported in visual hallucinations and in depression/PTSD visual processing.",
+            "evidence": "moderate",
+            "sourceIds": ["pgc3-2022", "enigma-mdd-cortical-2017"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Calcarine cortex infarction causes contralateral homonymous hemianopia with macular sparing.",
+        "details": [
+          {
+            "id": "cal-clin-1",
+            "text": "Posterior cerebral artery calcarine cortex infarction causes contralateral homonymous hemianopia, typically sparing central (macular) vision due to dual MCA/PCA supply.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["cuneus", "lingual-gyrus", "occipital-pole", "optic-radiation"],
+      "disorderLinks": ["mdd", "ptsd"],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "central-sulcus",
+      "label": "Central sulcus",
+      "system": "cortex",
+      "category": "cortex",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Central sulcus"],
+      "synonyms": ["sulcus centralis", "Rolando's fissure"],
+      "ta2": ["Central nervous system", "Brain", "Cerebrum", "Frontal lobe", "Parietal lobe", "Telencephalon"],
+      "anatomy": {
+        "summary": "Deep sulcus separating the frontal lobe (precentral/motor) from the parietal lobe (postcentral/sensory).",
+        "details": [
+          {
+            "id": "cs-anat-1",
+            "text": "The central sulcus (of Rolando) separates the frontal lobe precentral gyrus (motor cortex) from the parietal lobe postcentral gyrus (somatosensory cortex); the hand knob is its landmark.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Anatomical boundary between motor and somatosensory cortices.",
+        "details": [
+          {
+            "id": "cs-phys-1",
+            "text": "The central sulcus is the key surgical and functional landmark separating voluntary motor (precentral) from primary somatosensory (postcentral) representation.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Motor cortex hand area implicated in psychomotor and catatonic assessment.",
+        "details": [
+          {
+            "id": "cs-psych-1",
+            "text": "The precentral hand area adjacent to the central sulcus is used in TMS motor mapping for psychomotor and catatonia research.",
+            "evidence": "moderate",
+            "sourceIds": ["canmat-depression-2023"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Landmark for stroke localisation and neurosurgery.",
+        "details": [
+          {
+            "id": "cs-clin-1",
+            "text": "The central sulcus is the reference landmark for localising motor/sensory strokes and planning neurosurgical approaches.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["precentral-gyrus", "postcentral-gyrus"],
+      "disorderLinks": ["schizophrenia", "mdd"],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "lateral-sulcus-sylvian",
+      "label": "Sylvian (lateral) fissure",
+      "system": "cortex",
+      "category": "cortex",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": [],
+      "synonyms": ["fissura lateralis", "Sylvian fissure"],
+      "ta2": ["Central nervous system", "Brain", "Cerebrum", "Telencephalon"],
+      "anatomy": {
+        "summary": "Deep lateral sulcus separating the temporal lobe from frontal and parietal cortex; houses the insula and MCA branches. Not separately segmented as a mesh in the 437-structure atlas; shown as a surface landmark.",
+        "details": [
+          {
+            "id": "lf-anat-1",
+            "text": "The Sylvian (lateral) fissure separates the temporal lobe below from the frontal and parietal lobes above; it covers the insula and contains middle cerebral artery branches.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Anatomical boundary for the insula and language/perisylvian networks.",
+        "details": [
+          {
+            "id": "lf-phys-1",
+            "text": "The lateral fissure defines the perisylvian language region (Broca, Wernicke) and houses the insular interoceptive cortex.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Perisylvian network implicated in schizophrenia language and auditory hallucination research.",
+        "details": [
+          {
+            "id": "lf-psych-1",
+            "text": "The perisylvian region around the Sylvian fissure is central to language lateralisation and is implicated in schizophrenia thought disorder and auditory hallucinations.",
+            "evidence": "moderate",
+            "sourceIds": ["howes-kapur-2009", "pgc3-2022"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Landmark for insula and MCA stroke localisation.",
+        "details": [
+          {
+            "id": "lf-clin-1",
+            "text": "The Sylvian fissure is the surgical landmark for insula access and for middle cerebral artery stroke localisation.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["insula", "superior-temporal-gyrus", "inferior-frontal-gyrus-opercular", "middle-cerebral-artery-m1"],
+      "disorderLinks": ["schizophrenia"],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "collateral-sulcus",
+      "label": "Collateral sulcus",
+      "system": "cortex",
+      "category": "cortex",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Collateral sulcus"],
+      "synonyms": ["sulcus collateralis"],
+      "ta2": ["Central nervous system", "Brain", "Cerebrum", "Temporal lobe", "Occipital lobe", "Telencephalon"],
+      "anatomy": {
+        "summary": "Medial temporal-occipital sulcus bounding the parahippocampal gyrus (hippocampal memory gateway).",
+        "details": [
+          {
+            "id": "col-anat-1",
+            "text": "The collateral sulcus runs along the medial temporal-occipital surface, bounding the parahippocampal/hippocampal formation laterally.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Anatomical boundary of the medial temporal memory system.",
+        "details": [
+          {
+            "id": "col-phys-1",
+            "text": "The collateral sulcus marks the lateral boundary of the medial temporal lobe memory structures (hippocampus, parahippocampal gyrus, entorhinal cortex).",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Medial temporal memory structures implicated in PTSD and depression.",
+        "details": [
+          {
+            "id": "col-psych-1",
+            "text": "Collateral sulcus–bounded medial temporal structures are implicated in PTSD and depression memory disturbances.",
+            "evidence": "moderate",
+            "sourceIds": ["logue-ptsd-2018", "enigma-mdd-subcort-2016"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Mesial temporal sclerosis and medial temporal lobe epilepsy involve these structures.",
+        "details": [
+          {
+            "id": "col-clin-1",
+            "text": "Medial temporal sclerosis affecting hippocampus, parahippocampal gyrus and amygdala causes drug-resistant mesial temporal lobe epilepsy.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["medial-occipitotemporal-gyrus", "hippocampus", "amygdala", "occipitotemporal-sulcus-lateral"],
+      "disorderLinks": ["mdd", "ptsd"],
+      "circuitLinks": ["default_mode_network"],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "circular-sulcus-insula",
+      "label": "Circular sulcus of insula",
+      "system": "cortex",
+      "category": "cortex",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Circular sulcus of insula"],
+      "synonyms": ["sulcus circularis insulae"],
+      "ta2": ["Central nervous system", "Brain", "Cerebrum", "Telencephalon"],
+      "anatomy": {
+        "summary": "Sulcus encircling the insula, separating it from the frontal, parietal and temporal opercula.",
+        "details": [
+          {
+            "id": "cis-anat-1",
+            "text": "The circular sulcus of the insula encircles the insular cortex, separating it from the frontal, parietal and temporal opercula.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Boundary of insular interoceptive cortex.",
+        "details": [
+          {
+            "id": "cis-phys-1",
+            "text": "The circular sulcus delineates the insular interoceptive cortex from overlying opercula.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Insula interoceptive abnormalities in addiction and anxiety.",
+        "details": [
+          {
+            "id": "cis-psych-1",
+            "text": "Insular cortex within the circular sulcus is implicated in interoceptive abnormalities of addiction, anxiety and PTSD.",
+            "evidence": "moderate",
+            "sourceIds": ["ocd-neurocircuit-taxonomy-2021", "logue-ptsd-2018"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Landmark for insula and MCA stroke.",
+        "details": [
+          {
+            "id": "cis-clin-1",
+            "text": "The circular sulcus defines insular cortex extent; insular MCA infarction causes sensory deficits and interoceptive impairment.",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["insula", "operculum"],
+      "disorderLinks": ["ocd", "ptsd"],
+      "circuitLinks": ["frontolimbic_circuit"],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "paracentral-gyrus-sulcus",
+      "label": "Paracentral gyrus and sulcus",
+      "system": "cortex",
+      "category": "cortex",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Paracentral gyrus and sulcus"],
+      "synonyms": ["lobulus paracentralis", "supplementary motor area leg area"],
+      "ta2": ["Central nervous system", "Brain", "Cerebrum", "Frontal lobe", "Parietal lobe", "Telencephalon"],
+      "anatomy": {
+        "summary": "Medial continuation of the precentral/postcentral gyri on the paracentral lobule; leg motor/sensory cortex (SMA).",
+        "details": [
+          {
+            "id": "pcgs-anat-1",
+            "text": "The paracentral lobule is the medial continuation of the precentral (motor) and postcentral (sensory) gyri across the medial surface; contains the supplementary motor area leg representation.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Leg movement control and sensation; supplementary motor area sequencing.",
+        "details": [
+          {
+            "id": "pcgs-phys-1",
+            "text": "Paracentral lobule controls the leg and perineum (motor/sensory homunculus medial continuation) and supports movement sequencing via the supplementary motor area.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Supplementary motor area implicated in catatonia and psychomotor symptoms.",
+        "details": [
+          {
+            "id": "pcgs-psych-1",
+            "text": "Supplementary motor area/paracentral involvement is reported in catatonia and psychomotor retardation/agitation.",
+            "evidence": "moderate",
+            "sourceIds": ["nice-cg178", "canmat-depression-2023"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Lesions cause contralateral leg weakness/sensory loss and gait apraxia.",
+        "details": [
+          {
+            "id": "pcgs-clin-1",
+            "text": "Paracentral lobule infarction causes contralateral leg weakness and sensory loss; SMA lesions cause transient mutism, apathy and gait apraxia.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["precentral-gyrus", "postcentral-gyrus", "superior-frontal-gyrus", "central-sulcus"],
+      "disorderLinks": ["schizophrenia", "mdd"],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "paracentral-sulcus",
+      "label": "Paracentral sulcus",
+      "system": "cortex",
+      "category": "cortex",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Paracentral sulcus"],
+      "synonyms": ["sulcus parcentralis"],
+      "ta2": ["Central nervous system", "Brain", "Cerebrum", "Frontal lobe", "Parietal lobe", "Telencephalon"],
+      "anatomy": {
+        "summary": "Medial sulcus around the paracentral lobule; separates leg motor/sensory areas.",
+        "details": [
+          {
+            "id": "pcs-anat-1",
+            "text": "The paracentral sulcus surrounds the paracentral lobule on the medial cerebral surface, marking the leg motor/sensory homunculus.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Medial surface landmark for leg motor/sensory cortex.",
+        "details": [
+          {
+            "id": "pcs-phys-1",
+            "text": "The paracentral sulcus delineates the medial leg representation of motor and somatosensory cortex.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "No isolated psychiatric syndrome.",
+        "details": [
+          {
+            "id": "pcs-psych-1",
+            "text": "No isolated psychiatric syndrome; relevant to gait and psychomotor assessment.",
+            "evidence": "hypothesis",
+            "sourceIds": ["canmat-depression-2023"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Landmark for medial motor/sensory localisation.",
+        "details": [
+          {
+            "id": "pcs-clin-1",
+            "text": "The paracentral sulcus is a medial-surface landmark for localising leg motor/sensory deficits.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["paracentral-gyrus-sulcus", "central-sulcus", "cingulate-sulcus-marginal"],
+      "disorderLinks": [],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "parieto-occipital-sulcus",
+      "label": "Parieto-occipital sulcus",
+      "system": "cortex",
+      "category": "cortex",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Parieto-occipital sulcus"],
+      "synonyms": ["sulcus parietooccipitalis"],
+      "ta2": ["Central nervous system", "Brain", "Cerebrum", "Parietal lobe", "Occipital lobe", "Telencephalon"],
+      "anatomy": {
+        "summary": "Medial sulcus separating the parietal and occipital lobes on the superomedial surface.",
+        "details": [
+          {
+            "id": "pos-anat-1",
+            "text": "The parieto-occipital sulcus is a deep medial sulcus separating the parietal lobe (precuneus above) from the occipital lobe (cuneus below).",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Anatomical boundary between parietal association and occipital visual cortex.",
+        "details": [
+          {
+            "id": "pos-phys-1",
+            "text": "The parieto-occipital sulcus marks the transition between dorsal-stream parietal association cortex and ventral-stream occipital visual cortex.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Boundary landmark; involved in visuospatial research.",
+        "details": [
+          {
+            "id": "pos-psych-1",
+            "text": "No isolated psychiatric syndrome; the parieto-occipital region supports visuospatial functions studied across psychiatric disorders.",
+            "evidence": "hypothesis",
+            "sourceIds": ["enigma-cross-disorder-2020"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Landmark for parieto-occipital stroke localisation.",
+        "details": [
+          {
+            "id": "pos-clin-1",
+            "text": "The parieto-occipital sulcus is a landmark for localising parieto-occipital strokes and visual field defects.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["precuneus", "cuneus", "calcarine-sulcus"],
+      "disorderLinks": [],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "inferior-frontal-sulcus",
+      "label": "Inferior frontal sulcus",
+      "system": "cortex",
+      "category": "cortex",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Inferior frontal sulcus"],
+      "synonyms": ["sulcus frontalis inferior"],
+      "ta2": ["Central nervous system", "Brain", "Cerebrum", "Frontal lobe", "Telencephalon"],
+      "anatomy": {
+        "summary": "Frontal sulcus below the middle frontal gyrus; boundary of lateral prefrontal cortex.",
+        "details": [
+          {
+            "id": "ifs-anat-1",
+            "text": "The inferior frontal sulcus runs horizontally below the middle frontal gyrus, separating it from the inferior frontal gyrus (Broca area).",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Boundary of lateral prefrontal language/executive cortex.",
+        "details": [
+          {
+            "id": "ifs-phys-1",
+            "text": "The inferior frontal sulcus delineates lateral prefrontal cortex involved in language and executive function.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Prefrontal language network implicated in schizophrenia and ADHD.",
+        "details": [
+          {
+            "id": "ifs-psych-1",
+            "text": "Lateral prefrontal cortex around the inferior frontal sulcus is implicated in schizophrenia thought disorder and ADHD executive function.",
+            "evidence": "moderate",
+            "sourceIds": ["pgc3-2022", "hoogman-adhd-cort-2019"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Landmark for prefrontal stroke and aphasia localisation.",
+        "details": [
+          {
+            "id": "ifs-clin-1",
+            "text": "The inferior frontal sulcus is a landmark for localising prefrontal and Broca-region lesions.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["middle-frontal-gyrus", "inferior-frontal-gyrus-opercular", "inferior-frontal-gyrus-triangular", "superior-frontal-sulcus"],
+      "disorderLinks": ["schizophrenia", "adhd"],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "superior-frontal-sulcus",
+      "label": "Superior frontal sulcus",
+      "system": "cortex",
+      "category": "cortex",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Superior frontal sulcus"],
+      "synonyms": ["sulcus frontalis superior"],
+      "ta2": ["Central nervous system", "Brain", "Cerebrum", "Frontal lobe", "Telencephalon"],
+      "anatomy": {
+        "summary": "Frontal sulcus above the middle frontal gyrus; boundary of superior/middle frontal gyri.",
+        "details": [
+          {
+            "id": "sfs-anat-1",
+            "text": "The superior frontal sulcus runs above the middle frontal gyrus, separating it from the superior frontal gyrus.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Boundary of dorsolateral and medial prefrontal cortex.",
+        "details": [
+          {
+            "id": "sfs-phys-1",
+            "text": "The superior frontal sulcus separates dorsolateral (middle frontal) from medial/frontopolar (superior frontal) prefrontal regions.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Prefrontal regions implicated in depression and ADHD.",
+        "details": [
+          {
+            "id": "sfs-psych-1",
+            "text": "Superior/middle frontal cortex around this sulcus shows thickness and activation abnormalities in depression and ADHD.",
+            "evidence": "moderate",
+            "sourceIds": ["enigma-mdd-cortical-2017", "hoogman-adhd-cort-2019"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Landmark for prefrontal stroke localisation.",
+        "details": [
+          {
+            "id": "sfs-clin-1",
+            "text": "The superior frontal sulcus is a landmark for localising prefrontal cortical lesions.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["superior-frontal-gyrus", "middle-frontal-gyrus", "inferior-frontal-sulcus"],
+      "disorderLinks": ["mdd", "adhd"],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "inferior-temporal-sulcus",
+      "label": "Inferior temporal sulcus",
+      "system": "cortex",
+      "category": "cortex",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Inferior temporal sulcus"],
+      "synonyms": ["sulcus temporalis inferior"],
+      "ta2": ["Central nervous system", "Brain", "Cerebrum", "Temporal lobe", "Telencephalon"],
+      "anatomy": {
+        "summary": "Temporal sulcus below the middle temporal gyrus; boundary of inferior temporal visual association cortex.",
+        "details": [
+          {
+            "id": "its-anat-1",
+            "text": "The inferior temporal sulcus runs below the middle temporal gyrus, separating it from the inferior temporal gyrus (ventral visual stream).",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Boundary of ventral visual 'what' pathway cortex.",
+        "details": [
+          {
+            "id": "its-phys-1",
+            "text": "The inferior temporal sulcus borders inferior temporal cortex involved in object and face recognition.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Face/object processing in autism and social anxiety.",
+        "details": [
+          {
+            "id": "its-psych-1",
+            "text": "Inferior temporal/fusiform face processing around this sulcus is altered in autism spectrum disorder and social anxiety.",
+            "evidence": "moderate",
+            "sourceIds": ["enigma-asd-2018", "sad-neuroimaging-2014"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Landmark for temporal lobe lesion localisation.",
+        "details": [
+          {
+            "id": "its-clin-1",
+            "text": "The inferior temporal sulcus is a landmark for localising inferior temporal lobe lesions causing agnosia.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["middle-temporal-gyrus", "inferior-temporal-gyrus", "fusiform-gyrus"],
+      "disorderLinks": ["asd", "sad"],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "intraparietal-sulcus",
+      "label": "Intraparietal sulcus",
+      "system": "cortex",
+      "category": "cortex",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Intraparietal sulcus"],
+      "synonyms": ["sulcus intraparietalis"],
+      "ta2": ["Central nervous system", "Brain", "Cerebrum", "Parietal lobe", "Telencephalon"],
+      "anatomy": {
+        "summary": "Parietal sulcus separating superior and inferior parietal lobules; dorsal attention network node.",
+        "details": [
+          {
+            "id": "ips-anat-1",
+            "text": "The intraparietal sulcus runs vertically on the lateral parietal surface between the superior and inferior parietal lobules; part of the dorsal attention network.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Spatial attention, eye movements, working memory and numerosity.",
+        "details": [
+          {
+            "id": "ips-phys-1",
+            "text": "Intraparietal sulcus neurons support spatial attention, saccade planning, visual working memory and numerical cognition.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Attention network abnormalities in ADHD and schizophrenia.",
+        "details": [
+          {
+            "id": "ips-psych-1",
+            "text": "Intraparietal sulcus and dorsal attention network dysfunction are reported in ADHD and schizophrenia spatial attention deficits.",
+            "evidence": "moderate",
+            "sourceIds": ["hoogman-adhd-cort-2019", "pgc3-2022"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Lesions cause contralateral neglect (right IPS) and optic ataxia.",
+        "details": [
+          {
+            "id": "ips-clin-1",
+            "text": "Right intraparietal/inferior parietal lesions cause contralateral hemispatial neglect; bilateral lesions can cause optic ataxia (misreaching).",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["superior-parietal-lobule", "inferior-parietal-lobule", "precuneus"],
+      "disorderLinks": ["adhd", "schizophrenia"],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "subparietal-sulcus",
+      "label": "Subparietal sulcus",
+      "system": "cortex",
+      "category": "cortex",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Subparietal sulcus"],
+      "synonyms": ["sulcus subparietalis"],
+      "ta2": ["Central nervous system", "Brain", "Cerebrum", "Parietal lobe", "Telencephalon"],
+      "anatomy": {
+        "summary": "Medial parietal sulcus below the precuneus; boundary of parieto-occipital cortex.",
+        "details": [
+          {
+            "id": "sps-anat-1",
+            "text": "The subparietal sulcus is a medial parietal sulcus inferior to the precuneus, bounding parieto-occipital visual association cortex.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Medial parietal/occipital boundary for visuospatial processing.",
+        "details": [
+          {
+            "id": "sps-phys-1",
+            "text": "The subparietal sulcus borders parieto-occipital visual association areas involved in visuospatial imagery.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "No isolated psychiatric syndrome.",
+        "details": [
+          {
+            "id": "sps-psych-1",
+            "text": "No isolated psychiatric syndrome; visuospatial parietal cortex studied across psychiatric disorders.",
+            "evidence": "hypothesis",
+            "sourceIds": ["enigma-cross-disorder-2020"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Landmark for medial parietal lesion localisation.",
+        "details": [
+          {
+            "id": "sps-clin-1",
+            "text": "The subparietal sulcus is a medial parietal landmark for visuospatial lesion localisation.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["precuneus", "cuneus", "parieto-occipital-sulcus"],
+      "disorderLinks": [],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "olfactory-sulcus",
+      "label": "Olfactory sulcus",
+      "system": "cortex",
+      "category": "cortex",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Olfactory sulcus"],
+      "synonyms": ["sulcus olfactorius"],
+      "ta2": ["Central nervous system", "Brain", "Cerebrum", "Frontal lobe", "Telencephalon"],
+      "anatomy": {
+        "summary": "Orbital frontal sulcus above the olfactory tract/bulb; orbitofrontal boundary.",
+        "details": [
+          {
+            "id": "ols-anat-1",
+            "text": "The olfactory sulcus is an orbital frontal sulcus running above the olfactory tract and bulb, bordering the straight gyrus and medial orbital gyrus.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Boundary of orbitofrontal/olfactory cortex.",
+        "details": [
+          {
+            "id": "ols-phys-1",
+            "text": "The olfactory sulcus delineates orbitofrontal cortex adjacent to olfactory bulb/tract input.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Olfactory deficits in depression, schizophrenia and neurodegeneration.",
+        "details": [
+          {
+            "id": "ols-psych-1",
+            "text": "Olfactory identification deficits are reported in depression, schizophrenia and neurodegenerative disease, linked to orbitofrontal and olfactory pathway function.",
+            "evidence": "moderate",
+            "sourceIds": ["pgc3-2022", "enigma-mdd-cortical-2017"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Olfactory groove meningioma causes anosmia (Foster Kennedy syndrome).",
+        "details": [
+          {
+            "id": "ols-clin-1",
+            "text": "Olfactory groove (sulcus) meningioma causes ipsilateral anosmia; large lesions cause Foster Kennedy syndrome (ipsilateral anosmia, optic atrophy, contralateral papilloedema).",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["straight-gyrus", "orbital-gyri", "olfactory-nerve"],
+      "disorderLinks": ["mdd", "schizophrenia"],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "orbital-sulci",
+      "label": "Orbital sulci (H-shaped / lateral orbital sulcus)",
+      "system": "cortex",
+      "category": "cortex",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Orbital sulci (H-shaped orbital sulci)", "Orbital sulci (Lateral Orbital sulcus)"],
+      "synonyms": ["sulci orbitales", "H-shaped orbital sulcus"],
+      "ta2": ["Central nervous system", "Brain", "Cerebrum", "Frontal lobe", "Telencephalon"],
+      "anatomy": {
+        "summary": "Orbital surface sulci dividing the orbital gyri; H-shaped orbital sulcus pattern on each orbital surface.",
+        "details": [
+          {
+            "id": "os-anat-1",
+            "text": "The orbital sulci form an H-shaped pattern on each orbital surface, dividing it into medial, anterior, posterior and lateral orbital gyri above the olfactory tract.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Boundary of orbitofrontal gyri; reward/impulse cortex.",
+        "details": [
+          {
+            "id": "os-phys-1",
+            "text": "Orbital sulci delineate orbitofrontal gyri involved in reward value, impulse control and social decision-making.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Orbitofrontal cortex implicated in OCD, depression and impulsivity.",
+        "details": [
+          {
+            "id": "os-psych-1",
+            "text": "Orbitofrontal cortex around these sulci shows hyperactivity/dysconnectivity in OCD and thinning in depression.",
+            "evidence": "moderate",
+            "sourceIds": ["ocd-neurocircuit-taxonomy-2021", "enigma-mdd-cortical-2017"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Orbitofrontal lesions cause disinhibition and poor judgement.",
+        "details": [
+          {
+            "id": "os-clin-1",
+            "text": "Orbitofrontal lesions around the orbital sulci cause disinhibition, impulsivity and socially inappropriate behaviour.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["orbital-gyri", "straight-gyrus", "olfactory-sulcus"],
+      "disorderLinks": ["ocd", "mdd"],
+      "circuitLinks": ["frontolimbic_circuit", "cstc_loop"],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "transverse-frontopolar-gyrus-sulcus",
+      "label": "Transverse frontopolar gyrus and sulcus",
+      "system": "cortex",
+      "category": "cortex",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Transverse frontopolar gyrus and sulcus"],
+      "synonyms": ["frontopolar cortex", "Brodmann 10"],
+      "ta2": ["Central nervous system", "Brain", "Cerebrum", "Frontal lobe", "Telencephalon"],
+      "anatomy": {
+        "summary": "Most anterior prefrontal cortex (frontopolar area, Brodmann 10); multitasking and prospective memory.",
+        "details": [
+          {
+            "id": "tfpg-anat-1",
+            "text": "The transverse frontopolar gyrus/sulcus region is the most anterior prefrontal cortex (frontopolar area, Brodmann 10) at the frontal pole.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Branching, multitasking, prospective memory and abstract reasoning; highest-level cognitive control.",
+        "details": [
+          {
+            "id": "tfpg-phys-1",
+            "text": "Frontopolar cortex (BA10) supports branching between tasks, prospective memory and abstract reasoning at the apex of the cognitive hierarchy.",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Frontopolar abnormalities in depression (rumination) and schizophrenia.",
+        "details": [
+          {
+            "id": "tfpg-psych-1",
+            "text": "Frontopolar cortex is implicated in depression rumination and in schizophrenia cognitive control abnormalities.",
+            "evidence": "moderate",
+            "sourceIds": ["enigma-mdd-cortical-2017", "pgc3-2022"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Frontopolar lesions cause impaired multitasking and judgement.",
+        "details": [
+          {
+            "id": "tfpg-clin-1",
+            "text": "Frontopolar lesions impair multitasking, judgement and prospective planning (dysexecutive features).",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["middle-frontal-gyrus", "superior-frontal-gyrus", "orbital-gyri"],
+      "disorderLinks": ["mdd", "schizophrenia"],
+      "circuitLinks": ["default_mode_network"],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "lunate-sulcus",
+      "label": "Lunate sulcus",
+      "system": "cortex",
+      "category": "cortex",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Lunate sulcus"],
+      "synonyms": ["sulcus lunatus"],
+      "ta2": ["Central nervous system", "Brain", "Cerebrum", "Occipital lobe", "Telencephalon"],
+      "anatomy": {
+        "summary": "Occipital sulcus anterior to the occipital pole; boundary of visual association cortex.",
+        "details": [
+          {
+            "id": "lun-anat-1",
+            "text": "The lunate sulcus is an occipital sulcus anterior to the occipital pole, separating primary from higher visual association cortex (variable in humans).",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Boundary between V1 and extrastriate visual cortex.",
+        "details": [
+          {
+            "id": "lun-phys-1",
+            "text": "The lunate sulcus approximately borders primary visual cortex (V1) from extrastriate visual areas.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "No isolated psychiatric syndrome.",
+        "details": [
+          {
+            "id": "lun-psych-1",
+            "text": "No isolated psychiatric syndrome; occipital visual cortex studied in hallucinations and visual processing.",
+            "evidence": "hypothesis",
+            "sourceIds": ["pgc3-2022"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Landmark for occipital lobe lesion localisation.",
+        "details": [
+          {
+            "id": "lun-clin-1",
+            "text": "The lunate sulcus is a landmark for localising occipital lobe visual field defects.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["cuneus", "occipital-pole", "calcarine-sulcus"],
+      "disorderLinks": [],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "superior-occipital-gyri",
+      "label": "Superior occipital gyri",
+      "system": "cortex",
+      "category": "cortex",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Superior occipital gyri"],
+      "synonyms": ["gyri occipitales superiores"],
+      "ta2": ["Central nervous system", "Brain", "Cerebrum", "Occipital lobe", "Telencephalon"],
+      "anatomy": {
+        "summary": "Lateral occipital gyri above the lateral occipital sulcus; visual association cortex.",
+        "details": [
+          {
+            "id": "sog-anat-1",
+            "text": "The superior occipital gyri lie on the lateral occipital surface above the lateral occipital sulcus; extrastriate visual association cortex.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Higher-order visual processing.",
+        "details": [
+          {
+            "id": "sog-phys-1",
+            "text": "Superior occipital gyri support higher-order visual association processing beyond V1.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Visual processing abnormalities in psychiatric illness.",
+        "details": [
+          {
+            "id": "sog-psych-1",
+            "text": "Occipital visual association cortex abnormalities are reported in depression, PTSD and visual hallucinations.",
+            "evidence": "moderate",
+            "sourceIds": ["enigma-mdd-cortical-2017", "logue-ptsd-2018"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Lesions cause visual field defects and visual agnosia components.",
+        "details": [
+          {
+            "id": "sog-clin-1",
+            "text": "Lateral occipital lesions cause contralateral visual field defects and contribute to visual agnosia.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["occipital-pole", "cuneus", "inferior-occipital-gyrus-sulcus", "occipitotemporal-sulcus-lateral"],
+      "disorderLinks": ["mdd", "ptsd"],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "inferior-occipital-gyrus-sulcus",
+      "label": "Inferior occipital gyrus and sulcus",
+      "system": "cortex",
+      "category": "cortex",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Inferior occipital gyrus and sulcus"],
+      "synonyms": ["gyrus occipitalis inferior"],
+      "ta2": ["Central nervous system", "Brain", "Cerebrum", "Occipital lobe", "Telencephalon"],
+      "anatomy": {
+        "summary": "Inferior lateral occipital gyrus below the lateral occipital sulcus; occipitotemporal visual stream.",
+        "details": [
+          {
+            "id": "iog-anat-1",
+            "text": "The inferior occipital gyrus lies below the lateral occipital sulcus, continuous with the fusiform/inferior temporal visual stream.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Ventral visual stream object/face recognition.",
+        "details": [
+          {
+            "id": "iog-phys-1",
+            "text": "Inferior occipital gyrus supports occipitotemporal object and face recognition along the ventral 'what' stream.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Face/object processing in autism and social anxiety.",
+        "details": [
+          {
+            "id": "iog-psych-1",
+            "text": "Inferior occipital/fusiform face processing is altered in autism spectrum disorder and social anxiety.",
+            "evidence": "moderate",
+            "sourceIds": ["enigma-asd-2018", "sad-neuroimaging-2014"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Lesions cause contralateral inferior visual field defects and agnosia components.",
+        "details": [
+          {
+            "id": "iog-clin-1",
+            "text": "Inferior occipital lesions cause contralateral inferior quadrantanopia and contribute to visual agnosia.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["fusiform-gyrus", "inferior-temporal-gyrus", "lateral-occipitotemporal-gyrus"],
+      "disorderLinks": ["asd", "sad"],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "occipitotemporal-sulcus-lateral",
+      "label": "Occipitotemporal sulcus (Lateral part)",
+      "system": "cortex",
+      "category": "cortex",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Occipitotemporal sulcus (Lateral part)"],
+      "synonyms": ["sulcus occipitotemporalis lateralis"],
+      "ta2": ["Central nervous system", "Brain", "Cerebrum", "Occipital lobe", "Temporal lobe", "Telencephalon"],
+      "anatomy": {
+        "summary": "Sulcus separating inferior temporal and inferior occipital gyri; ventral visual stream boundary.",
+        "details": [
+          {
+            "id": "ots-anat-1",
+            "text": "The occipitotemporal sulcus (lateral part) separates the inferior temporal gyrus from the inferior occipital/fusiform region on the ventral visual stream.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Boundary of ventral visual 'what' pathway.",
+        "details": [
+          {
+            "id": "ots-phys-1",
+            "text": "The occipitotemporal sulcus borders ventral-stream object/face/word recognition cortex.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Face/word processing in autism, social anxiety and reading disorders.",
+        "details": [
+          {
+            "id": "ots-psych-1",
+            "text": "Occipitotemporal cortex around this sulcus is implicated in face/word processing abnormalities in autism, social anxiety and developmental reading disorder.",
+            "evidence": "moderate",
+            "sourceIds": ["enigma-asd-2018", "sad-neuroimaging-2014"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Landmark for occipitotemporal lesion localisation.",
+        "details": [
+          {
+            "id": "ots-clin-1",
+            "text": "The occipitotemporal sulcus is a landmark for localising ventral visual stream lesions causing agnosia.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["inferior-occipital-gyrus-sulcus", "inferior-temporal-gyrus", "fusiform-gyrus"],
+      "disorderLinks": ["asd", "sad"],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "sulcus-interm-prim-Jensen",
+      "label": "Sulcus interm prim-Jensen",
+      "system": "cortex",
+      "category": "cortex",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Sulcus interm prim-Jensen"],
+      "synonyms": ["sulcus intermedius primarius (Jensen)"],
+      "ta2": ["Central nervous system", "Brain", "Cerebrum", "Frontal lobe", "Telencephalon"],
+      "anatomy": {
+        "summary": "Variable frontal sulcus anterior to the precentral gyrus; sulcal pattern landmark.",
+        "details": [
+          {
+            "id": "ipj-anat-1",
+            "text": "The sulcus intermedius primarius (of Jensen) is a variable frontal sulcus anterior and parallel to the precentral gyrus.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Variable sulcal landmark in premotor cortex.",
+        "details": [
+          {
+            "id": "ipj-phys-1",
+            "text": "It lies in premotor cortex and is used as a sulcal pattern landmark with individual variability.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Sulcal pattern abnormalities reported in schizophrenia.",
+        "details": [
+          {
+            "id": "ipj-psych-1",
+            "text": "Abnormal frontal sulcal patterns are reported in schizophrenia research but have no diagnostic use.",
+            "evidence": "hypothesis",
+            "sourceIds": ["pgc3-2022"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Landmark for premotor cortex localisation.",
+        "details": [
+          {
+            "id": "ipj-clin-1",
+            "text": "The sulcus intermedius primarius is a landmark for premotor cortex localisation.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["precentral-gyrus", "middle-frontal-gyrus", "superior-frontal-sulcus"],
+      "disorderLinks": ["schizophrenia"],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "posterior-transverse-collateral-sulcus",
+      "label": "Posterior transverse collateral sulcus",
+      "system": "cortex",
+      "category": "cortex",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Posterior transverse collateral sulcus"],
+      "synonyms": ["sulcus collateralis transversus posterior"],
+      "ta2": ["Central nervous system", "Brain", "Cerebrum", "Occipital lobe", "Temporal lobe", "Telencephalon"],
+      "anatomy": {
+        "summary": "Transverse collateral sulcus segment on the medial occipitotemporal surface; visual stream boundary.",
+        "details": [
+          {
+            "id": "ptcs-anat-1",
+            "text": "The posterior transverse collateral sulcus is a transverse segment of the collateral sulcus on the medial occipitotemporal surface, bounding lingual/fusiform visual cortex.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Boundary of ventral visual stream.",
+        "details": [
+          {
+            "id": "ptcs-phys-1",
+            "text": "It borders occipitotemporal visual association cortex involved in object and scene recognition.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "No isolated psychiatric syndrome.",
+        "details": [
+          {
+            "id": "ptcs-psych-1",
+            "text": "No isolated psychiatric syndrome; ventral visual cortex studied in face/word processing research.",
+            "evidence": "hypothesis",
+            "sourceIds": ["enigma-asd-2018"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Landmark for occipitotemporal lesion localisation.",
+        "details": [
+          {
+            "id": "ptcs-clin-1",
+            "text": "The posterior transverse collateral sulcus is a landmark for localising occipitotemporal visual lesions.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["collateral-sulcus", "lingual-gyrus", "fusiform-gyrus"],
+      "disorderLinks": [],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "anterior-occipital-sulcus",
+      "label": "Anterior occipital sulcus",
+      "system": "cortex",
+      "category": "cortex",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Anterior occipital sulcus"],
+      "synonyms": ["sulcus occipitalis anterior"],
+      "ta2": ["Central nervous system", "Brain", "Cerebrum", "Occipital lobe", "Telencephalon"],
+      "anatomy": {
+        "summary": "Anterior occipital sulcus separating occipital gyri; visual association boundary.",
+        "details": [
+          {
+            "id": "aos-anat-1",
+            "text": "The anterior occipital sulcus is a short occipital sulcus separating the superior and middle occipital gyri on the lateral occipital surface.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Boundary of lateral occipital visual association cortex.",
+        "details": [
+          {
+            "id": "aos-phys-1",
+            "text": "It separates superior from middle occipital gyri within visual association cortex.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "No isolated psychiatric syndrome.",
+        "details": [
+          {
+            "id": "aos-psych-1",
+            "text": "No isolated psychiatric syndrome; occipital visual cortex studied in hallucinations and mood/trauma visual processing.",
+            "evidence": "hypothesis",
+            "sourceIds": ["pgc3-2022"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Landmark for occipital lesion localisation.",
+        "details": [
+          {
+            "id": "aos-clin-1",
+            "text": "The anterior occipital sulcus is a landmark for localising occipital lobe visual field defects.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["superior-occipital-gyri", "inferior-occipital-gyrus-sulcus", "lateral-occipitotemporal-gyrus"],
+      "disorderLinks": ["mdd", "ptsd"],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "transverse-occipital-sulcus",
+      "label": "Transverse occipital sulcus",
+      "system": "cortex",
+      "category": "cortex",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Transverse occipital sulcus"],
+      "synonyms": ["sulcus occipitalis transversus"],
+      "ta2": ["Central nervous system", "Brain", "Cerebrum", "Occipital lobe", "Telencephalon"],
+      "anatomy": {
+        "summary": "Transverse occipital sulcus dividing occipital gyri; visual association boundary.",
+        "details": [
+          {
+            "id": "tos-anat-1",
+            "text": "The transverse occipital sulcus runs across the lateral occipital lobe, separating occipital gyri within visual association cortex.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Boundary of occipital visual association gyri.",
+        "details": [
+          {
+            "id": "tos-phys-1",
+            "text": "It subdivides lateral occipital visual association cortex.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "No isolated psychiatric syndrome.",
+        "details": [
+          {
+            "id": "tos-psych-1",
+            "text": "No isolated psychiatric syndrome; occipital visual cortex studied across psychiatric disorders.",
+            "evidence": "hypothesis",
+            "sourceIds": ["enigma-mdd-cortical-2017"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Landmark for occipital lesion localisation.",
+        "details": [
+          {
+            "id": "tos-clin-1",
+            "text": "The transverse occipital sulcus is a landmark for localising occipital visual field defects.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["superior-occipital-gyri", "inferior-occipital-gyrus-sulcus", "cuneus"],
+      "disorderLinks": ["mdd", "ptsd"],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    }
+  ]
+}

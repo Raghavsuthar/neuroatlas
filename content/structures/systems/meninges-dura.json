@@ -1,0 +1,157 @@
+{
+  "system": "meninges-dura",
+  "label": "Meninges & dura (falx, tentorium)",
+  "lastReviewed": "2026-12-19",
+  "structures": [
+    {
+      "id": "falx-cerebri",
+      "label": "Falx cerebri",
+      "system": "meninges-dura",
+      "category": "meninges_dura",
+      "side": "midline",
+      "precision": "exact",
+      "atlasLabels": ["Falx cerebri"],
+      "synonyms": ["cerebral falx"],
+      "ta2": ["Central nervous system", "Brain", "Meninges", "Dura mater"],
+      "anatomy": {
+        "summary": "Sickle-shaped dural fold separating the two cerebral hemispheres in the longitudinal fissure; attaches to the crista galli and converges posteriorly.",
+        "details": [
+          {
+            "id": "fc-anat-1",
+            "text": "The falx cerebri is a sickle-shaped dural fold in the longitudinal fissure separating the two cerebral hemispheres; attached anteriorly to the crista galli and posteriorly merging with the straight sinus/tentorium.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          },
+          {
+            "id": "fc-anat-2",
+            "text": "The superior and inferior sagittal sinuses run in its attached and free margins respectively.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "histology"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Dural partition limiting movement between hemispheres and housing the sagittal sinuses for venous drainage.",
+        "details": [
+          {
+            "id": "fc-phys-1",
+            "text": "The falx cerebri limits displacement between hemispheres and houses the superior/inferior sagittal sinuses for cerebral venous drainage.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "No isolated psychiatric syndrome; falx meningiomas can cause frontal behavioural changes.",
+        "details": [
+          {
+            "id": "fc-psych-1",
+            "text": "Falx/parasagittal meningiomas can cause frontal lobe behavioural changes, leg weakness and seizures.",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Falx meningioma; uncal herniation can compress across the falx; subdural hematoma crosses dural reflections? (subdural does not cross dural reflections).",
+        "details": [
+          {
+            "id": "fc-clin-1",
+            "text": "Parasagittal/falx meningiomas cause contralateral leg weakness, frontal behavioural change and seizures; subdural haematomas do not cross dural reflections such as the falx.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["superior-sagittal-sinus", "inferior-sagittal-sinus", "straight-sinus", "tentorium-cerebelli"],
+      "disorderLinks": [],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "tentorium-cerebelli",
+      "label": "Tentorium cerebelli",
+      "system": "meninges-dura",
+      "category": "meninges_dura",
+      "side": "midline",
+      "precision": "exact",
+      "atlasLabels": ["Tentorium cerebelli"],
+      "synonyms": ["cerebellar tentorium"],
+      "ta2": ["Central nervous system", "Brain", "Meninges", "Dura mater"],
+      "anatomy": {
+        "summary": "Dural roof over the cerebellum separating it from the occipital lobes; forms a tent-like canopy over the posterior fossa.",
+        "details": [
+          {
+            "id": "tc-anat-1",
+            "text": "The tentorium cerebelli is a durable dural roof over the cerebellum, separating the cerebellum (posterior fossa) from the occipital lobes of the cerebrum; it forms the tentorial notch for the midbrain.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          },
+          {
+            "id": "tc-anat-2",
+            "text": "The transverse and superior petrosal sinuses run in its attached margins; the straight sinus forms at its junction with the falx.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "histology"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Separates the posterior fossa (cerebellum/brainstem) from the supratentorial compartment; tentorial notch transmits the midbrain.",
+        "details": [
+          {
+            "id": "tc-phys-1",
+            "text": "The tentorium separates supratentorial and infratentorial compartments; the tentorial notch transmits the midbrain, and transtentorial herniation can compress the midbrain (duret haemorrhage, uncal herniation).",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Tentorial/uncal herniation causes coma and brainstem signs — neurological emergency relevant to altered consciousness differential.",
+        "details": [
+          {
+            "id": "tc-psych-1",
+            "text": "Tentorial/uncal herniation causes progressive coma and brainstem signs, relevant to the differential of altered consciousness in neuropsychiatric presentations.",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Tentorial meningioma; transtentorial and uncal herniation are neurosurgical emergencies; the tentorium is a landmark for supratentorial vs infratentorial lesions.",
+        "details": [
+          {
+            "id": "tc-clin-1",
+            "text": "Transtentorial (central) and uncal herniation across the tentorial notch compress the midbrain and cause coma, pupillary changes and posturing — neurosurgical emergencies.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["straight-sinus", "transverse-sinus", "superior-petrosal-sinus", "falx-cerebri", "midbrain", "cerebellar-vermis"],
+      "disorderLinks": [],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    }
+  ]
+}

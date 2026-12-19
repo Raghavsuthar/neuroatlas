@@ -1,0 +1,836 @@
+{
+  "system": "cranial-nerves",
+  "label": "Cranial nerves (I–XII)",
+  "lastReviewed": "2026-12-19",
+  "structures": [
+    {
+      "id": "olfactory-nerve",
+      "label": "Olfactory nerve (I)",
+      "system": "cranial-nerves",
+      "category": "cranial_nerves",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Olfactory nerve (I)"],
+      "synonyms": ["nervus olfactorius", "CN I"],
+      "ta2": ["Central nervous system", "Brain", "Cranial nerves", "Telencephalon"],
+      "anatomy": {
+        "summary": "Somatic special sensory nerve carrying smell from the nasal epithelium to the olfactory bulb and tract.",
+        "details": [
+          {
+            "id": "cn1-anat-1",
+            "text": "The olfactory nerve consists of olfactory fila (unmyelinated axons of olfactory receptor neurons) passing through the cribriform plate of the ethmoid bone to synapse in the olfactory bulb.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          },
+          {
+            "id": "cn1-anat-2",
+            "text": "Olfactory receptor neurons regenerate throughout life (one of the few CNS-capable regenerating neuron populations); axons form the olfactory tract to the primary olfactory cortex.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "histology"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Sense of smell (special visceral afferent); projects to olfactory cortex, amygdala, entorhinal cortex and orbitofrontal cortex.",
+        "details": [
+          {
+            "id": "cn1-phys-1",
+            "text": "Olfactory input reaches the primary olfactory cortex, amygdala and entorhinal cortex, linking smell to emotion, memory and autonomic responses; largely bypasses the thalamus.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Olfactory impairment is an early marker in depression, schizophrenia and neurodegenerative disease.",
+        "details": [
+          {
+            "id": "cn1-psych-1",
+            "text": "Reduced smell identification is reported in depression, schizophrenia and as an early prodromal sign in Parkinson's and Alzheimer's disease.",
+            "evidence": "moderate",
+            "sourceIds": ["pgc3-2022", "enigma-mdd-cortical-2017"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Anosmia from olfactory nerve/fila injury (cribriform plate fracture), sinus disease or neurodegeneration.",
+        "details": [
+          {
+            "id": "cn1-clin-1",
+            "text": "Anosmia results from olfactory nerve injury (e.g., cribriform plate fracture), chronic sinusitis or neurodegenerative disease; frontal lobe tumours at the olfactory groove (Foster Kennedy syndrome) cause ipsilateral anosmia.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["olfactory-bulb", "olfactory-tract", "orbital-sulci", "straight-gyrus", "amygdala", "entorhinal-cortex"],
+      "disorderLinks": ["mdd", "schizophrenia"],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "optic-nerve",
+      "label": "Optic nerve (II)",
+      "system": "cranial-nerves",
+      "category": "cranial_nerves",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Optic nerve (II)"],
+      "synonyms": ["nervus opticus", "CN II"],
+      "ta2": ["Central nervous system", "Brain", "Cranial nerves", "Diencephalon"],
+      "anatomy": {
+        "summary": "Special sensory nerve carrying vision from the retina to the brain; CNS myelin (oligodendrocytes), not peripheral.",
+        "details": [
+          {
+            "id": "cn2-anat-1",
+            "text": "The optic nerve carries retinal ganglion cell axons from the eye through the optic canal to the optic chiasm; it is a CNS tract myelinated by oligodendrocytes (vulnerable to multiple sclerosis).",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          },
+          {
+            "id": "cn2-anat-2",
+            "text": "At the optic chiasm, nasal retinal fibres decussate while temporal fibres continue ipsilaterally, forming the optic tracts.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "histology"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Vision (special somatic afferent); retinal input to LGN for conscious vision and to pretectal/suprachiasmatic nuclei for reflexes/circadian entrainment.",
+        "details": [
+          {
+            "id": "cn2-phys-1",
+            "text": "Optic nerve signals reach the LGN (conscious vision), pretectal nucleus (pupillary light reflex) and suprachiasmatic nucleus (circadian entrainment).",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Visual input relevant to circadian rhythm, sleep and seasonal mood disorders.",
+        "details": [
+          {
+            "id": "cn2-psych-1",
+            "text": "Retinal light input via the optic nerve entrains circadian rhythms; disrupted light exposure is relevant to seasonal affective disorder and sleep disturbance in depression.",
+            "evidence": "moderate",
+            "sourceIds": ["canmat-depression-2023", "nice-ng222"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Optic neuritis (demyelination) causes painful vision loss; optic chiasm compression causes bitemporal hemianopia.",
+        "details": [
+          {
+            "id": "cn2-clin-1",
+            "text": "Optic neuritis (classically multiple sclerosis) causes painful unilateral vision loss with colour desaturation; pituitary tumour chiasm compression causes bitemporal hemianopia.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["retina", "optic-chiasm", "optic-tract", "lateral-geniculate-body", "suprachiasmatic-nucleus"],
+      "disorderLinks": [],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "oculomotor-nerve",
+      "label": "Oculomotor nerve (III)",
+      "system": "cranial-nerves",
+      "category": "cranial_nerves",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Oculomotor nerve (III)"],
+      "synonyms": ["nervus oculomotorius", "CN III"],
+      "ta2": ["Central nervous system", "Brain", "Cranial nerves", "Midbrain"],
+      "anatomy": {
+        "summary": "Motor nerve from the midbrain oculomotor nucleus and Edinger–Westphal nucleus; innervates most extraocular muscles, levator palpebrae and pupillary constriction/accommodation.",
+        "details": [
+          {
+            "id": "cn3-anat-1",
+            "text": "CN III fibres exit the midbrain between the posterior cerebral and superior cerebellar arteries, supplying the medial, superior and inferior rectus, inferior oblique, levator palpebrae superioris and (via ciliary ganglion) sphincter pupillae and ciliary muscle.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Most eye movements, eyelid elevation, pupillary constriction and lens accommodation (somatic motor + parasympathetic).",
+        "details": [
+          {
+            "id": "cn3-phys-1",
+            "text": "CN III adducts, elevates and depresses the eye, elevates the eyelid, and mediates pupillary constriction and accommodation via parasympathetic fibres.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Pupil/accommodation changes from anticholinergic antipsychotics/antidepressants; eye movement examination in psychiatry.",
+        "details": [
+          {
+            "id": "cn3-psych-1",
+            "text": "Anticholinergic drugs block CN III parasympathetic output causing mydriasis and impaired accommodation; eye movement abnormalities are assessed in psychiatric and neurological examination.",
+            "evidence": "moderate",
+            "sourceIds": ["wfsbp-longterm-2012", "canmat-depression-2023"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "CN III palsy = 'down and out' eye with ptosis and mydriasis; pupillary involvement suggests compression (PCoA aneurysm).",
+        "details": [
+          {
+            "id": "cn3-clin-1",
+            "text": "Third nerve palsy produces a 'down and out' eye (abducted and depressed), ptosis and mydriasis; pupillary involvement suggests an extrinsic compressive lesion such as a posterior communicating artery aneurysm — a neurological emergency.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["nucleus-oculomotor", "accessory-nucleus-oculomotor", "midbrain", "posterior-communicating-artery", "superior-cerebellar-artery"],
+      "disorderLinks": [],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "trochlear-nerve",
+      "label": "Trochlear nerve (IV)",
+      "system": "cranial-nerves",
+      "category": "cranial_nerves",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Trochlear nerve (IV)"],
+      "synonyms": ["nervus trochlearis", "CN IV"],
+      "ta2": ["Central nervous system", "Brain", "Cranial nerves", "Midbrain"],
+      "anatomy": {
+        "summary": "Motor nerve from the trochlear nucleus in the midbrain; sole innervator of the superior oblique muscle.",
+        "details": [
+          {
+            "id": "cn4-anat-1",
+            "text": "CN IV arises from the trochlear nucleus in the midbrain, decussates and exits dorsally (the only cranial nerve to exit dorsally), supplying the superior oblique muscle via the trochlea.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Downward and inward eye movement (depression in adduction) and intorsion via the superior oblique.",
+        "details": [
+          {
+            "id": "cn4-phys-1",
+            "text": "CN IV innervates the superior oblique, which depresses the eye in adduction and intorts it; important for downward gaze.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Vertical diplopia and head tilt can be assessed in neurological/psychiatric examination.",
+        "details": [
+          {
+            "id": "cn4-psych-1",
+            "text": "Trochlear nerve palsy causes vertical diplopia with head tilt, relevant to ocular motility assessment in neuropsychiatric evaluation.",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "CN IV palsy = vertical diplopia, worse on downward gaze in adduction; head tilt to the opposite side; common after head trauma.",
+        "details": [
+          {
+            "id": "cn4-clin-1",
+            "text": "Fourth nerve palsy causes vertical diplopia worst when looking down and in, with head tilt away from the lesion; it is commonly injured in head trauma due to its long intracranial course.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["trochlear-nucleus", "midbrain", "superior-oblique-muscle"],
+      "disorderLinks": [],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "trigeminal-nerve",
+      "label": "Trigeminal nerve (V)",
+      "system": "cranial-nerves",
+      "category": "cranial_nerves",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Trigeminal nerve (V)"],
+      "synonyms": ["nervus trigeminus", "CN V"],
+      "ta2": ["Central nervous system", "Brain", "Cranial nerves", "Pons"],
+      "anatomy": {
+        "summary": "Large sensory/motor nerve for facial sensation and muscles of chewing; three divisions: ophthalmic (V1), maxillary (V2), mandibular (V3).",
+        "details": [
+          {
+            "id": "cn5-anat-1",
+            "text": "CN V is the largest cranial nerve, with a large sensory root (trigeminal ganglion) and a small motor root; it divides into ophthalmic (V1), maxillary (V2) and mandibular (V3) divisions.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          },
+          {
+            "id": "cn5-anat-2",
+            "text": "The sensory nucleus complex extends from the midbrain to the upper cervical cord (spinal trigeminal nucleus); the motor nucleus supplies the muscles of mastication.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "histology"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Facial sensation (pain, touch, temperature) and motor control of mastication; corneal reflex afferent.",
+        "details": [
+          {
+            "id": "cn5-phys-1",
+            "text": "CN V provides sensation to the face and meninges and motor innervation to the muscles of mastication; it carries the afferent limb of the corneal reflex (with CN VII as efferent).",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Trigeminal neuralgia causes severe facial pain with psychiatric comorbidity (anxiety/depression); corneal reflex assessed in coma.",
+        "details": [
+          {
+            "id": "cn5-psych-1",
+            "text": "Trigeminal neuralgia causes severe unilateral facial pain with high psychiatric comorbidity (anxiety, depression); the corneal reflex is part of brainstem death assessment.",
+            "evidence": "moderate",
+            "sourceIds": ["canmat-depression-2023", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Trigeminal neuralgia, herpes zoster ophthalmic (V1), corneal reflex testing.",
+        "details": [
+          {
+            "id": "cn5-clin-1",
+            "text": "Trigeminal neuralgia causes paroxysmal severe unilateral facial pain in V2/V3 distribution; herpes zoster ophthalmicus affects V1; loss of corneal reflex indicates brainstem dysfunction.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["ophthalmic-nerve", "maxillary-nerve", "mandibular-nerve", "sensory-root-of-trigeminal-nerve", "motor-root-of-trigeminal-nerve", "pons"],
+      "disorderLinks": [],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "abducens-nerve",
+      "label": "Abducens nerve (VI)",
+      "system": "cranial-nerves",
+      "category": "cranial_nerves",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Abducens nerve (VI)"],
+      "synonyms": ["nervus abducens", "CN VI"],
+      "ta2": ["Central nervous system", "Brain", "Cranial nerves", "Pons"],
+      "anatomy": {
+        "summary": "Motor nerve from the abducens nucleus in the pons; innervates the lateral rectus for eye abduction.",
+        "details": [
+          {
+            "id": "cn6-anat-1",
+            "text": "CN VI arises from the abducens nucleus in the caudal pons and travels to the lateral rectus muscle, abducting the eye.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Lateral eye movement (abduction) via the lateral rectus; coordinates conjugate gaze.",
+        "details": [
+          {
+            "id": "cn6-phys-1",
+            "text": "CN VI abducts the eye via the lateral rectus and coordinates conjugate horizontal gaze with CN III via the medial longitudinal fasciculus.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Sixth nerve palsy is a false localising sign of raised intracranial pressure, relevant in psychiatric patients with head injury.",
+        "details": [
+          {
+            "id": "cn6-psych-1",
+            "text": "Abducens nerve palsy causes horizontal diplopia and is a false localising sign of raised intracranial pressure, relevant in neurological assessment of psychiatric patients.",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "CN VI palsy = inability to abduct, horizontal diplopia; false localising sign.",
+        "details": [
+          {
+            "id": "cn6-clin-1",
+            "text": "Sixth nerve palsy causes the eye to be adducted at rest with inability to abduct and horizontal diplopia; it is the most commonly affected cranial nerve and a false localising sign of raised ICP.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["nucleus-abducens", "pons", "medial-longitudinal-fasciculus", "lateral-rectus-muscle"],
+      "disorderLinks": [],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "facial-nerve",
+      "label": "Facial nerve (VII)",
+      "system": "cranial-nerves",
+      "category": "cranial_nerves",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Facial nerve (VII)"],
+      "synonyms": ["nervus facialis", "CN VII"],
+      "ta2": ["Central nervous system", "Brain", "Cranial nerves", "Pons"],
+      "anatomy": {
+        "summary": "Motor nerve for facial expression and parasympathetic secretomotor to lacrimal and salivary glands; taste from anterior 2/3 tongue.",
+        "details": [
+          {
+            "id": "cn7-anat-1",
+            "text": "CN VII has a motor root (facial motor nucleus) and nervus intermedius (sensory/parasympathetic); it exits at the pontomedullary junction, passes through the facial canal and branches in the parotid gland.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Facial expression, taste (anterior 2/3 tongue), salivation and lacrimation (parasympathetic via greater petrosal nerve).",
+        "details": [
+          {
+            "id": "cn7-phys-1",
+            "text": "CN VII moves the muscles of facial expression, conveys taste from the anterior two-thirds of the tongue, and parasympathetically stimulates lacrimal and submandibular/sublingual salivation.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Facial expression is central to social communication and emotion recognition; facial palsy affects mood and social interaction.",
+        "details": [
+          {
+            "id": "cn7-psych-1",
+            "text": "Facial expression conveys emotion and is key to social cognition; facial palsy can impair interpersonal communication and contribute to social withdrawal and low mood.",
+            "evidence": "moderate",
+            "sourceIds": ["sad-neuroimaging-2014", "canmat-depression-2023"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Bell's palsy = idiopathic LMN facial nerve palsy (whole hemiface including forehead); UMN lesions spare the forehead.",
+        "details": [
+          {
+            "id": "cn7-clin-1",
+            "text": "Bell's palsy is an idiopathic lower motor neuron facial nerve palsy affecting the whole hemiface including the forehead; upper motor neuron lesions spare the forehead due to bilateral cortical innervation.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["motor-nucleus-facial", "superior-salivatory-nucleus", "pons", "chorda-tympani", "greater-petrosal-nerve"],
+      "disorderLinks": [],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "vestibulocochlear-nerve",
+      "label": "Vestibular nerve (VIII)",
+      "system": "cranial-nerves",
+      "category": "cranial_nerves",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Vestibular nerve"],
+      "synonyms": ["nervus vestibulocochlearis", "CN VIII"],
+      "ta2": ["Central nervous system", "Brain", "Cranial nerves"],
+      "anatomy": {
+        "summary": "Special sensory nerve for hearing (cochlear) and balance (vestibular) from the inner ear to the brainstem.",
+        "details": [
+          {
+            "id": "cn8-anat-1",
+            "text": "CN VIII has cochlear (hearing) and vestibular (balance) divisions; the vestibular nerve projects to the vestibular nuclei and the cochlear nerve to the cochlear nuclei.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Hearing and balance/head-motion sensing for the brainstem and cerebellum.",
+        "details": [
+          {
+            "id": "cn8-phys-1",
+            "text": "The cochlear division mediates hearing; the vestibular division mediates head movement and balance, driving the vestibulo-ocular reflex and postural control.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Vestibular dysfunction comorbid with anxiety and panic; dizziness presentations in psychiatry.",
+        "details": [
+          {
+            "id": "cn8-psych-1",
+            "text": "Vestibular dysfunction can present with dizziness and is comorbid with anxiety, panic and migraine; relevant to differential diagnosis of anxiety symptoms.",
+            "evidence": "moderate",
+            "sourceIds": ["sad-neuroimaging-2014", "panic-pgs-2024"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Vestibular neuritis, Meniere disease, acoustic neuroma (vestibular schwannoma at the cerebello-pontine angle).",
+        "details": [
+          {
+            "id": "cn8-clin-1",
+            "text": "Vestibular neuritis causes acute vertigo; vestibular schwannoma at the cerebello-pontine angle causes unilateral hearing loss, tinnitus and imbalance.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["vestibular-nuclei", "cochlear-nuclei", "inner-ear", "cerebellopontine-angle"],
+      "disorderLinks": ["panic"],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "glossopharyngeal-nerve",
+      "label": "Glossopharyngeal nerve (IX)",
+      "system": "cranial-nerves",
+      "category": "cranial_nerves",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": [],
+      "synonyms": ["nervus glossopharyngeus", "CN IX"],
+      "ta2": ["Central nervous system", "Brain", "Cranial nerves", "Medulla oblongata"],
+      "precision": "schematic",
+      "anatomy": {
+        "summary": "Sensory/motor nerve for posterior 1/3 tongue taste, pharyngeal sensation, carotid sinus/body and stylopharyngeus muscle. Not separately segmented as a mesh in the 437-structure atlas; shown as a schematic entry.",
+        "details": [
+          {
+            "id": "cn9-anat-1",
+            "text": "CN IX arises from the medulla and carries taste from the posterior third of the tongue, pharyngeal sensation, carotid sinus/body baroreceptor/chemoreceptor input, and motor to stylopharyngeus.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Taste (posterior 1/3 tongue), pharyngeal sensation, gag reflex afferent, carotid sinus reflex, parotid salivation.",
+        "details": [
+          {
+            "id": "cn9-phys-1",
+            "text": "CN IX provides the afferent limb of the gag reflex, monitors blood pressure/oxygen via carotid sinus/body, and supplies the stylopharyngeus and parotid gland.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Gag reflex assessment in altered consciousness; swallowing disorders affect nutrition in psychiatric illness.",
+        "details": [
+          {
+            "id": "cn9-psych-1",
+            "text": "The gag reflex (CN IX afferent, CN X efferent) is part of brainstem/bulbar assessment in altered consciousness and swallowing safety in psychiatric patients.",
+            "evidence": "moderate",
+            "sourceIds": ["canmat-depression-2023", "nice-cg178"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Glossopharyngeal neuralgia; vagus/glossopharyngeal lesions cause dysphagia and impaired gag reflex.",
+        "details": [
+          {
+            "id": "cn9-clin-1",
+            "text": "Glossopharyngeal neuralgia causes severe pain in the throat, ear and tongue; CN IX/X lesions cause dysphagia, impaired gag reflex and palatal weakness.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["vagus-nerve", "medulla-oblongata", "carotid-sinus", "stylopharyngeus-muscle"],
+      "disorderLinks": [],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "vagus-nerve",
+      "label": "Vagus nerve (X)",
+      "system": "cranial-nerves",
+      "category": "cranial_nerves",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Vagus nerve (X)"],
+      "synonyms": ["nervus vagus", "CN X", "wandering nerve"],
+      "ta2": ["Central nervous system", "Brain", "Cranial nerves", "Medulla oblongata"],
+      "anatomy": {
+        "summary": "Longest cranial nerve; parasympathetic to thorax/abdomen, motor to pharynx/larynx, sensory from viscera and taste.",
+        "details": [
+          {
+            "id": "cn10-anat-1",
+            "text": "CN X arises from the medulla (nucleus ambiguus and dorsal motor nucleus) and descends through the neck, thorax and abdomen to the splenic flexure; it is the main parasympathetic nerve.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Parasympathetic control of heart, lungs and gut; pharyngeal/laryngeal motor; visceral sensory input (vagal afferents to NTS).",
+        "details": [
+          {
+            "id": "cn10-phys-1",
+            "text": "The vagus slows the heart, promotes digestion and gut motility, controls phonation (recurrent laryngeal) and conveys visceral sensory information to the nucleus tractus solitarius.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Vagus nerve stimulation (VNS) for refractory depression; vagal afferents modulate mood and inflammation (cholinergic anti-inflammatory pathway).",
+        "details": [
+          {
+            "id": "cn10-psych-1",
+            "text": "Vagus nerve stimulation is an approved/ investigated treatment for refractory depression and epilepsy; vagal afferents modulate mood, inflammation and the gut–brain axis.",
+            "evidence": "moderate",
+            "sourceIds": ["recover-vns-2026", "canmat-depression-2023"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Vagus nerve stimulation for refractory depression/epilepsy; RECOVER trial mixed results; vagal syncope.",
+        "details": [
+          {
+            "id": "cn10-clin-1",
+            "text": "VNS is used for refractory epilepsy and depression; the RECOVER trial in treatment-resistant depression showed mixed results (primary endpoint not met, some secondary measures favoured active VNS).",
+            "evidence": "strong",
+            "sourceIds": ["recover-vns-2026", "canmat-depression-2023"],
+            "lastReviewed": "2026-12-19",
+            "domain": "clinical"
+          }
+        ]
+      },
+      "relatedStructures": ["dorsal-motor-nucleus-vagus", "nucleus-ambiguus", "nucleus-tractus-solitarius", "medulla-oblongata", "vagus-nerve-stimulation"],
+      "disorderLinks": ["mdd"],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "accessory-nerve",
+      "label": "Accessory nerve (XI)",
+      "system": "cranial-nerves",
+      "category": "cranial_nerves",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Accessory nerve (XI)"],
+      "synonyms": ["nervus accessorius", "CN XI", "spinal accessory nerve"],
+      "ta2": ["Central nervous system", "Brain", "Cranial nerves", "Medulla oblongata"],
+      "anatomy": {
+        "summary": "Motor nerve to the sternocleidomastoid and trapezius (head turning and shrugging); cranial and spinal components.",
+        "details": [
+          {
+            "id": "cn11-anat-1",
+            "text": "CN XI has a cranial component (from the nucleus ambiguus, joining the vagus) and a spinal component (from the spinal accessory nucleus C1–C5) supplying the sternocleidomastoid and trapezius.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Head turning and shoulder shrugging via sternocleidomastoid and trapezius.",
+        "details": [
+          {
+            "id": "cn11-phys-1",
+            "text": "CN XI spinal component contracts the sternocleidomastoid (turns head to opposite side) and trapezius (shrugs shoulder, stabilizes scapula).",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Sternocleidomastoid/trapezius weakness is assessed in neurological examination; not psychiatric-specific.",
+        "details": [
+          {
+            "id": "cn11-psych-1",
+            "text": "Accessory nerve function is part of general neurological examination; severe weakness can affect posture and presentation in psychiatric assessment.",
+            "evidence": "hypothesis",
+            "sourceIds": ["duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "CN XI palsy = difficulty turning head and shrugging; iatrogenic injury after neck lymph node biopsy common.",
+        "details": [
+          {
+            "id": "cn11-clin-1",
+            "text": "Accessory nerve palsy causes ipsilateral sternocleidomastoid and trapezius weakness (impaired head turning and shoulder shrug); commonly injured during posterior triangle lymph node biopsy.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["sternocleidomastoid-muscle", "trapezius-muscle", "spinal-accessory-nucleus", "nucleus-ambiguus"],
+      "disorderLinks": [],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "hypoglossal-nerve",
+      "label": "Hypoglossal nerve (XII)",
+      "system": "cranial-nerves",
+      "category": "cranial_nerves",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Hypoglossal nerve (XII)"],
+      "synonyms": ["nervus hypoglossus", "CN XII"],
+      "ta2": ["Central nervous system", "Brain", "Cranial nerves", "Medulla oblongata"],
+      "anatomy": {
+        "summary": "Motor nerve for tongue movement (speech and swallowing); from the hypoglossal nucleus in the medulla.",
+        "details": [
+          {
+            "id": "cn12-anat-1",
+            "text": "CN XII arises from the hypoglossal nucleus in the medulla and supplies all intrinsic and most extrinsic tongue muscles.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Tongue movement for speech articulation, mastication and swallowing.",
+        "details": [
+          {
+            "id": "cn12-phys-1",
+            "text": "CN XII controls tongue protrusion, shape and movement, essential for articulation, chewing and swallowing.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Tongue fasciculations and dysarthria assessed in neurological and psychiatric examination (e.g., antipsychotic effects, ALS).",
+        "details": [
+          {
+            "id": "cn12-psych-1",
+            "text": "Tongue movement and speech articulation are assessed in neurological and psychiatric examination; dysarthria and tongue fasciculations are relevant to motor disorders and medication effects.",
+            "evidence": "moderate",
+            "sourceIds": ["canmat-depression-2023", "wfsbp-longterm-2012"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "CN XII palsy = tongue deviates toward the lesion on protrusion; tongue fasciculations in lower motor neuron disease (ALS).",
+        "details": [
+          {
+            "id": "cn12-clin-1",
+            "text": "Hypoglossal nerve palsy causes the tongue to deviate toward the side of the lesion on protrusion; tongue fasciculations suggest lower motor neuron disease such as ALS.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["hypoglossal-nucleus", "tongue-muscles", "medulla-oblongata"],
+      "disorderLinks": [],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    }
+  ]
+}

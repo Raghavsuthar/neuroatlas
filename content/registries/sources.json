@@ -759,6 +759,58 @@
       "doi": "10.1038/s41586-020-2308-7",
       "pmid": "32461654",
       "url": "https://doi.org/10.1038/s41586-020-2308-7"
+    },
+    {
+      "id": "gray-anatomy-42",
+      "type": "anatomy-textbook",
+      "title": "Gray's Anatomy: The Anatomical Basis of Clinical Practice, 42nd edition",
+      "authors": "Standring S (ed.)",
+      "year": 2020,
+      "url": "https://www.elsevier.com/books/grays-anatomy/standring/978-0-7020-7707-4"
+    },
+    {
+      "id": "openstax-a-p",
+      "type": "anatomy-textbook",
+      "title": "Anatomy and Physiology, 2nd edition (OpenStax)",
+      "authors": "OpenStax",
+      "url": "https://openstax.org/details/books/anatomy-and-physiology"
+    },
+    {
+      "id": "duus-neuroanatomy",
+      "type": "anatomy-textbook",
+      "title": "The Central Nervous System: Structure and Function, 4th edition",
+      "authors": "Brodal P",
+      "year": 2010,
+      "url": "https://oup.com"
+    },
+    {
+      "id": "paxinos-human-brain-atlas",
+      "type": "anatomy-textbook",
+      "title": "The Human Nervous System, 3rd edition",
+      "authors": "Paxinos G, Mai JK",
+      "year": 2004,
+      "url": "https://www.elsevier.com/books/the-human-nervous-system/paxinos/978-0-12-547626-6"
+    },
+    {
+      "id": "braininfo-neurolog",
+      "type": "database",
+      "title": "NeuroNames / BrainInfo — standard neuroanatomical nomenclature",
+      "authors": "University of Washington, Department of Biological Structure",
+      "url": "https://braininfo.rprc.washington.edu/"
+    },
+    {
+      "id": "nih-neuroanatomy",
+      "type": "database",
+      "title": "NIH Neuroanatomy Video Lab: Brain Dissections",
+      "authors": "National Institute of Neurological Disorders and Stroke",
+      "url": "https://www.ninds.nih.gov/"
+    },
+    {
+      "id": "z-anatomy",
+      "type": "database",
+      "title": "Z-Anatomy / BodyParts3D (DBCLS) — 3D segmented brain atlas (CC BY-SA 4.0)",
+      "authors": "Database Center for Life Science (DBCLS)",
+      "url": "https://z-anatomy.org/"
     }
   ]
 }

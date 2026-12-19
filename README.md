@@ -58,6 +58,28 @@ Interactive 3D Brain, Neurocircuitry, Clinical Psychopharmacology, and Disorder 
    ```
    `npm run build` automatically executes `npm run lint:content` before `vite build`.
 
+## Brain Structure Medical Knowledge Layer (new)
+
+A whole-medical-knowledge reference for the 437-structure atlas lives under `/content/structures/`, mirrored to `/public/data/content/structures/`. It is organized by the 11 anatomical systems used by the viewer tree:
+
+- `/content/structures/index.json` — registry of all structures (system, category, side, precision, markerId, disorder/circuit links).
+- `/content/structures/schema/structure.schema.json` — JSON Schema contract for one structure.
+- `/content/structures/systems/<system>.json` — detailed anatomy, physiology, psychiatry and clinical correlation for each structure.
+
+Each structure entry follows the same cite-only pattern as disorders: every claim carries an `evidence` level and `sourceIds` resolved in `/content/registries/sources.json`, a `precision` badge (`exact` / `proxy` / `schematic`), and `atlasLabels` matching a label in `/public/data/brain-atlas/models/manifest.json` (or a `markerId` from `/content/markers.json` for nuclei without a mesh, e.g. VTA, dorsal raphe, medial raphe, locus coeruleus).
+
+Covered knowledge domains per structure:
+- **Anatomy:** location, boundaries, parts/subdivisions, cytoarchitecture/histology, development, TA2 classification.
+- **Physiology:** function, circuitry/connections, neurotransmitters, blood supply, applied physiology.
+- **Psychiatry:** disorder circuit role, symptom domains, imaging/genetic findings, treatment targets.
+- **Clinical:** lesion signs, eponymous syndromes, imaging biomarkers, relevant measurements.
+
+Coverage: 208 structures across cortex, deep grey / basal ganglia, diencephalon (thalamus & hypothalamus), brainstem (incl. schematic VTA / raphe / locus coeruleus), cerebellum, white-matter tracts, ventricular system, cranial nerves, arteries, and dural venous sinuses & meninges.
+
+Structures not separately meshed in the source atlas (e.g. glossopharyngeal nerve, Sylvian fissure as a discrete mesh) are flagged with empty `atlasLabels` / `schematic` precision rather than guessed.
+
+## Licences & Attribution
+
 ## Licences & Attribution
 
 - **3D Brain Geometry (`brain.glb`, `manifest.json`)**: Derived from Z-Anatomy and BodyParts3D (DBCLS), licensed under **CC BY-SA 4.0** (see `DATA_LICENSES.md`).

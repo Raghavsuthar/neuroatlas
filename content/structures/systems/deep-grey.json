@@ -1,0 +1,957 @@
+{
+  "system": "deep-grey",
+  "label": "Deep grey / basal ganglia",
+  "lastReviewed": "2026-12-19",
+  "structures": [
+    {
+      "id": "caudate-nucleus",
+      "label": "Caudate nucleus",
+      "system": "deep-grey",
+      "category": "deep_grey",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Caudate nucleus"],
+      "synonyms": ["Caudate", "Nucleus caudatus"],
+      "ta2": ["Central nervous system", "Brain", "Cerebrum", "Basal nuclei", "Telencephalon"],
+      "anatomy": {
+        "summary": "A C-shaped deep grey nucleus of the dorsal striatum, lying adjacent to the lateral ventricle and forming part of the basal ganglia input stage.",
+        "details": [
+          {
+            "id": "caudate-anat-1",
+            "text": "The caudate nucleus has a head, body and tail; the head bulges into the lateral ventricle forming the floor of the anterior horn and the lateral wall of the body, while the tail curves through the roof of the inferior horn toward the amygdala.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          },
+          {
+            "id": "caudate-anat-2",
+            "text": "Histologically it is composed mainly of medium spiny projection neurons (GABAergic, dopamine D1/D2 receptor-expressing) interspersed with cholinergic interneurons; it receives glutamatergic corticostriatal input from cortex.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["paxinos-human-brain-atlas", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "histology"
+          },
+          {
+            "id": "caudate-anat-3",
+            "text": "The head receives dorsolateral prefrontal and anterior cingulate input (associative territory), the body receives motor/sensory cortex input, and the tail receives limbic (orbitofrontal, anterior cingulate) input.",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "paxinos-human-brain-atlas"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Input station of the basal ganglia; integrates cortical and limbic information for action selection, goal-directed behaviour and cognitive control.",
+        "details": [
+          {
+            "id": "caudate-phys-1",
+            "text": "Corticostriatal glutamatergic terminals from the entire cerebral cortex converge on caudate medium spiny neurons, which encode expected outcomes and action values.",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "paxinos-human-brain-atlas"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          },
+          {
+            "id": "caudate-phys-2",
+            "text": "Dopamine from the substantia nigra pars compacta modulates the direct (D1, 'go') and indirect (D2, 'no-go') pathways that disinhibit or inhibit thalamocortical output via the globus pallidus and substantia nigra pars reticulata.",
+            "evidence": "strong",
+            "sourceIds": ["iuphar", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          },
+          {
+            "id": "caudate-phys-3",
+            "text": "Caudate activity supports working memory, planning, set-shifting and suppression of prepotent responses through cortico-striato-thalamo-cortical (CSTC) loops.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "pgc-depression-2019"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Implicated in obsessive-compulsive disorder, ADHD, depression cognitive symptoms and Huntington's disease chorea.",
+        "details": [
+          {
+            "id": "caudate-psych-1",
+            "text": "Caudate volume reduction and CSTC hyperactivity are described in obsessive-compulsive disorder, consistent with impaired gating of intrusive thoughts and compulsions.",
+            "evidence": "moderate",
+            "sourceIds": ["ocd-neurocircuit-taxonomy-2021", "nice-cg31"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          },
+          {
+            "id": "caudate-psych-2",
+            "text": "ADHD neuroimaging shows smaller caudate volumes in children and adults, correlating with inhibitory control and attentional deficits.",
+            "evidence": "strong",
+            "sourceIds": ["hoogman-adhd-sub-2017", "hoogman-adhd-cort-2019"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          },
+          {
+            "id": "caudate-psych-3",
+            "text": "In Huntington's disease, degeneration of caudate medium spiny neurons produces chorea and early executive/psychiatric symptoms before motor signs dominate.",
+            "evidence": "established",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "clinical"
+          },
+          {
+            "id": "caudate-psych-4",
+            "text": "Antipsychotic D2 receptor blockade in the caudate-putamen underlies both antipsychotic efficacy and extrapyramidal motor side effects.",
+            "evidence": "strong",
+            "sourceIds": ["howes-kapur-2009", "nord-farde-2011"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Lesions cause contralateral neglect, abulia and executive dysfunction; Huntington's disease is the classic caudate disorder.",
+        "details": [
+          {
+            "id": "caudate-clin-1",
+            "text": "Caudate head infarction or hemorrhage can produce contralateral hemiparesis, sensory loss and gaze preference, together with abulia and impaired set-shifting.",
+            "evidence": "moderate",
+            "sourceIds": ["gray-anatomy-42", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          },
+          {
+            "id": "caudate-clin-2",
+            "text": "MRI caudate volumetry is a research biomarker in Huntington's disease and ADHD but has no established role in routine psychiatric diagnosis.",
+            "evidence": "moderate",
+            "sourceIds": ["hoogman-adhd-sub-2017", "enigma-adhd-group"],
+            "lastReviewed": "2026-12-19",
+            "domain": "imaging"
+          }
+        ]
+      },
+      "relatedStructures": ["putamen", "globus-pallidus-internal", "substantia-nigra", "subthalamic-nucleus", "nucleus-accumbens"],
+      "disorderLinks": ["ocd", "adhd", "schizophrenia", "mdd"],
+      "circuitLinks": ["cstc_loop"],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "putamen",
+      "label": "Putamen",
+      "system": "deep-grey",
+      "category": "deep_grey",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Putamen"],
+      "synonyms": ["Putamen"],
+      "ta2": ["Central nervous system", "Brain", "Cerebrum", "Basal nuclei", "Telencephalon"],
+      "anatomy": {
+        "summary": "The lateral nucleus of the dorsal striatum, together with the caudate forming the input (striatal) stage of the basal ganglia; separated from the caudate by the anterior limb of the internal capsule.",
+        "details": [
+          {
+            "id": "putamen-anat-1",
+            "text": "The putamen lies lateral to the caudate nucleus and globus pallidus, forming the lateral wall of the lentiform nucleus; the anterior limb of the internal capsule separates caudate from putamen.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          },
+          {
+            "id": "putamen-anat-2",
+            "text": "Like the caudate, it contains GABAergic medium spiny neurons expressing D1 and D2 dopamine receptors, plus cholinergic and parvalbumin interneurons.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["paxinos-human-brain-atlas", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "histology"
+          },
+          {
+            "id": "putamen-anat-3",
+            "text": "Sensorimotor cortex projects predominantly to the putamen, making it the motor territory of the striatum (caudate = associative/limbic, putamen = sensorimotor).",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "paxinos-human-brain-atlas"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Motor action selection and habit learning; converts cortical motor plans into scaled movement via basal ganglia loops.",
+        "details": [
+          {
+            "id": "putamen-phys-1",
+            "text": "Receives somatotopically organized corticostriatal input from primary motor, premotor and somatosensory cortex; encodes movement amplitude, velocity and sequence chunks.",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "paxinos-human-brain-atlas"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          },
+          {
+            "id": "putamen-phys-2",
+            "text": "Dopamine-dependent plasticity in direct/indirect pathways underlies procedural learning and habit formation; progressive loss of nigrostriatal dopamine input to the putamen causes Parkinsonian bradykinesia and rigidity.",
+            "evidence": "strong",
+            "sourceIds": ["iuphar", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "D2 blockade target of antipsychotics; implicated in tardive dyskinesia, Huntington's chorea and ADHD motor symptoms.",
+        "details": [
+          {
+            "id": "putamen-psych-1",
+            "text": "Chronic dopamine D2 receptor blockade in the putamen causes supersensitivity and is central to the pathogenesis of tardive dyskinesia (involuntary orofacial and limb movements).",
+            "evidence": "strong",
+            "sourceIds": ["howes-kapur-2009", "nord-farde-2011", "wfsbp-longterm-2012"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          },
+          {
+            "id": "putamen-psych-2",
+            "text": "ADHD imaging shows reduced putamen volume correlating with hyperactivity and impulsivity dimensions.",
+            "evidence": "moderate",
+            "sourceIds": ["hoogman-adhd-sub-2017"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Parkinson's disease puts the putamen at the centre of motor dysfunction; lesions cause contralateral hemiballismus via subthalamic links.",
+        "details": [
+          {
+            "id": "putamen-clin-1",
+            "text": "In Parkinson's disease, degeneration of substantia nigra pars compacta removes dopaminergic input to the putamen, producing the motor syndrome; DBS of the subthalamic nucleus or globus pallidus internus modulates putamen-driven output.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "clinical"
+          },
+          {
+            "id": "putamen-clin-2",
+            "text": "Putamen hemorrhage produces contralateral hemiparesis, hemisensory loss and often hemineglect; subthalamic nucleus lesions can cause hemiballismus.",
+            "evidence": "moderate",
+            "sourceIds": ["gray-anatomy-42", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["caudate-nucleus", "globus-pallidus-external", "globus-pallidus-internal", "substantia-nigra", "subthalamic-nucleus"],
+      "disorderLinks": ["schizophrenia", "adhd"],
+      "circuitLinks": ["cstc_loop"],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "globus-pallidus-external",
+      "label": "Globus pallidus external",
+      "system": "deep-grey",
+      "category": "deep_grey",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Globus pallidus external"],
+      "synonyms": ["GPe", "Pallidum externum"],
+      "ta2": ["Central nervous system", "Brain", "Cerebrum", "Basal nuclei", "Telencephalon"],
+      "anatomy": {
+        "summary": "The lateral, output-related segment of the globus pallidus; an intrinsic GABAergic nucleus of the indirect basal ganglia pathway.",
+        "details": [
+          {
+            "id": "gpe-anat-1",
+            "text": "Lies lateral to the globus pallidus internal and medial to the putamen; together with GPi forms the lentiform nucleus.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          },
+          {
+            "id": "gpe-anat-2",
+            "text": "Composed of GABAergic neurons receiving striatal input via the indirect pathway and projecting to the subthalamic nucleus.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["paxinos-human-brain-atlas", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "histology"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Indirect-pathway relay that suppresses unwanted movements by exciting the subthalamic nucleus, which then inhibits thalamocortical output via GPi/SNr.",
+        "details": [
+          {
+            "id": "gpe-phys-1",
+            "text": "Striatal D2-expressing indirect-pathway neurons inhibit GPe, which disinhibits the subthalamic nucleus; STN then excites GPi/SNr, increasing tonic inhibition of thalamus (the 'brake' on movement).",
+            "evidence": "strong",
+            "sourceIds": ["iuphar", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "DBS target for dystonia and Parkinson's; indirect-pathway dysfunction contributes to hyperkinetic and hypokinetic movement disorders with psychiatric comorbidity.",
+        "details": [
+          {
+            "id": "gpe-psych-1",
+            "text": "Globus pallidus internus (not external segment) is the established DBS target for Parkinson's disease and dystonia; external-segment stimulation is investigational.",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "wfsbp-guidelines"],
+            "lastReviewed": "2026-12-19",
+            "domain": "clinical"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "GPe dysfunction produces excessive indirect-pathway braking (hypokinetic) or insufficient braking (hyperkinetic) movement patterns.",
+        "details": [
+          {
+            "id": "gpe-clin-1",
+            "text": "Lesions or pharmacological blockade distorting the GPe–STN–GPi loop produce hemiballismus (STN) or parkinsonian rigidity; deep brain stimulation of GPi/STN is treatment for refractory movement disorders.",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["globus-pallidus-internal", "putamen", "subthalamic-nucleus", "substantia-nigra"],
+      "disorderLinks": [],
+      "circuitLinks": ["cstc_loop"],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "globus-pallidus-internal",
+      "label": "Globus pallidus internal",
+      "system": "deep-grey",
+      "category": "deep_grey",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Globus pallidus internal"],
+      "synonyms": ["GPi", "Pallidum internum"],
+      "ta2": ["Central nervous system", "Brain", "Cerebrum", "Basal nuclei", "Telencephalon"],
+      "anatomy": {
+        "summary": "The medial, principal output nucleus of the basal ganglia; tonically inhibitory GABAergic output to thalamus via the ansa lenticularis and lenticular fasciculus.",
+        "details": [
+          {
+            "id": "gpi-anat-1",
+            "text": "Lies medial to GPe and posterior to the putamen; its neurons send GABAergic projections to the ventral anterior and ventral lateral nuclei of the thalamus and to the superior colliculus.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          },
+          {
+            "id": "gpi-anat-2",
+            "text": "Receives convergent direct-pathway (D1 striatal) input and indirect-pathway (via GPe/STN) input, integrating them into the final basal ganglia output signal.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["paxinos-human-brain-atlas", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "histology"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Final inhibitory output stage of the basal ganglia; its tonic inhibition of thalamus is released by the direct pathway ('go') and reinforced by the indirect pathway ('no-go').",
+        "details": [
+          {
+            "id": "gpi-phys-1",
+            "text": "GPi maintains tonic inhibition of thalamocortical neurons; direct-pathway activation inhibits GPi (disinhibiting thalamus = movement), while indirect-pathway activation excites GPi (via STN) to suppress competing movements.",
+            "evidence": "strong",
+            "sourceIds": ["iuphar", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          },
+          {
+            "id": "gpi-phys-2",
+            "text": "GPi and substantia nigra pars reticulata are the two basal ganglia output stations; both are DBS targets for Parkinson's disease and dystonia.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "DBS target for movement disorders; indirect-pathway overactivity linked to obsessive-compulsive and tic spectrum disorders.",
+        "details": [
+          {
+            "id": "gpi-psych-1",
+            "text": "GPi deep brain stimulation is an established treatment for primary dystonia and Parkinson's disease, with emerging investigational use in severe refractory OCD and Tourette syndrome via CSTC modulation.",
+            "evidence": "moderate",
+            "sourceIds": ["ocd-neuroablation-dbs-2019", "ocd-neurocircuit-taxonomy-2021"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "GPi is a deep-brain-stimulation target; lesions cause movement abnormalities without primary sensory loss.",
+        "details": [
+          {
+            "id": "gpi-clin-1",
+            "text": "GPi or subthalamic nucleus DBS improves parkinsonian motor fluctuations and dyskinesias; GPi DBS is preferred when dyskinesia is prominent.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "wfsbp-guidelines"],
+            "lastReviewed": "2026-12-19",
+            "domain": "clinical"
+          }
+        ]
+      },
+      "relatedStructures": ["globus-pallidus-external", "putamen", "subthalamic-nucleus", "substantia-nigra", "ventral-anterior-nucleus", "ventral-lateroventral-nucleus"],
+      "disorderLinks": ["ocd", "schizophrenia"],
+      "circuitLinks": ["cstc_loop"],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "nucleus-accumbens",
+      "label": "Nucleus accumbens",
+      "system": "deep-grey",
+      "category": "deep_grey",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Nucleus accumbens"],
+      "synonyms": ["NAcc", "ventral striatum", "nucleus accumbens septi"],
+      "ta2": ["Central nervous system", "Brain", "Cerebrum", "Basal nuclei", "Telencephalon"],
+      "anatomy": {
+        "summary": "The ventral striatum at the head of the caudate and anterior putamen, divided into shell and core; the interface between limbic forebrain and motor output.",
+        "details": [
+          {
+            "id": "nacc-anat-1",
+            "text": "Located in the ventral striatum where the head of the caudate and anterior putamen curve toward the septum; divided into a shell (limbic, emotion/reward) and a core (action/outcome learning).",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          },
+          {
+            "id": "nacc-anat-2",
+            "text": "Contains GABAergic medium spiny neurons expressing D1/D2 dopamine receptors, opioid and cannabinoid receptors; receives dopaminergic input from the VTA (schematic marker) and glutamatergic input from prefrontal cortex, amygdala and hippocampus.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["paxinos-human-brain-atlas", "iuphar"],
+            "lastReviewed": "2026-12-19",
+            "domain": "histology"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Reward, motivation and incentive salience centre; translates expected reward into action via mesolimbic dopamine and ventral striatal output.",
+        "details": [
+          {
+            "id": "nacc-phys-1",
+            "text": "VTA dopamine neurons (schematic marker) project to NAcc; phasic dopamine signals reward prediction error, driving reinforcement learning and approach behaviour.",
+            "evidence": "strong",
+            "sourceIds": ["iuphar", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          },
+          {
+            "id": "nacc-phys-2",
+            "text": "Shell encodes affective/reward value; core encodes action-outcome contingencies; both project via ventral pallidum to the mediodorsal thalamus and frontal cortex.",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "paxinos-human-brain-atlas"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Core of the reward circuit; hypofunction underlies anhedonia in depression and negative symptoms in schizophrenia; hyperdopaminergia contributes to addiction and positive psychosis.",
+        "details": [
+          {
+            "id": "nacc-psych-1",
+            "text": "Blunted ventral striatal (NAcc) reward responsiveness is a replicated finding in depression and underlies anhedonia and reduced motivation; behavioural activation and reward-learning antidepressants target this circuit.",
+            "evidence": "strong",
+            "sourceIds": ["canmat-depression-2023", "enigma-mdd-subcort-2016"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          },
+          {
+            "id": "nacc-psych-2",
+            "text": "Mesolimbic dopamine hyperactivity in the NAcc is associated with positive psychotic symptoms (hallucinations, delusions) in schizophrenia; antipsychotic D2 blockade here reduces psychosis.",
+            "evidence": "strong",
+            "sourceIds": ["howes-kapur-2009", "pgc3-2022"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          },
+          {
+            "id": "nacc-psych-3",
+            "text": "NAcc is a final common pathway for addictive substances; all major drugs of abuse increase NAcc dopamine, driving compulsive use.",
+            "evidence": "established",
+            "sourceIds": ["iuphar", "howes-kapur-2009"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "DBS of NAcc is investigational for refractory OCD and depression; reward-circuit dysfunction is transdiagnostic.",
+        "details": [
+          {
+            "id": "nacc-clin-1",
+            "text": "Nucleus accumbens deep brain stimulation has shown benefit in small series of refractory OCD and depression but remains investigational; not a routine clinical target.",
+            "evidence": "emerging",
+            "sourceIds": ["ocd-neuroablation-dbs-2019", "canmat-depression-2023"],
+            "lastReviewed": "2026-12-19",
+            "domain": "clinical"
+          }
+        ]
+      },
+      "relatedStructures": ["caudate-nucleus", "putamen", "ventral-pallidum", "amygdala", "hippocampus", "marker-vta"],
+      "disorderLinks": ["mdd", "schizophrenia", "ocd"],
+      "circuitLinks": ["mesolimbic_pathway", "cstc_loop"],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "subthalamic-nucleus",
+      "label": "Subthalamic nucleus",
+      "system": "deep-grey",
+      "category": "deep_grey",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Subthalamic nucleus"],
+      "synonyms": ["STN", "nucleus subthalamicus"],
+      "ta2": ["Central nervous system", "Brain", "Diencephalon", "Subthalamus"],
+      "anatomy": {
+        "summary": "A small lens-shaped nucleus of the subthalamus, below the thalamus and medial to the internal capsule; the excitatory drive of the indirect basal ganglia pathway.",
+        "details": [
+          {
+            "id": "stn-anat-1",
+            "text": "Lies inferior to the thalamus, lateral to the hypothalamus and medial to the internal capsule; biconvex/lens-shaped in cross-section.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          },
+          {
+            "id": "stn-anat-2",
+            "text": "Composed of glutamatergic (excitatory) neurons — one of the few excitatory nuclei in the basal ganglia — receiving input from GPe, cortex and parafascicular thalamus, and projecting to GPi/SNr.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["paxinos-human-brain-atlas", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "histology"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Excitatory 'brake' generator: STN activation increases GPi/SNr output, suppressing thalamocortical activity and stopping or scaling competing actions.",
+        "details": [
+          {
+            "id": "stn-phys-1",
+            "text": "Receives hyperdirect cortical input (rapid global action stopping) and indirect-pathway input from GPe; excites GPi and SNr via glutamate to increase basal ganglia output inhibition of thalamus.",
+            "evidence": "strong",
+            "sourceIds": ["iuphar", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          },
+          {
+            "id": "stn-phys-2",
+            "text": "Dopamine loss in Parkinson's disease causes STN overactivity, producing excessive indirect-pathway braking and the parkinsonian motor syndrome.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "STN DBS can improve Parkinson's motor symptoms but may unmask or worsen depression, impulsivity and mania in some patients.",
+        "details": [
+          {
+            "id": "stn-psych-1",
+            "text": "STN deep brain stimulation for Parkinson's disease is occasionally followed by new-onset depression, apathy, impulsivity or mania, highlighting limbic STN connections.",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "canmat-depression-2023"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Major DBS target for Parkinson's disease; STN lesions classically cause hemiballismus.",
+        "details": [
+          {
+            "id": "stn-clin-1",
+            "text": "STN DBS is an established treatment for advanced Parkinson's disease (motor fluctuations, dyskinesia); GPi is an alternative target.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "wfsbp-guidelines"],
+            "lastReviewed": "2026-12-19",
+            "domain": "clinical"
+          },
+          {
+            "id": "stn-clin-2",
+            "text": "A destructive STN lesion (classically vascular) produces contralateral hemiballismus — violent flinging movements of one side of the body.",
+            "evidence": "established",
+            "sourceIds": ["gray-anatomy-42", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["globus-pallidus-external", "globus-pallidus-internal", "substantia-nigra", "ventral-anterior-nucleus", "ventral-laterodorsal-nucleus"],
+      "disorderLinks": ["schizophrenia", "mdd"],
+      "circuitLinks": ["cstc_loop"],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "substantia-nigra",
+      "label": "Substantia nigra",
+      "system": "deep-grey",
+      "category": "deep_grey",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Substantia nigra"],
+      "synonyms": ["SN", "substantia nigra pars compacta, pars reticulata"],
+      "ta2": ["Central nervous system", "Brain", "Midbrain", "Basal nuclei"],
+      "anatomy": {
+        "summary": "Midbrain dorsal basal ganglia nucleus with two parts: pars compacta (dopaminergic, pigmented by neuromelanin) and pars reticulata (GABAergic output).",
+        "details": [
+          {
+            "id": "sn-anat-1",
+            "text": "Located in the midbrain tegmentum, lateral to the red nucleus and medial to the cerebral peduncle; divided into pars compacta (SNc, dopaminergic, neuromelanin-pigmented) and pars reticulata (SNr, GABAergic output).",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          },
+          {
+            "id": "sn-anat-2",
+            "text": "SNc dopaminergic neurons project via the nigrostriatal pathway to the dorsal striatum (caudate and putamen); SNr is a basal ganglia output station projecting to thalamus and superior colliculus.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["paxinos-human-brain-atlas", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "histology"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Dopamine source for the nigrostriatal motor pathway (SNc) and basal ganglia output gating (SNr); loss of SNc neurons causes Parkinson's disease.",
+        "details": [
+          {
+            "id": "sn-phys-1",
+            "text": "SNc dopamine tonically and phasically modulates striatal direct (D1) and indirect (D2) pathways, enabling movement initiation and reward learning.",
+            "evidence": "strong",
+            "sourceIds": ["iuphar", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          },
+          {
+            "id": "sn-phys-2",
+            "text": "SNr GABAergic output tonically inhibits thalamocortical and superior collicular targets; disinhibition by the direct pathway releases movement.",
+            "evidence": "strong",
+            "sourceIds": ["iuphar", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "SNc is the origin of nigrostriatal dopamine; antipsychotic D2 blockade and Parkinson's degeneration both involve this system; VTA (mesolimbic) is adjacent but schematized separately.",
+        "details": [
+          {
+            "id": "sn-psych-1",
+            "text": "SNc dopaminergic degeneration underlies Parkinson's disease motor symptoms and its frequent comorbid depression and apathy; SNc is adjacent to but distinct from the VTA (schematic marker) which drives mesolimbic reward and psychosis.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42", "howes-kapur-2009"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Parkinson's disease = SNc neuronal loss; deep brain stimulation targets STN/GPi downstream; nigrostriatal D2 blockade causes extrapyramidal side effects.",
+        "details": [
+          {
+            "id": "sn-clin-1",
+            "text": "Loss of >50% of SNc dopaminergic neurons with neuromelanin depletion and Lewy bodies produces Parkinson's disease; cardinal signs are resting tremor, rigidity, bradykinesia and postural instability.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "clinical"
+          },
+          {
+            "id": "sn-clin-2",
+            "text": "Dopamine D2 receptor blockade in the nigrostriatal pathway produces acute dystonia, akathisia, parkinsonism and tardive dyskinesia — key antipsychotic adverse effects.",
+            "evidence": "strong",
+            "sourceIds": ["howes-kapur-2009", "nord-farde-2011", "wfsbp-longterm-2012"],
+            "lastReviewed": "2026-12-19",
+            "domain": "clinical"
+          }
+        ]
+      },
+      "relatedStructures": ["red-nucleus", "caudate-nucleus", "putamen", "globus-pallidus-internal", "subthalamic-nucleus", "marker-vta"],
+      "disorderLinks": ["schizophrenia", "adhd"],
+      "circuitLinks": ["cstc_loop"],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "amygdala",
+      "label": "Amygdala (complex)",
+      "system": "deep-grey",
+      "category": "deep_grey",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Basolateral complex", "Central nucleus", "Lateral nucleus", "Corticomedial group"],
+      "synonyms": ["corpus amygdaloideum", "amygdaloid nucleus"],
+      "ta2": ["Central nervous system", "Brain", "Cerebrum", "Limbic system", "Telencephalon"],
+      "anatomy": {
+        "summary": "Limbic nuclear complex in the medial temporal lobe, anterior to the hippocampus; subdivided into basolateral, central, lateral and corticomedial groups.",
+        "details": [
+          {
+            "id": "amy-anat-1",
+            "text": "Lies deep within the anterior temporal lobe, anterior and inferior to the hippocampus; the atlas resolves four sub-meshes: basolateral complex, central nucleus, lateral nucleus and corticomedial group.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          },
+          {
+            "id": "amy-anat-2",
+            "text": "Subdivisions: lateral nucleus (sensory input gateway), basolateral complex (association with cortex/hippocampus), central nucleus (output to brainstem autonomic/endocrine effectors), corticomedial group (olfactory/vestibular input).",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["paxinos-human-brain-atlas", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "histology"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Threat detection, fear conditioning and emotional memory; assigns affective salience to sensory input and orchestrates autonomic/endocrine responses.",
+        "details": [
+          {
+            "id": "amy-phys-1",
+            "text": "Lateral nucleus receives thalamic (fast, crude) and cortical (slow, detailed) sensory input; basolateral complex associates stimuli with outcomes; central nucleus drives freezing, sympathetic activation and HPA-axis output via hypothalamus and brainstem.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "paxinos-human-brain-atlas"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          },
+          {
+            "id": "amy-phys-2",
+            "text": "Fear conditioning depends on amygdala plasticity; the amygdala modulates memory consolidation in the hippocampus via stress hormones (adrenaline/cortisol).",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "paxinos-human-brain-atlas"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Hyperreactivity in PTSD, anxiety disorders and social anxiety; volume reduction in early-onset depression; central to fear, threat appraisal and emotional salience.",
+        "details": [
+          {
+            "id": "amy-psych-1",
+            "text": "Amygdala hyperreactivity to threat cues is a robust finding in PTSD, social anxiety disorder and specific phobias; extinction of fear depends on prefrontal–amygdala inhibition.",
+            "evidence": "strong",
+            "sourceIds": ["sad-neuroimaging-2014", "logue-ptsd-2018"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          },
+          {
+            "id": "amy-psych-2",
+            "text": "ENIGMA found smaller amygdala volume in early-onset (age ≤21) depression alongside the hippocampal effect; the amygdala is a key node of the frontolimbic affective circuit.",
+            "evidence": "moderate",
+            "sourceIds": ["enigma-mdd-subcort-2016", "enigma-cross-disorder-2020"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          },
+          {
+            "id": "amy-psych-3",
+            "text": "SSRIs and psychotherapy reduce amygdala threat reactivity; successful anxiety treatment normalizes prefrontal–amygdala coupling.",
+            "evidence": "strong",
+            "sourceIds": ["canmat-depression-2023", "nice-ng222"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Amygdala damage impairs fear recognition and emotional memory; kindling model of temporal-lobe epilepsy; imaging biomarker in anxiety/PTSD research.",
+        "details": [
+          {
+            "id": "amy-clin-1",
+            "text": "Unilateral or bilateral amygdala damage impairs recognition of fearful facial expressions and reduces emotional arousal to threatening stimuli (urach syndrome / Urbach-Wiethe with bilateral calcification).",
+            "evidence": "moderate",
+            "sourceIds": ["gray-anatomy-42", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          },
+          {
+            "id": "amy-clin-2",
+            "text": "Amygdala volumetry and reactivity are research biomarkers in PTSD and anxiety disorders, not yet used for individual diagnosis.",
+            "evidence": "moderate",
+            "sourceIds": ["logue-ptsd-2018", "sad-neuroimaging-2014"],
+            "lastReviewed": "2026-12-19",
+            "domain": "imaging"
+          }
+        ]
+      },
+      "relatedStructures": ["hippocampus", "septal-nuclei", "habenula", "nucleus-accumbens", "cingulate-gyrus-anterior", "marker-vta", "marker-lc"],
+      "disorderLinks": ["ptsd", "gad", "sad", "panic", "mdd"],
+      "circuitLinks": ["frontolimbic_circuit", "mesolimbic_pathway"],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "septal-nuclei",
+      "label": "Septal nuclei",
+      "system": "deep-grey",
+      "category": "deep_grey",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Septal nuclei"],
+      "synonyms": ["septum", "nuclei septi"],
+      "ta2": ["Central nervous system", "Brain", "Cerebrum", "Basal nuclei", "Telencephalon"],
+      "anatomy": {
+        "summary": "Medial basal forebrain nuclei ventral to the rostrum of the corpus callosum; part of the extended amygdala and limbic forebrain, linked to reward and the hippocampal formation via the fornix.",
+        "details": [
+          {
+            "id": "sep-anat-1",
+            "text": "Lies in the medial basal forebrain below the corpus callosum rostrum, anterior to the third ventricle and medial to the nucleus accumbens; includes medial and lateral septal nuclei.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          },
+          {
+            "id": "sep-anat-2",
+            "text": "Receives hippocampal output via the fornix and projects to the hypothalamus, habenula, ventral tegmental area (schematic marker) and nucleus accumbens; rich in cholinergic, GABAergic and peptidergic neurons.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["paxinos-human-brain-atlas", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "histology"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Limbic relay influencing reward, mood, maternal behaviour and hippocampal theta rhythm; part of the septohippocampal system.",
+        "details": [
+          {
+            "id": "sep-phys-1",
+            "text": "Septal cholinergic neurons pace hippocampal theta rhythm; septal output modulates reward (via VTA/NAcc), autonomic balance and affiliative behaviour.",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "paxinos-human-brain-atlas"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Septal–hypothalamic pathways implicated in mood regulation and the anti-reward/stress response; lesions can produce rage-like and mood changes.",
+        "details": [
+          {
+            "id": "sep-psych-1",
+            "text": "Septal nuclei link the hippocampal formation to monoamine systems; septal stimulation is rewarding and septal lesions can produce hyperemotional states, supporting a role in mood and anxiety circuitry.",
+            "evidence": "hypothesis",
+            "sourceIds": ["duus-neuroanatomy", "canmat-depression-2023"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Septal area stimulation historically explored for pleasure/pain; clinically relevant mainly via the fornix–hippocampus memory circuit.",
+        "details": [
+          {
+            "id": "sep-clin-1",
+            "text": "Fornix transection (separating septal nuclei from hippocampus) produces anterograde amnesia, underscoring the septohippocampal contribution to memory.",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["hippocampus", "fornix", "nucleus-accumbens", "hypothalamus", "habenula"],
+      "disorderLinks": ["mdd"],
+      "circuitLinks": ["frontolimbic_circuit"],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "habenula",
+      "label": "Habenula",
+      "system": "deep-grey",
+      "category": "deep_grey",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Habenula"],
+      "synonyms": ["habenular nucleus", "epithalamic habenula"],
+      "ta2": ["Central nervous system", "Brain", "Diencephalon", "Epithalamus"],
+      "anatomy": {
+        "summary": "Small epithalamic nucleus above the thalamus at the posterior end of the third ventricle; a limbic–monoamine interface that encodes negative outcomes and aversive prediction errors.",
+        "details": [
+          {
+            "id": "hab-anat-1",
+            "text": "Paired nuclei in the epithalamus, dorsal to the third ventricle and medial to the pulvinar; divided into medial and lateral habenula with distinct afferents/efferents.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          },
+          {
+            "id": "hab-anat-2",
+            "text": "Receives input via the stria medullaris from the septum and globus pallidus, and projects via the fasciculus retroflexus to the interpeduncular nucleus, raphe nuclei (schematic markers) and VTA (schematic marker).",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["paxinos-human-brain-atlas", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "histology"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Anti-reward centre: signals the absence of expected reward and aversive outcomes, inhibiting dopamine (VTA) and serotonin (raphe) neurons to suppress behaviour.",
+        "details": [
+          {
+            "id": "hab-phys-1",
+            "text": "The lateral habenula bursts when expected reward is omitted (negative reward prediction error) and inhibits VTA dopamine and dorsal raphe serotonin neurons via the rostromedial tegmental nucleus and interpeduncular nucleus.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "iuphar"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          },
+          {
+            "id": "hab-phys-2",
+            "text": "Medial habenula–interpeduncular nucleus pathway modulates nicotine aversion and withdrawal; the habenula integrates stress, pain and circadian information.",
+            "evidence": "moderate",
+            "sourceIds": ["paxinos-human-brain-atlas", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Hyperactivity implicated in depression and anhedonia; a target of ketamine/esketamine and of DBS investigational work for refractory depression.",
+        "details": [
+          {
+            "id": "hab-psych-1",
+            "text": "Lateral habenula hyperactivity is proposed to drive anhedonia and helplessness in depression by suppressing dopamine and serotonin; ketamine rapidly blunts this signal.",
+            "evidence": "moderate",
+            "sourceIds": ["ketamine-dep-2026", "canmat-depression-2023"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          },
+          {
+            "id": "hab-psych-2",
+            "text": "Habenula DBS is investigational for refractory depression; the structure sits in the stress/reward interface targeted by several antidepressant mechanisms.",
+            "evidence": "emerging",
+            "sourceIds": ["ocd-neuroablation-dbs-2019", "ketamine-dep-2026"],
+            "lastReviewed": "2026-12-19",
+            "domain": "clinical"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Lateral habenula hyperactivity = negative valence signal; implicated in depression anhedonia and nicotine withdrawal.",
+        "details": [
+          {
+            "id": "hab-clin-1",
+            "text": "Deep brain stimulation of the lateral habenula has been reported in small series for refractory depression; evidence is preliminary.",
+            "evidence": "emerging",
+            "sourceIds": ["ocd-neuroablation-dbs-2019", "canmat-depression-2023"],
+            "lastReviewed": "2026-12-19",
+            "domain": "clinical"
+          }
+        ]
+      },
+      "relatedStructures": ["septal-nuclei", "globus-pallidus-external", "marker-vta", "marker-raphe-drn", "interpeduncular-fossa"],
+      "disorderLinks": ["mdd"],
+      "circuitLinks": ["frontolimbic_circuit"],
+      "lastReviewed": "2026-12-19"
+    }
+  ]
+}

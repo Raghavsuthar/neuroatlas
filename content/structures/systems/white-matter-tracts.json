@@ -1,0 +1,2025 @@
+{
+  "system": "white-matter-tracts",
+  "label": "White-matter tracts (pathways)",
+  "lastReviewed": "2026-12-19",
+  "structures": [
+    {
+      "id": "corpus-callosum",
+      "label": "Corpus callosum",
+      "system": "white-matter-tracts",
+      "category": "white_matter",
+      "side": "midline",
+      "precision": "exact",
+      "atlasLabels": ["Corpus callosum"],
+      "synonyms": ["commissura magna", "callosum"],
+      "ta2": ["Central nervous system", "Brain", "Cerebrum", "Telencephalon"],
+      "anatomy": {
+        "summary": "The largest cerebral commissure (~200 million fibres) connecting the two hemispheres; rostrum, genu, body and splenium.",
+        "details": [
+          {
+            "id": "cc-anat-1",
+            "text": "The corpus callosum is the largest white-matter commissure, arching across the midline deep to the lateral ventricles, with rostrum, genu, body and splenium parts connecting homotopic cortical areas.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          },
+          {
+            "id": "cc-anat-2",
+            "text": "Myelinated association/commissural fibres of the cerebrum; the genu connects frontal lobes (forceps minor) and the splenium connects occipital lobes (forceps major).",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["duus-neuroanatomy", "paxinos-human-brain-atlas"],
+            "lastReviewed": "2026-12-19",
+            "domain": "histology"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Interhemispheric communication; integrates motor, sensory, language and cognitive functions across hemispheres.",
+        "details": [
+          {
+            "id": "cc-phys-1",
+            "text": "Callosal fibres transfer motor, sensory and cognitive information between hemispheres, enabling bimanual coordination and unified perception.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Callosal abnormalities in schizophrenia (connectivity), ADHD and autism; split‑brain studies inform consciousness.",
+        "details": [
+          {
+            "id": "cc-psych-1",
+            "text": "Corpus callosum size and connectivity differences are reported in schizophrenia, ADHD and autism spectrum disorder, consistent with dysconnectivity models.",
+            "evidence": "moderate",
+            "sourceIds": ["enigma-cross-disorder-2020", "enigma-asd-2018", "hoogman-adhd-sub-2017"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Callosotomy for refractory epilepsy; callosal agenesis/disconnection syndromes.",
+        "details": [
+          {
+            "id": "cc-clin-1",
+            "text": "Corpus callosum section (callosotomy) is used for refractory drop-attacks epilepsy; callosal agenesis causes disconnection signs (intermanual conflict, impaired bimanual coordination).",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["anterior-commissure", "posterior-commissure", "fornix", "lateral-ventricle"],
+      "disorderLinks": ["schizophrenia", "adhd", "asd"],
+      "circuitLinks": ["default_mode_network"],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "anterior-commissure",
+      "label": "Anterior commissure",
+      "system": "white-matter-tracts",
+      "category": "tracts",
+      "side": "midline",
+      "precision": "exact",
+      "atlasLabels": ["Anterior commissure"],
+      "synonyms": ["commissura anterior"],
+      "ta2": ["Central nervous system", "Brain", "Telencephalon"],
+      "anatomy": {
+        "summary": "Small midline commissure in front of the columns of the fornix; connects temporal lobes and olfactory regions.",
+        "details": [
+          {
+            "id": "ac-anat-1",
+            "text": "The anterior commissure lies in the lamina terminalis region anterior to the fornix columns; connects the two temporal lobes and olfactory regions.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Interhemispheric olfactory and temporal-limbic communication.",
+        "details": [
+          {
+            "id": "ac-phys-1",
+            "text": "Anterior commissural fibres carry olfactory and temporal-limbic information between hemispheres, contributing to emotional and olfactory processing.",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Limbic commissure; minor role in psychiatric circuit models.",
+        "details": [
+          {
+            "id": "ac-psych-1",
+            "text": "Anterior commissure connects limbic/temporal structures involved in emotion and memory networks relevant to psychiatric illness.",
+            "evidence": "hypothesis",
+            "sourceIds": ["enigma-cross-disorder-2020"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Agenesis associated with callosal/septo-optic dysgenesis syndromes.",
+        "details": [
+          {
+            "id": "ac-clin-1",
+            "text": "Anterior commissure agenesis can occur with septo-optic dysplasia and callosal anomalies, causing endocrine and developmental issues.",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["corpus-callosum", "fornix", "septum-pellucidum"],
+      "disorderLinks": [],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "posterior-commissure",
+      "label": "Posterior commissure",
+      "system": "white-matter-tracts",
+      "category": "tracts",
+      "side": "midline",
+      "precision": "exact",
+      "atlasLabels": ["Posterior commissure"],
+      "synonyms": ["commissura posterior"],
+      "ta2": ["Central nervous system", "Brain", "Midbrain", "Diencephalon"],
+      "anatomy": {
+        "summary": "Midline commissure in front of the pineal and above the cerebral aqueduct; vertical gaze and pupillary light reflex pathways.",
+        "details": [
+          {
+            "id": "pc-anat-1",
+            "text": "The posterior commissure lies just rostral to the pineal gland above the cerebral aqueduct; carries fibres for vertical gaze (especially upgaze) and the light reflex.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Vertical gaze coordination (upgaze) and bilateral pupillary light reflex coordination.",
+        "details": [
+          {
+            "id": "pc-phys-1",
+            "text": "Posterior commissure lesions impair upgaze (Parinaud syndrome) and disrupt bilateral pupillary light reflex coordination.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "No isolated psychiatric syndrome; dorsal midbrain syndrome relevant to psychiatric differential.",
+        "details": [
+          {
+            "id": "pc-psych-1",
+            "text": "No isolated psychiatric syndrome; dorsal midbrain/posterior commissure dysfunction produces upgaze palsy relevant in neurological differential.",
+            "evidence": "hypothesis",
+            "sourceIds": ["duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Parinaud syndrome from pineal region mass compressing the posterior commissure.",
+        "details": [
+          {
+            "id": "pc-clin-1",
+            "text": "Pineal region mass compressing the posterior commissure causes Parinaud syndrome: upgaze palsy, convergence–retraction nystagmus and light–near pupillary dissociation.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["pineal-gland", "aqueduct-of-midbrain", "superior-colliculus"],
+      "disorderLinks": [],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "hippocampal-commissure",
+      "label": "Hippocampal commissure",
+      "system": "white-matter-tracts",
+      "category": "tracts",
+      "side": "midline",
+      "precision": "exact",
+      "atlasLabels": ["Hippocampal commissure"],
+      "synonyms": ["commissure of the fornix", "psalterium"],
+      "ta2": ["Central nervous system", "Brain", "Telencephalon", "Limbic lobe"],
+      "anatomy": {
+        "summary": "Commissural fibres connecting the two hippocampi beneath the splenium of the corpus callosum.",
+        "details": [
+          {
+            "id": "hc-anat-1",
+            "text": "The hippocampal commissure (commissure of the fornix/psalterium) connects the two hippocampal formations beneath the corpus callosum splenium.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Interhemispheric hippocampal memory communication.",
+        "details": [
+          {
+            "id": "hc-phys-1",
+            "text": "Hippocampal commissural fibres synchronise bilateral hippocampal episodic memory and spatial processing.",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Memory network; implicated in depression/PTSD memory and Alzheimer's.",
+        "details": [
+          {
+            "id": "hc-psych-1",
+            "text": "Hippocampal commissure and bilateral hippocampal networks are implicated in episodic memory disturbances in depression, PTSD and Alzheimer's disease.",
+            "evidence": "moderate",
+            "sourceIds": ["logue-ptsd-2018", "enigma-mdd-subcort-2016"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Bilateral hippocampal/commissural injury causes anterograde amnesia.",
+        "details": [
+          {
+            "id": "hc-clin-1",
+            "text": "Bilateral hippocampal or commissural injury causes profound anterograde amnesia (as in bilateral medial temporal lobe injury or hypoxia).",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["fornix", "corpus-callosum", "hippocampus"],
+      "disorderLinks": ["mdd", "ptsd"],
+      "circuitLinks": ["default_mode_network"],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "fornix",
+      "label": "Fornix",
+      "system": "white-matter-tracts",
+      "category": "tracts",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Fornix"],
+      "synonyms": ["fornix of the brain", "hippocampal output tract"],
+      "ta2": ["Central nervous system", "Brain", "Telencephalon", "Limbic lobe"],
+      "anatomy": {
+        "summary": "Hippocampal output tract of the Papez memory circuit; columns, body and crura connecting hippocampus to mamillary bodies.",
+        "details": [
+          {
+            "id": "forn-anat-1",
+            "text": "The fornix is the major hippocampal output tract: fimbria → fornix crus → body → columns, projecting via the mammillothalamic tract to anterior thalamic nuclei and to the mamillary bodies (Papez circuit).",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Episodic memory relay: hippocampus → fornix → mamillary bodies → anterior thalamus → cingulate cortex.",
+        "details": [
+          {
+            "id": "forn-phys-1",
+            "text": "Fornix fibres carry hippocampal output to the mamillary bodies and septal nuclei, forming the core of the Papez memory circuit.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Fornix damage causes amnesia; deep brain stimulation of the fornix investigated for Alzheimer's/memory disorders.",
+        "details": [
+          {
+            "id": "forn-psych-1",
+            "text": "Fornix transection or injury produces severe anterograde amnesia; fornix DBS is investigational for memory enhancement in Alzheimer's disease.",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "canmat-depression-2023"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Fornix transection causes anterograde amnesia; part of Wernicke–Korsakoff memory circuit.",
+        "details": [
+          {
+            "id": "forn-clin-1",
+            "text": "Fornix or mammillothalamic tract injury produces severe anterograde amnesia and disorientation; fornix-sparing approaches matter in temporal lobe surgery.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["hippocampus", "mamillary-body", "anterior-nuclei-thalamus", "septal-nuclei", "hippocampal-commissure"],
+      "disorderLinks": ["mdd", "ptsd"],
+      "circuitLinks": ["default_mode_network"],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "stria-terminalis",
+      "label": "Stria terminalis",
+      "system": "white-matter-tracts",
+      "category": "tracts",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Stria terminalis"],
+      "synonyms": ["terminal stria"],
+      "ta2": ["Central nervous system", "Brain", "Telencephalon", "Limbic lobe"],
+      "anatomy": {
+        "summary": "Major amygdala output pathway running along the caudate/thalamus to the hypothalamus and septal area.",
+        "details": [
+          {
+            "id": "st-anat-1",
+            "text": "The stria terminalis is the principal output pathway of the amygdala, running along the caudate nucleus and thalamus toward the hypothalamus (medial preoptic area) and septal nuclei.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Amygdala output for fear, stress and autonomic/endocrine responses via the hypothalamus (extended amygdala).",
+        "details": [
+          {
+            "id": "st-phys-1",
+            "text": "The bed nucleus of the stria terminalis (BNST) with the stria terminalis mediates sustained anxiety, fear and HPA-axis (CRH) stress responses.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "paxinos-human-brain-atlas"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "BNST/stria terminalis central to anxiety, PTSD and sustained threat responses; target of anxiety pharmacology.",
+        "details": [
+          {
+            "id": "st-psych-1",
+            "text": "Bed nucleus of the stria terminalis and stria terminalis are central to sustained anxiety and PTSD threat responses; CRH signalling here is targeted by anxiety pharmacology.",
+            "evidence": "strong",
+            "sourceIds": ["logue-ptsd-2018", "sad-neuroimaging-2014"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Limbic forebrain pathway; implicated in panic and PTSD neurocircuitry models.",
+        "details": [
+          {
+            "id": "st-clin-1",
+            "text": "Stria terminalis/BNST dysfunction is modelled in panic disorder and PTSD; no routine clinical imaging target.",
+            "evidence": "moderate",
+            "sourceIds": ["panic-pgs-2024", "logue-ptsd-2018"],
+            "lastReviewed": "2026-12-19",
+            "domain": "clinical"
+          }
+        ]
+      },
+      "relatedStructures": ["amygdala", "hypothalamus", "septal-nuclei", "bed-nucleus-stria-terminalis"],
+      "disorderLinks": ["ptsd", "gad", "panic"],
+      "circuitLinks": ["frontolimbic_circuit"],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "stria-medullaris-thalami",
+      "label": "Stria medullaris thalami",
+      "system": "white-matter-tracts",
+      "category": "tracts",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Stria medullaris thalami"],
+      "synonyms": ["stria medullaris"],
+      "ta2": ["Central nervous system", "Brain", "Diencephalon"],
+      "anatomy": {
+        "summary": "Afferent fibre bundle feeding the habenula from the septum and globus pallidus.",
+        "details": [
+          {
+            "id": "smt-anat-1",
+            "text": "The stria medullaris thalami runs in the medial wall of the third ventricle, carrying septal and pallidal afferents to the habenula.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Limbic input to the habenula for negative valence and aversion signalling.",
+        "details": [
+          {
+            "id": "smt-phys-1",
+            "text": "Stria medullaris fibres convey septal/limbic signals to the lateral habenula, which encodes negative outcomes and aversive prediction errors.",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "paxinos-human-brain-atlas"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Habenula input pathway implicated in depression anhedonia.",
+        "details": [
+          {
+            "id": "smt-psych-1",
+            "text": "Stria medullaris–habenula signalling contributes to negative valence and anhedonia models in depression.",
+            "evidence": "moderate",
+            "sourceIds": ["ketamine-dep-2026", "canmat-depression-2023"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Habenular pathways are research targets in refractory depression.",
+        "details": [
+          {
+            "id": "smt-clin-1",
+            "text": "No isolated clinical syndrome; habenular afferents are investigational targets for refractory depression.",
+            "evidence": "hypothesis",
+            "sourceIds": ["ocd-neuroablation-dbs-2019"],
+            "lastReviewed": "2026-12-19",
+            "domain": "clinical"
+          }
+        ]
+      },
+      "relatedStructures": ["habenula", "septal-nuclei", "globus-pallidus-external", "thalamus"],
+      "disorderLinks": ["mdd"],
+      "circuitLinks": ["frontolimbic_circuit"],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "arcuate-fasciculus",
+      "label": "Arcuate fasciculus",
+      "system": "white-matter-tracts",
+      "category": "tracts",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Arcuate fasciculus"],
+      "synonyms": ["fasciculus arcuatus"],
+      "ta2": ["Central nervous system", "Brain", "Telencephalon"],
+      "anatomy": {
+        "summary": "Long association bundle connecting Broca's and Wernicke's language areas; damage causes conduction aphasia.",
+        "details": [
+          {
+            "id": "af-anat-1",
+            "text": "The arcuate fasciculus is a long association tract connecting posterior superior temporal (Wernicke) with inferior frontal (Broca) language cortex via the deep temporal/parietal white matter.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Language repetition and comprehension–production integration.",
+        "details": [
+          {
+            "id": "af-phys-1",
+            "text": "The arcuate fasciculus transfers auditory/language information between Wernicke's and Broca's areas for speech repetition and comprehension–production integration.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Language network implicated in schizophrenia thought disorder and hallucinations.",
+        "details": [
+          {
+            "id": "af-psych-1",
+            "text": "Arcuate fasciculus and perisylvian language tract abnormalities are reported in schizophrenia language dysfunction and auditory verbal hallucinations.",
+            "evidence": "moderate",
+            "sourceIds": ["howes-kapur-2009", "pgc3-2022"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Lesion causes conduction aphasia (impaired repetition with preserved comprehension and fluent speech).",
+        "details": [
+          {
+            "id": "af-clin-1",
+            "text": "Arcuate fasciculus injury causes conduction aphasia: relatively preserved comprehension and fluent speech with markedly impaired repetition.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["inferior-frontal-gyrus-opercular", "superior-temporal-gyrus", "supramarginal-gyrus", "middle-longitudinal-fasciculus"],
+      "disorderLinks": ["schizophrenia"],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "uncinate-fasciculus",
+      "label": "Uncinate fasciculus",
+      "system": "white-matter-tracts",
+      "category": "tracts",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Uncinate fasciculus"],
+      "synonyms": ["fasciculus uncinatus"],
+      "ta2": ["Central nervous system", "Brain", "Telencephalon"],
+      "anatomy": {
+        "summary": "Hook-shaped association tract linking the anterior temporal lobe (amygdala/hippocampus) with orbitofrontal cortex.",
+        "details": [
+          {
+            "id": "uf-anat-1",
+            "text": "The uncinate fasciculus is a hook-shaped white-matter tract connecting the anterior temporal lobe (amygdala, hippocampus, temporal pole) with the orbitofrontal and inferior frontal cortex.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Emotion regulation, fear extinction, social behaviour and memory–frontal integration (frontolimbic pathway).",
+        "details": [
+          {
+            "id": "uf-phys-1",
+            "text": "The uncinate fasciculus links temporal-limbic structures with orbitofrontal cortex for emotion regulation, fear extinction and social behaviour.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Uncinate fasciculus integrity reduced in PTSD, anxiety and depression; key frontolimbic tract.",
+        "details": [
+          {
+            "id": "uf-psych-1",
+            "text": "Reduced uncinate fasciculus integrity is reported in PTSD, anxiety disorders and depression, consistent with impaired frontolimbic emotion regulation.",
+            "evidence": "strong",
+            "sourceIds": ["logue-ptsd-2018", "enigma-mdd-dti-2020", "sad-neuroimaging-2014"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Anterior temporal lobectomy (epilepsy surgery) transects the uncinate, affecting emotion and memory.",
+        "details": [
+          {
+            "id": "uf-clin-1",
+            "text": "Anterior temporal lobectomy transects the uncinate fasciculus and can alter emotion regulation and memory; anterior temporal lobe resection is used for refractory temporal lobe epilepsy.",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["amygdala", "hippocampus", "orbital-gyri", "temporal-pole", "cingulate-gyrus-anterior"],
+      "disorderLinks": ["ptsd", "gad", "mdd"],
+      "circuitLinks": ["frontolimbic_circuit"],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "superior-longitudinal-fasciculus-i",
+      "label": "Superior longitudinal fasciculus I",
+      "system": "white-matter-tracts",
+      "category": "tracts",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Superior longitudinal fasciculus I"],
+      "synonyms": ["SLF I"],
+      "ta2": ["Central nervous system", "Brain", "Telencephalon"],
+      "anatomy": {
+        "summary": "Long association bundle in the SLF system connecting parietal and frontal cortex (dorsal attention/executive network).",
+        "details": [
+          {
+            "id": "slf1-anat-1",
+            "text": "SLF I is the superior (dorsal) component of the superior longitudinal fasciculus system connecting inferior parietal/superior parietal cortex with dorsolateral prefrontal cortex.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Dorsal attention and visuomotor integration network.",
+        "details": [
+          {
+            "id": "slf1-phys-1",
+            "text": "SLF I supports visuospatial attention, eye movement control and sensorimotor integration within the dorsal attention network.",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Attention network implicated in ADHD and schizophrenia.",
+        "details": [
+          {
+            "id": "slf1-psych-1",
+            "text": "SLF/dorsal attention tract integrity abnormalities are reported in ADHD and schizophrenia spatial attention deficits.",
+            "evidence": "moderate",
+            "sourceIds": ["hoogman-adhd-cort-2019", "pgc3-2022"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Parietal–frontal disconnection contributes to neglect and optic ataxia.",
+        "details": [
+          {
+            "id": "slf1-clin-1",
+            "text": "SLF I/parieto-frontal disconnection contributes to contralateral neglect and visuomotor deficits.",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["superior-parietal-lobule", "middle-frontal-gyrus", "intraparietal-sulcus", "superior-longitudinal-fasciculus-ii"],
+      "disorderLinks": ["adhd", "schizophrenia"],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "superior-longitudinal-fasciculus-ii",
+      "label": "Superior longitudinal fasciculus II",
+      "system": "white-matter-tracts",
+      "category": "tracts",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Superior longitudinal fasciculus II"],
+      "synonyms": ["SLF II"],
+      "ta2": ["Central nervous system", "Brain", "Telencephalon"],
+      "anatomy": {
+        "summary": "SLF component connecting superior parietal lobule with premotor/dorsolateral prefrontal cortex.",
+        "details": [
+          {
+            "id": "slf2-anat-1",
+            "text": "SLF II connects the superior parietal lobule with premotor and dorsolateral prefrontal cortex for visuomotor planning.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Visuomotor planning and spatial working memory.",
+        "details": [
+          {
+            "id": "slf2-phys-1",
+            "text": "SLF II supports visuomotor integration, spatial working memory and movement planning within frontoparietal networks.",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Frontoparietal tract implicated in depression cognitive symptoms and ADHD.",
+        "details": [
+          {
+            "id": "slf2-psych-1",
+            "text": "SLF II frontoparietal integrity is associated with depression cognitive symptoms and ADHD attentional control.",
+            "evidence": "moderate",
+            "sourceIds": ["enigma-mdd-dti-2020", "hoogman-adhd-cort-2019"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Lesions contribute to apraxia and neglect.",
+        "details": [
+          {
+            "id": "slf2-clin-1",
+            "text": "SLF II injury can produce limb-kinetic apraxia and spatial attention deficits.",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["superior-parietal-lobule", "precentral-gyrus", "middle-frontal-gyrus", "superior-longitudinal-fasciculus-iii"],
+      "disorderLinks": ["mdd", "adhd"],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "superior-longitudinal-fasciculus-iii",
+      "label": "Superior longitudinal fasciculus III",
+      "system": "white-matter-tracts",
+      "category": "tracts",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Superior longitudinal fasciculus III"],
+      "synonyms": ["SLF III"],
+      "ta2": ["Central nervous system", "Brain", "Telencephalon"],
+      "anatomy": {
+        "summary": "SLF component connecting inferior parietal lobule with ventral premotor and inferior frontal cortex.",
+        "details": [
+          {
+            "id": "slf3-anat-1",
+            "text": "SLF III connects the inferior parietal lobule with ventral premotor and inferior frontal cortex for hand–mouth and grasp-related actions.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Hand–mouth visuomotor integration and grasp execution.",
+        "details": [
+          {
+            "id": "slf3-phys-1",
+            "text": "SLF III supports hand–mouth coordination, grasping and imitation-related visuomotor transformations.",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Mirror neuron / imitation network relevance to autism and social cognition.",
+        "details": [
+          {
+            "id": "slf3-psych-1",
+            "text": "SLF III and inferior frontoparietal imitation networks are studied in autism spectrum disorder social cognition.",
+            "evidence": "hypothesis",
+            "sourceIds": ["enigma-asd-2018"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Lesions contribute to ideomotor apraxia.",
+        "details": [
+          {
+            "id": "slf3-clin-1",
+            "text": "SLF III injury contributes to ideomotor apraxia and impaired skilled hand gestures.",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["supramarginal-gyrus", "inferior-frontal-gyrus-opercular", "precentral-gyrus", "superior-longitudinal-fasciculus-ii"],
+      "disorderLinks": ["asd"],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "inferior-longitudinal-fasciculus",
+      "label": "Inferior longitudinal fasciculus",
+      "system": "white-matter-tracts",
+      "category": "tracts",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Inferior longitudinal fasciculus"],
+      "synonyms": ["ILF", "fasciculus longitudinalis inferior"],
+      "ta2": ["Central nervous system", "Brain", "Telencephalon"],
+      "anatomy": {
+        "summary": "Long association tract along the ventral temporal–occipital lobe connecting occipital and anterior temporal cortex (ventral 'what' stream).",
+        "details": [
+          {
+            "id": "ilf-anat-1",
+            "text": "The inferior longitudinal fasciculus runs along the ventral temporal–occipital lobe, connecting occipital visual cortex with the anterior temporal lobe and fusiform gyrus.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Visual object/face recognition and visual memory via the ventral stream.",
+        "details": [
+          {
+            "id": "ilf-phys-1",
+            "text": "ILF supports visual object and face recognition and visual long-term memory along the ventral 'what' pathway.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Visual processing and face recognition in autism, social anxiety and schizophrenia.",
+        "details": [
+          {
+            "id": "ilf-psych-1",
+            "text": "ILF integrity is associated with face and visual object processing in autism spectrum disorder, social anxiety and schizophrenia.",
+            "evidence": "moderate",
+            "sourceIds": ["enigma-asd-2018", "sad-neuroimaging-2014"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Lesions cause visual agnosia and prosopagnosia components.",
+        "details": [
+          {
+            "id": "ilf-clin-1",
+            "text": "ILF damage can produce visual object agnosia and prosopagnosia (with fusiform/inferior occipital involvement).",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["inferior-temporal-gyrus", "fusiform-gyrus", "lateral-occipitotemporal-gyrus", "occipital-pole"],
+      "disorderLinks": ["asd", "sad"],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "inferior-fronto-occipital-fasciculus",
+      "label": "Inferior fronto-occipital fasciculus",
+      "system": "white-matter-tracts",
+      "category": "tracts",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Inferior fronto-occipital fasciculus"],
+      "synonyms": ["IFOF", "fasciculus frontooccipitalis inferior"],
+      "ta2": ["Central nervous system", "Brain", "Telencephalon"],
+      "anatomy": {
+        "summary": "Long association bundle connecting frontal and occipital cortex below the Sylvian fissure; semantic and language integration.",
+        "details": [
+          {
+            "id": "ifof-anat-1",
+            "text": "The inferior fronto-occipital fasciculus connects the frontal lobe (inferior frontal/orbitofrontal) with occipital cortex below the Sylvian fissure; a major semantic/language association pathway.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Semantic processing, language and attention integration across fronto-occipital cortex.",
+        "details": [
+          {
+            "id": "ifof-phys-1",
+            "text": "IFOF supports semantic processing and language, integrating frontal executive/orbitofrontal signals with occipital visual input.",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Semantic/language tract implicated in schizophrenia and depression cognitive symptoms.",
+        "details": [
+          {
+            "id": "ifof-psych-1",
+            "text": "IFOF integrity abnormalities are reported in schizophrenia semantic dysfunction and in depression cognitive symptoms.",
+            "evidence": "moderate",
+            "sourceIds": ["pgc3-2022", "enigma-mdd-dti-2020"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Lesions cause transcortical sensory aphasia and semantic deficits.",
+        "details": [
+          {
+            "id": "ifof-clin-1",
+            "text": "IFOF injury can cause transcortical sensory aphasia (fluent speech, poor comprehension, preserved repetition) and semantic deficits.",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["inferior-frontal-gyrus-opercular", "middle-temporal-gyrus", "occipital-pole", "arcuate-fasciculus"],
+      "disorderLinks": ["schizophrenia", "mdd"],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "middle-longitudinal-fasciculus",
+      "label": "Middle longitudinal fasciculus",
+      "system": "white-matter-tracts",
+      "category": "tracts",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Middle longitudinal fasciculus"],
+      "synonyms": ["MLF (association)", "fasciculus longitudinalis medialis (association)"],
+      "ta2": ["Central nervous system", "Brain", "Telencephalon"],
+      "anatomy": {
+        "summary": "Association tract linking superior temporal auditory cortex with frontal and parietal areas (auditory-language network).",
+        "details": [
+          {
+            "id": "mlf-ass-anat-1",
+            "text": "The middle longitudinal fasciculus (association) connects superior temporal auditory cortex with frontal and parietal cortex, distinct from the brainstem MLF eye-movement tract.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Auditory-language integration and speech processing.",
+        "details": [
+          {
+            "id": "mlf-ass-phys-1",
+            "text": "The association MLF supports auditory language integration and speech sound processing between temporal and frontal/parietal cortex.",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Auditory-language tract implicated in auditory hallucinations and schizophrenia.",
+        "details": [
+          {
+            "id": "mlf-ass-psych-1",
+            "text": "Auditory temporal–frontal tracts including the MLF are implicated in auditory verbal hallucinations and language abnormalities in schizophrenia.",
+            "evidence": "moderate",
+            "sourceIds": ["howes-kapur-2009", "pgc3-2022"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Auditory processing deficits after temporal–frontal disconnection.",
+        "details": [
+          {
+            "id": "mlf-ass-clin-1",
+            "text": "Association MLF injury can impair auditory language integration and sound localisation.",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["superior-temporal-gyrus", "transverse-temporal-gyri", "arcuate-fasciculus", "middle-frontal-gyrus"],
+      "disorderLinks": ["schizophrenia"],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "frontal-aslant-tract",
+      "label": "Frontal aslant tract",
+      "system": "white-matter-tracts",
+      "category": "tracts",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Frontal aslant tract"],
+      "synonyms": ["FAT", "fasciculus frontalis obliquus"],
+      "ta2": ["Central nervous system", "Brain", "Telencephalon"],
+      "anatomy": {
+        "summary": "Frontal white-matter tract connecting inferior frontal (Broca) with supplementary motor area; speech initiation and stuttering.",
+        "details": [
+          {
+            "id": "fat-anat-1",
+            "text": "The frontal aslant tract connects the inferior frontal gyrus (Broca's area) with the supplementary motor area, running obliquely in the frontal lobe.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Speech initiation, fluent speech and stuttering; motor planning of speech.",
+        "details": [
+          {
+            "id": "fat-phys-1",
+            "text": "The frontal aslant tract supports speech initiation and fluency; abnormalities are associated with persistent developmental stuttering.",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Speech initiation network relevant to schizophrenia alogia and psychomotor speech.",
+        "details": [
+          {
+            "id": "fat-psych-1",
+            "text": "Frontal aslant tract integrity is related to speech initiation and fluency, relevant to alogia and psychomotor speech changes in schizophrenia and depression.",
+            "evidence": "hypothesis",
+            "sourceIds": ["pgc3-2022", "canmat-depression-2023"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Lesions cause transcortical motor aphasia and speech initiation difficulty.",
+        "details": [
+          {
+            "id": "fat-clin-1",
+            "text": "Frontal aslant tract injury causes transcortical motor aphasia with reduced speech initiation (aphemia) and can produce stuttering-like dysfluency.",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["inferior-frontal-gyrus-triangular", "paracentral-gyrus-sulcus", "superior-frontal-gyrus"],
+      "disorderLinks": ["schizophrenia", "mdd"],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "corticospinal-tract",
+      "label": "Corticospinal tract",
+      "system": "white-matter-tracts",
+      "category": "tracts",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Corticospinal tract"],
+      "synonyms": ["pyramidal tract", "fasciculus pyramidalis"],
+      "ta2": ["Central nervous system", "Brain", "Telencephalon", "Brainstem", "Spinal cord"],
+      "anatomy": {
+        "summary": "Principal voluntary motor pathway from cortex to spinal cord; crosses at the medullary pyramids.",
+        "details": [
+          {
+            "id": "cst-anat-1",
+            "text": "The corticospinal tract originates in layer V pyramidal cells (Betz cells) of precentral/supplementary motor cortex, descends through the corona radiata, internal capsule, cerebral peduncle and medullary pyramids, where ~85% decussate.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Voluntary fine motor control of the contralateral body; upper motor neuron pathway.",
+        "details": [
+          {
+            "id": "cst-phys-1",
+            "text": "Corticospinal tract pyramidal neurons execute skilled voluntary movement; decussation at the medulla explains contralateral body control.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Motor pathway; psychomotor signs and catatonia assessment involve motor system integrity.",
+        "details": [
+          {
+            "id": "cst-psych-1",
+            "text": "Corticospinal tract integrity is probed in psychomotor and catatonia assessment; TMS measures corticospinal excitability in depression and schizophrenia research.",
+            "evidence": "moderate",
+            "sourceIds": ["nice-cg178", "canmat-depression-2023"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Lesions cause contralateral upper motor neuron weakness (hemiparesis) with spasticity and Babinski sign.",
+        "details": [
+          {
+            "id": "cst-clin-1",
+            "text": "Corticospinal tract lesions (stroke, MS, ALS) cause contralateral hemiparesis with upper motor neuron signs: spasticity, hyperreflexia and Babinski sign.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["precentral-gyrus", "pyramid-of-medulla-oblongata", "base-of-peduncle", "corticobulbar-tract"],
+      "disorderLinks": ["schizophrenia", "mdd"],
+      "circuitLinks": ["cstc_loop"],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "corticobulbar-tract",
+      "label": "Corticobulbar tract",
+      "system": "white-matter-tracts",
+      "category": "tracts",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Corticobulbar tract"],
+      "synonyms": ["corticonuclear tract"],
+      "ta2": ["Central nervous system", "Brain", "Telencephalon", "Brainstem"],
+      "anatomy": {
+        "summary": "Motor pathway from cortex to brainstem cranial-nerve nuclei.",
+        "details": [
+          {
+            "id": "cbt-anat-1",
+            "text": "The corticobulbar tract carries voluntary motor commands from cortex to cranial nerve motor nuclei in the pons and medulla (face, jaw, tongue, pharynx, larynx).",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Voluntary control of facial expression, mastication, swallowing and speech muscles.",
+        "details": [
+          {
+            "id": "cbt-phys-1",
+            "text": "Corticobulbar fibres control voluntary facial expression (VII), mastication (V), swallowing/phonation (IX/X/XI) and tongue movement (XII), mostly with bilateral cortical input (except lower face).",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Bulbar function in catatonia, Parkinson's and psychomotor assessment.",
+        "details": [
+          {
+            "id": "cbt-psych-1",
+            "text": "Bulbar motor control is assessed in catatonia and Parkinson's disease; psychomotor speech and swallowing changes are clinically relevant in psychiatry.",
+            "evidence": "moderate",
+            "sourceIds": ["nice-cg178", "canmat-depression-2023"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Unilateral corticobulbar lesions cause contralateral lower-face weakness (upper motor neuron facial palsy, forehead spared).",
+        "details": [
+          {
+            "id": "cbt-clin-1",
+            "text": "Unilateral corticobulbar tract lesions cause contralateral lower facial weakness with forehead sparing (UMN facial palsy); bilateral lesions cause pseudobulbar palsy (dysarthria, dysphagia, emotional lability).",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["motor-nucleus-facial", "nucleus-oculomotor", "nucleus-abducens", "corticospinal-tract"],
+      "disorderLinks": ["schizophrenia", "mdd"],
+      "circuitLinks": ["cstc_loop"],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "corticopontine-tract",
+      "label": "Corticopontine tract",
+      "system": "white-matter-tracts",
+      "category": "tracts",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Corticopontine tract (frontal)", "Corticopontine tract (occipital)", "Corticopontine tract (parietal)"],
+      "synonyms": ["cortico-ponto-cerebellar pathway"],
+      "ta2": ["Central nervous system", "Brain", "Telencephalon", "Pons"],
+      "anatomy": {
+        "summary": "Cortical relay fibres descending to the pontine nuclei (cortico-ponto-cerebellar pathway).",
+        "details": [
+          {
+            "id": "cpt-anat-1",
+            "text": "Corticopontine fibres descend from frontal, occipital and parietal cortex to the pontine nuclei (frontopontine, occipitopontine, parietopontine), which relay via the middle cerebellar peduncle to the cerebellum.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Conveys cortical movement and sensory plans to the cerebellum for coordination.",
+        "details": [
+          {
+            "id": "cpt-phys-1",
+            "text": "Corticopontine fibres inform the cerebellum of intended movement for comparison with actual movement, enabling coordination and error correction.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Cortico-cerebellar cognitive loops in psychiatric research.",
+        "details": [
+          {
+            "id": "cpt-psych-1",
+            "text": "Corticopontocerebellar pathways are studied in cerebellar cognitive affective research across psychiatric disorders.",
+            "evidence": "hypothesis",
+            "sourceIds": ["enigma-asd-2018"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Pontine/corticopontine lesions cause ataxia; 'hot cross bun' in MSA.",
+        "details": [
+          {
+            "id": "cpt-clin-1",
+            "text": "Pontine and corticopontine pathway lesions cause ipsilateral cerebellar ataxia; middle cerebellar peduncle 'hot cross bun' sign on MRI is seen in multiple system atrophy.",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["pons", "middle-cerebellar-peduncle", "cerebellar-hemisphere-cortex", "corticospinal-tract"],
+      "disorderLinks": [],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "corticostriatal-tract",
+      "label": "Corticostriatal tract",
+      "system": "white-matter-tracts",
+      "category": "tracts",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Corticostriatal tract (anterior)", "Corticostriatal tract (posterior)", "Corticostriatal tract (superior)"],
+      "synonyms": ["cortico-striatal pathway"],
+      "ta2": ["Central nervous system", "Brain", "Telencephalon"],
+      "anatomy": {
+        "summary": "Cortical input fibres driving striatal action selection; originate across cortex and terminate in caudate/putamen.",
+        "details": [
+          {
+            "id": "cstr-anat-1",
+            "text": "Corticostriatal fibres arise from the entire cerebral cortex and terminate in the caudate nucleus and putamen, forming the input stage of basal ganglia action selection.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Drives striatal action selection via direct/indirect pathways; corticostriatal glutamatergic input.",
+        "details": [
+          {
+            "id": "cstr-phys-1",
+            "text": "Glutamatergic corticostriatal input excites striatal medium spiny neurons; dopamine from substantia nigra modulates direct (D1) and indirect (D2) pathways for action selection.",
+            "evidence": "strong",
+            "sourceIds": ["iuphar", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Corticostriatal dysfunction central to OCD, ADHD, addiction and psychosis.",
+        "details": [
+          {
+            "id": "cstr-psych-1",
+            "text": "Corticostriatal circuit dysfunction is central to OCD (obsessions/compulsions), ADHD (inhibitory control), addiction and psychosis (dopamine modulation).",
+            "evidence": "strong",
+            "sourceIds": ["ocd-neurocircuit-taxonomy-2021", "hoogman-adhd-sub-2017", "howes-kapur-2009"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "CSTC loop disorders: Parkinson's, Huntington's, dystonia, OCD.",
+        "details": [
+          {
+            "id": "cstr-clin-1",
+            "text": "Corticostriatal–CSTC dysfunction produces Parkinson's disease (hypokinetic), Huntington's disease (hyperkinetic chorea), dystonia and OCD circuit models.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["caudate-nucleus", "putamen", "globus-pallidus-internal", "subthalamic-nucleus", "substantia-nigra"],
+      "disorderLinks": ["ocd", "adhd", "schizophrenia"],
+      "circuitLinks": ["cstc_loop"],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "dentatorubrothalamic-tract",
+      "label": "Dentatorubrothalamic tract",
+      "system": "white-matter-tracts",
+      "category": "tracts",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Dentatorubrothalamic tract"],
+      "synonyms": ["dentato-rubro-thalamic tract"],
+      "ta2": ["Central nervous system", "Brain", "Cerebellum", "Midbrain", "Thalamus"],
+      "anatomy": {
+        "summary": "Major cerebellar output from the dentate nucleus via the superior cerebellar peduncle to the red nucleus and thalamus.",
+        "details": [
+          {
+            "id": "drt-anat-1",
+            "text": "The dentatorubrothalamic tract carries dentate nucleus output via the superior cerebellar peduncle (decussating in the midbrain) to the red nucleus and ventral anterior/lateral thalamus.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Cerebellar output for movement coordination and motor learning to thalamus and red nucleus.",
+        "details": [
+          {
+            "id": "drt-phys-1",
+            "text": "Dentate output via the superior cerebellar peduncle to thalamus (VL/VA) and red nucleus coordinates limb movement and motor learning.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Cerebellar output implicated in cerebellar cognitive affective syndrome.",
+        "details": [
+          {
+            "id": "drt-psych-1",
+            "text": "Cerebellar output pathways including the dentatorubrothalamic tract are studied in cerebellar cognitive affective research across psychiatric disorders.",
+            "evidence": "hypothesis",
+            "sourceIds": ["enigma-asd-2018"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Lesions cause ipsilateral limb ataxia and intention tremor.",
+        "details": [
+          {
+            "id": "drt-clin-1",
+            "text": "Dentatorubrothalamic tract/superior cerebellar peduncle injury produces ipsilateral limb ataxia, dysmetria and intention tremor.",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["superior-cerebellar-peduncle", "red-nucleus", "ventral-anterior-nucleus", "ventral-laterodorsal-nucleus"],
+      "disorderLinks": [],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "reticulospinal-tract",
+      "label": "Reticulospinal tract",
+      "system": "white-matter-tracts",
+      "category": "tracts",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Reticulospinal tract"],
+      "synonyms": ["fasciculus reticulospinalis"],
+      "ta2": ["Central nervous system", "Brain", "Brainstem", "Spinal cord"],
+      "anatomy": {
+        "summary": "Brainstem–spinal pathway for posture and locomotion from the reticular formation.",
+        "details": [
+          {
+            "id": "rst-anat-1",
+            "text": "The reticulospinal tract arises from the medullary and pontine reticular formation and descends to the spinal cord to modulate posture, locomotion and muscle tone.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Automatic postural and locomotor control; modulates spinal reflexes and muscle tone.",
+        "details": [
+          {
+            "id": "rst-phys-1",
+            "text": "Medullary (inhibitory) and pontine (excitatory) reticulospinal tracts regulate postural tone, locomotion and autonomic cardiovascular/respiratory control.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Posture and arousal; catatonic motor signs involve brainstem motor pathways.",
+        "details": [
+          {
+            "id": "rst-psych-1",
+            "text": "Brainstem motor pathways including reticulospinal control contribute to posture and arousal changes in catatonia and psychomotor disorders.",
+            "evidence": "hypothesis",
+            "sourceIds": ["nice-cg178", "canmat-depression-2023"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Reticulospinal involvement in decerebrate/decorticate posturing and brainstem injury.",
+        "details": [
+          {
+            "id": "rst-clin-1",
+            "text": "Reticulospinal tract involvement is seen in decerebrate (extensor) and decorticate (flexor) posturing from severe brainstem/diencephalic injury.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["pons", "medulla-oblongata", "midbrain"],
+      "disorderLinks": ["schizophrenia", "mdd"],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "medial-lemniscus",
+      "label": "Medial lemniscus",
+      "system": "white-matter-tracts",
+      "category": "tracts",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Medial lemniscus"],
+      "synonyms": ["fasciculus lemnisci medialis"],
+      "ta2": ["Central nervous system", "Brain", "Brainstem", "Thalamus"],
+      "anatomy": {
+        "summary": "Fine-touch and proprioception pathway ascending to the thalamus (ventral posterior nucleus) after decussation in the medulla.",
+        "details": [
+          {
+            "id": "ml-anat-1",
+            "text": "The medial lemniscus carries fine touch, vibration and proprioception from the contralateral body after the dorsal column–medial lemniscus decussation in the medulla, to the ventral posterior thalamus.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Discriminative somatosensory relay to primary somatosensory cortex.",
+        "details": [
+          {
+            "id": "ml-phys-1",
+            "text": "Medial lemniscus neurons relay discriminative touch, vibration and proprioception to the ventral posterior thalamus and then to postcentral gyrus S1.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Somatosensory relay; body representation in PTSD and eating disorders.",
+        "details": [
+          {
+            "id": "ml-psych-1",
+            "text": "Somatosensory relay abnormalities are modelled in PTSD and eating disorders body-image disturbance via parietal–insula networks.",
+            "evidence": "hypothesis",
+            "sourceIds": ["logue-ptsd-2018", "ocd-asymmetry-2020"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Medial lemniscus lesions cause contralateral loss of fine touch, vibration and proprioception.",
+        "details": [
+          {
+            "id": "ml-clin-1",
+            "text": "Medial lemniscus lesions (medulla/pons) cause contralateral loss of fine touch, vibration and proprioception with preserved pain/temperature (spinothalamic).",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["postcentral-gyrus", "ventral-posterior-nucleus", "medulla-oblongata", "pons"],
+      "disorderLinks": ["ptsd"],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "optic-radiation",
+      "label": "Optic radiation (geniculocalcarine)",
+      "system": "white-matter-tracts",
+      "category": "tracts",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Optic radiation"],
+      "synonyms": ["geniculocalcarine tract", "fasciculus geniculocalcarinus"],
+      "ta2": ["Central nervous system", "Brain", "Diencephalon", "Telencephalon"],
+      "anatomy": {
+        "summary": "Geniculocalcarine fibres carrying vision from the lateral geniculate body to the occipital visual cortex.",
+        "details": [
+          {
+            "id": "or-anat-1",
+            "text": "The optic radiation carries geniculocalcarine fibres from the lateral geniculate body to the primary visual cortex on the calcarine sulcus; Meyer's loop carries the superior (inferior field) fibres into the temporal lobe.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Visual relay to cortex for conscious vision; retinotopic organisation.",
+        "details": [
+          {
+            "id": "or-phys-1",
+            "text": "Optic radiation fibres relay LGN visual input to V1 with precise retinotopy; temporal lobe Meyer's loop damage causes superior quadrantanopia.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Visual pathway implicated in hallucinations and visual processing abnormalities.",
+        "details": [
+          {
+            "id": "or-psych-1",
+            "text": "Optic radiation and visual pathway abnormalities are modelled in visual hallucinations and in depression/PTSD visual processing.",
+            "evidence": "hypothesis",
+            "sourceIds": ["pgc3-2022", "enigma-mdd-cortical-2017"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Lesions cause contralateral homonymous visual field defects; Meyer's loop = superior quadrantanopia.",
+        "details": [
+          {
+            "id": "or-clin-1",
+            "text": "Optic radiation lesions cause contralateral homonymous visual field defects; temporal lobe (Meyer's loop) lesions cause contralateral superior quadrantanopia ('pie in the sky').",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["lateral-geniculate-body", "calcarine-sulcus", "optic-tract", "posterior-cerebral-artery"],
+      "disorderLinks": ["mdd", "ptsd"],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "optic-tract",
+      "label": "Optic tract",
+      "system": "white-matter-tracts",
+      "category": "tracts",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Optic tract"],
+      "synonyms": ["tractus opticus"],
+      "ta2": ["Central nervous system", "Brain", "Diencephalon"],
+      "anatomy": {
+        "summary": "Carries visual fibres from the optic chiasm to the lateral geniculate body.",
+        "details": [
+          {
+            "id": "ot-anat-1",
+            "text": "The optic tract carries retinal ganglion cell fibres from the optic chiasm to the lateral geniculate body and (minor) pretectal/suprachiasmatic targets.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Retinal input to the thalamus for vision and circadian/pupillary reflexes.",
+        "details": [
+          {
+            "id": "ot-phys-1",
+            "text": "Optic tract fibres relay vision to the LGN (conscious vision), with collaterals to the pretectal nucleus (pupillary light reflex) and suprachiasmatic nucleus (circadian entrainment).",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Circadian/retinal input relevant to seasonal depression and sleep disorders.",
+        "details": [
+          {
+            "id": "ot-psych-1",
+            "text": "Retinohypothalamic optic tract input entrains circadian rhythms; disrupted light input is relevant to seasonal affective disorder and sleep–wake disturbance in depression.",
+            "evidence": "moderate",
+            "sourceIds": ["canmat-depression-2023", "nice-ng222"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Optic tract lesions cause contralateral homonymous hemianopia.",
+        "details": [
+          {
+            "id": "ot-clin-1",
+            "text": "Optic tract lesions cause contralateral homonymous hemianopia; optic chiasm lesions cause bitemporal hemianopia.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["optic-chiasm", "lateral-geniculate-body", "optic-radiation", "suprachiasmatic-nucleus"],
+      "disorderLinks": [],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "acoustic-radiation",
+      "label": "Acoustic radiation",
+      "system": "white-matter-tracts",
+      "category": "tracts",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Acoustic radiation"],
+      "synonyms": ["geniculotemporal tract", "auditory radiation"],
+      "ta2": ["Central nervous system", "Brain", "Diencephalon", "Telencephalon"],
+      "anatomy": {
+        "summary": "Auditory fibres from the medial geniculate body to the auditory cortex.",
+        "details": [
+          {
+            "id": "arad-anat-1",
+            "text": "The acoustic radiation (geniculotemporal tract) carries auditory fibres from the medial geniculate body to the primary auditory cortex on Heschl's gyri.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Auditory relay to cortex for conscious hearing.",
+        "details": [
+          {
+            "id": "arad-phys-1",
+            "text": "Acoustic radiation fibres relay MGB auditory input to the auditory cortex for sound perception and language processing.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Auditory pathway implicated in auditory verbal hallucinations and sensory gating in schizophrenia.",
+        "details": [
+          {
+            "id": "arad-psych-1",
+            "text": "Auditory radiation and auditory cortex abnormalities are modelled in auditory verbal hallucinations and impaired sensory gating (P50) in schizophrenia.",
+            "evidence": "moderate",
+            "sourceIds": ["howes-kapur-2009", "pgc3-2022"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Bilateral lesions required for cortical deafness; unilateral minimal effect.",
+        "details": [
+          {
+            "id": "arad-clin-1",
+            "text": "Bilateral acoustic radiation/MGB lesions cause cortical deafness; unilateral lesions usually cause minimal hearing loss due to bilateral projections.",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["medial-geniculate-body", "inferior-colliculus", "transverse-temporal-gyri"],
+      "disorderLinks": ["schizophrenia"],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "anterior-thalamic-radiation",
+      "label": "Anterior thalamic radiation",
+      "system": "white-matter-tracts",
+      "category": "tracts",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Anterior thalamic radiation"],
+      "synonyms": ["mammillothalamic tract (component)", "anterior thalamic peduncle"],
+      "ta2": ["Central nervous system", "Brain", "Diencephalon", "Telencephalon"],
+      "anatomy": {
+        "summary": "Thalamocortical projection fibres linking the anterior thalamus with frontal/cingulate cortex (Papez circuit memory pathway).",
+        "details": [
+          {
+            "id": "atr-anat-1",
+            "text": "The anterior thalamic radiation connects the anterior thalamic nuclei with the cingulate and frontal cortex, carrying mammillothalamic/hippocampal memory information.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Episodic memory and spatial orientation relay within the Papez circuit.",
+        "details": [
+          {
+            "id": "atr-phys-1",
+            "text": "Anterior thalamic radiation supports episodic memory and head-direction/spatial orientation as part of the Papez memory circuit.",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Memory circuit implicated in depression, PTSD and amnesic presentations.",
+        "details": [
+          {
+            "id": "atr-psych-1",
+            "text": "Anterior thalamic radiation and Papez circuit memory pathways are implicated in episodic memory disturbances in depression, PTSD and amnesia.",
+            "evidence": "moderate",
+            "sourceIds": ["logue-ptsd-2018", "enigma-mdd-subcort-2016"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Mammillothalamic/anterior thalamic damage causes Korsakoff amnesia.",
+        "details": [
+          {
+            "id": "atr-clin-1",
+            "text": "Mammillothalamic tract or anterior thalamic radiation injury (e.g., Wernicke–Korsakoff, thalamic stroke) causes profound anterograde amnesia and confabulation.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["anterior-nuclei-thalamus", "mamillary-body", "fornix", "cingulate-gyrus-anterior"],
+      "disorderLinks": ["mdd", "ptsd"],
+      "circuitLinks": ["default_mode_network"],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "superior-thalamic-radiation",
+      "label": "Superior thalamic radiation",
+      "system": "white-matter-tracts",
+      "category": "tracts",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Superior thalamic radiation"],
+      "synonyms": ["thalamic peduncle, superior"],
+      "ta2": ["Central nervous system", "Brain", "Diencephalon"],
+      "anatomy": {
+        "summary": "Thalamocortical projection fibres linking thalamus to cortex (sensory/motor/association radiations).",
+        "details": [
+          {
+            "id": "str-ad-anat-1",
+            "text": "The superior thalamic radiation carries thalamocortical projection fibres from thalamic nuclei (ventral posterior, ventral anterior/lateral) to the cortex.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Sensory and motor relay to cortex.",
+        "details": [
+          {
+            "id": "str-ad-phys-1",
+            "text": "Superior thalamic radiation fibres relay somatosensory and motor information between thalamus and primary sensory/motor cortex.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Thalamocortical dysconnectivity in schizophrenia.",
+        "details": [
+          {
+            "id": "str-ad-psych-1",
+            "text": "Thalamocortical radiations are implicated in schizophrenia sensory gating and dysconnectivity models.",
+            "evidence": "moderate",
+            "sourceIds": ["pgc3-2022", "enigma-cross-disorder-2020"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Thalamic radiation lesions cause contralateral sensory/motor deficits.",
+        "details": [
+          {
+            "id": "str-ad-clin-1",
+            "text": "Superior thalamic radiation lesions cause contralateral hemisensory loss and sometimes motor weakness.",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["thalamus", "ventral-anterior-nucleus", "mediodorsal-nucleus", "postcentral-gyrus", "precentral-gyrus"],
+      "disorderLinks": ["schizophrenia"],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "posterior-thalamic-radiation",
+      "label": "Posterior thalamic radiation",
+      "system": "white-matter-tracts",
+      "category": "tracts",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Posterior thalamic radiation"],
+      "synonyms": ["geniculocalcarine component", "thalamic peduncle, posterior"],
+      "ta2": ["Central nervous system", "Brain", "Diencephalon"],
+      "anatomy": {
+        "summary": "Thalamocortical projection fibres including the geniculocalcarine (optic) radiation to visual cortex.",
+        "details": [
+          {
+            "id": "ptr-ad-anat-1",
+            "text": "The posterior thalamic radiation includes the geniculocalcarine (optic) radiation from the lateral geniculate body to the calcarine visual cortex.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Visual relay to occipital cortex.",
+        "details": [
+          {
+            "id": "ptr-ad-phys-1",
+            "text": "Posterior thalamic radiation geniculocalcarine fibres relay LGN visual input to V1 for conscious vision.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Visual pathway implicated in hallucinations.",
+        "details": [
+          {
+            "id": "ptr-ad-psych-1",
+            "text": "Posterior thalamic radiation/optic radiation abnormalities are modelled in visual hallucinations.",
+            "evidence": "hypothesis",
+            "sourceIds": ["pgc3-2022"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Lesions cause contralateral homonymous visual field defects.",
+        "details": [
+          {
+            "id": "ptr-ad-clin-1",
+            "text": "Posterior thalamic radiation (optic radiation) lesions cause contralateral homonymous hemianopia or quadrantanopia.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["lateral-geniculate-body", "optic-radiation", "calcarine-sulcus"],
+      "disorderLinks": ["mdd", "ptsd"],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "white-matter-telencephalon",
+      "label": "White matter of telencephalon",
+      "system": "white-matter-tracts",
+      "category": "white_matter",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["White matter of telencephalon"],
+      "synonyms": ["centrum semiovale", "cerebral white matter"],
+      "ta2": ["Central nervous system", "Brain", "Cerebrum", "Telencephalon"],
+      "anatomy": {
+        "summary": "Myelinated association, commissural and projection fibres of the cerebrum beneath the cortex.",
+        "details": [
+          {
+            "id": "wm-anat-1",
+            "text": "Telencephalic white matter (centrum semiovale and deep cerebral white matter) contains association, commissural and projection fibres connecting cortical areas, hemispheres and subcortical targets.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Subcortical connectivity supporting all cortical functions.",
+        "details": [
+          {
+            "id": "wm-phys-1",
+            "text": "Cerebral white matter enables long-range cortical communication; myelination continues into adulthood and supports processing speed.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "White matter integrity (fractional anisotropy) reduced in depression, schizophrenia and across disorders (ENIGMA DTI).",
+        "details": [
+          {
+            "id": "wm-psych-1",
+            "text": "Diffusion imaging finds widespread white-matter fractional anisotropy reductions in depression, schizophrenia and other disorders, interpreted as distributed disconnectivity.",
+            "evidence": "strong",
+            "sourceIds": ["enigma-mdd-dti-2020", "enigma-dti-2018", "enigma-cross-disorder-2020"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "White matter hyperintensities (leucoaraiosis) in vascular cognitive impairment and normal ageing.",
+        "details": [
+          {
+            "id": "wm-clin-1",
+            "text": "Cerebral white matter hyperintensities increase with age and vascular risk, contributing to vascular cognitive impairment and gait disturbance.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "clinical"
+          }
+        ]
+      },
+      "relatedStructures": ["corpus-callosum", "superior-longitudinal-fasciculus-ii", "arcuate-fasciculus", "uncinate-fasciculus"],
+      "disorderLinks": ["mdd", "schizophrenia"],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    }
+  ]
+}

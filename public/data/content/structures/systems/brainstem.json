@@ -1,0 +1,1408 @@
+{
+  "system": "brainstem",
+  "label": "Brainstem",
+  "lastReviewed": "2026-12-19",
+  "structures": [
+    {
+      "id": "midbrain",
+      "label": "Midbrain",
+      "system": "brainstem",
+      "category": "brainstem",
+      "side": "midline",
+      "precision": "exact",
+      "atlasLabels": ["Midbrain"],
+      "synonyms": ["mesencephalon"],
+      "ta2": ["Central nervous system", "Brain", "Brainstem", "Midbrain"],
+      "anatomy": {
+        "summary": "Upper brainstem between diencephalon and pons; contains the cerebral peduncles, substantia nigra, red nucleus and colliculi.",
+        "details": [
+          {
+            "id": "mb-anat-1",
+            "text": "The midbrain (mesencephalon) lies below the thalamus and above the pons; anteriorly the cerebral peduncles (crus cerebri) carry corticospinal/corticobulbar fibres, posteriorly the tectum bears the superior and inferior colliculi.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          },
+          {
+            "id": "mb-anat-2",
+            "text": "The midbrain tegmentum contains the substantia nigra, red nucleus, periaqueductal grey, oculomotor (III) and trochlear (IV) nuclei, and the cerebral aqueduct.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["duus-neuroanatomy", "paxinos-human-brain-atlas"],
+            "lastReviewed": "2026-12-19",
+            "domain": "histology"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Eye movement, visual/auditory reflexes, arousal, dopamine (nigrostriatal/mesolimbic) and descending motor control.",
+        "details": [
+          {
+            "id": "mb-phys-1",
+            "text": "Superior colliculus = visual orienting and saccade generation; inferior colliculus = auditory relay; red nucleus = rubrospinal motor coordination; substantia nigra/VTA = dopamine to striatum and limbic forebrain.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          },
+          {
+            "id": "mb-phys-2",
+            "text": "Midbrain reticular formation and periaqueductal grey regulate arousal and pain modulation; the oculomotor/trochlear nuclei control most extraocular muscles.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "paxinos-human-brain-atlas"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Midbrain dopamine nuclei (substantia nigra, VTA schematic marker) are central to psychosis, reward, Parkinson's and antipsychotic side effects.",
+        "details": [
+          {
+            "id": "mb-psych-1",
+            "text": "Mesolimbic dopamine from the VTA (schematic marker) to nucleus accumbens is linked to positive psychotic symptoms; nigrostriatal dopamine from the substantia nigra underlies movement and antipsychotic extrapyramidal effects.",
+            "evidence": "strong",
+            "sourceIds": ["howes-kapur-2009", "pgc3-2022"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Midbrain lesions cause ocular palsies, Veresov/Weber syndromes, and Parinaud syndrome from dorsal midbrain compression.",
+        "details": [
+          {
+            "id": "mb-clin-1",
+            "text": "Dorsal midbrain (tectal) lesions cause Parinaud syndrome: upgaze palsy, convergence-retraction nystagmus and light-near dissociation, classically from pineal tumours compressing the tectum.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          },
+          {
+            "id": "mb-clin-2",
+            "text": "Midbrain infarction (e.g., Weber syndrome: oculomotor palsy + contralateral hemiparesis; Benedikt syndrome: oculomotor palsy + contralateral involuntary movements) reflects corticospinal and red nucleus involvement.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["substantia-nigra", "red-nucleus", "superior-colliculus", "inferior-colliculus", "pons", "marker-vta", "marker-raphe-drn"],
+      "disorderLinks": ["schizophrenia", "adhd"],
+      "circuitLinks": ["mesolimbic_pathway", "cstc_loop"],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "pons",
+      "label": "Pons",
+      "system": "brainstem",
+      "category": "brainstem",
+      "side": "midline",
+      "precision": "exact",
+      "atlasLabels": ["Pons"],
+      "synonyms": ["pons"],
+      "ta2": ["Central nervous system", "Brain", "Brainstem", "Pons"],
+      "anatomy": {
+        "summary": "Bulbar brainstem between midbrain and medulla; relays cortex to cerebellum via pontine nuclei and houses sleep/arousal nuclei.",
+        "details": [
+          {
+            "id": "pon-anat-1",
+            "text": "The pons bulges anteriorly; its basis contains corticospinal and corticopontine tracts and pontine nuclei, while the tegmentum contains cranial nerve nuclei (V–VIII), the locus coeruleus (schematic marker) and raphe nuclei.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          },
+          {
+            "id": "pon-anat-2",
+            "text": "Pontine nuclei relay cortical input to the middle cerebellar peduncle and cerebellum; the pons houses the pneumotaxic centre (respiratory rhythm) and REM-sleep circuitry.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["duus-neuroanatomy", "paxinos-human-brain-atlas"],
+            "lastReviewed": "2026-12-19",
+            "domain": "histology"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Cortico-cerebellar relay, respiratory rhythm, sleep–wake (REM), cranial nerve functions V–VIII, noradrenergic (locus coeruleus) and serotonergic (raphe) projection origins.",
+        "details": [
+          {
+            "id": "pon-phys-1",
+            "text": "Pontine nuclei carry cortical information to the cerebellum via the middle cerebellar peduncle for motor coordination; the dorsal pons generates REM sleep (pontine reticular formation) and contains the pneumotaxic respiratory centre.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          },
+          {
+            "id": "pon-phys-2",
+            "text": "Locus coeruleus (schematic marker) in the dorsal rostral pons sends noradrenaline to cortex, hippocampus and cerebellum for arousal, attention and stress response.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "iuphar"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Pons houses REM-sleep circuitry and noradrenergic/serotonergic nuclei implicated in depression, PTSD, panic and sleep disorders.",
+        "details": [
+          {
+            "id": "pon-psych-1",
+            "text": "Pontine REM-sleep generation is abnormal in PTSD (nightmares, REM dysregulation); locus coeruleus noradrenergic hyperactivity underlies panic and PTSD noradrenergic symptoms, targeted by SSRIs/SNRIs and alpha-2 agonists.",
+            "evidence": "moderate",
+            "sourceIds": ["logue-ptsd-2018", "canmat-depression-2023"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Pontine lesions cause locked-in syndrome, Millard–Gubler/Foville syndromes and central pontine myelinolysis.",
+        "details": [
+          {
+            "id": "pon-clin-1",
+            "text": "Basis pontis infarction causes contralateral hemiparesis with ipsilateral cranial nerve palsies (Millard–Gubler: VI + VII; Foville: VI + VII + gaze palsy); dorsal pons infarction causes locked-in syndrome (quadriplegia + anarthria with preserved consciousness and vertical eye movements).",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          },
+          {
+            "id": "pon-clin-2",
+            "text": "Central pontine myelinolysis (osmotic demyelination) from rapid sodium correction causes quadriplegia, dysarthria and dysphagia; pontine tegmentum lesions affect consciousness and eye movements.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["midbrain", "medulla-oblongata", "marker-lc", "marker-raphe-drn", "vestibular-nuclei", "superior-salivatory-nucleus"],
+      "disorderLinks": ["ptsd", "panic", "mdd"],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "medulla-oblongata",
+      "label": "Medulla oblongata",
+      "system": "brainstem",
+      "category": "brainstem",
+      "side": "midline",
+      "precision": "exact",
+      "atlasLabels": ["Medulla oblongata"],
+      "synonyms": ["medulla", "bulb"],
+      "ta2": ["Central nervous system", "Brain", "Brainstem", "Medulla oblongata"],
+      "anatomy": {
+        "summary": "Lowest brainstem between pons and spinal cord; contains cardiorespiratory centres and the motor/sensory decussation.",
+        "details": [
+          {
+            "id": "med-anat-1",
+            "text": "The medulla oblongata continues below the pons to the spinal cord; anteriorly the pyramids (corticospinal fibres) and olives, posteriorly the fourth ventricle and nucleus tractus solitarius/dorsal motor nucleus area.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          },
+          {
+            "id": "med-anat-2",
+            "text": "Most corticospinal fibres decussate at the medullary pyramids; the medulla houses the dorsal motor nucleus of vagus, nucleus ambiguus, nucleus tractus solitarius and the cardiac/vasomotor and respiratory centres.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["duus-neuroanatomy", "paxinos-human-brain-atlas"],
+            "lastReviewed": "2026-12-19",
+            "domain": "histology"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Vital autonomic control: heart rate, blood pressure, respiration, vomiting, swallowing and the corticospinal decussation.",
+        "details": [
+          {
+            "id": "med-phys-1",
+            "text": "Medullary cardiorespiratory centres regulate heartbeat, blood pressure and respiration; the nucleus tractus solitarius integrates baroreceptor, chemoreceptor and visceral afferent input.",
+            "evidence": "strong",
+            "sourceIds": ["openstax-a-p", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          },
+          {
+            "id": "med-phys-2",
+            "text": "The pyramids carry corticospinal fibres; ~85% decussate at the medulla (pyramidal decussation) forming the lateral corticospinal tract, explaining contralateral body control.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Medullary autonomic nuclei mediate the somatic anxiety/panic response and are modulated by serotonin and noradrenaline.",
+        "details": [
+          {
+            "id": "med-psych-1",
+            "text": "Medullary autonomic and respiratory centres contribute to the somatic symptoms of panic and anxiety (breathlessness, tachycardia) and are influenced by serotonergic and noradrenergic antidepressants.",
+            "evidence": "moderate",
+            "sourceIds": ["panic-pgs-2024", "canmat-depression-2023"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Medullary lesions are life-threatening (respiratory/cardiac arrest); lateral medullary (Wallenberg) syndrome is classic.",
+        "details": [
+          {
+            "id": "med-clin-1",
+            "text": "Lateral medullary (Wallenberg) syndrome from PICA infarction: ipsilateral Horner syndrome, facial pain/temperature loss, ataxia, dysphagia, vertigo, with contralateral body pain/temperature loss.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          },
+          {
+            "id": "med-clin-2",
+            "text": "Medullary depression (e.g., opioid overdose) causes respiratory arrest — the basis of opioid overdose management with naloxone and airway support.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "clinical"
+          }
+        ]
+      },
+      "relatedStructures": ["pons", "olive", "pyramid-of-medulla-oblongata", "vestibular-nuclei"],
+      "disorderLinks": ["panic"],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "red-nucleus",
+      "label": "Red nucleus",
+      "system": "brainstem",
+      "category": "brainstem",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Red nucleus"],
+      "synonyms": ["nucleus ruber"],
+      "ta2": ["Central nervous system", "Brain", "Midbrain"],
+      "anatomy": {
+        "summary": "Midbrain tegmentum nucleus lateral to the substantia nigra; origin of the rubrospinal tract for limb movement coordination.",
+        "details": [
+          {
+            "id": "rn-anat-1",
+            "text": "Paired nucleus in the midbrain tegmentum, lateral to the substantia nigra and medial to the cerebral peduncle; magnocellular (rubrospinal) and parvocellular divisions.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          },
+          {
+            "id": "rn-anat-2",
+            "text": "Receives input from the motor cortex and interpositus cerebellum and sends the rubrospinal tract to the spinal cord (crossing in the ventral tegmental decussation).",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["duus-neuroanatomy", "paxinos-human-brain-atlas"],
+            "lastReviewed": "2026-12-19",
+            "domain": "histology"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Motor coordination via the rubrospinal tract, especially for distal limb (flexor) movements; part of the cerebello-rubrospinal pathway.",
+        "details": [
+          {
+            "id": "rn-phys-1",
+            "text": "The rubrospinal tract facilitates flexor muscles and inhibits extensors for skilled limb movement; in humans it is minor compared with the corticospinal tract but more important in quadrupeds.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Motor coordination node; indirectly relevant to psychomotor symptoms and Parkinsonian motor features.",
+        "details": [
+          {
+            "id": "rn-psych-1",
+            "text": "Red nucleus–rubrostriatal connections contribute to motor sequencing; psychomotor retardation/agitation in mood disorders engage broader basal ganglia–brainstem motor networks.",
+            "evidence": "hypothesis",
+            "sourceIds": ["canmat-depression-2023"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Benedikt syndrome involves the red nucleus (contralateral involuntary movements with oculomotor palsy).",
+        "details": [
+          {
+            "id": "rn-clin-1",
+            "text": "Benedikt syndrome: midbrain infarction affecting the oculomotor nerve fascicle and red nucleus → ipsilateral oculomotor palsy with contralateral tremor, chorea or athetosis.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["midbrain", "substantia-nigra", "dentatorubrothalamic-tract", "superior-cerebellar-peduncle"],
+      "disorderLinks": [],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "superior-colliculus",
+      "label": "Superior colliculus",
+      "system": "brainstem",
+      "category": "brainstem",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Superior colliculus"],
+      "synonyms": ["tectum, superior"],
+      "ta2": ["Central nervous system", "Brain", "Midbrain"],
+      "anatomy": {
+        "summary": "Paired midbrain tectum structure; multisensory (visual-dominant) centre for orienting eye and head movements.",
+        "details": [
+          {
+            "id": "sc-anat-1",
+            "text": "Paired structures on the dorsal midbrain (tectum); superficial layers receive retinal and visual cortex input, deeper layers integrate somatosensory/auditory signals and project to eye–head–neck motor centres.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Visual orienting reflexes, saccade generation and multisensory spatial mapping for gaze shifts.",
+        "details": [
+          {
+            "id": "sc-phys-1",
+            "text": "Superior colliculus generates rapid saccadic eye movements and head turns toward visual, auditory or somatosensory stimuli; it works with the frontal eye fields and pulvinar for attention.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Orienting and attention abnormalities in schizophrenia and ADHD; superior colliculus contributes to visual startle and gaze anomalies.",
+        "details": [
+          {
+            "id": "sc-psych-1",
+            "text": "Abnormal saccades and visual orienting are endophenotypes in schizophrenia and ADHD, involving superior colliculus–frontal eye field networks.",
+            "evidence": "moderate",
+            "sourceIds": ["hoogman-adhd-cort-2019", "enigma-cross-disorder-2020"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Superior colliculus/tectal compression causes Parinaud syndrome (upgaze palsy).",
+        "details": [
+          {
+            "id": "sc-clin-1",
+            "text": "Dorsal midbrain (tectal/superior colliculus) compression from pineal region tumours causes Parinaud syndrome: upgaze palsy, convergence-retraction nystagmoid movements and pupillary light–near dissociation.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["midbrain", "inferior-colliculus", "pulvinar", "optic-tract"],
+      "disorderLinks": ["schizophrenia", "adhd"],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "inferior-colliculus",
+      "label": "Inferior colliculus",
+      "system": "brainstem",
+      "category": "brainstem",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Inferior colliculus"],
+      "synonyms": ["tectum, inferior"],
+      "ta2": ["Central nervous system", "Brain", "Midbrain"],
+      "anatomy": {
+        "summary": "Paired midbrain tectum nucleus; principal auditory relay to the medial geniculate body and auditory cortex.",
+        "details": [
+          {
+            "id": "ic-anat-1",
+            "text": "Paired structures inferior to the superior colliculi on the midbrain tectum; receive bilateral cochlear nuclear input via the lateral lemniscus.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          },
+          {
+            "id": "ic-anat-2",
+            "text": "Project to the medial geniculate body (and hence auditory cortex) and to superior olivary complex; contain a tonotopic map for sound frequency and localisation.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["duus-neuroanatomy", "paxinos-human-brain-atlas"],
+            "lastReviewed": "2026-12-19",
+            "domain": "histology"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Auditory reflex relay and sound localisation; integrates binaural cues and mediates acoustic startle.",
+        "details": [
+          {
+            "id": "ic-phys-1",
+            "text": "Inferior colliculus neurons compute interaural time/level differences for sound localisation and trigger acoustic startle and orienting via connections to motor centres.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Auditory relay node relevant to sensory gating and auditory hallucinations in schizophrenia.",
+        "details": [
+          {
+            "id": "ic-psych-1",
+            "text": "Impaired auditory sensory gating (P50 suppression) in schizophrenia involves brainstem auditory relay nuclei including the inferior colliculus and medial geniculate body.",
+            "evidence": "moderate",
+            "sourceIds": ["howes-kapur-2009", "enigma-cross-disorder-2020"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Inferior colliculus lesions rarely cause isolated deafness due to bilateral auditory projections.",
+        "details": [
+          {
+            "id": "ic-clin-1",
+            "text": "Bilateral inferior colliculus lesions are required for profound central deafness; unilateral lesions cause minimal hearing loss because auditory pathways are largely bilateral.",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["midbrain", "medial-geniculate-body", "acoustic-radiation", "lateral-lemniscus"],
+      "disorderLinks": ["schizophrenia"],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "olive",
+      "label": "Olive (inferior olivary nucleus)",
+      "system": "brainstem",
+      "category": "brainstem",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Olive"],
+      "synonyms": ["inferior olivary nucleus", "nucleus olivaris inferior"],
+      "ta2": ["Central nervous system", "Brain", "Medulla oblongata"],
+      "anatomy": {
+        "summary": "Medullary olivary nucleus; source of climbing fibres to the cerebellum for motor learning.",
+        "details": [
+          {
+            "id": "olv-anat-1",
+            "text": "The olivary prominence on the medulla's anterolateral surface overlies the inferior olivary nucleus; neurons send climbing fibres via the inferior cerebellar peduncle to cerebellar Purkinje cells.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Climbing-fibre error signal to the cerebellum; essential for motor learning and vestibulo-ocular adaptation.",
+        "details": [
+          {
+            "id": "olv-phys-1",
+            "text": "Inferior olive climbing fibres signal movement errors to Purkinje cells, driving cerebellar long-term depression and motor learning (e.g., vestibulo-ocular reflex calibration).",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Cerebellar learning node; cerebellar cognitive-affective syndrome links olive–cerebellar function to cognition and affect.",
+        "details": [
+          {
+            "id": "olv-psych-1",
+            "text": "Inferior olive–cerebellar climbing fibre pathways contribute to cerebellar cognitive-affective syndrome (executive, linguistic and affective changes after cerebellar injury).",
+            "evidence": "hypothesis",
+            "sourceIds": ["enigma-asd-2018"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Hypertrophic inferior olivary degeneration (myoclonia palatina) after dentate nucleus lesions.",
+        "details": [
+          {
+            "id": "olv-clin-1",
+            "text": "Contralateral hypertrophic inferior olivary degeneration occurs months after dentate nucleus or superior cerebellar peduncle lesions, sometimes causing palatal tremor (myoclonia palatina).",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["medulla-oblongata", "inferior-cerebellar-peduncle", "dentate-nucleus", "cerebellar-vermis"],
+      "disorderLinks": [],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "interpeduncular-fossa",
+      "label": "Interpeduncular fossa",
+      "system": "brainstem",
+      "category": "brainstem",
+      "side": "midline",
+      "precision": "exact",
+      "atlasLabels": ["Interpeduncular fossa"],
+      "synonyms": ["interpeduncular nucleus"],
+      "ta2": ["Central nervous system", "Brain", "Midbrain"],
+      "anatomy": {
+        "summary": "Midbrain midline structure between the cerebral peduncles; contains the interpeduncular nucleus, a habenular–raphe target.",
+        "details": [
+          {
+            "id": "ipf-anat-1",
+            "text": "Midline depression between the two cerebral peduncles; the interpeduncular nucleus receives the fasciculus retroflexus from the habenula and projects to raphe nuclei (schematic markers) and autonomic centres.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Habenula output relay for aversion, nicotine withdrawal and autonomic regulation.",
+        "details": [
+          {
+            "id": "ipf-phys-1",
+            "text": "Interpeduncular nucleus (especially subnuclei) mediates habenula-driven aversive signalling and nicotine withdrawal; alpha5/alpha6 nicotinic receptors here modulate aversion.",
+            "evidence": "moderate",
+            "sourceIds": ["paxinos-human-brain-atlas", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Nicotine aversion and withdrawal; implicated in substance use and stress responses.",
+        "details": [
+          {
+            "id": "ipf-psych-1",
+            "text": "Habenula–interpeduncular nucleus signalling drives nicotine withdrawal aversion and contributes to the negative affect of substance withdrawal.",
+            "evidence": "moderate",
+            "sourceIds": ["iuphar", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Rarely implicated clinically; mainly a research target in addiction neuroscience.",
+        "details": [
+          {
+            "id": "ipf-clin-1",
+            "text": "No common isolated clinical syndrome; of research interest in addiction and aversion circuitry.",
+            "evidence": "hypothesis",
+            "sourceIds": ["duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "clinical"
+          }
+        ]
+      },
+      "relatedStructures": ["habenula", "marker-raphe-drn", "midbrain"],
+      "disorderLinks": [],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "base-of-peduncle",
+      "label": "Base of peduncle (cerebral peduncle)",
+      "system": "brainstem",
+      "category": "brainstem",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Base of peduncle"],
+      "synonyms": ["crus cerebri", "basis pedunculi"],
+      "ta2": ["Central nervous system", "Brain", "Midbrain"],
+      "anatomy": {
+        "summary": "Anterior part of each cerebral peduncle carrying corticospinal, corticobulbar and corticopontine fibres from cortex to brainstem/spinal cord.",
+        "details": [
+          {
+            "id": "bp-anat-1",
+            "text": "The crus cerebri (base of peduncle) forms the anterior two-thirds of each cerebral peduncle, containing densely packed descending motor fibres.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Major voluntary motor pathway from cortex to spinal cord and cranial nerve nuclei.",
+        "details": [
+          {
+            "id": "bp-phys-1",
+            "text": "Corticospinal fibres pass through the base of the peduncle to the medullary pyramids where they mostly decussate; corticobulbar fibres synapse on cranial nerve nuclei.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Descending motor pathway; psychomotor changes involve upstream cortical/basal ganglia rather than the peduncle itself.",
+        "details": [
+          {
+            "id": "bp-psych-1",
+            "text": "No primary psychiatric syndrome; peduncle damage produces motor weakness, relevant to psychomotor assessment differential diagnosis.",
+            "evidence": "hypothesis",
+            "sourceIds": ["canmat-depression-2023"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Midbrain peduncle infarction causes Weber syndrome (III nerve palsy + contralateral hemiparesis).",
+        "details": [
+          {
+            "id": "bp-clin-1",
+            "text": "Weber syndrome: infarction of the cerebral peduncle base → ipsilateral oculomotor (III) nerve palsy with contralateral hemiparesis (corticospinal fibres).",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["midbrain", "corticospinal-tract", "corticobulbar-tract"],
+      "disorderLinks": [],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "marker-vta",
+      "label": "Ventral tegmental area (VTA)",
+      "system": "brainstem",
+      "category": "brainstem",
+      "side": "both",
+      "precision": "schematic",
+      "markerId": "vta",
+      "synonyms": ["VTA", "ventral tegmental area of Tsai", "A10 dopamine group"],
+      "ta2": ["Central nervous system", "Brain", "Midbrain"],
+      "anatomy": {
+        "summary": "Midbrain dopamine nucleus just medial to the substantia nigra; origin of the mesolimbic and mesocortical dopamine pathways (no mesh in the atlas, shown as a calibrated schematic marker).",
+        "details": [
+          {
+            "id": "vta-anat-1",
+            "text": "The VTA lies in the midbrain tegmentum just medial and slightly superior to the substantia nigra pars compacta; it contains A10 dopamine neurons projecting to nucleus accumbens, prefrontal cortex, amygdala and hippocampus.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          },
+          {
+            "id": "vta-anat-2",
+            "text": "Shown as a schematic marker offset from the substantia nigra mesh because the atlas does not segment a VTA mesh; placement is approximate teaching position only.",
+            "evidence": "unsourced",
+            "sourceIds": ["z-anatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Reward, motivation and executive dopamine source; phasic VTA dopamine signals reward prediction error and drives reinforcement learning.",
+        "details": [
+          {
+            "id": "vta-phys-1",
+            "text": "VTA dopamine neurons fire phasically to unexpected rewards and reward-predictive cues (reward prediction error), projecting via the mesolimbic pathway to nucleus accumbens and via the mesocortical pathway to prefrontal cortex.",
+            "evidence": "strong",
+            "sourceIds": ["iuphar", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Central to positive psychosis (mesolimbic dopamine excess), addiction, anhedonia/depression (blunted reward) and ADHD reward processing.",
+        "details": [
+          {
+            "id": "vta-psych-1",
+            "text": "Mesolimbic VTA dopamine hyperactivity in the nucleus accumbens is associated with positive psychotic symptoms; antipsychotic D2 blockade here reduces psychosis.",
+            "evidence": "strong",
+            "sourceIds": ["howes-kapur-2009", "pgc3-2022"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          },
+          {
+            "id": "vta-psych-2",
+            "text": "Blunted VTA–accumbens reward responsiveness underlies anhedonia in depression; all major drugs of abuse increase VTA dopamine output.",
+            "evidence": "strong",
+            "sourceIds": ["canmat-depression-2023", "iuphar"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "VTA dopamine is the antipsychotic target and addiction common pathway; VTA is not imaged clinically (schematic marker only in this atlas).",
+        "details": [
+          {
+            "id": "vta-clin-1",
+            "text": "Antipsychotics block VTA-derived dopamine at striatal D2 receptors; VTA itself is not a routine clinical target and is rendered schematically in this atlas.",
+            "evidence": "established",
+            "sourceIds": ["howes-kapur-2009", "nord-farde-2011"],
+            "lastReviewed": "2026-12-19",
+            "domain": "clinical"
+          }
+        ]
+      },
+      "relatedStructures": ["substantia-nigra", "nucleus-accumbens", "prefrontal-cortex", "amygdala", "hippocampus"],
+      "disorderLinks": ["schizophrenia", "mdd", "ocd"],
+      "circuitLinks": ["mesolimbic_pathway", "mesocortical_pathway"],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "marker-raphe-drn",
+      "label": "Dorsal raphe nucleus (DRN)",
+      "system": "brainstem",
+      "category": "brainstem",
+      "side": "midline",
+      "precision": "schematic",
+      "markerId": "raphe-drn",
+      "synonyms": ["DRN", "nucleus raphe dorsalis"],
+      "ta2": ["Central nervous system", "Brain", "Midbrain", "Pons"],
+      "anatomy": {
+        "summary": "Midline midbrain–pons serotonin neuron cluster at the junction of midbrain and pons, dorsal to the cerebral aqueduct; shown as a schematic marker because no raphe mesh exists.",
+        "details": [
+          {
+            "id": "drn-anat-1",
+            "text": "The dorsal raphe sits on the midline at the midbrain–pons junction dorsal to the cerebral aqueduct; it contains the largest serotonin (5-HT) neuron group projecting to forebrain.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          },
+          {
+            "id": "drn-anat-2",
+            "text": "No raphe mesh exists in the atlas, so the DRN is shown as a calibrated schematic marker offset from the midbrain centroid; placement is approximate.",
+            "evidence": "unsourced",
+            "sourceIds": ["z-anatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Major forebrain serotonin source; regulates mood, anxiety, sleep, appetite, pain and impulsivity.",
+        "details": [
+          {
+            "id": "drn-phys-1",
+            "text": "DRN serotonin neurons project diffusely to cortex, limbic structures (amygdala, hippocampus), hypothalamus and basal ganglia, modulating mood, anxiety, sleep–wake and appetite.",
+            "evidence": "strong",
+            "sourceIds": ["iuphar", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "SSRIs increase serotonin at DRN projection targets; DRN dysfunction implicated in depression, anxiety, OCD and PTSD.",
+        "details": [
+          {
+            "id": "drn-psych-1",
+            "text": "Most antidepressants (SSRIs/SNRIs) enhance serotonin neurotransmission at dorsal raphe projection targets; benefit is thought to depend on downstream plasticity rather than simply correcting a serotonin deficit.",
+            "evidence": "strong",
+            "sourceIds": ["canmat-depression-2023", "iuphar"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Serotonin syndrome from excessive serotonergic activity; DRN is schematic in the atlas, not directly targetable.",
+        "details": [
+          {
+            "id": "drn-clin-1",
+            "text": "Serotonin syndrome (agitation, tremor, hyperreflexia, hyperthermia) results from excess serotonergic activity, typically from SSRI/SNRI combinations or MAOI interactions.",
+            "evidence": "established",
+            "sourceIds": ["iuphar", "canmat-depression-2023"],
+            "lastReviewed": "2026-12-19",
+            "domain": "clinical"
+          }
+        ]
+      },
+      "relatedStructures": ["marker-raphe-medial", "midbrain", "pons", "amygdala", "hippocampus", "prefrontal-cortex"],
+      "disorderLinks": ["mdd", "gad", "ocd", "ptsd", "sad"],
+      "circuitLinks": ["frontolimbic_circuit"],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "marker-raphe-medial",
+      "label": "Medial raphe nucleus",
+      "system": "brainstem",
+      "category": "brainstem",
+      "side": "midline",
+      "precision": "schematic",
+      "markerId": "raphe-medial",
+      "synonyms": ["median raphe", "nucleus raphe medianus"],
+      "ta2": ["Central nervous system", "Brain", "Midbrain", "Pons"],
+      "anatomy": {
+        "summary": "Midline raphe serotonin nucleus dorsal to the midbrain tegmentum; shown with the dorsal raphe as schematic markers offset from the midbrain centroid.",
+        "details": [
+          {
+            "id": "rm-anat-1",
+            "text": "Median and dorsal raphe nuclei lie on the midline dorsal to the midbrain tegmentum; both project serotonin to forebrain targets.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          },
+          {
+            "id": "rm-anat-2",
+            "text": "No raphe mesh exists in the atlas; medial raphe is shown as a calibrated schematic marker, approximate teaching placement only.",
+            "evidence": "unsourced",
+            "sourceIds": ["z-anatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Serotonergic modulation of mood, anxiety and autonomic function; median raphe more linked to anxiety/panic, dorsal raphe to broader mood regulation.",
+        "details": [
+          {
+            "id": "rm-phys-1",
+            "text": "Median raphe serotonin projections are implicated in anxiety and panic responses; dorsal raphe more broadly modulates mood, sleep and appetite.",
+            "evidence": "moderate",
+            "sourceIds": ["iuphar", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Raphe serotonin system is the SSRI/SNRI target; implicated in depression, anxiety disorders and panic.",
+        "details": [
+          {
+            "id": "rm-psych-1",
+            "text": "Serotonergic antidepressants target raphe projection fields; panic disorder and anxiety involve median raphe–amygdala fear circuitry.",
+            "evidence": "strong",
+            "sourceIds": ["canmat-depression-2023", "sad-neuroimaging-2014"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Raphe nuclei are not meshed; schematic disclosure only. Serotonin syndrome is the main clinical serotonin emergency.",
+        "details": [
+          {
+            "id": "rm-clin-1",
+            "text": "No clinical lesion syndrome specific to the median raphe; serotonin syndrome is the key iatrogenic serotonergic emergency.",
+            "evidence": "established",
+            "sourceIds": ["iuphar", "canmat-depression-2023"],
+            "lastReviewed": "2026-12-19",
+            "domain": "clinical"
+          }
+        ]
+      },
+      "relatedStructures": ["marker-raphe-drn", "midbrain", "amygdala"],
+      "disorderLinks": ["mdd", "gad", "panic"],
+      "circuitLinks": ["frontolimbic_circuit"],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "marker-lc",
+      "label": "Locus coeruleus (LC)",
+      "system": "brainstem",
+      "category": "brainstem",
+      "side": "both",
+      "precision": "schematic",
+      "markerId": "lc",
+      "synonyms": ["LC", "nucleus locus coeruleus", "A6 noradrenaline group"],
+      "ta2": ["Central nervous system", "Brain", "Pons"],
+      "anatomy": {
+        "summary": "Tiny noradrenaline nucleus in the dorsal rostral pontine tegmentum; principal source of brain noradrenaline; shown as a schematic marker because no LC mesh exists.",
+        "details": [
+          {
+            "id": "lc-anat-1",
+            "text": "The locus coeruleus is a small nucleus in the dorsal rostral pontine tegmentum; its noradrenaline neurons project widely to cortex, hippocampus, amygdala, hypothalamus and cerebellum.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          },
+          {
+            "id": "lc-anat-2",
+            "text": "No locus coeruleus mesh exists in the atlas; it is shown as a calibrated schematic marker offset from the pons centroid; placement is approximate.",
+            "evidence": "unsourced",
+            "sourceIds": ["z-anatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Arousal, attention, vigilance and stress response; LC–noradrenaline system modulates cortical signal-to-noise and the autonomic fight-or-flight response.",
+        "details": [
+          {
+            "id": "lc-phys-1",
+            "text": "LC noradrenaline neurons fire to salient and unpredictable stimuli, enhancing cortical signal-to-noise and vigilance; activity is low during sleep and high during stress.",
+            "evidence": "strong",
+            "sourceIds": ["iuphar", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "LC hyperactivity underlies panic and PTSD noradrenergic symptoms; SNRIs, alpha-2 agonists and beta-blockers target this system.",
+        "details": [
+          {
+            "id": "lc-psych-1",
+            "text": "Locus coeruleus noradrenergic hyperactivity drives panic and PTSD arousal symptoms (startle, hypervigilance, tachycardia); alpha-2 agonists (clonidine) and beta-blockers blunt this output.",
+            "evidence": "strong",
+            "sourceIds": ["panic-pgs-2024", "logue-ptsd-2018"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "LC degeneration in Alzheimer's; LC is schematic in the atlas, not directly imaged or targeted clinically.",
+        "details": [
+          {
+            "id": "lc-clin-1",
+            "text": "Locus coeruleus degeneration occurs early in Alzheimer's disease and contributes to attention and arousal decline; LC itself is not a routine clinical target.",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "clinical"
+          }
+        ]
+      },
+      "relatedStructures": ["pons", "amygdala", "hippocampus", "prefrontal-cortex", "marker-raphe-drn"],
+      "disorderLinks": ["panic", "ptsd", "mdd"],
+      "circuitLinks": ["frontolimbic_circuit"],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "vestibular-nuclei",
+      "label": "Vestibular nuclei",
+      "system": "brainstem",
+      "category": "brainstem",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Vestibular nuclei"],
+      "synonyms": ["nuclei vestibulares"],
+      "ta2": ["Central nervous system", "Brain", "Medulla oblongata", "Pons"],
+      "anatomy": {
+        "summary": "Medullopontine nuclei receiving vestibular nerve (VIII) input; coordinate balance, gaze stabilisation and posture.",
+        "details": [
+          {
+            "id": "vn-anat-1",
+            "text": "Four vestibular nuclei (superior, medial, lateral, inferior) at the pontomedullary junction receive ipsilateral vestibular nerve input and project to cerebellum, ocular motor nuclei and spinal cord.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Vestibulo-ocular reflex (gaze stabilisation during head movement), posture and balance; integrate with cerebellar flocculus/nodulus.",
+        "details": [
+          {
+            "id": "vn-phys-1",
+            "text": "Vestibular nuclei drive the vestibulo-ocular reflex (steady gaze during head movement) and postural adjustments; the flocculus and nodulus calibrate this reflex.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Vestibular input contributes to anxiety and spatial disorientation; vestibular migraine and anxiety comorbidity.",
+        "details": [
+          {
+            "id": "vn-psych-1",
+            "text": "Vestibular dysfunction can produce dizziness with anxiety and is comorbid with panic and migraine; not a primary psychiatric structure.",
+            "evidence": "moderate",
+            "sourceIds": ["sad-neuroimaging-2014"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Vestibular nuclei lesions cause vertigo, nystagmus and postural instability; Wernicke and cerebellar disease affect vestibular pathways.",
+        "details": [
+          {
+            "id": "vn-clin-1",
+            "text": "Vestibular nuclei or nerve lesions cause acute vertigo, nystagmus and postural instability (vestibular neuritis, lateral medullary/Wallenberg syndrome).",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["pons", "medulla-oblongata", "flocculus", "vestibular-nerve", "superior-cerebellar-peduncle"],
+      "disorderLinks": ["panic"],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "superior-salivatory-nucleus",
+      "label": "Superior salivatory nucleus",
+      "system": "brainstem",
+      "category": "brainstem",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Superior salivatory nucleus"],
+      "synonyms": ["nucleus salivatorius superior"],
+      "ta2": ["Central nervous system", "Brain", "Pons"],
+      "anatomy": {
+        "summary": "Pontine parasympathetic nucleus for lacrimation and salivation via the facial nerve (VII).",
+        "details": [
+          {
+            "id": "ssn-anat-1",
+            "text": "Located in the pontine tegmentum near the facial motor nucleus; preganglionic parasympathetic neurons project via the facial nerve to the pterygopalatine and submandibular ganglia.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Parasympathetic control of tear and saliva secretion (lacrimal, submandibular, sublingual glands).",
+        "details": [
+          {
+            "id": "ssn-phys-1",
+            "text": "Superior salivatory nucleus drives parasympathetic secretion to the lacrimal gland (tears) and submandibular/sublingual glands (saliva) via the facial nerve.",
+            "evidence": "strong",
+            "sourceIds": ["openstax-a-p", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Dry mouth is a common anticholinergic/antidepressant adverse effect via reduced parasympathetic salivation.",
+        "details": [
+          {
+            "id": "ssn-psych-1",
+            "text": "Anticholinergic antidepressants (TCAs) reduce superior salivatory output, causing dry mouth (xerostomia) — a common, adherence-relevant adverse effect.",
+            "evidence": "strong",
+            "sourceIds": ["wfsbp-longterm-2012", "canmat-depression-2023"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Facial nerve lesions reduce tearing/salivation ipsilaterally; Sjögren's affects salivary/lacrimal glands peripherally.",
+        "details": [
+          {
+            "id": "ssn-clin-1",
+            "text": "Facial nerve palsy ipsilateral to a superior salivatory nucleus/facial nerve lesion reduces tearing and salivation on that side.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["pons", "facial-nerve", "motor-nucleus-facial"],
+      "disorderLinks": [],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "nucleus-oculomotor",
+      "label": "Nucleus of oculomotor nerve",
+      "system": "brainstem",
+      "category": "brainstem",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Nucleus of oculomotor nerve"],
+      "synonyms": ["oculomotor nucleus", "nucleus nervi oculomotorii"],
+      "ta2": ["Central nervous system", "Brain", "Midbrain"],
+      "anatomy": {
+        "summary": "Midbrain nucleus (at the level of the superior colliculus) giving rise to cranial nerve III for most extraocular muscles, pupillary constriction and accommodation.",
+        "details": [
+          {
+            "id": "on-anat-1",
+            "text": "Paired midbrain nucleus at the level of the superior colliculus, in the periaqueductal grey; its fibres exit between the posterior cerebral and superior cerebellar arteries as cranial nerve III.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Moves most extraocular muscles (medial, superior, inferior rectus, inferior oblique), elevates the eyelid and constricts the pupil/accommodates the lens.",
+        "details": [
+          {
+            "id": "on-phys-1",
+            "text": "CN III innervates medial/superior/inferior rectus and inferior oblique for eye movements, levator palpebrae for eyelid elevation, and parasympathetics to the ciliary ganglion for pupillary constriction and lens accommodation.",
+            "evidence": "strong",
+            "sourceIds": ["openstax-a-p", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Oculomotor abnormalities (e.g., saccadic intrusions) are assessed in psychiatric and neurological examination.",
+        "details": [
+          {
+            "id": "on-psych-1",
+            "text": "Oculomotor examination (pupils, eye movements) is part of neurological and psychiatric assessment; antipsychotic and anticholinergic drugs can impair accommodation and pupillary function.",
+            "evidence": "moderate",
+            "sourceIds": ["wfsbp-longterm-2012"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "CN III palsy = 'down and out' eye with dilated pupil and ptosis; compressive (aneurysm) vs ischaemic (pupil-sparing) distinction is clinically crucial.",
+        "details": [
+          {
+            "id": "on-clin-1",
+            "text": "Third nerve palsy produces a 'down and out' eye, ptosis and mydriasis; a dilated pupil suggests compression (e.g., posterior communicating artery aneurysm) and is a neurological emergency.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["midbrain", "oculomotor-nerve", "accessory-nucleus-oculomotor", "edinger-westphal"],
+      "disorderLinks": [],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "nucleus-abducens",
+      "label": "Nucleus of abducens nerve",
+      "system": "brainstem",
+      "category": "brainstem",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Nucleus of abducens nerve"],
+      "synonyms": ["abducens nucleus", "nucleus nervi abducentis"],
+      "ta2": ["Central nervous system", "Brain", "Pons"],
+      "anatomy": {
+        "summary": "Pontine nucleus giving rise to cranial nerve VI, which abducts the eye via the lateral rectus.",
+        "details": [
+          {
+            "id": "abn-anat-1",
+            "text": "Paired pontine nucleus in the caudal pons beneath the fourth ventricle floor; its fibres exit at the pontomedullary junction as cranial nerve VI to the lateral rectus.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Lateral eye movement (abduction) via the lateral rectus; coordinates conjugate gaze with the oculomotor nucleus via the medial longitudinal fasciculus.",
+        "details": [
+          {
+            "id": "abn-phys-1",
+            "text": "CN VI abducens innervates the lateral rectus to abduct the eye; internuclear neurons cross the midline and ascend in the medial longitudinal fasciculus to the contralateral oculonuclear complex for conjugate gaze.",
+            "evidence": "strong",
+            "sourceIds": ["openstax-a-p", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Abducens nerve palsy (sixth nerve) is a false localising sign of raised intracranial pressure and can occur in psychiatric settings.",
+        "details": [
+          {
+            "id": "abn-psych-1",
+            "text": "Sixth nerve palsy causes horizontal diplopia and is a false localising sign of raised intracranial pressure; relevant in psychiatric patients with head injury or medication effects.",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "CN VI palsy = lateral rectus weakness, inability to abduct, horizontal diplopia; false localising sign.",
+        "details": [
+          {
+            "id": "abn-clin-1",
+            "text": "Abducens nerve palsy causes the eye to be adducted at rest with inability to abduct and horizontal diplopia; it is the most commonly affected cranial nerve and a false localising sign of raised ICP.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["pons", "abducens-nerve", "medial-longitudinal-fasciculus"],
+      "disorderLinks": [],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "motor-nucleus-facial",
+      "label": "Motor nucleus of facial nerve",
+      "system": "brainstem",
+      "category": "brainstem",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Motor nucleus of facial nerve"],
+      "synonyms": ["facial motor nucleus", "nucleus motorius nervi facialis"],
+      "ta2": ["Central nervous system", "Brain", "Pons"],
+      "anatomy": {
+        "summary": "Pontine nucleus giving rise to the motor component of cranial nerve VII for facial expression.",
+        "details": [
+          {
+            "id": "fmn-anat-1",
+            "text": "Paired pontine nucleus in the caudal pons; facial nerve fibres loop around the abducens nucleus (internal genu) before exiting at the pontomedullary junction.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Facial expression muscles; also stapedius (hyperacusis protection) and taste/salivation/tear parasympathetic components.",
+        "details": [
+          {
+            "id": "fmn-phys-1",
+            "text": "CN VII motor branch supplies muscles of facial expression; lesion causes ipsilateral lower-face weakness (UMN) or whole hemiface weakness (LMN), with loss of forehead wrinkling.",
+            "evidence": "strong",
+            "sourceIds": ["openstax-a-p", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Facial expression is central to nonverbal communication and emotion recognition; facial palsy affects social interaction and mood.",
+        "details": [
+          {
+            "id": "fmn-psych-1",
+            "text": "Facial expression conveys emotion and is key to social cognition; facial palsy can impair interpersonal communication and contribute to social withdrawal and low mood.",
+            "evidence": "moderate",
+            "sourceIds": ["sad-neuroimaging-2014", "canmat-depression-2023"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Bell's palsy = idiopathic LMN facial nerve palsy; UMN lesions spare the forehead.",
+        "details": [
+          {
+            "id": "fmn-clin-1",
+            "text": "Bell's palsy is an idiopathic lower motor neuron facial nerve palsy (whole hemiface including forehead); upper motor neuron lesions spare the forehead due to bilateral innervation.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["pons", "facial-nerve", "superior-salivatory-nucleus"],
+      "disorderLinks": [],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "accessory-nucleus-oculomotor",
+      "label": "Accessory nucleus of oculomotor nerve (Edinger-Westphal)",
+      "system": "brainstem",
+      "category": "brainstem",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Accessory nucleus of oculomotor nerve"],
+      "synonyms": ["Edinger-Westphal nucleus", "nucleus accessorius nervi oculomotorii"],
+      "ta2": ["Central nervous system", "Brain", "Midbrain"],
+      "anatomy": {
+        "summary": "Midbrain parasympathetic nucleus dorsal to the oculomotor nucleus; controls pupillary constriction and lens accommodation.",
+        "details": [
+          {
+            "id": "ew-anat-1",
+            "text": "Small nucleus dorsal to the main oculomotor nucleus at the superior colliculus level; preganglionic parasympathetic fibres travel with CN III to the ciliary ganglion.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Parasympathetic pupillary constriction (miosis) and lens accommodation (near reflex).",
+        "details": [
+          {
+            "id": "ew-phys-1",
+            "text": "Edinger–Westphal neurons drive ciliary ganglion postganglionics for pupillary constriction and ciliary muscle contraction for near accommodation; part of the light and near reflexes.",
+            "evidence": "strong",
+            "sourceIds": ["openstax-a-p", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Anticholinergics block this parasympathetic output causing mydriasis and impaired accommodation (dry mouth, blurred vision).",
+        "details": [
+          {
+            "id": "ew-psych-1",
+            "text": "Anticholinergic antidepressants block Edinger–Westphal parasympathetic output, causing mydriasis, blurred near vision and dry eyes — adherence-relevant adverse effects.",
+            "evidence": "strong",
+            "sourceIds": ["wfsbp-longterm-2012", "canmat-depression-2023"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Adie's tonic pupil = ciliary ganglion/Edinger–Westphal pathway dysfunction; Argyll Robertson pupil = light–near dissociation (neurosyphilis, diabetes, midbrain disease).",
+        "details": [
+          {
+            "id": "ew-clin-1",
+            "text": "Light–near dissociation (pupils constrict to accommodation but not light) occurs in Argyll Robertson pupil (classically neurosyphilis) and dorsal midbrain/Parinaud syndromes.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["midbrain", "oculomotor-nerve", "nucleus-oculomotor"],
+      "disorderLinks": [],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    }
+  ]
+}

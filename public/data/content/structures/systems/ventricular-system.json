@@ -1,0 +1,441 @@
+{
+  "system": "ventricular-system",
+  "label": "Ventricular system",
+  "lastReviewed": "2026-12-19",
+  "structures": [
+    {
+      "id": "lateral-ventricle",
+      "label": "Lateral ventricle",
+      "system": "ventricular-system",
+      "category": "ventricles",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Lateral ventricle"],
+      "synonyms": ["ventriculus lateralis"],
+      "ta2": ["Central nervous system", "Brain", "Telencephalon"],
+      "anatomy": {
+        "summary": "Largest cerebral ventricles; C-shaped cavity in each cerebral hemisphere producing and circulating CSF, with anterior/horn, body, posterior/horn and inferior/horn.",
+        "details": [
+          {
+            "id": "lv-anat-1",
+            "text": "The lateral ventricles are the largest ventricles, one in each cerebral hemisphere; each has an anterior horn (frontal lobe), body (parietal), posterior horn (occipital) and inferior horn (temporal), bordered by corpus callosum, thalamus and caudate.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          },
+          {
+            "id": "lv-anat-2",
+            "text": "Choroid plexus in the roof of the body and in the inferior horn produces CSF; the interventricular foramen (of Monro) connects each lateral ventricle to the third ventricle.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "histology"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "CSF production, circulation and cushioning of the brain; ventricular size reflects brain parenchymal volume.",
+        "details": [
+          {
+            "id": "lv-phys-1",
+            "text": "Choroid plexus within the ventricles produces CSF, which cushions the brain, removes waste and circulates from lateral ventricles → third ventricle → aqueduct → fourth ventricle → subarachnoid space.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Ventricular enlargement in schizophrenia and depression; enlarged lateral ventricles in early-onset depression (ENIGMA).",
+        "details": [
+          {
+            "id": "lv-psych-1",
+            "text": "Ventricular enlargement (often interpreted as tissue loss) is a replicated finding in schizophrenia; ENIGMA found larger lateral ventricles (~5%) in the early-onset depression subgroup.",
+            "evidence": "strong",
+            "sourceIds": ["enigma-subcort-2016", "enigma-mdd-subcort-2016", "enigma-cross-disorder-2020"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Hydrocephalus from CSF flow obstruction; ventricular enlargement with atrophy in dementia and schizophrenia.",
+        "details": [
+          {
+            "id": "lv-clin-1",
+            "text": "Obstruction of CSF flow (e.g., aqueductal stenosis) causes hydrocephalus with ventricular dilatation; ventricular enlargement with atrophy occurs in dementia, schizophrenia and chronic alcohol use.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["third-ventricle", "aqueduct-of-midbrain", "fourth-ventricle", "choroid-plexus", "corpus-callosum", "caudate-nucleus", "thalamus"],
+      "disorderLinks": ["schizophrenia", "mdd"],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "third-ventricle",
+      "label": "Third ventricle",
+      "system": "ventricular-system",
+      "category": "ventricles",
+      "side": "midline",
+      "precision": "exact",
+      "atlasLabels": ["Third ventricle"],
+      "synonyms": ["ventriculus tertius"],
+      "ta2": ["Central nervous system", "Brain", "Diencephalon"],
+      "anatomy": {
+        "summary": "Narrow midline ventricle of the diencephalon, flanked by the thalami and hypothalamus.",
+        "details": [
+          {
+            "id": "tv-anat-1",
+            "text": "The third ventricle is a narrow midline slit-like cavity of the diencephalon between the two thalami, bounded laterally by the thalami and inferiorly/laterally by the hypothalamus.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          },
+          {
+            "id": "tv-anat-2",
+            "text": "Communicates with the lateral ventricles via the interventricular foramina (of Monro) and inferiorly with the cerebral aqueduct; the massa intermedia may cross it.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "histology"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "CSF passage around the diencephalon; hypothalamic structures line its floor and walls.",
+        "details": [
+          {
+            "id": "tv-phys-1",
+            "text": "The third ventricle transmits CSF from the foramina of Monro to the cerebral aqueduct; its walls contain hypothalamic nuclei regulating homeostasis and endocrine function.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Third ventricle enlargement in schizophrenia and mood disorders; lined by hypothalamic HPA-axis structures.",
+        "details": [
+          {
+            "id": "tv-psych-1",
+            "text": "Third ventricle enlargement is reported in schizophrenia and mood disorders, often reflecting adjacent hypothalamic/thalamic tissue changes and HPA-axis involvement.",
+            "evidence": "moderate",
+            "sourceIds": ["enigma-cross-disorder-2020", "enigma-mdd-subcort-2016"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Colloid cysts at the foramen of Monro cause positional headaches and sudden obstruction; hydrocephalus.",
+        "details": [
+          {
+            "id": "tv-clin-1",
+            "text": "Third ventricle tumours (colloid cyst at the foramen of Monro) can cause positional headache, sudden obstruction and hydrocephalus; hypothalamic lesions affect endocrine function.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["lateral-ventricle", "aqueduct-of-midbrain", "hypothalamus", "thalamus", "choroid-plexus"],
+      "disorderLinks": ["schizophrenia", "mdd"],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "fourth-ventricle",
+      "label": "Fourth ventricle",
+      "system": "ventricular-system",
+      "category": "ventricles",
+      "side": "midline",
+      "precision": "exact",
+      "atlasLabels": ["Fourth ventricle"],
+      "synonyms": ["ventriculus quartus"],
+      "ta2": ["Central nervous system", "Brain", "Brainstem", "Cerebellum"],
+      "anatomy": {
+        "summary": "Hindbrain ventricle draining cerebrospinal fluid to the subarachnoid space; between pons/medulla (anterior) and cerebellum (posterior).",
+        "details": [
+          {
+            "id": "fv-anat-1",
+            "text": "The fourth ventricle is a diamond-shaped hindbrain ventricle between the pons and medulla (anteriorly) and the cerebellum (posteriorly); it drains CSF via the lateral foramina (of Luschka) and midline foramen (of Magendie) into the cisterna magna/subarachnoid space.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          },
+          {
+            "id": "fv-anat-2",
+            "text": "The floor (rhomboid fossa) contains cranial nerve nuclei (VI, VII, VIII) and the area postrema (vomiting centre); the roof is formed by the cerebellum.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "histology"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "CSF drainage from the ventricular system to the subarachnoid space; surrounds brainstem cardiorespiratory and vestibular centres.",
+        "details": [
+          {
+            "id": "fv-phys-1",
+            "text": "The fourth ventricle channels CSF from the cerebral aqueduct into the subarachnoid space via the foramina of Luschka and Magendie.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Fourth ventricle area postrema triggers vomiting (relevant to medication-induced nausea and eating disorders).",
+        "details": [
+          {
+            "id": "fv-psych-1",
+            "text": "The area postrema in the fourth ventricle floor is the chemoreceptor trigger zone for vomiting, relevant to medication side effects (e.g., opioid/chemotherapy nausea) and eating disorders.",
+            "evidence": "moderate",
+            "sourceIds": ["canmat-depression-2023", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Fourth ventricle obstruction causes obstructive hydrocephalus; posterior fossa tumours (medulloblastoma, ependymoma).",
+        "details": [
+          {
+            "id": "fv-clin-1",
+            "text": "Fourth ventricle obstruction (e.g., posterior fossa tumour) causes obstructive (non-communicating) hydrocephalus; brainstem compression is life-threatening.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["third-ventricle", "aqueduct-of-midbrain", "pons", "medulla-oblongata", "cerebellar-vermis", "choroid-plexus"],
+      "disorderLinks": [],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "aqueduct-of-midbrain",
+      "label": "Aqueduct of midbrain (cerebral aqueduct)",
+      "system": "ventricular-system",
+      "category": "ventricles",
+      "side": "midline",
+      "precision": "exact",
+      "atlasLabels": ["Aqueduct of midbrain"],
+      "synonyms": ["aqueductus mesencephali", "aqueduct of Sylvius"],
+      "ta2": ["Central nervous system", "Brain", "Midbrain", "Diencephalon"],
+      "anatomy": {
+        "summary": "Narrow CSF channel in the midbrain connecting the third and fourth ventricles; obstruction causes hydrocephalus.",
+        "details": [
+          {
+            "id": "aq-anat-1",
+            "text": "The cerebral aqueduct (of Sylvius) is a narrow midbrain channel connecting the third ventricle (above) with the fourth ventricle (below), surrounded by periaqueductal grey.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "CSF conduit between diencephalic and hindbrain ventricles.",
+        "details": [
+          {
+            "id": "aq-phys-1",
+            "text": "The aqueduct transmits CSF from the third to the fourth ventricle; its narrow caliber makes it the commonest site of obstructive hydrocephalus.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "No isolated psychiatric syndrome; hydrocephalus can present with cognitive and mood changes.",
+        "details": [
+          {
+            "id": "aq-psych-1",
+            "text": "Aqueductal stenosis–related hydrocephalus can present with cognitive slowing, urinary incontinence and gait disturbance (normal-pressure hydrocephalus triad), with mood symptoms possible.",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Aqueductal stenosis = obstructive hydrocephalus; may require shunt/endoscopic third ventriculostomy.",
+        "details": [
+          {
+            "id": "aq-clin-1",
+            "text": "Congenital or acquired aqueductal stenosis causes obstructive hydrocephalus, treated with ventriculoperitoneal shunting or endoscopic third ventriculostomy.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["third-ventricle", "fourth-ventricle", "midbrain", "pineal-gland", "posterior-commissure"],
+      "disorderLinks": [],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "choroid-plexus",
+      "label": "Choroid plexus",
+      "system": "ventricular-system",
+      "category": "ventricles",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Choroid plexus"],
+      "synonyms": ["plexus chorioideus"],
+      "ta2": ["Central nervous system", "Brain", "Telencephalon", "Ventricular system"],
+      "anatomy": {
+        "summary": "Vascular tissue inside the ventricles that produces cerebrospinal fluid; in lateral, third and fourth ventricles.",
+        "details": [
+          {
+            "id": "cp-anat-1",
+            "text": "The choroid plexus is a tuft of fenestrated capillaries surrounded by ependymal cells, hanging into the lateral, third and fourth ventricles from the ventricular lining.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          },
+          {
+            "id": "cp-anat-2",
+            "text": "Choroid plexus epithelial cells actively secrete CSF and form part of the blood–CSF barrier, regulating substance entry into CSF.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "histology"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "CSF production and blood–CSF barrier; maintains intracranial volume and CNS homeostasis.",
+        "details": [
+          {
+            "id": "cp-phys-1",
+            "text": "Choroid plexus epithelium secretes ~500 mL CSF/day via active transport; CSF cushions the CNS and is reabsorbed mainly via arachnoid granulations.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "CSF biomarkers (amyloid, tau, neurofilament light) studied in neuropsychiatry and neurodegeneration.",
+        "details": [
+          {
+            "id": "cp-psych-1",
+            "text": "CSF biomarkers (amyloid-beta, tau, neurofilament light) are researched in neuropsychiatry and neurodegenerative dementia; not routine psychiatric tests.",
+            "evidence": "moderate",
+            "sourceIds": ["enigma-cross-disorder-2020", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Choroid plexus papilloma/carcinoma cause hydrocephalus from CSF overproduction.",
+        "details": [
+          {
+            "id": "cp-clin-1",
+            "text": "Choroid plexus tumours (papilloma/carcinoma) can overproduce CSF causing hydrocephalus; choroid plexus cysts are common incidental findings.",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["lateral-ventricle", "third-ventricle", "fourth-ventricle"],
+      "disorderLinks": [],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "septum-pellucidum",
+      "label": "Septum pellucidum",
+      "system": "ventricular-system",
+      "category": "ventricles",
+      "side": "midline",
+      "precision": "exact",
+      "atlasLabels": ["Septum pellucidum"],
+      "synonyms": ["septum pellucidum"],
+      "ta2": ["Central nervous system", "Brain", "Telencephalon"],
+      "anatomy": {
+        "summary": "Thin midline membrane separating the frontal horns of the lateral ventricles; part of the limbic forebrain near the septal nuclei.",
+        "details": [
+          {
+            "id": "sp-anat-1",
+            "text": "The septum pellucidum is a thin vertical midline membrane between the frontal horns of the two lateral ventricles, attached to the corpus callosum above and the fornix below.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Separates the lateral ventricles; adjacent to septal nuclei and limbic forebrain.",
+        "details": [
+          {
+            "id": "sp-phys-1",
+            "text": "The septum pellucidum separates the lateral ventricles and lies adjacent to the septal nuclei, forebrain limbic structures involved in mood and reward.",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Septum pellucidum absence associated with septo-optic dysplasia and behavioural/endocrine abnormalities.",
+        "details": [
+          {
+            "id": "sp-psych-1",
+            "text": "Absence of the septum pellucidum is associated with septo-optic dysplasia and can include developmental, endocrine and behavioural abnormalities.",
+            "evidence": "moderate",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Cavum septum pellucidum is a common incidental finding; cavum vergae posteriorly.",
+        "details": [
+          {
+            "id": "sp-clin-1",
+            "text": "Cavum septum pellucidum is a frequent incidental CSF-filled space between its laminae; cavum vergae is the posterior counterpart; usually asymptomatic.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["lateral-ventricle", "corpus-callosum", "fornix", "septal-nuclei"],
+      "disorderLinks": [],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-19"
+    }
+  ]
+}
