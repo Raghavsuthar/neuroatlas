@@ -1,0 +1,764 @@
+{
+  "sources": [
+    {
+      "id": "icd11-browser",
+      "type": "classification",
+      "title": "ICD-11 for Mortality and Morbidity Statistics — official browser",
+      "authors": "World Health Organization",
+      "url": "https://icd.who.int/browse11/l-m/en"
+    },
+    {
+      "id": "dsm5tr-overview",
+      "type": "classification",
+      "title": "Diagnostic and Statistical Manual of Mental Disorders, Fifth Edition, Text Revision (DSM-5-TR) — official overview",
+      "authors": "American Psychiatric Association",
+      "url": "https://www.psychiatry.org/psychiatrists/practice/dsm"
+    },
+    {
+      "id": "ips-cpg",
+      "type": "guideline",
+      "title": "Indian Psychiatric Society Clinical Practice Guidelines — full archive",
+      "authors": "Indian Psychiatric Society",
+      "url": "https://indianpsychiatricsociety.org/ips-guidelines/"
+    },
+    {
+      "id": "ips-cpg-2025",
+      "type": "guideline",
+      "title": "Indian Psychiatric Society Clinical Practice Guidelines 2025 update (schizophrenia, bipolar disorder, depression, OCD)",
+      "authors": "Indian Psychiatric Society",
+      "year": 2025,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12900045"
+    },
+    {
+      "id": "nice-cg178",
+      "type": "guideline",
+      "title": "Psychosis and schizophrenia in adults: prevention and management (CG178)",
+      "authors": "National Institute for Health and Care Excellence",
+      "year": 2014,
+      "url": "https://www.nice.org.uk/guidance/cg178"
+    },
+    {
+      "id": "wfsbp-guidelines",
+      "type": "guideline",
+      "title": "WFSBP treatment guidelines and consensus papers",
+      "authors": "World Federation of Societies of Biological Psychiatry",
+      "url": "https://www.wfsbp.org/educational-activities/treatment-guidelines-and-consensus-papers"
+    },
+    {
+      "id": "wfsbp-longterm-2012",
+      "type": "guideline",
+      "title": "WFSBP guidelines for biological treatment of schizophrenia, part 2: update 2012 on the long-term treatment of schizophrenia and management of antipsychotic-induced side effects",
+      "authors": "Hasan A et al.",
+      "year": 2013,
+      "pmid": "23216388",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23216388/"
+    },
+    {
+      "id": "enigma-subcort-2016",
+      "type": "meta-analysis",
+      "title": "Subcortical brain volume abnormalities in 2028 individuals with schizophrenia and 2540 healthy controls via the ENIGMA consortium",
+      "authors": "van Erp TGM et al., ENIGMA Schizophrenia Working Group",
+      "year": 2016,
+      "pmid": "26033243",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26033243/"
+    },
+    {
+      "id": "enigma-cortical-2018",
+      "type": "meta-analysis",
+      "title": "Cortical brain abnormalities in 4474 individuals with schizophrenia and 5098 control subjects via the ENIGMA consortium",
+      "authors": "van Erp TGM et al., ENIGMA Schizophrenia Working Group",
+      "year": 2018,
+      "pmid": "29960671",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6177304/"
+    },
+    {
+      "id": "enigma-dti-2018",
+      "type": "meta-analysis",
+      "title": "Widespread white matter microstructural differences in schizophrenia across 4322 individuals: results from the ENIGMA Schizophrenia DTI Working Group",
+      "authors": "Kelly S et al., ENIGMA Schizophrenia DTI Working Group",
+      "year": 2018,
+      "pmid": "29038599",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29038599/"
+    },
+    {
+      "id": "howes-kapur-2009",
+      "type": "review",
+      "title": "The dopamine hypothesis of schizophrenia: version III — the final common pathway",
+      "authors": "Howes OD, Kapur S",
+      "year": 2009,
+      "doi": "10.1093/schbul/sbp006",
+      "pmid": "19325164",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2669582/"
+    },
+    {
+      "id": "nord-farde-2011",
+      "type": "review",
+      "title": "Antipsychotic occupancy of dopamine receptors in schizophrenia",
+      "authors": "Nord M, Farde L",
+      "year": 2011,
+      "doi": "10.1111/j.1755-5949.2010.00222.x",
+      "pmid": "21143431",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6493889/"
+    },
+    {
+      "id": "sekar-2016-c4",
+      "type": "primary",
+      "title": "Schizophrenia risk from complex variation of complement component 4",
+      "authors": "Sekar A et al.",
+      "year": 2016,
+      "pmid": "26814963",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26814963/"
+    },
+    {
+      "id": "pgc3-2022",
+      "type": "gwas",
+      "title": "Mapping genomic loci implicates genes and synaptic biology in schizophrenia",
+      "authors": "Trubetskoy V et al., Schizophrenia Working Group of the Psychiatric Genomics Consortium",
+      "year": 2022,
+      "doi": "10.1038/s41586-022-04434-5",
+      "pmid": "35396580",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9392466/"
+    },
+    {
+      "id": "schema-browser",
+      "type": "database",
+      "title": "SCHEMA: Schizophrenia exome meta-analysis browser (rare coding variants in ten genes)",
+      "authors": "Broad Institute / SCHEMA consortium",
+      "url": "https://schema.broadinstitute.org"
+    },
+    {
+      "id": "schema-paper",
+      "type": "meta-analysis",
+      "title": "Rare coding variants in ten genes confer substantial risk for schizophrenia",
+      "authors": "Singh T et al., SCHEMA consortium",
+      "year": 2022,
+      "doi": "10.1038/s41586-022-04556-w",
+      "url": "https://doi.org/10.1038/s41586-022-04556-w"
+    },
+    {
+      "id": "trrip-2017",
+      "type": "review",
+      "title": "Treatment-Resistant Schizophrenia: Treatment Response and Resistance in Psychosis (TRRIP) Working Group Consensus Guidelines on Diagnosis and Terminology",
+      "authors": "Howes OD et al., TRRIP Working Group",
+      "year": 2017,
+      "doi": "10.1176/appi.ajp.2016.16050503",
+      "pmid": "27919182",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6231547/"
+    },
+    {
+      "id": "lefaucheur-2020-rtms",
+      "type": "review",
+      "title": "Evidence-based guidelines on the therapeutic use of repetitive transcranial magnetic stimulation (rTMS): an update (2014–2018)",
+      "authors": "Lefaucheur JP et al.",
+      "year": 2020,
+      "doi": "10.1016/j.clinph.2019.11.002",
+      "pmid": "31901449",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31901449/"
+    },
+    {
+      "id": "fregni-2021-tdcs",
+      "type": "meta-analysis",
+      "title": "Evidence-based guidelines and secondary meta-analysis for the use of transcranial direct current stimulation in neurological and psychiatric disorders",
+      "authors": "Fregni F et al., Neuromodulation Center Working Group",
+      "year": 2021,
+      "doi": "10.1093/ijnp/pyaa051",
+      "pmid": "32710772",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8059493/"
+    },
+    {
+      "id": "fda-cobenfy-2024",
+      "type": "announcement",
+      "title": "FDA approves drug with new mechanism of action for treatment of schizophrenia (Cobenfy, xanomeline and trospium chloride; 26 September 2024)",
+      "authors": "U.S. Food and Drug Administration",
+      "year": 2024,
+      "url": "https://www.fda.gov/news-events/press-announcements/fda-approves-drug-new-mechanism-action-treatment-schizophrenia"
+    },
+    {
+      "id": "achtyes-2023-taar1",
+      "type": "review",
+      "title": "Ulotaront: review of preliminary evidence for the efficacy and safety of a TAAR1 agonist in schizophrenia",
+      "authors": "Achtyes ED et al.",
+      "year": 2023,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10465394/"
+    },
+    {
+      "id": "otsuka-diamond-2023",
+      "type": "announcement",
+      "title": "Topline results from Phase 3 DIAMOND 1 and DIAMOND 2 studies of ulotaront in schizophrenia (did not meet primary endpoints)",
+      "authors": "Sumitomo Pharma / Otsuka",
+      "year": 2023,
+      "url": "https://otsuka-us.com/news/sumitomo-pharma-and-otsuka-announce-topline-results-phase-3-diamond-1-and-diamond-2-clinical"
+    },
+    {
+      "id": "misiak-2021-inflammation",
+      "type": "meta-analysis",
+      "title": "Immune-inflammatory markers and psychosis risk: a systematic review and meta-analysis",
+      "authors": "Misiak B et al.",
+      "year": 2021,
+      "doi": "10.1016/j.psyneuen.2021.105200",
+      "pmid": "33740587",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33740587/"
+    },
+    {
+      "id": "hansen-2022",
+      "type": "database",
+      "title": "hansen_receptors: PET receptor/transporter density maps (19 targets, cortical)",
+      "authors": "Hansen JY et al.; Nature Neuroscience 2022;25:1569–1581",
+      "year": 2022,
+      "url": "https://github.com/netneurolab/hansen_receptors"
+    },
+    {
+      "id": "enigma-toolbox",
+      "type": "database",
+      "title": "ENIGMA Toolbox: case-control brain maps and Allen Human Brain Atlas expression tools",
+      "authors": "ENIGMA consortium / MICA-MNI",
+      "url": "https://enigma-toolbox.readthedocs.io/"
+    },
+    {
+      "id": "enigma-consortium",
+      "type": "database",
+      "title": "ENIGMA consortium (incl. 22q11.2 Deletion Syndrome Working Group)",
+      "authors": "ENIGMA consortium",
+      "url": "https://enigma.ini.usc.edu/"
+    },
+    {
+      "id": "pdsp",
+      "type": "database",
+      "title": "PDSP Ki database: public-domain receptor binding affinities",
+      "authors": "NIMH Psychoactive Drug Screening Program, University of North Carolina",
+      "url": "https://pdspdb.unc.edu/databases/kidb.php"
+    },
+    {
+      "id": "iuphar",
+      "type": "database",
+      "title": "IUPHAR/BPS Guide to Pharmacology: curated receptor, signalling and distribution data",
+      "authors": "International Union of Basic and Clinical Pharmacology / British Pharmacological Society",
+      "url": "https://www.guidetopharmacology.org/"
+    },
+    {
+      "id": "enigma-mdd-subcort-2016",
+      "type": "meta-analysis",
+      "title": "Subcortical brain alterations in major depressive disorder: findings from the ENIGMA Major Depressive Disorder working group",
+      "authors": "Schmaal L et al., ENIGMA MDD Working Group",
+      "year": 2016,
+      "doi": "10.1038/mp.2015.69",
+      "pmid": "26122586",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26122586/"
+    },
+    {
+      "id": "enigma-mdd-cortical-2017",
+      "type": "meta-analysis",
+      "title": "Cortical abnormalities in adults and adolescents with major depression based on brain scans from 20 cohorts worldwide in the ENIGMA Major Depressive Disorder Working Group",
+      "authors": "Schmaal L et al., ENIGMA MDD Working Group",
+      "year": 2017,
+      "doi": "10.1038/mp.2016.60",
+      "pmid": "27137745",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27137745/"
+    },
+    {
+      "id": "enigma-mdd-dti-2020",
+      "type": "meta-analysis",
+      "title": "White matter disturbances in major depressive disorder: a coordinated analysis across 20 international cohorts in the ENIGMA MDD working group",
+      "year": 2020,
+      "doi": "10.1038/s41380-019-0477-2",
+      "pmid": "31471575",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31471575/"
+    },
+    {
+      "id": "enigma-mdd-aging-2021",
+      "type": "meta-analysis",
+      "title": "Brain aging in major depressive disorder: results from the ENIGMA major depressive disorder working group",
+      "authors": "McMahon KL et al., ENIGMA MDD Working Group",
+      "year": 2021,
+      "doi": "10.1038/s41380-020-0754-0",
+      "pmid": "32424236",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32424236/"
+    },
+    {
+      "id": "pgc-depression-2019",
+      "type": "gwas",
+      "title": "Genome-wide meta-analysis of depression identifies 102 independent variants and highlights the importance of the prefrontal brain regions",
+      "authors": "Howard DM et al., Major Depressive Disorder Working Group of the Psychiatric Genomics Consortium",
+      "year": 2019,
+      "doi": "10.1038/s41593-018-0326-7",
+      "pmid": "30718901",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30718901/"
+    },
+    {
+      "id": "canmat-depression-2023",
+      "type": "guideline",
+      "title": "CANMAT 2023 update on clinical guidelines for management of major depressive disorder in adults",
+      "authors": "Lam RW et al., CANMAT",
+      "year": 2024,
+      "doi": "10.1177/07067437241245384",
+      "pmid": "38711351",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38711351/"
+    },
+    {
+      "id": "nice-ng222",
+      "type": "guideline",
+      "title": "Depression in adults: treatment and management (NG222)",
+      "authors": "National Institute for Health and Care Excellence",
+      "year": 2022,
+      "url": "https://www.nice.org.uk/guidance/ng222"
+    },
+    {
+      "id": "recover-vns-2026",
+      "type": "rct",
+      "title": "The RECOVER trial of vagus nerve stimulation in markedly treatment-resistant depression: critical findings, lessons learned, and future directions",
+      "year": 2026,
+      "doi": "10.1176/appi.ajp.20251339",
+      "pmid": "42642808",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42642808/"
+    },
+    {
+      "id": "ketamine-dep-2026",
+      "type": "review",
+      "title": "Ketamine pharmacotherapy for major depressive disorder: a narrative review",
+      "year": 2026,
+      "doi": "10.1016/j.pnpbp.2026.111651",
+      "pmid": "41765199",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41765199/"
+    },
+    {
+      "id": "enigma-subcort-mega-2023",
+      "type": "meta-analysis",
+      "title": "Subcortical volumetric alterations in four major psychiatric disorders: a mega-analysis study of 5604 subjects and a volumetric heterogeneity model",
+      "authors": "ENIGMA Consortium",
+      "year": 2023,
+      "doi": "10.1038/s41380-023-02141-9",
+      "pmid": "37537281",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37537281/"
+    },
+    {
+      "id": "enigma-bipolar-cortical-2018",
+      "type": "meta-analysis",
+      "authors": "Hibar DP et al., ENIGMA Bipolar Disorder Working Group",
+      "title": "Cortical abnormalities in bipolar disorder: an MRI analysis of 6503 individuals from the ENIGMA Bipolar Disorder Working Group",
+      "year": 2018,
+      "doi": "10.1038/mp.2017.73",
+      "pmid": "28461699",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28461699/"
+    },
+    {
+      "id": "enigma-bipolar-longitudinal-2022",
+      "type": "meta-analysis",
+      "title": "Longitudinal structural brain changes in bipolar disorder: a multicenter neuroimaging study of 1232 individuals by the ENIGMA working group",
+      "year": 2022,
+      "doi": "10.1016/j.biopsych.2021.09.008",
+      "pmid": "34809987",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34809987/"
+    },
+    {
+      "id": "enigma-bipolar-meds-2026",
+      "type": "meta-analysis",
+      "title": "Psychotropic medications and their interactions with subcortical brain volume in bipolar disorder: an ENIGMA mega-analysis",
+      "year": 2026,
+      "doi": "10.1038/s41380-025-03432-z",
+      "pmid": "41540091",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41540091/"
+    },
+    {
+      "id": "lithium-volumes-2025",
+      "type": "meta-analysis",
+      "title": "Lithium and valproate affect subcortical brain volumes in individuals with bipolar disorder: a mega-analysis",
+      "authors": "J Affect Disord",
+      "year": 2025,
+      "doi": "10.1016/j.jad.2025.04.019",
+      "pmid": "40189070",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40189070/"
+    },
+    {
+      "id": "bipolar-exome-akap11-2022",
+      "type": "meta-analysis",
+      "title": "Exome sequencing in bipolar disorder identifies AKAP11 as a risk gene shared with schizophrenia",
+      "authors": "Palmer DS et al., Bipolar Exome (BipEx) Collaboration",
+      "year": 2022,
+      "doi": "10.1038/s41588-022-01034-x",
+      "pmid": "35410376",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35410376/"
+    },
+    {
+      "id": "bipolar-de-novo-2021",
+      "type": "primary",
+      "title": "De novo variation in bipolar disorder",
+      "authors": "Goes FS et al.",
+      "year": 2021,
+      "doi": "10.1038/s41380-019-0611-1",
+      "pmid": "31776463",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31776463/"
+    },
+    {
+      "id": "canmat-bipolar-2018-summary",
+      "type": "guideline",
+      "title": "The CANMAT and ISBD guidelines for the treatment of bipolar disorder: summary and a 2023 update of evidence",
+      "year": 2023,
+      "doi": "10.1176/appi.focus.20230009",
+      "pmid": "38695002",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38695002/"
+    },
+    {
+      "id": "canmat-bipolar-recommendations-2021",
+      "type": "guideline",
+      "title": "CANMAT and ISBD recommendations for the treatment of bipolar disorder",
+      "year": 2021,
+      "doi": "10.1111/bdi.13135",
+      "pmid": "34599629",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34599629/"
+    },
+    {
+      "id": "wfsbp-ocd-2023",
+      "type": "guideline",
+      "title": "WFSBP guidelines for treatment of anxiety, obsessive-compulsive and posttraumatic stress disorders, version 3, part II: OCD and PTSD",
+      "year": 2023,
+      "doi": "10.1080/15622975.2022.2086296",
+      "pmid": "35900217",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35900217/"
+    },
+    {
+      "id": "ocd-neurocircuit-taxonomy-2021",
+      "type": "review",
+      "title": "Toward a neurocircuit-based taxonomy to guide treatment of obsessive-compulsive disorder",
+      "authors": "Shephard E et al.",
+      "year": 2021,
+      "doi": "10.1038/s41380-020-01007-8",
+      "pmid": "33414496",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33414496/"
+    },
+    {
+      "id": "cbt-ocd-meta-2015",
+      "type": "meta-analysis",
+      "title": "Efficacy of cognitive-behavioral therapy for obsessive-compulsive disorder: a review of the meta-analyses on exposure with response prevention and cognitive therapy",
+      "year": 2015,
+      "doi": "10.1016/j.psychres.2015.02.004",
+      "pmid": "25937054",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25937054/"
+    },
+    {
+      "id": "ocd-gwas-2013",
+      "type": "gwas",
+      "title": "Genome-wide association study of obsessive-compulsive disorder",
+      "authors": "Stewart E et al., OCD Consortium",
+      "year": 2013,
+      "doi": "10.1038/mp.2012.85",
+      "pmid": "22889921",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22889921/"
+    },
+    {
+      "id": "ocd-exome-2016",
+      "type": "primary",
+      "title": "Whole-exome sequencing in obsessive-compulsive disorder identifies rare mutations in immunological and neurodevelopmental pathways",
+      "year": 2016,
+      "doi": "10.1038/tp.2016.30",
+      "pmid": "27023170",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27023170/"
+    },
+    {
+      "id": "ocd-asymmetry-2020",
+      "type": "meta-analysis",
+      "title": "Mapping cortical and subcortical asymmetry in obsessive-compulsive disorder: findings from the ENIGMA Consortium",
+      "year": 2020,
+      "doi": "10.1016/j.biopsych.2019.04.022",
+      "pmid": "31178097",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31178097/"
+    },
+    {
+      "id": "ocd-morph-endophenotype-2015",
+      "type": "primary",
+      "title": "Subcortical and cortical morphological anomalies as an endophenotype in obsessive-compulsive disorder",
+      "year": 2015,
+      "doi": "10.1038/mp.2014.3",
+      "pmid": "24514568",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24514568/"
+    },
+    {
+      "id": "ocd-microstructure-2026",
+      "type": "meta-analysis",
+      "title": "Altered frontal and occipital cortical microstructure in obsessive-compulsive disorder: a multisite mega-analysis",
+      "year": 2026,
+      "doi": "10.1038/s41380-026-03500-y",
+      "pmid": "41833995",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41833995/"
+    },
+    {
+      "id": "ocd-neuroablation-dbs-2019",
+      "type": "meta-analysis",
+      "title": "Comparative effectiveness of neuroablation and deep brain stimulation for treatment-resistant obsessive-compulsive disorder: a meta-analytic study",
+      "year": 2019,
+      "doi": "10.1136/jnnp-2018-319318",
+      "pmid": "30679237",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30679237/"
+    },
+    {
+      "id": "nice-cg31",
+      "type": "guideline",
+      "title": "Obsessive-compulsive disorder and body dysmorphic disorder: treatment and management (CG31)",
+      "authors": "National Institute for Health and Care Excellence",
+      "year": 2005,
+      "url": "https://www.nice.org.uk/guidance/cg31"
+    },
+    {
+      "id": "hoogman-adhd-sub-2017",
+      "type": "meta-analysis",
+      "title": "Subcortical brain volume differences in participants with attention deficit hyperactivity disorder in children and adults: a cross-sectional mega-analysis",
+      "authors": "Hoogman M et al., ENIGMA ADHD Working Group",
+      "year": 2017,
+      "doi": "10.1016/S2215-0366(17)30049-4",
+      "pmid": "28219628",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28219628/"
+    },
+    {
+      "id": "hoogman-adhd-cort-2019",
+      "type": "meta-analysis",
+      "title": "Brain imaging of the cortex in ADHD: a coordinated analysis of large-scale clinical and population-based samples",
+      "authors": "Hoogman M et al., ENIGMA ADHD Working Group",
+      "year": 2019,
+      "doi": "10.1176/appi.ajp.2019.18091033",
+      "pmid": "31014101",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31014101/"
+    },
+    {
+      "id": "enigma-asd-2018",
+      "type": "meta-analysis",
+      "title": "Cortical and subcortical brain morphometry differences between patients with autism spectrum disorder and healthy individuals across the lifespan: results from the ENIGMA ASD Working Group",
+      "authors": "ENIGMA ASD Working Group",
+      "year": 2018,
+      "doi": "10.1176/appi.ajp.2017.17010100",
+      "pmid": "29145754",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29145754/"
+    },
+    {
+      "id": "asd-cort-meta-2024",
+      "type": "meta-analysis",
+      "title": "Cortical thickness abnormalities in autism spectrum disorder: a coordinate-based meta-analysis",
+      "authors": "Eur Child Adolesc Psychiatry",
+      "year": 2024,
+      "doi": "10.1007/s00787-022-02133-0",
+      "pmid": "36542200",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36542200/"
+    },
+    {
+      "id": "asd-rare-2022",
+      "type": "meta-analysis",
+      "title": "Rare coding variation provides insight into the genetic architecture and phenotypic context of autism",
+      "authors": "Fu JM et al.",
+      "year": 2022,
+      "doi": "10.1038/s41588-022-01104-0",
+      "pmid": "35982160",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35982160/"
+    },
+    {
+      "id": "asd-sex-2025",
+      "type": "primary",
+      "title": "Contribution of autosomal rare and de novo variants to sex differences in autism",
+      "authors": "Am J Hum Genet",
+      "year": 2025,
+      "doi": "10.1016/j.ajhg.2025.01.016",
+      "pmid": "39954678",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39954678/"
+    },
+    {
+      "id": "logue-ptsd-2018",
+      "type": "meta-analysis",
+      "title": "Smaller hippocampal volume in posttraumatic stress disorder: a multisite ENIGMA-PGC study",
+      "authors": "Logue MW et al., ENIGMA PTSD Working Group",
+      "year": 2018,
+      "doi": "10.1016/j.biopsych.2017.09.006",
+      "pmid": "29217296",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29217296/"
+    },
+    {
+      "id": "duncan-ptsd-gwas-2019",
+      "type": "gwas",
+      "title": "International meta-analysis of PTSD genome-wide association studies identifies sex- and ancestry-specific genetic risk loci",
+      "authors": "Duncan LE et al.",
+      "year": 2019,
+      "doi": "10.1038/s41467-019-12576-w",
+      "pmid": "31594949",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31594949/"
+    },
+    {
+      "id": "nievergelt-ptsd-gwas-2019",
+      "type": "gwas",
+      "title": "Largest GWAS of PTSD (N=20070) yields genetic overlap with schizophrenia and sex differences in heritability",
+      "authors": "Mol Psychiatry",
+      "year": 2019,
+      "doi": "10.1038/mp.2017.77",
+      "pmid": "28439101",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28439101/"
+    },
+    {
+      "id": "ptsd-psych-nma-2023",
+      "type": "meta-analysis",
+      "title": "Comparative effectiveness of psychotherapies in adults with posttraumatic stress disorder: a network meta-analysis of randomised controlled trials",
+      "authors": "Psychol Med",
+      "year": 2023,
+      "doi": "10.1017/S0033291722003737",
+      "pmid": "36628572",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36628572/"
+    },
+    {
+      "id": "ptsd-drug-nma-2023",
+      "type": "meta-analysis",
+      "title": "Clinical outcomes of recommended active pharmacotherapy agents from NICE guideline for post-traumatic stress disorder: network meta-analysis",
+      "authors": "Prog Neuropsychopharmacol Biol Psychiatry",
+      "year": 2023,
+      "doi": "10.1016/j.pnpbp.2023.110754",
+      "pmid": "36934999",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36934999/"
+    },
+    {
+      "id": "vadod-ptsd-2023",
+      "type": "guideline",
+      "title": "The management of posttraumatic stress disorder and acute stress disorder: synopsis of the 2023 US Department of Veterans Affairs and Department of Defense clinical practice guideline",
+      "authors": "Ann Intern Med",
+      "year": 2024,
+      "doi": "10.7326/M23-2757",
+      "pmid": "38408360",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38408360/"
+    },
+    {
+      "id": "enigma-cross-disorder-2020",
+      "type": "meta-analysis",
+      "title": "Cross-disorder analysis of brain structural abnormalities in six major psychiatric disorders: a secondary analysis of mega- and meta-analytical findings from the ENIGMA consortium",
+      "authors": "Biol Psychiatry",
+      "year": 2020,
+      "doi": "10.1016/j.biopsych.2020.04.027",
+      "pmid": "32646651",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32646651/"
+    },
+    {
+      "id": "wfsbp-anxiety-2023",
+      "type": "guideline",
+      "title": "WFSBP guidelines for treatment of anxiety, obsessive-compulsive and posttraumatic stress disorders, version 3, part I: anxiety disorders",
+      "authors": "World Federation of Societies of Biological Psychiatry (WFSBP)",
+      "year": 2023,
+      "doi": "10.1080/15622975.2022.2086295",
+      "pmid": "35900161",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35900161/"
+    },
+    {
+      "id": "sad-neuroimaging-2014",
+      "type": "meta-analysis",
+      "title": "Neuroimaging in social anxiety disorder: a meta-analytic review resulting in a new neurofunctional model",
+      "authors": "Neurosci Biobehav Rev",
+      "year": 2014,
+      "doi": "10.1016/j.neubiorev.2014.08.003",
+      "pmid": "25124509",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25124509/"
+    },
+    {
+      "id": "panic-pgs-2024",
+      "type": "primary",
+      "title": "Discrimination between healthy participants and people with panic disorder based on polygenic scores for psychiatric disorders and intermediate phenotypes using machine learning",
+      "authors": "Aust N Z Psychiatry",
+      "year": 2024,
+      "doi": "10.1177/00048674241242936",
+      "pmid": "38581251",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38581251/"
+    },
+    {
+      "id": "gad-gwas-2017",
+      "type": "gwas",
+      "title": "Genome-wide association study of generalized anxiety symptoms in the Hispanic Community Health Study/Study of Latinos",
+      "authors": "Am J Med Genet B Neuropsychiatr Genet",
+      "year": 2017,
+      "doi": "10.1002/ajmg.b.32448",
+      "pmid": "27159506",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27159506/"
+    },
+    {
+      "id": "sadt-icd11-2022",
+      "type": "classification",
+      "title": "Disorders specifically associated with stress in ICD-11",
+      "authors": "Clin Psychol Eur",
+      "year": 2022,
+      "doi": "10.32872/cpe.9711",
+      "pmid": "36760318",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36760318/"
+    },
+    {
+      "id": "adhd-stimulant-genetics-2026",
+      "type": "primary",
+      "title": "Common and rare variant contributions to discontinuation of stimulant treatment in ADHD",
+      "authors": "Transl Psychiatry",
+      "year": 2026,
+      "doi": "10.1038/s41398-026-03925-7",
+      "pmid": "41764167",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41764167/"
+    },
+    {
+      "id": "nice-cg113",
+      "type": "guideline",
+      "title": "Generalised anxiety disorder and panic disorder in adults: management (CG113)",
+      "authors": "National Institute for Health and Care Excellence",
+      "url": "https://www.nice.org.uk/guidance/cg113"
+    },
+    {
+      "id": "nice-cg159",
+      "type": "guideline",
+      "title": "Social anxiety disorder: recognition, assessment and treatment (CG159)",
+      "authors": "National Institute for Health and Care Excellence",
+      "url": "https://www.nice.org.uk/guidance/cg159"
+    },
+    {
+      "id": "nice-ng87",
+      "type": "guideline",
+      "title": "Attention deficit hyperactivity disorder: diagnosis and management (NG87)",
+      "authors": "National Institute for Health and Care Excellence",
+      "url": "https://www.nice.org.uk/guidance/ng87"
+    },
+    {
+      "id": "nice-cg128",
+      "type": "guideline",
+      "title": "Autism spectrum disorder in under 19s: support and management (CG128)",
+      "authors": "National Institute for Health and Care Excellence",
+      "url": "https://www.nice.org.uk/guidance/cg128"
+    },
+    {
+      "id": "enigma-adhd-group",
+      "type": "database",
+      "title": "ENIGMA ADHD Working Group: case-control brain maps and medication analyses",
+      "authors": "ENIGMA consortium",
+      "url": "https://enigma.ini.usc.edu/ongoing/enigma-adhd-working-group/"
+    },
+    {
+      "id": "enigma-asd-group",
+      "type": "database",
+      "title": "ENIGMA ASD Working Group: lifespan brain morphometry maps",
+      "authors": "ENIGMA consortium",
+      "url": "https://enigma.ini.usc.edu/ongoing/enigma-asd-working-group/"
+    },
+    {
+      "id": "pgc2-2014",
+      "type": "genomics",
+      "title": "Biological insights from 108 schizophrenia-associated genetic loci",
+      "authors": "Schizophrenia Working Group of the Psychiatric Genomics Consortium (Ripke S, Neale BM, Corvin A, et al.)",
+      "url": "https://doi.org/10.1038/nature13595"
+    },
+    {
+      "id": "howes-2015",
+      "type": "review",
+      "title": "Glutamate and dopamine in schizophrenia: an update for the 21st century",
+      "authors": "Howes O, McCutcheon R, Stone J",
+      "url": "https://doi.org/10.1177/0269881114563634"
+    },
+    {
+      "id": "gnomad-browser",
+      "type": "database",
+      "title": "gnomAD browser v4 — gene loss-of-function constraint (pLI, observed/expected LoF)",
+      "authors": "Broad Institute / gnomAD Consortium",
+      "url": "https://gnomad.broadinstitute.org/"
+    },
+    {
+      "id": "karczewski-2020-constraint",
+      "type": "primary",
+      "title": "The mutational constraint spectrum quantified from variation in 141,456 humans",
+      "authors": "Karczewski KJ et al., Genome Aggregation Database Consortium",
+      "year": 2020,
+      "doi": "10.1038/s41586-020-2308-7",
+      "pmid": "32461654",
+      "url": "https://doi.org/10.1038/s41586-020-2308-7"
+    }
+  ]
+}

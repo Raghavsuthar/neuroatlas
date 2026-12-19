@@ -1,0 +1,955 @@
+import {
+  appState,
+  escHtml,
+  debounce,
+  setDepth,
+  toggleStar,
+  isStarred,
+  parseDeepHash,
+  isHashSuppressed,
+  announceSR,
+  subscribeState,
+  renderResidentNoteBoxHtml,
+  bindResidentNoteInputs,
+} from './state.js';
+import { createBrainViewer, CATEGORY_META } from './viewer.js';
+import { createCircuitEngine } from './circuits.js';
+import { createClinicalLayer } from './clinical.js';
+import { createDisorderEngine } from './disorder.js';
+import { createRevisionTools } from './revision.js';
+import { createResidentLab } from './resident-lab.js';
+
+let viewer;
+let circuitEngine;
+let clinicalLayer;
+let disorderEngine;
+let revisionTools;
+let residentLab;
+
+/* =========================================================================
+   STRUCTURE CLICK-TO-INSPECT RENDERER (P1 + P2 + RECEPTOR MAP + NOTES)
+   ========================================================================= */
+
+function renderStructureInspector(anat, mesh) {
+  if (appState.pinpointActive && residentLab?.handleStructureClick(anat, mesh)) {
+    return;
+  }
+
+  appState.inspectorMode = 'structure';
+  appState.inspectorOpen = true;
+  document.getElementById('inspector-drawer')?.classList.remove('collapsed');
+  document.getElementById('btn-toggle-inspector')?.classList.add('active');
+
+  const kicker = document.getElementById('inspector-kicker');
+  const title = document.getElementById('inspector-title');
+  const body = document.getElementById('inspector-body');
+  const starBtn = document.getElementById('btn-star-inspector');
+  const printBtn = document.getElementById('btn-print-inspector');
+
+  const catMeta = CATEGORY_META[anat.cat] || { label: anat.cat };
+  const sideLabel = anat.side ? anat.side.charAt(0).toUpperCase() + anat.side.slice(1) : 'Midline / Unspecified';
+  const starKey = `structure:${anat.id}`;
+
+  if (starBtn) {
+    starBtn.hidden = false;
+    starBtn.dataset.starKey = starKey;
+    starBtn.classList.toggle('starred', isStarred(starKey));
+  }
+  if (printBtn) printBtn.hidden = true;
+
+  kicker.innerHTML = `<span>${escHtml(catMeta.label)}</span><span aria-hidden="true">·</span><span>${escHtml(sideLabel)}</span>${
+    anat.region ? `<span aria-hidden="true">·</span><span>${escHtml(anat.region)}</span>` : ''
+  }`;
+  title.textContent = anat.label;
+
+  const ta2Path = Array.isArray(anat.ta2) && anat.ta2.length ? anat.ta2.join(' › ') : 'Not available';
+  const summaryText = anat.summary ? anat.summary : 'No summary — minor structure';
+  const isIso = viewer.isIsolated();
+
+  // Reverse bi-directional lookup: which psychiatric circuits include this structure?
+  const linkedCircuits = circuitEngine.getCircuitsForStructureLabel(anat.label);
+  const circuitsHtml = linkedCircuits.length
+    ? `<div class="chip-bar">${linkedCircuits
+        .map(
+          (c) =>
+            `<button type="button" class="link-chip primary-chip" data-open-circuit="${escHtml(c.id)}">${escHtml(c.name)}</button>`,
+        )
+        .join('')}</div>`
+    : '<p class="inspector-prose">Not directly mapped to one of the 7 highlighted 3D psychiatric circuits.</p>';
+
+  // Reverse receptor expression lookup from cited receptors.json
+  const expressedReceptors = clinicalLayer.getReceptorsForStructureLabel(anat.label);
+  const receptorsHtml = expressedReceptors.length
+    ? `<div class="chip-bar">${expressedReceptors
+        .map(
+          (r) =>
+            `<button type="button" class="link-chip" data-struct-synapse="${escHtml(r.id)}" title="${escHtml(r.name)}">${escHtml(
+              r.id,
+            )} · ${escHtml(r.name)}</button>`,
+        )
+        .join('')}</div>`
+    : '<p class="inspector-prose">No principal receptor-density entries mapped specifically to this mesh label.</p>';
+
+  const noteHtml = renderResidentNoteBoxHtml(starKey, anat.label);
+
+  body.innerHTML = `
+    <div class="inspector-section">
+      <div class="chip-bar">
+        <button type="button" class="link-chip${isIso ? ' amber-chip' : ' primary-chip'}" id="btn-isolate-struct">${
+    isIso ? 'Show All Structures' : 'Isolate Structure'
+  }</button>
+        <button type="button" class="link-chip" id="btn-focus-cam-struct">Focus Camera</button>
+      </div>
+    </div>
+    <div class="inspector-section">
+      <div class="section-label">Plain-Language Function</div>
+      <p class="inspector-prose">${escHtml(summaryText)}</p>
+    </div>
+    <div class="inspector-section">
+      <div class="section-label">TA2 Anatomical Classification</div>
+      <div class="metric-row">
+        <div class="metric-cell"><span class="metric-key">System</span><span class="metric-val">${escHtml(catMeta.label)}</span></div>
+        <div class="metric-cell"><span class="metric-key">Laterality</span><span class="metric-val">${escHtml(sideLabel)}</span></div>
+      </div>
+      <div class="metric-cell" style="margin-top:8px">
+        <span class="metric-key">Anatomical Path</span>
+        <span class="inspector-prose">${escHtml(ta2Path)}</span>
+      </div>
+      ${
+        anat.decussation
+          ? `<div class="omitted-note"><strong>Decussation Note:</strong> ${escHtml(anat.decussation)}</div>`
+          : ''
+      }
+      <div class="metric-cell" style="margin-top:8px">
+        <span class="metric-key">Geometry Source</span>
+        <span class="metric-val">${escHtml(anat.source || 'Z-Anatomy / BodyParts3D (CC BY-SA 4.0)')}</span>
+      </div>
+    </div>
+    <div class="inspector-section">
+      <div class="section-label">Cited Receptors Expressed Here (Click for Synaptic Zoom)</div>
+      ${receptorsHtml}
+    </div>
+    <div class="inspector-section">
+      <div class="section-label">Psychiatric Circuits Involving This Structure</div>
+      ${circuitsHtml}
+    </div>
+    ${noteHtml}
+  `;
+
+  bindResidentNoteInputs(body);
+
+  // Sync structure <select>
+  const selectEl = document.getElementById('select-structure');
+  if (selectEl) selectEl.value = String(anat.id);
+
+  document.getElementById('btn-isolate-struct')?.addEventListener('click', () => {
+    viewer.toggleIsolateSelected();
+    renderStructureInspector(anat, mesh);
+  });
+
+  document.getElementById('btn-focus-cam-struct')?.addEventListener('click', () => {
+    viewer.focusOnMesh(mesh);
+  });
+
+  body.querySelectorAll('[data-struct-synapse]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      await clinicalLayer.ensureLoaded();
+      clinicalLayer.openSynapticZoom(btn.dataset.structSynapse, anat.label);
+    });
+  });
+
+  body.querySelectorAll('[data-open-circuit]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const cid = btn.dataset.openCircuit;
+      circuitEngine.activateCircuitById(cid);
+      await clinicalLayer.ensureLoaded();
+      clinicalLayer.renderDetail('circuits', cid, { pushHash: true });
+      switchDockTab('pathways');
+    });
+  });
+}
+
+/* =========================================================================
+   ENTITY JUMP ROUTER (USED BY DASHBOARD, BOOKMARKS, NOTES, CASE ROUNDS)
+   ========================================================================= */
+
+async function jumpToEntityKey(rawKey) {
+  if (!rawKey) return;
+  const sep = rawKey.indexOf(':');
+  if (sep < 1) return;
+  const prefix = rawKey.slice(0, sep);
+  const id = rawKey.slice(sep + 1);
+
+  if (prefix === 'structure') {
+    viewer.selectById(id, { focus: true, isolate: false, pushHash: true });
+  } else if (prefix === 'disorder') {
+    await disorderEngine.openDisorder(id, { tab: 'overview', pushHash: true });
+    switchDockTab('disorders');
+  } else if (prefix === 'disorder-quiz') {
+    await disorderEngine.openDisorder(id, { tab: 'quiz', pushHash: true });
+    switchDockTab('disorders');
+  } else if (['circuits', 'transmitters', 'syndromes', 'drugs'].includes(prefix)) {
+    await clinicalLayer.ensureLoaded();
+    clinicalLayer.renderDetail(prefix, id, { pushHash: true });
+    document.getElementById('inspector-drawer')?.classList.remove('collapsed');
+    appState.inspectorOpen = true;
+    document.getElementById('btn-toggle-inspector')?.classList.add('active');
+    if (prefix === 'circuits') {
+      circuitEngine.activateCircuitById(id);
+      switchDockTab('pathways');
+    } else {
+      switchDockTab(prefix);
+    }
+  }
+}
+
+/* =========================================================================
+   LEFT 12-SYSTEM VISIBILITY TREE & CLIPPING SLICE CONTROLS
+   ========================================================================= */
+
+function buildSystemsTree(categoriesMeta) {
+  const container = document.getElementById('systems-tree-list');
+  if (!container) return;
+
+  const sysState = viewer.getSystemState();
+  const counts = {};
+  for (const m of viewer.getAnatomyMeshes()) {
+    const c = m.userData.anat.cat;
+    counts[c] = (counts[c] || 0) + 1;
+  }
+
+  const orderedKeys = Object.keys(CATEGORY_META).filter((k) => counts[k] > 0 || (categoriesMeta && categoriesMeta[k]));
+
+  container.innerHTML = '';
+  for (const catId of orderedKeys) {
+    const meta = CATEGORY_META[catId] || { label: catId, defaultOpacity: 0.9 };
+    const st = sysState[catId] || { visible: true, opacity: meta.defaultOpacity };
+    const count = counts[catId] || (categoriesMeta && categoriesMeta[catId]?.count) || 0;
+
+    const row = document.createElement('div');
+    row.className = 'sys-row';
+    row.innerHTML = `
+      <div class="sys-row-top">
+        <label class="sys-check-label">
+          <input type="checkbox" data-sys-vis="${escHtml(catId)}" ${st.visible ? 'checked' : ''} />
+          <span class="swatch-tiny" style="background:#${meta.color.toString(16).padStart(6, '0')}"></span>
+          <span class="sys-name" title="${escHtml(meta.label)}">${escHtml(meta.label)}</span>
+          <span class="sys-count">${count}</span>
+        </label>
+        <button type="button" class="mini-btn" data-sys-solo="${escHtml(catId)}" aria-label="Solo ${escHtml(meta.label)}">Solo</button>
+      </div>
+      <div class="sys-opacity-row">
+        <span class="metric-key">α</span>
+        <input type="range" min="0.05" max="1" step="0.05" value="${st.opacity.toFixed(2)}" data-sys-op="${escHtml(catId)}" aria-label="${escHtml(meta.label)} opacity" />
+        <span class="sys-count" data-sys-opval="${escHtml(catId)}">${Math.round(st.opacity * 100)}%</span>
+      </div>
+    `;
+    container.appendChild(row);
+  }
+
+  container.querySelectorAll('[data-sys-vis]').forEach((chk) => {
+    chk.addEventListener('change', () => {
+      viewer.setSystemVisible(chk.dataset.sysVis, chk.checked);
+    });
+  });
+
+  container.querySelectorAll('[data-sys-solo]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      viewer.soloSystem(btn.dataset.sysSolo);
+      buildSystemsTree(categoriesMeta);
+    });
+  });
+
+  container.querySelectorAll('[data-sys-op]').forEach((rng) => {
+    rng.addEventListener('input', () => {
+      const val = parseFloat(rng.value);
+      const cat = rng.dataset.sysOp;
+      viewer.setSystemOpacity(cat, val);
+      const lbl = container.querySelector(`[data-sys-opval="${cat}"]`);
+      if (lbl) lbl.textContent = `${Math.round(val * 100)}%`;
+      if (cat === 'cortex') {
+        const s = document.getElementById('slider-cortex');
+        const v = document.getElementById('val-cortex');
+        if (s) s.value = val.toFixed(2);
+        if (v) v.textContent = `${Math.round(val * 100)}%`;
+      }
+    });
+  });
+}
+
+function populateStructureSelect() {
+  const selectEl = document.getElementById('select-structure');
+  if (!selectEl) return;
+  selectEl.innerHTML = '<option value="">Jump to structure…</option>';
+  const sorted = [...viewer.getAnatomyMeshes()].sort((a, b) =>
+    a.userData.anat.label.localeCompare(b.userData.anat.label),
+  );
+  for (const m of sorted) {
+    const a = m.userData.anat;
+    const opt = document.createElement('option');
+    opt.value = String(a.id);
+    opt.textContent = a.side ? `${a.label} (${a.side})` : a.label;
+    selectEl.appendChild(opt);
+  }
+}
+
+/* =========================================================================
+   BOTTOM DOCK TABS
+   ========================================================================= */
+
+function renderPathwaysDock() {
+  const strip = document.getElementById('pathways-strip');
+  const omittedEl = document.getElementById('pathways-omitted-line');
+  if (!strip) return;
+
+  const circuits = circuitEngine.getCircuits();
+  const active = circuitEngine.getActiveCircuit();
+
+  strip.innerHTML = '';
+  for (const c of circuits) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `ctrl-btn${active?.id === c.id ? ' is-active' : ''}`;
+    btn.innerHTML = `<span class="swatch-tiny" style="background:${escHtml(c.color || '#14b8a6')}"></span>${escHtml(c.name)}`;
+    btn.addEventListener('click', async () => {
+      circuitEngine.activateCircuitById(c.id);
+      renderPathwaysDock();
+      await clinicalLayer.ensureLoaded();
+      clinicalLayer.renderDetail('circuits', c.id, { pushHash: true });
+      document.getElementById('inspector-drawer')?.classList.remove('collapsed');
+      appState.inspectorOpen = true;
+      document.getElementById('btn-toggle-inspector')?.classList.add('active');
+    });
+    strip.appendChild(btn);
+  }
+
+  const clinCircuits = clinicalLayer.getData().circuits || [];
+  const ids3d = new Set(circuits.map((c) => c.id));
+  for (const cc of clinCircuits) {
+    if (ids3d.has(cc.id)) continue;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `ctrl-btn${appState.activeClinical?.layer === 'circuits' && appState.activeClinical?.id === cc.id ? ' is-active' : ''}`;
+    btn.textContent = cc.name;
+    btn.addEventListener('click', () => {
+      clinicalLayer.renderDetail('circuits', cc.id, { pushHash: true });
+      document.getElementById('inspector-drawer')?.classList.remove('collapsed');
+      appState.inspectorOpen = true;
+      document.getElementById('btn-toggle-inspector')?.classList.add('active');
+    });
+    strip.appendChild(btn);
+  }
+
+  if (omittedEl) {
+    if (active?.omitted?.length) {
+      omittedEl.hidden = false;
+      omittedEl.textContent = `Omitted — not in source 3D model: ${active.omitted.join('; ')}`;
+    } else {
+      omittedEl.hidden = true;
+    }
+  }
+}
+
+async function switchDockTab(tabId) {
+  appState.dockTab = tabId;
+  document.querySelectorAll('.dock-tab').forEach((b) => {
+    const isAct = b.dataset.tab === tabId;
+    b.classList.toggle('active', isAct);
+    b.setAttribute('aria-selected', String(isAct));
+  });
+  document.querySelectorAll('.dock-panel').forEach((p) => {
+    p.classList.toggle('active', p.id === `panel-${tabId}`);
+  });
+
+  if (appState.dockCollapsed) toggleDockCollapse(false);
+
+  if (tabId === 'pathways') {
+    await clinicalLayer.ensureLoaded();
+    renderPathwaysDock();
+  } else if (tabId === 'transmitters' || tabId === 'syndromes' || tabId === 'drugs') {
+    await clinicalLayer.ensureLoaded();
+    const listEl = document.getElementById(`${tabId}-strip`);
+    const q = document.getElementById(`search-${tabId}`)?.value || '';
+    if (listEl) clinicalLayer.renderDockList(tabId, listEl, q);
+  } else if (tabId === 'disorders') {
+    const listEl = document.getElementById('disorders-strip');
+    const q = document.getElementById('search-disorders')?.value || '';
+    if (listEl) await disorderEngine.renderDisorderPicker(listEl, q);
+  }
+}
+
+function toggleDockCollapse(forceVal) {
+  appState.dockCollapsed = forceVal !== undefined ? forceVal : !appState.dockCollapsed;
+  const wrap = document.getElementById('bottom-dock-wrap');
+  const btn = document.getElementById('dock-collapse-btn');
+  wrap?.classList.toggle('dock-collapsed', appState.dockCollapsed);
+  if (btn) {
+    btn.setAttribute('aria-expanded', String(!appState.dockCollapsed));
+    btn.textContent = appState.dockCollapsed ? '▲ Expand Dock (H)' : '▼ Hide Dock (H)';
+  }
+}
+
+/* =========================================================================
+   TOP LIVE STRUCTURE SEARCH WITH KEYBOARD NAVIGATION
+   ========================================================================= */
+
+function wireTopSearch() {
+  const input = document.getElementById('top-search-input');
+  const pop = document.getElementById('search-results-pop');
+  if (!input || !pop) return;
+
+  let results = [];
+  let activeIdx = -1;
+
+  function renderPop() {
+    if (!results.length) {
+      pop.classList.remove('open');
+      pop.innerHTML = '';
+      return;
+    }
+    pop.classList.add('open');
+    pop.innerHTML = results
+      .map(
+        (r, i) => `
+          <button type="button" class="search-opt${i === activeIdx ? ' active' : ''}" role="option" data-sidx="${i}">
+            <span class="search-opt-name">${escHtml(r.label)}${r.side ? ` (${escHtml(r.side)})` : ''}</span>
+            <span class="search-opt-meta">${escHtml(r.catLabel)}${r.region ? ` · ${escHtml(r.region)}` : ''}</span>
+          </button>
+        `,
+      )
+      .join('');
+
+    pop.querySelectorAll('[data-sidx]').forEach((btn) => {
+      btn.addEventListener('mousedown', (e) => {
+        e.preventDefault();
+        pickResult(Number(btn.dataset.sidx));
+      });
+    });
+  }
+
+  function pickResult(idx) {
+    const item = results[idx];
+    if (!item) return;
+    viewer.selectById(item.id, { focus: true, isolate: false, pushHash: true });
+    input.value = '';
+    results = [];
+    activeIdx = -1;
+    renderPop();
+  }
+
+  const runSearch = debounce(() => {
+    const q = input.value.trim();
+    results = q ? viewer.searchStructures(q, 16) : [];
+    activeIdx = results.length ? 0 : -1;
+    renderPop();
+  }, 140);
+
+  input.addEventListener('input', runSearch);
+  input.addEventListener('keydown', (e) => {
+    if (!results.length) return;
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      activeIdx = (activeIdx + 1) % results.length;
+      renderPop();
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      activeIdx = (activeIdx - 1 + results.length) % results.length;
+      renderPop();
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      if (activeIdx >= 0) pickResult(activeIdx);
+    } else if (e.key === 'Escape') {
+      results = [];
+      renderPop();
+      input.blur();
+    }
+  });
+  input.addEventListener('blur', () => {
+    setTimeout(() => pop.classList.remove('open'), 150);
+  });
+}
+
+/* =========================================================================
+   DEEP-LINK HASH ROUTER (#s= / #c= / #d=)
+   ========================================================================= */
+
+async function applyCurrentHash() {
+  if (isHashSuppressed()) return;
+  const parsed = parseDeepHash(window.location.hash);
+  if (!parsed) return;
+
+  if (parsed.kind === 'structure' && parsed.structureId) {
+    viewer.selectById(parsed.structureId, { focus: !parsed.cam, isolate: parsed.isolated, pushHash: false });
+    if (parsed.cam) viewer.restoreCamera(parsed.cam);
+  } else if (parsed.kind === 'clinical' && parsed.layer && parsed.id) {
+    await clinicalLayer.ensureLoaded();
+    clinicalLayer.renderDetail(parsed.layer, parsed.id, { pushHash: false });
+    document.getElementById('inspector-drawer')?.classList.remove('collapsed');
+    appState.inspectorOpen = true;
+    document.getElementById('btn-toggle-inspector')?.classList.add('active');
+    if (parsed.layer === 'circuits') {
+      circuitEngine.activateCircuitById(parsed.id);
+      switchDockTab('pathways');
+    } else if (['transmitters', 'syndromes', 'drugs'].includes(parsed.layer)) {
+      switchDockTab(parsed.layer);
+    }
+    if (parsed.cam) viewer.restoreCamera(parsed.cam);
+  } else if (parsed.kind === 'disorder' && parsed.disorderId) {
+    await disorderEngine.openDisorder(parsed.disorderId, {
+      tab: parsed.tab || 'overview',
+      lens: parsed.lens || null,
+      lensTarget: parsed.lensTarget || null,
+      pushHash: false,
+    });
+    switchDockTab('disorders');
+    if (parsed.cam) viewer.restoreCamera(parsed.cam);
+  }
+}
+
+/* =========================================================================
+   MODALS & GLOBAL KEYBOARD SHORTCUTS
+   ========================================================================= */
+
+function closeAllModals() {
+  document.querySelectorAll('.modal-backdrop.open').forEach((m) => m.classList.remove('open'));
+}
+
+function wireModalsAndShortcuts() {
+  document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) backdrop.classList.remove('open');
+    });
+    backdrop.querySelectorAll('[data-close-modal]').forEach((btn) => {
+      btn.addEventListener('click', () => backdrop.classList.remove('open'));
+    });
+  });
+
+  document.getElementById('btn-shortcuts')?.addEventListener('click', () => {
+    document.getElementById('shortcuts-modal')?.classList.add('open');
+  });
+  document.getElementById('btn-footer-shortcuts')?.addEventListener('click', () => {
+    document.getElementById('shortcuts-modal')?.classList.add('open');
+  });
+  document.getElementById('btn-footer-about')?.addEventListener('click', () => {
+    document.getElementById('about-modal')?.classList.add('open');
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (revisionTools?.handleRevisionKey(e)) return;
+
+    const tag = (e.target?.tagName || '').toLowerCase();
+    const typing = tag === 'input' || tag === 'textarea' || tag === 'select';
+
+    if (e.key === 'Escape') {
+      if (document.querySelector('.modal-backdrop.open')) {
+        closeAllModals();
+        return;
+      }
+      if (appState.pinpointActive) {
+        residentLab?.stopPinpointDrill();
+        return;
+      }
+      circuitEngine?.clearCircuit();
+      viewer?.clearSelection();
+      renderPathwaysDock();
+      return;
+    }
+
+    if (typing) return;
+
+    if (e.key === '?') {
+      e.preventDefault();
+      document.getElementById('shortcuts-modal')?.classList.toggle('open');
+    } else if (e.key === '/') {
+      e.preventDefault();
+      document.getElementById('top-search-input')?.focus();
+    } else if (e.key === 'h' || e.key === 'H') {
+      toggleDockCollapse();
+    } else if (e.key === 'l' || e.key === 'L') {
+      document.getElementById('btn-labels')?.click();
+    } else if (e.key === 'f' || e.key === 'F') {
+      document.getElementById('btn-focus-mode')?.click();
+    } else if (e.key === 'r' || e.key === 'R') {
+      viewer?.setCameraPreset('reset');
+    } else if (e.key === 'k' || e.key === 'K') {
+      residentLab?.openResidentLab('cases');
+    } else if (e.key === 'p' || e.key === 'P') {
+      residentLab?.startPinpointDrill('all');
+    }
+  });
+}
+
+/* =========================================================================
+   BOOTSTRAP APPLICATION
+   ========================================================================= */
+
+async function init() {
+  const mountEl = document.getElementById('viewport-container');
+  const labelsLayerEl = document.getElementById('labels-layer');
+  const loaderEl = document.getElementById('atlas-loader');
+  const loaderFill = document.getElementById('loader-fill');
+  const loaderMsg = document.getElementById('loader-msg');
+  const loaderPct = document.getElementById('loader-pct');
+
+  let categoriesMeta = null;
+
+  try {
+    viewer = createBrainViewer({
+      mountEl,
+      labelsLayerEl,
+      onSelectStructure: (anat, mesh) => renderStructureInspector(anat, mesh),
+      onModelStatus: ({ label, count, categories }) => {
+        categoriesMeta = categories;
+        const summaryEl = document.getElementById('dock-summary');
+        if (summaryEl) {
+          summaryEl.innerHTML = `<strong>${escHtml(label)}</strong> · ${escHtml(count)} meshes`;
+        }
+        const sysSub = document.getElementById('systems-count-sub');
+        if (sysSub) sysSub.textContent = `${count} meshes`;
+        buildSystemsTree(categoriesMeta);
+        populateStructureSelect();
+      },
+    });
+  } catch (err) {
+    console.error('WebGL initialization failed:', err);
+    loaderEl?.classList.add('done');
+    return;
+  }
+
+  circuitEngine = createCircuitEngine(viewer);
+  clinicalLayer = createClinicalLayer({
+    viewer,
+    circuitEngine,
+    onNavigateDisorder: async (disorderId) => {
+      await disorderEngine.openDisorder(disorderId, { tab: 'overview', pushHash: true });
+      switchDockTab('disorders');
+    },
+    onOpenPrint: (payload) => revisionTools.openPrintSummary(payload),
+    onCompareDrug: (drugId) => residentLab.openResidentLab('compare', { compareDrugId: drugId }),
+  });
+  disorderEngine = createDisorderEngine({
+    viewer,
+    circuitEngine,
+    clinicalLayer,
+    onOpenPrint: (payload) => revisionTools.openPrintSummary(payload),
+  });
+  revisionTools = createRevisionTools({ disorderEngine, clinicalLayer });
+  residentLab = createResidentLab({
+    viewer,
+    circuitEngine,
+    clinicalLayer,
+    disorderEngine,
+    onJumpEntity: jumpToEntityKey,
+  });
+
+  // Initial panel state
+  const leftDrawer = document.getElementById('left-drawer');
+  const inspectorDrawer = document.getElementById('inspector-drawer');
+  if (!appState.systemsOpen) leftDrawer?.classList.add('collapsed');
+  if (!appState.inspectorOpen) inspectorDrawer?.classList.add('collapsed');
+  document.getElementById('btn-toggle-systems')?.classList.toggle('active', appState.systemsOpen);
+  document.getElementById('btn-toggle-inspector')?.classList.toggle('active', appState.inspectorOpen);
+
+  // Sync Depth Toggle button label
+  const depthBtn = document.getElementById('btn-depth-toggle');
+  function syncDepthButton() {
+    if (!depthBtn) return;
+    depthBtn.textContent = appState.depth === 'quick' ? 'Quick Rev' : 'Resident';
+    depthBtn.classList.toggle('amber-active', appState.depth === 'quick');
+    depthBtn.title = 'Toggle Dual-Depth mode: Full Resident detail vs Quick-revision summary';
+  }
+  syncDepthButton();
+
+  depthBtn?.addEventListener('click', () => {
+    setDepth(appState.depth === 'resident' ? 'quick' : 'resident');
+    syncDepthButton();
+    if (appState.inspectorMode === 'disorder') disorderEngine.renderDisorderInspector();
+    else if (appState.inspectorMode === 'clinical' && appState.activeClinical) {
+      clinicalLayer.renderDetail(appState.activeClinical.layer, appState.activeClinical.id, { pushHash: false });
+    }
+  });
+
+  // Top Bar Controls
+  document.querySelectorAll('[data-preset]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-preset]').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      viewer.setCameraPreset(btn.dataset.preset);
+    });
+  });
+
+  document.getElementById('btn-toggle-systems')?.addEventListener('click', (e) => {
+    appState.systemsOpen = !appState.systemsOpen;
+    leftDrawer?.classList.toggle('collapsed', !appState.systemsOpen);
+    e.currentTarget.classList.toggle('active', appState.systemsOpen);
+  });
+
+  document.getElementById('btn-close-systems')?.addEventListener('click', () => {
+    appState.systemsOpen = false;
+    leftDrawer?.classList.add('collapsed');
+    document.getElementById('btn-toggle-systems')?.classList.remove('active');
+  });
+
+  document.getElementById('btn-toggle-inspector')?.addEventListener('click', (e) => {
+    appState.inspectorOpen = !appState.inspectorOpen;
+    inspectorDrawer?.classList.toggle('collapsed', !appState.inspectorOpen);
+    e.currentTarget.classList.toggle('active', appState.inspectorOpen);
+  });
+
+  document.getElementById('btn-close-inspector')?.addEventListener('click', () => {
+    appState.inspectorOpen = false;
+    inspectorDrawer?.classList.add('collapsed');
+    document.getElementById('btn-toggle-inspector')?.classList.remove('active');
+  });
+
+  document.getElementById('btn-star-inspector')?.addEventListener('click', (e) => {
+    const key = e.currentTarget.dataset.starKey;
+    if (!key) return;
+    const nowStarred = toggleStar(key);
+    e.currentTarget.classList.toggle('starred', nowStarred);
+    announceSR(nowStarred ? 'Added to High-Yield Starred list.' : 'Removed from Starred list.');
+  });
+
+  document.getElementById('btn-labels')?.addEventListener('click', (e) => {
+    const next = !e.currentTarget.classList.contains('active');
+    e.currentTarget.classList.toggle('active', next);
+    viewer.setLabelsVisible(next);
+  });
+
+  document.getElementById('btn-focus-mode')?.addEventListener('click', (e) => {
+    const next = !appState.focusMode;
+    viewer.setFocusMode(next);
+    e.currentTarget.classList.toggle('amber-active', next);
+    announceSR(next ? 'Focus mode enabled.' : 'Focus mode disabled.');
+  });
+
+  document.getElementById('btn-resident-lab')?.addEventListener('click', () => {
+    residentLab.openResidentLab('cases');
+  });
+
+  document.getElementById('btn-revision')?.addEventListener('click', () => {
+    revisionTools.openRevisionModal();
+  });
+
+  document.getElementById('btn-screenshot')?.addEventListener('click', () => {
+    viewer.captureScreenshot();
+  });
+
+  // Resident Study Hub Dock Panel Launchers
+  document.getElementById('btn-dock-cases')?.addEventListener('click', () => residentLab.openResidentLab('cases'));
+  document.getElementById('btn-dock-pinpoint')?.addEventListener('click', () => residentLab.startPinpointDrill('all'));
+  document.getElementById('btn-dock-compare')?.addEventListener('click', () => residentLab.openResidentLab('compare'));
+  document.getElementById('btn-dock-receptors')?.addEventListener('click', () => residentLab.openResidentLab('receptors'));
+  document.getElementById('btn-dock-flashcards')?.addEventListener('click', () => revisionTools.openRevisionModal());
+  document.getElementById('btn-dock-dashboard')?.addEventListener('click', () => residentLab.openResidentLab('dashboard'));
+
+  // Left Drawer Global System Buttons + Slicing Controls
+  document.getElementById('btn-sys-show-all')?.addEventListener('click', () => {
+    for (const k of Object.keys(CATEGORY_META)) viewer.setSystemVisible(k, true);
+    buildSystemsTree(categoriesMeta);
+  });
+  document.getElementById('btn-sys-hide-all')?.addEventListener('click', () => {
+    for (const k of Object.keys(CATEGORY_META)) viewer.setSystemVisible(k, false);
+    buildSystemsTree(categoriesMeta);
+  });
+  document.getElementById('btn-sys-reset')?.addEventListener('click', () => {
+    viewer.resetSystems();
+    buildSystemsTree(categoriesMeta);
+  });
+
+  const sliceSlider = document.getElementById('slider-slice');
+  const sliceVal = document.getElementById('val-slice');
+  document.querySelectorAll('[data-slice-axis]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const axis = btn.dataset.sliceAxis;
+      document.querySelectorAll('[data-slice-axis]').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      const t = parseFloat(sliceSlider?.value || '0.5');
+      viewer.setSlice(axis, t);
+      if (sliceSlider) sliceSlider.disabled = axis === 'off';
+    });
+  });
+
+  sliceSlider?.addEventListener('input', () => {
+    const t = parseFloat(sliceSlider.value);
+    if (sliceVal) sliceVal.textContent = `${Math.round(t * 100)}%`;
+    viewer.setSlice(undefined, t);
+  });
+
+  // Bottom Dock Tabs & Collapse
+  document.getElementById('dock-collapse-btn')?.addEventListener('click', () => toggleDockCollapse());
+  document.querySelectorAll('.dock-tab').forEach((btn) => {
+    btn.addEventListener('click', () => switchDockTab(btn.dataset.tab));
+  });
+
+  // Pathways Playback Controls
+  const playBtn = document.getElementById('btn-circuit-play');
+  if (playBtn) {
+    playBtn.textContent = circuitEngine.isPlaying() ? 'Pause Pulse' : 'Play Pulse';
+    playBtn.addEventListener('click', () => {
+      const next = !circuitEngine.isPlaying();
+      circuitEngine.setPlaying(next);
+      playBtn.textContent = next ? 'Pause Pulse' : 'Play Pulse';
+      playBtn.classList.toggle('is-active', next);
+    });
+  }
+
+  document.getElementById('slider-pulse-speed')?.addEventListener('input', (e) => {
+    const v = parseFloat(e.currentTarget.value);
+    circuitEngine.setSpeed(v);
+    const out = document.getElementById('val-pulse-speed');
+    if (out) out.textContent = `${v.toFixed(1)}×`;
+  });
+
+  document.getElementById('btn-circuit-clear')?.addEventListener('click', () => {
+    circuitEngine.clearCircuit();
+    renderPathwaysDock();
+  });
+
+  // Drug Class Filter Buttons inside Pharmacology Dock
+  document.querySelectorAll('[data-drug-class]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      document.querySelectorAll('[data-drug-class]').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      await clinicalLayer.ensureLoaded();
+      clinicalLayer.setDrugClassFilter(btn.dataset.drugClass);
+      const listEl = document.getElementById('drugs-strip');
+      const q = document.getElementById('search-drugs')?.value || '';
+      if (listEl) clinicalLayer.renderDockList('drugs', listEl, q);
+    });
+  });
+  document.getElementById('btn-open-drug-compare-inline')?.addEventListener('click', () => {
+    residentLab.openResidentLab('compare');
+  });
+
+  // Clinical & Disorder Dock Live Filters
+  for (const layer of ['transmitters', 'syndromes', 'drugs']) {
+    const inp = document.getElementById(`search-${layer}`);
+    inp?.addEventListener(
+      'input',
+      debounce(() => {
+        const listEl = document.getElementById(`${layer}-strip`);
+        if (listEl) clinicalLayer.renderDockList(layer, listEl, inp.value);
+      }, 120),
+    );
+  }
+  const disInp = document.getElementById('search-disorders');
+  disInp?.addEventListener(
+    'input',
+    debounce(() => {
+      const listEl = document.getElementById('disorders-strip');
+      if (listEl) disorderEngine.renderDisorderPicker(listEl, disInp.value);
+    }, 120),
+  );
+
+  // View & Model Controls
+  document.getElementById('slider-cortex')?.addEventListener('input', (e) => {
+    const v = parseFloat(e.currentTarget.value);
+    viewer.setCortexOpacity(v);
+    const out = document.getElementById('val-cortex');
+    if (out) out.textContent = `${Math.round(v * 100)}%`;
+  });
+
+  document.getElementById('slider-explode')?.addEventListener('input', (e) => {
+    const v = parseFloat(e.currentTarget.value);
+    viewer.setExplode(v);
+    const out = document.getElementById('val-explode');
+    if (out) out.textContent = `${Math.round(v * 100)}%`;
+  });
+
+  for (const h of ['both', 'left', 'right']) {
+    document.getElementById(`hemi-${h}`)?.addEventListener('click', () => {
+      for (const x of ['both', 'left', 'right']) {
+        document.getElementById(`hemi-${x}`)?.classList.toggle('is-active', x === h);
+      }
+      viewer.setHemisphere(h);
+    });
+  }
+
+  const lobeBtn = document.getElementById('btn-lobe-colors');
+  const funcBtn = document.getElementById('btn-func-colors');
+  lobeBtn?.addEventListener('click', () => {
+    const next = !lobeBtn.classList.contains('is-active');
+    lobeBtn.classList.toggle('is-active', next);
+    if (next) funcBtn?.classList.remove('is-active');
+    viewer.setLobeColorMode(next);
+  });
+  funcBtn?.addEventListener('click', () => {
+    const next = !funcBtn.classList.contains('is-active');
+    funcBtn.classList.toggle('is-active', next);
+    if (next) lobeBtn?.classList.remove('is-active');
+    viewer.setFuncColorMode(next);
+  });
+
+  document.getElementById('btn-autorotate')?.addEventListener('click', (e) => {
+    const next = !e.currentTarget.classList.contains('is-active');
+    e.currentTarget.classList.toggle('is-active', next);
+    viewer.setAutoRotate(next);
+  });
+
+  document.getElementById('select-structure')?.addEventListener('change', (e) => {
+    if (e.currentTarget.value) {
+      viewer.selectById(e.currentTarget.value, { focus: true, isolate: false, pushHash: true });
+    }
+  });
+
+  // Custom .glb File Upload & Drag-and-Drop
+  async function handleGlbFile(file) {
+    if (!file) return;
+    try {
+      const buf = await file.arrayBuffer();
+      await viewer.loadCustomGlbBuffer(buf, file.name);
+      announceSR(`Loaded custom 3D model ${file.name}`);
+    } catch (err) {
+      console.error('Custom GLB parse error:', err);
+      announceSR('Failed to parse custom GLB file.');
+    }
+  }
+
+  document.getElementById('input-glb')?.addEventListener('change', (e) => {
+    handleGlbFile(e.currentTarget.files?.[0]);
+  });
+
+  window.addEventListener('dragover', (e) => e.preventDefault());
+  window.addEventListener('drop', (e) => {
+    e.preventDefault();
+    const f = e.dataTransfer?.files?.[0];
+    if (f && /\.glb$/i.test(f.name)) handleGlbFile(f);
+  });
+
+  wireTopSearch();
+  wireModalsAndShortcuts();
+
+  subscribeState((topic) => {
+    if (topic === 'star') {
+      if (['transmitters', 'syndromes', 'drugs'].includes(appState.dockTab)) {
+        const listEl = document.getElementById(`${appState.dockTab}-strip`);
+        const q = document.getElementById(`search-${appState.dockTab}`)?.value || '';
+        if (listEl) clinicalLayer.renderDockList(appState.dockTab, listEl, q);
+      } else if (appState.dockTab === 'disorders') {
+        const listEl = document.getElementById('disorders-strip');
+        const q = document.getElementById('search-disorders')?.value || '';
+        if (listEl) disorderEngine.renderDisorderPicker(listEl, q);
+      }
+    }
+  });
+
+  // Load Primary 437-Mesh Draco Atlas, 3D Circuits, and Clinical Receptors in parallel
+  await Promise.all([
+    viewer.loadPrimaryAtlas((pct, msg) => {
+      if (loaderFill) loaderFill.style.width = `${pct}%`;
+      if (loaderMsg) loaderMsg.textContent = msg;
+      if (loaderPct) loaderPct.textContent = `${pct}%`;
+    }),
+    circuitEngine.loadCircuits3D(),
+    clinicalLayer.ensureLoaded(),
+  ]);
+
+  loaderEl?.classList.add('done');
+
+  await switchDockTab('pathways');
+  await applyCurrentHash();
+  window.addEventListener('hashchange', applyCurrentHash);
+}
+
+init();

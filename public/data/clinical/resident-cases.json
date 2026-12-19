@@ -1,0 +1,435 @@
+{
+  "disclaimer": "Fictional educational teaching vignettes for psychiatry residents (DNB/MD). Not real patient data; not for clinical diagnosis or prescribing. Consult IPS CPG / BNF / CDSCO guidelines for dosing.",
+  "cases": [
+    {
+      "id": "case-fep-salience",
+      "title": "First-Episode Psychosis & Aberrant Salience",
+      "setting": "Psychiatry OPD · PGY-1",
+      "difficulty": "PGY-1",
+      "disorderId": "schizophrenia",
+      "circuit3dId": "mesolimbic_pathway",
+      "highlightLabels": ["Nucleus accumbens", "Caudate nucleus", "Putamen"],
+      "vignette": "A 22-year-old engineering student is brought by parents with an 8-month progressive decline in attendance, social withdrawal, and fixed belief that hostel ceiling fans broadcast coded messages commenting on his thoughts. Urine toxicology is negative; thyroid and neurological exam are normal.",
+      "mse": "Guarded affect, loosened associations, third-person running-commentary auditory hallucinations, persecutory delusions, absent insight.",
+      "localizationPrompt": "Which neurocircuitry dysfunction best accounts for aberrant salience and positive psychotic symptoms?",
+      "localizationChoices": [
+        "Mesolimbic striatal dopamine dysregulation (ventral/associative striatum)",
+        "Isolated cerebellar vermis hypoplasia",
+        "Hypothalamic-pituitary-adrenal axis suppression",
+        "Pure occipital visual cortex hyperperfusion"
+      ],
+      "localizationAnswer": 0,
+      "localizationRationale": "Presynaptic striatal dopamine synthesis and release capacity in the mesolimbic / associative striatum correlates with aberrant salience and positive symptoms; D2 receptor occupancy in striatum mediates antipsychotic response.",
+      "diagnosisPrompt": "Which ICD-11 / DSM-5-TR classification best fits an 8-month course with first-rank auditory hallucinations and functional decline?",
+      "diagnosisChoices": [
+        "Schizophrenia (ICD-11 6A20 / DSM-5-TR 295.90)",
+        "Brief Psychotic Disorder (<1 month)",
+        "Obsessive-Compulsive Disorder with good insight",
+        "Panic Disorder"
+      ],
+      "diagnosisAnswer": 0,
+      "diagnosisRationale": "Persistent delusions, hallucinations, and disorganization lasting beyond ICD-11 (≥1 month) and DSM-5-TR (≥6 months total including prodrome) criteria with functional decline fulfill Schizophrenia.",
+      "managementPrompt": "Which pharmacological principle guides initial antipsychotic choice and monitoring per IPS CPG / NICE?",
+      "managementChoices": [
+        "Select a first-line second-generation antipsychotic balancing metabolic vs EPS/prolactin profile, with baseline weight, glucose, lipids, and movement scale",
+        "Start clozapine immediately as first-line monotherapy before any other trial",
+        "Use benzodiazepine monotherapy to resolve chronic delusions",
+        "Combine two high-potency D2 antagonists from day one"
+      ],
+      "managementAnswer": 0,
+      "managementRationale": "Second-generation antipsychotics (e.g., risperidone, aripiprazole, olanzapine, lurasidone) differ markedly in metabolic vs EPS/prolactin liabilities; baseline cardiometabolic and movement monitoring is mandatory. Clozapine is reserved for treatment resistance.",
+      "linkedDrugIds": ["risperidone", "aripiprazole", "olanzapine", "lurasidone"],
+      "vivaPearls": [
+        "Associative (dorsal) striatum PET findings refine the classical mesolimbic dopamine hypothesis.",
+        "Negative and cognitive symptoms respond poorly to pure D2 blockade and reflect prefrontal/glutamatergic dysfunction."
+      ]
+    },
+    {
+      "id": "case-trs-clozapine",
+      "title": "Treatment-Resistant Schizophrenia & Clozapine",
+      "setting": "Inpatient Ward · PGY-2",
+      "difficulty": "PGY-2",
+      "disorderId": "schizophrenia",
+      "circuit3dId": "mesolimbic_pathway",
+      "highlightLabels": ["Caudate nucleus", "Putamen", "Middle frontal gyrus"],
+      "vignette": "A 29-year-old man with a 5-year history of schizophrenia continues to experience distressing command hallucinations despite documented adherent trials of adequate-duration risperidone and subsequently olanzapine.",
+      "mse": "Restricted affect, distressing command auditory hallucinations, poor abstract reasoning, partial insight into illness.",
+      "localizationPrompt": "Why does clozapine show superior efficacy in treatment-resistant schizophrenia despite lower striatal D2 occupancy than haloperidol?",
+      "localizationChoices": [
+        "Broad multireceptor profile (5-HT2A, D4, muscarinic, adrenergic modulation) with fast D2 dissociation",
+        "Irreversible destruction of nigrostriatal D2 receptors",
+        "Selective GABA-A agonism alone",
+        "Pure peripheral beta-1 blockade"
+      ],
+      "localizationAnswer": 0,
+      "localizationRationale": "Clozapine achieves unmatched efficacy in treatment-resistant schizophrenia at lower striatal D2 occupancy, reflecting complex multireceptor pharmacology and very low EPS liability.",
+      "diagnosisPrompt": "After two adequate adherent antipsychotic trials fail, what is the clinical designation?",
+      "diagnosisChoices": [
+        "Treatment-Resistant Schizophrenia (TRS)",
+        "Schizophreniform Disorder",
+        "Bipolar II Disorder",
+        "Cyclothymic Disorder"
+      ],
+      "diagnosisAnswer": 0,
+      "diagnosisRationale": "Persistent symptoms after two adequate-dose, adequate-duration antipsychotic trials with verified adherence define Treatment-Resistant Schizophrenia, the primary indication for clozapine.",
+      "managementPrompt": "Which safety monitoring protocol is non-negotiable when initiating clozapine?",
+      "managementChoices": [
+        "Mandatory ANC / haematological monitoring for agranulocytosis plus surveillance for myocarditis, constipation/ileus, seizures, and metabolic changes",
+        "Routine weekly serum lithium levels only",
+        "No blood monitoring is required after week one",
+        "Co-prescribe strong CYP1A2 inhibitors to boost levels"
+      ],
+      "managementAnswer": 0,
+      "managementRationale": "Clozapine carries boxed/major risks of severe neutropenia/agranulocytosis, myocarditis, orthostasis, severe anticholinergic gastrointestinal hypomotility, and metabolic syndrome requiring structured hematologic and clinical surveillance.",
+      "linkedDrugIds": ["clozapine", "risperidone", "olanzapine"],
+      "vivaPearls": [
+        "Smoking induces CYP1A2: abrupt smoking cessation on a ward can sharply elevate clozapine exposure and toxicity.",
+        "Clozapine uniquely reduces suicidal behavior in schizophrenia."
+      ]
+    },
+    {
+      "id": "case-mdd-rumination",
+      "title": "Major Depression, Anhedonia & DMN Rumination",
+      "setting": "Psychiatry OPD · PGY-1",
+      "difficulty": "PGY-1",
+      "disorderId": "mdd",
+      "circuit3dId": "default_mode_network",
+      "highlightLabels": ["Cingulate gyrus and sulcus (Middle anterior part)", "Hippocampus", "Middle frontal gyrus"],
+      "vignette": "A 34-year-old schoolteacher presents with 6 weeks of pervasive low mood, early morning awakening, marked weight loss, inability to enjoy time with her children, and relentless guilty self-reproach. No history of manic or hypomanic episodes.",
+      "mse": "Psychomotor retardation, depressed mood, congruent constricted affect, pessimistic ruminations, passive death wishes without active plan.",
+      "localizationPrompt": "Which network pattern is most consistently associated with depressive rumination and impaired top-down emotion regulation?",
+      "localizationChoices": [
+        "Default Mode Network (DMN) hyperconnectivity with reduced DLPFC frontolimbic control",
+        "Pure nigrostriatal hyperdopaminergia",
+        "Isolated primary motor cortex hyperactivity",
+        "Lateral geniculate nucleus degeneration"
+      ],
+      "localizationAnswer": 0,
+      "localizationRationale": "MDD involves overactive self-referential DMN activity (medial PFC / posterior cingulate) coupled with attenuated DLPFC suppression of subgenual cingulate and limbic reactivity.",
+      "diagnosisPrompt": "Which essential history step must precede starting antidepressant monotherapy in every depressive presentation?",
+      "diagnosisChoices": [
+        "Screen systematically for past hypomania/mania and assess suicide risk at every visit",
+        "Order routine CSF dopamine assay",
+        "Avoid asking about suicidal thoughts to prevent suggestion",
+        "Start a mood stabilizer in all unipolar depressions first"
+      ],
+      "diagnosisAnswer": 0,
+      "diagnosisRationale": "Unrecognized bipolarity risks antidepressant-induced manic switch, and structured suicide risk assessment is mandatory at every clinical contact.",
+      "managementPrompt": "Why do SSRIs (blocking SERT / SLC6A4) take weeks for full clinical antidepressant effect despite rapid transporter occupancy?",
+      "managementChoices": [
+        "Downstream autoreceptor desensitization (e.g., 5-HT1A), intracellular signalling, and BDNF/TrkB neuroplasticity unfold over weeks",
+        "SERT binding does not begin until day 21",
+        "SSRIs require conversion into dopamine in the liver",
+        "Antidepressants act solely by acute histamine H1 sedation"
+      ],
+      "managementAnswer": 0,
+      "managementRationale": "Acute SERT blockade rapidly increases synaptic serotonin, but clinical recovery tracks slower somatodendritic 5-HT1A desensitization and downstream synaptic plasticity (TrkB/BDNF).",
+      "linkedDrugIds": ["sertraline", "escitalopram", "mirtazapine", "bupropion"],
+      "vivaPearls": [
+        "Mirtazapine blocks presynaptic alpha-2 autoreceptors/heteroreceptors plus 5-HT2/5-HT3 and H1 — useful when insomnia and anorexia dominate.",
+        "Always check for bipolar spectrum clues (early onset, postpartum depression, family history of mania, atypical features)."
+      ]
+    },
+    {
+      "id": "case-bipolar-mania",
+      "title": "Acute Mania & Bipolar Mood Stabilization",
+      "setting": "Emergency Consult · PGY-1",
+      "difficulty": "PGY-1",
+      "disorderId": "bipolar-1",
+      "circuit3dId": "frontolimbic_circuit",
+      "highlightLabels": ["Basolateral complex", "Nucleus accumbens", "Orbital gyri"],
+      "vignette": "A 26-year-old entrepreneur is brought by family after 10 days of sleeping 2 hours nightly without fatigue, pressured speech, grandiose business pledges, and irritable outbursts. Two years ago he had a depressive episode treated with an SSRI.",
+      "mse": "Elated shifting to irritable mood, pressured speech with flight of ideas, grandiose delusions, distractibility, poor judgement.",
+      "localizationPrompt": "Which circuit imbalance characterizes manic disinhibition and affective lability?",
+      "localizationChoices": [
+        "Reduced ventral prefrontal (OFC/vmPFC) top-down gating over hyperreactive amygdala and ventral striatal reward drive",
+        "Selective medullary respiratory center suppression",
+        "Isolated dorsal column demyelination",
+        "Hippocampal sclerosis alone"
+      ],
+      "localizationAnswer": 0,
+      "localizationRationale": "Bipolar mania reflects weakened orbitofrontal/ventromedial prefrontal inhibitory control over limbic (amygdala) and ventral striatal incentive-salience circuits.",
+      "diagnosisPrompt": "Which ICD-11 / DSM-5-TR diagnosis is established by a 10-day manic episode with marked impairment and grandiosity?",
+      "diagnosisChoices": [
+        "Bipolar I Disorder, Manic Episode (ICD-11 6A60)",
+        "Bipolar II Disorder",
+        "Generalized Anxiety Disorder",
+        "Adjustment Disorder"
+      ],
+      "diagnosisAnswer": 0,
+      "diagnosisRationale": "A single lifetime manic episode (≥1 week, or any duration if hospitalization/psychosis occurs) establishes Bipolar I Disorder.",
+      "managementPrompt": "Which statement accurately reflects maintenance pharmacology and monitoring for lithium?",
+      "managementChoices": [
+        "Lithium is gold-standard for relapse prevention and anti-suicide effect; requires serum level, renal (eGFR/creatinine), and thyroid (TSH) monitoring",
+        "Continue SSRI monotherapy during acute mania",
+        "Lithium requires no renal or thyroid follow-up",
+        "Valproate is preferred over lithium in women of childbearing potential without contraception"
+      ],
+      "managementAnswer": 0,
+      "managementRationale": "Lithium carries the strongest maintenance and anti-suicidal evidence in Bipolar I, requiring periodic serum concentration, renal, and thyroid surveillance. Antidepressant monotherapy must be avoided in mania.",
+      "linkedDrugIds": ["lithium", "divalproex", "quetiapine", "olanzapine"],
+      "vivaPearls": [
+        "NSAIDs, thiazides, and ACE inhibitors/ARBs reduce renal lithium clearance and can precipitate toxicity.",
+        "Valproate carries major teratogenicity and neurodevelopmental risks; strict pregnancy prevention applies."
+      ]
+    },
+    {
+      "id": "case-ocd-cstc",
+      "title": "Contamination OCD & CSTC Loop Overactivity",
+      "setting": "Psychiatry OPD · PGY-1",
+      "difficulty": "PGY-1",
+      "disorderId": "ocd",
+      "circuit3dId": "cstc_loop",
+      "highlightLabels": ["Orbital gyri", "Caudate nucleus", "Anterior nuclei of thalamus"],
+      "vignette": "A 24-year-old software analyst spends 4 hours daily washing his hands until skin cracks due to intrusive doubts that he touched infectious residue. He recognizes the thoughts are excessive and his own, yet feels intense distress unless he completes rituals.",
+      "mse": "Anxious affect, intrusive ego-dystonic contamination obsessions, compulsive washing rituals, preserved reality testing and fair insight.",
+      "localizationPrompt": "Which canonical neurocircuitry loop shows hypermetabolism and error-monitoring overactivity in OCD?",
+      "localizationChoices": [
+        "Cortico-Striato-Thalamo-Cortical (CSTC) loop (OFC / ACC → Caudate → Thalamus)",
+        "Tuberoinfundibular pituitary pathway",
+        "Optic radiation pathway",
+        "Spinothalamic tract"
+      ],
+      "localizationAnswer": 0,
+      "localizationRationale": "Hyperactivity along the orbitofrontal-caudate-thalamic direct pathway drives persistent error signals and difficulty shifting away from checking/washing motor programs.",
+      "diagnosisPrompt": "What key clinical feature distinguishes ego-dystonic obsessions in OCD from delusions in schizophrenia?",
+      "diagnosisChoices": [
+        "Obsessions are experienced as intrusive, unwanted products of one's own mind (usually with fair-to-good insight, though poor-insight OCD exists)",
+        "Obsessions always involve third-person auditory hallucinations",
+        "OCD symptoms never cause anxiety",
+        "Compulsions only occur during sleep"
+      ],
+      "diagnosisAnswer": 0,
+      "diagnosisRationale": "Obsessions are intrusive, repetitive thoughts/urges recognized as internal, paired with neutralizing compulsions; insight exists on a spectrum specified in ICD-11/DSM-5-TR.",
+      "managementPrompt": "Which combination represents evidence-based first-line care in OCD?",
+      "managementChoices": [
+        "CBT with Exposure and Response Prevention (ERP) and/or an SSRI (with adequate trial duration; clomipramine as alternative)",
+        "Bupropion monotherapy",
+        "Stimulant monotherapy",
+        "Short-term insight-unstructured counseling alone"
+      ],
+      "managementAnswer": 0,
+      "managementRationale": "ERP-based CBT and serotonergic pharmacotherapy (SSRIs, or clomipramine when SSRIs fail) are the pillars of OCD care; non-serotonergic antidepressants like bupropion lack efficacy in OCD.",
+      "linkedDrugIds": ["fluvoxamine", "fluoxetine", "sertraline", "clomipramine"],
+      "vivaPearls": [
+        "OCD typically requires longer trial durations and often higher SSRI ranges than MDD (verify against IPS CPG / label).",
+        "Clomipramine is a potent SERT-blocking TCA but carries anticholinergic, cardiac (QT/conduction), and seizure-threshold risks."
+      ]
+    },
+    {
+      "id": "case-ptsd-prazosin",
+      "title": "PTSD Nightmares, Hyperarousal & Alpha-1 Blockade",
+      "setting": "Trauma Clinic · PGY-2",
+      "difficulty": "PGY-2",
+      "disorderId": "ptsd",
+      "circuit3dId": "frontolimbic_circuit",
+      "highlightLabels": ["Basolateral complex", "Hippocampus", "Cingulate gyrus and sulcus (Middle anterior part)"],
+      "vignette": "Six months after surviving a severe highway collision, a 31-year-old driver experiences recurrent trauma nightmares, daytime flashbacks triggered by truck horns, avoidance of highways, and exaggerated startle.",
+      "mse": "Hypervigilant posture, anxious affect, intrusive re-experiencing memories, sleep fragmentation from autonomic-surge nightmares.",
+      "localizationPrompt": "Which tripartite structural/functional pattern is the classic neurobiology of PTSD?",
+      "localizationChoices": [
+        "Amygdala hyperreactivity + impaired vmPFC fear-extinction top-down inhibition + reduced hippocampal contextual gating",
+        "Hyperactive vmPFC silencing an underactive amygdala",
+        "Selective globus pallidus calcification",
+        "Isolated occipital lobe enlargement"
+      ],
+      "localizationAnswer": 0,
+      "localizationRationale": "PTSD reflects impaired fear extinction: heightened basolateral/central amygdala threat response with weakened vmPFC inhibition and impaired hippocampal context discrimination.",
+      "diagnosisPrompt": "Which symptom clusters are required for PTSD in ICD-11 / DSM-5-TR?",
+      "diagnosisChoices": [
+        "Re-experiencing (nightmares/flashbacks), avoidance of trauma reminders, and persistent sense of current threat / hyperarousal (plus negative mood/cognition in DSM-5-TR)",
+        "Elevated mood and decreased need for sleep",
+        "Isolated fear of heights without trauma exposure",
+        "Only somatic headaches lasting 2 days"
+      ],
+      "diagnosisAnswer": 0,
+      "diagnosisRationale": "Exposure to a traumatic event followed by persistent re-experiencing, avoidance, and hyperarousal causing functional impairment defines PTSD.",
+      "managementPrompt": "Beyond trauma-focused psychotherapy and first-line SSRIs/SNRIs, what is the receptor rationale for prazosin in trauma nightmares?",
+      "managementChoices": [
+        "Central alpha-1 adrenergic (ADRA1A) antagonism dampens nocturnal noradrenergic surges driving nightmares; monitor for orthostatic hypotension",
+        "Striatal D2 antagonism blocks nightmare visuals",
+        "Muscarinic M1 agonism deepens REM sleep",
+        "Benzodiazepines are first-line curative therapy for PTSD"
+      ],
+      "managementAnswer": 0,
+      "managementRationale": "Prazosin crosses the blood-brain barrier to antagonize central alpha-1 adrenergic receptors involved in hyperarousal/nightmares, with first-dose orthostasis requiring caution. Benzodiazepines are generally avoided in PTSD.",
+      "linkedDrugIds": ["sertraline", "paroxetine", "venlafaxine", "prazosin"],
+      "vivaPearls": [
+        "Trauma-focused CBT (prolonged exposure / CPT) and EMDR are first-line psychological interventions.",
+        "Always screen for comorbid depression and alcohol/substance self-medication."
+      ]
+    },
+    {
+      "id": "case-panic-salience",
+      "title": "Panic Disorder & Autonomic Threat Circuitry",
+      "setting": "Psychiatry OPD · PGY-1",
+      "difficulty": "PGY-1",
+      "disorderId": "panic",
+      "circuit3dId": "salience_network",
+      "highlightLabels": ["Insula (Subcentral gyrus and ant. and post. sulci)", "Basolateral complex", "Cingulate gyrus and sulcus (Middle anterior part)"],
+      "vignette": "A 27-year-old banker has had recurrent unexpected 15-minute episodes of pounding heart, chest tightness, air hunger, dizziness, and terror of dying. ECG, troponin, and thyroid profile are normal. She now avoids crowded metros for fear of another attack.",
+      "mse": "Tense, worried about catastrophic cardiac events despite reassuring investigations, intact reality testing.",
+      "localizationPrompt": "Which brain region integrates interoceptive bodily signals (heartbeat, dyspnea) with threat salience during panic attacks?",
+      "localizationChoices": [
+        "Anterior Insula & Dorsal ACC (Salience Network) coupled with Amygdala-Brainstem autonomic output",
+        "Primary visual cortex alone",
+        "Corpus callosum splenium",
+        "Lateral cerebellar hemisphere"
+      ],
+      "localizationAnswer": 0,
+      "localizationRationale": "The salience network (anterior insula + dorsal ACC) amplifies interoceptive sensations, recruiting amygdala and brainstem autonomic/respiratory centers in a catastrophic feedback loop.",
+      "diagnosisPrompt": "What core diagnostic element separates Panic Disorder from an isolated panic attack?",
+      "diagnosisChoices": [
+        "Recurrent unexpected panic attacks plus persistent worry about future attacks or maladaptive avoidance (e.g., agoraphobia)",
+        "Attacks occur exclusively during public speeches",
+        "A single panic attack after caffeine intake",
+        "Presence of persistent auditory hallucinations"
+      ],
+      "diagnosisAnswer": 0,
+      "diagnosisRationale": "Panic attacks are a transdiagnostic specifier; Panic Disorder requires recurrent unexpected attacks followed by anticipatory anxiety or behavioral avoidance.",
+      "managementPrompt": "What is a classic clinical pitfall when initiating an SSRI in a patient with Panic Disorder?",
+      "managementChoices": [
+        "Transient early jitteriness / increased anxiety during the first 1–2 weeks if started abruptly; begin gently and pair with psychoeducation/CBT",
+        "Immediate irreversible tardive dyskinesia",
+        "SSRIs are contraindicated in Panic Disorder",
+        "Beta blockers alone cure recurrent unexpected panic attacks"
+      ],
+      "managementAnswer": 0,
+      "managementRationale": "Patients with panic disorder are hyper-attuned to somatic shifts and sensitive to initial serotonergic activation; starting gently with psychoeducation and CBT improves adherence.",
+      "linkedDrugIds": ["escitalopram", "sertraline", "venlafaxine", "propranolol"],
+      "vivaPearls": [
+        "Interoceptive exposure in CBT breaks catastrophic misinterpretation of normal autonomic sensations.",
+        "Avoid long-term benzodiazepine monotherapy due to dependence and interference with fear-extinction learning."
+      ]
+    },
+    {
+      "id": "case-adhd-pfc",
+      "title": "ADHD & Prefrontal Catecholamine Tuning",
+      "setting": "Child & Adult Psychiatry OPD · PGY-2",
+      "difficulty": "PGY-2",
+      "disorderId": "adhd",
+      "circuit3dId": "mesocortical_pathway",
+      "highlightLabels": ["Middle frontal gyrus", "Caudate nucleus", "Putamen"],
+      "vignette": "A 19-year-old college student seeks evaluation for lifelong distractibility, missed deadlines, chronic procrastination, and fidgeting. School report cards from age 8 document persistent inattention and careless errors across both home and classroom settings.",
+      "mse": "Restless, tangential when excited, intact mood and reality testing, clear childhood-onset executive dysfunction.",
+      "localizationPrompt": "Which circuit and receptor balance underpins prefrontal working memory and attentional signal-to-noise tuning in ADHD?",
+      "localizationChoices": [
+        "DLPFC / frontostriatal executive network modulated by optimal catecholamine (D1/DAT & alpha-2A / NET) signalling",
+        "Pure occipital-temporal visual recognition stream",
+        "Medullary baroreceptor reflex arc",
+        "Isolated pineal melatonin deficiency"
+      ],
+      "localizationAnswer": 0,
+      "localizationRationale": "Prefrontal executive circuits follow an inverted-U catecholamine curve: dopamine (DAT/D1) reduces noise while norepinephrine (NET/postsynaptic alpha-2A) strengthens prefrontal network connectivity.",
+      "diagnosisPrompt": "Which developmental criterion is required to establish ADHD?",
+      "diagnosisChoices": [
+        "Onset of symptoms in childhood (before age 12 in DSM-5-TR) with impairment across ≥2 settings (e.g., school/work and home)",
+        "Adult onset strictly after age 25",
+        "Symptoms restricted solely to exam week",
+        "Must be accompanied by delusions"
+      ],
+      "diagnosisAnswer": 0,
+      "diagnosisRationale": "ADHD is a neurodevelopmental condition requiring documented childhood onset and cross-situational functional impairment, ruling out mood, anxiety, or sleep mimics.",
+      "managementPrompt": "How do methylphenidate, atomoxetine, and guanfacine differ mechanistically?",
+      "managementChoices": [
+        "Methylphenidate blocks DAT/NET; atomoxetine selectively inhibits NET (boosting both NE and prefrontal DA); guanfacine selectively stimulates postsynaptic PFC alpha-2A receptors",
+        "All three are dopamine D2 antagonists",
+        "Guanfacine is a schedule-II amphetamine stimulant",
+        "Atomoxetine acts purely on histamine H1 receptors"
+      ],
+      "managementAnswer": 0,
+      "managementRationale": "In PFC, DAT density is low so NET clears both norepinephrine and dopamine—explaining why atomoxetine raises prefrontal DA without striatal abuse liability, while guanfacine directly strengthens PFC alpha-2A signalling.",
+      "linkedDrugIds": ["methylphenidate", "atomoxetine", "lisdexamfetamine", "guanfacine"],
+      "vivaPearls": [
+        "Baseline blood pressure, pulse, height/weight, and cardiac history are essential before stimulant therapy.",
+        "Always screen for comorbid bipolar disorder, tics, anxiety, or substance use."
+      ]
+    },
+    {
+      "id": "case-dip-prolactin",
+      "title": "Drug-Induced Parkinsonism & Hyperprolactinaemia",
+      "setting": "Psychiatry OPD · PGY-1",
+      "difficulty": "PGY-1",
+      "disorderId": "schizophrenia",
+      "circuit3dId": "mesolimbic_pathway",
+      "highlightLabels": ["Substantia nigra", "Caudate nucleus", "Putamen"],
+      "vignette": "A 25-year-old woman receiving high-dose risperidone for 6 weeks returns with cogwheel rigidity, shuffling gait, reduced arm swing, and new-onset amenorrhoea with galactorrhoea. Psychotic symptoms have largely remitted.",
+      "mse": "Masked facies, mild bradykinesia, calm cooperative affect, no active hallucinations.",
+      "localizationPrompt": "Which two dopamine pathways explain her motor parkinsonism and galactorrhoea respectively?",
+      "localizationChoices": [
+        "Nigrostriatal pathway (motor EPS) and Tuberoinfundibular pathway (disinhibited pituitary prolactin release)",
+        "Mesocortical pathway and corticospinal tract",
+        "Salience network and HPA axis",
+        "Uncinate fasciculus and fornix"
+      ],
+      "localizationAnswer": 0,
+      "localizationRationale": "Excessive nigrostriatal D2 blockade (>80% occupancy) precipitates EPS/parkinsonism, while tuberoinfundibular D2 blockade removes tonic dopaminergic inhibition of anterior pituitary lactotrophs.",
+      "diagnosisPrompt": "Why is risperidone particularly prone to elevating prolactin compared with most other second-generation antipsychotics?",
+      "diagnosisChoices": [
+        "High D2 affinity combined with strong peripheral/pituitary exposure of risperidone and its active metabolite paliperidone (which sits outside the blood-brain barrier)",
+        "Risperidone is a direct prolactin receptor agonist",
+        "Risperidone stimulates dopamine synthesis in the pituitary",
+        "It blocks thyroid-stimulating hormone receptors"
+      ],
+      "diagnosisAnswer": 0,
+      "diagnosisRationale": "The anterior pituitary lies outside the blood-brain barrier; risperidone and paliperidone achieve high pituitary D2 occupancy, leading to pronounced hyperprolactinaemia.",
+      "managementPrompt": "Which evidence-based pharmacological strategy directly addresses both EPS and antipsychotic-induced hyperprolactinaemia?",
+      "managementChoices": [
+        "Careful dose optimization or switching to a prolactin-sparing / partial-agonist agent (such as aripiprazole or quetiapine), weighing relapse risk",
+        "Add haloperidol to stabilize dopamine tone",
+        "Start long-term prophylactic anticholinergics indefinitely without reviewing antipsychotic dose",
+        "Ignore amenorrhoea as benign long-term"
+      ],
+      "managementAnswer": 0,
+      "managementRationale": "Dose reduction or switching to a D2 partial agonist (aripiprazole) or lower-D2-liability SGA resolves both motor and endocrine burden; chronic hyperprolactinaemia risks osteopenia and sexual/reproductive dysfunction.",
+      "linkedDrugIds": ["risperidone", "aripiprazole", "quetiapine", "haloperidol"],
+      "vivaPearls": [
+        "Distinguish acute dystonia, akathisia, parkinsonism, and tardive dyskinesia—each has distinct onset timing and management.",
+        "Check pregnancy test before attributing amenorrhoea solely to prolactin."
+      ]
+    },
+    {
+      "id": "case-muscarinic-m1m4",
+      "title": "Non-D2 Antipsychotic Mechanism: M1/M4 Agonism",
+      "setting": "Journal Club · DNB Exam",
+      "difficulty": "DNB Exam",
+      "disorderId": "schizophrenia",
+      "circuit3dId": "mesolimbic_pathway",
+      "highlightLabels": ["Caudate nucleus", "Putamen", "Hippocampus", "Middle frontal gyrus"],
+      "vignette": "During a DNB psychopharmacology seminar, a senior resident presents a patient with schizophrenia who developed severe akathisia and weight gain across multiple D2-blocking antipsychotics and asks how xanomeline-trospium achieves antipsychotic efficacy without direct D2 blockade.",
+      "mse": "Seminar discussion focusing on receptor pharmacology, circuit selectivity, and peripheral vs central muscarinic actions.",
+      "localizationPrompt": "How does striatal/midbrain Muscarinic M4 agonism reduce hyperdopaminergic signalling without directly blocking postsynaptic D2 receptors?",
+      "localizationChoices": [
+        "M4 couples to Gi/o and restrains acetylcholine/dopamine release upstream in striatal and midbrain circuits, while M1 supports cortical-hippocampal cognition",
+        "M4 irreversibly degrades dopamine in the synaptic cleft",
+        "Xanomeline acts as a high-potency D2 antagonist",
+        "Trospium crosses the blood-brain barrier to block striatal D2"
+      ],
+      "localizationAnswer": 0,
+      "localizationRationale": "Xanomeline is a central M1/M4-preferring muscarinic agonist: M4 (Gi/o) dampens excessive presynaptic striatal dopamine output, while M1 (Gq/11) modulates cortical/hippocampal pyramidal networks.",
+      "diagnosisPrompt": "What is the specific pharmacological role of combining trospium with xanomeline?",
+      "diagnosisChoices": [
+        "Trospium is a peripherally restricted muscarinic antagonist that does not meaningfully cross the blood-brain barrier, mitigating peripheral cholinergic GI/autonomic side effects while preserving central M1/M4 agonism",
+        "Trospium is a CYP2D6 booster",
+        "Trospium directly treats positive psychotic symptoms in the cortex",
+        "Trospium prevents agranulocytosis"
+      ],
+      "diagnosisAnswer": 0,
+      "diagnosisRationale": "Pairing central agonist xanomeline with peripherally restricted antagonist trospium buffers peripheral muscarinic adverse effects (nausea, salivation, sweating) without negating CNS efficacy.",
+      "managementPrompt": "Which side-effect class is notably LOWER with xanomeline-trospium compared to classical D2 blockers, and which class still requires clinical attention?",
+      "managementChoices": [
+        "Lower EPS/hyperprolactinaemia and weight gain; watch for cholinergic/anticholinergic GI effects (nausea, dyspepsia, constipation) and urinary retention risk",
+        "Severe EPS and agranulocytosis are universal",
+        "Zero gastrointestinal effects occur",
+        "Requires mandatory weekly ANC checks like clozapine"
+      ],
+      "managementAnswer": 0,
+      "managementRationale": "Avoiding direct D2 blockade spares nigrostriatal and tuberoinfundibular pathways, while peripheral muscarinic/antimuscarinic balance requires screening for urinary retention, narrow-angle glaucoma, and GI tolerability.",
+      "linkedDrugIds": ["xanomeline-trospium", "aripiprazole", "clozapine", "lurasidone"],
+      "vivaPearls": [
+        "High-yield DNB / MRCPsych exam update: first FDA-approved antipsychotic class targeting muscarinic M1/M4 receptors rather than D2.",
+        "Use the Receptor Lookup & Synaptic Zoom tools to compare CHRM1 (Gq/11) vs CHRM4 (Gi/o) signalling."
+      ]
+    }
+  ]
+}

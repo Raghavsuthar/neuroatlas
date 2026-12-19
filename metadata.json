@@ -1,0 +1,8 @@
+{
+  "name": "NeuroCircuitry Atlas",
+  "description": "Interactive 3D Brain & Neurocircuitry Atlas for clinical psychiatry and psychopharmacology education.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

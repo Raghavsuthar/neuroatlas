@@ -1,0 +1,59 @@
+{
+  "disorders": [
+    {
+      "id": "schizophrenia",
+      "name": "Schizophrenia",
+      "block": "Schizophrenia and other primary psychotic disorders"
+    },
+    {
+      "id": "mdd",
+      "name": "Major depressive disorder",
+      "block": "Mood (affective) disorders"
+    },
+    {
+      "id": "bipolar-1",
+      "name": "Bipolar type I disorder",
+      "block": "Mood (affective) disorders"
+    },
+    {
+      "id": "bipolar-2",
+      "name": "Bipolar type II disorder",
+      "block": "Mood (affective) disorders"
+    },
+    {
+      "id": "gad",
+      "name": "Generalized anxiety disorder",
+      "block": "Anxiety or fear-related disorders"
+    },
+    {
+      "id": "panic",
+      "name": "Panic disorder",
+      "block": "Anxiety or fear-related disorders"
+    },
+    {
+      "id": "sad",
+      "name": "Social anxiety disorder",
+      "block": "Anxiety or fear-related disorders"
+    },
+    {
+      "id": "ptsd",
+      "name": "Post-traumatic stress disorder",
+      "block": "Disorders specifically associated with stress"
+    },
+    {
+      "id": "ocd",
+      "name": "Obsessive-compulsive disorder",
+      "block": "Obsessive-compulsive or related disorders"
+    },
+    {
+      "id": "adhd",
+      "name": "Attention deficit hyperactivity disorder",
+      "block": "Neurodevelopmental disorders"
+    },
+    {
+      "id": "asd",
+      "name": "Autism spectrum disorder",
+      "block": "Neurodevelopmental disorders"
+    }
+  ]
+}

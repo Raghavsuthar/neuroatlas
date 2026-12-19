@@ -1,0 +1,422 @@
+{
+  "genes": [
+    {
+      "symbol": "C4A",
+      "name": "Complement component 4A",
+      "variantClass": "common-GWAS",
+      "function": {
+        "id": "c4a-function",
+        "text": "C4A encodes a complement immune protein expressed by neurons that tags synapses for microglial pruning during development; greater C4A expression is associated with schizophrenia risk.",
+        "evidence": "strong",
+        "sourceIds": [
+          "sekar-2016-c4"
+        ],
+        "lastReviewed": "2026-09-28"
+      },
+      "constraint": {
+        "pLI": 0.9993962276190557,
+        "oeLoF": 0.2627651606943279,
+        "oeLoFLower": 0.16837943962266666,
+        "oeLoFUpper": 0.4257358211904775,
+        "obsLoF": 12,
+        "expLoF": 45.668154668188606,
+        "sourceId": "gnomad-browser",
+        "fetchedAt": "2026-09-30"
+      },
+      "ensemblId": "ENSG00000244731"
+    },
+    {
+      "symbol": "GRIN2A",
+      "name": "Glutamate ionotropic receptor NMDA type subunit 2A",
+      "variantClass": "rare-coding",
+      "function": {
+        "id": "grin2a-function",
+        "text": "GRIN2A encodes the GluN2A NMDA-receptor subunit; rare protein-disrupting variants confer substantial schizophrenia risk, directly implicating glutamate signalling.",
+        "evidence": "strong",
+        "sourceIds": [
+          "schema-browser",
+          "schema-paper"
+        ],
+        "lastReviewed": "2026-09-28"
+      },
+      "linkedReceptorIds": [
+        "GRIN2A"
+      ],
+      "constraint": {
+        "pLI": 0.9999999999997278,
+        "oeLoF": 0.19403343416101207,
+        "oeLoFLower": 0.13864127768565992,
+        "oeLoFUpper": 0.277069250351326,
+        "obsLoF": 22,
+        "expLoF": 113.38252139445228,
+        "sourceId": "gnomad-browser",
+        "fetchedAt": "2026-09-30"
+      },
+      "ensemblId": "ENSG00000183454"
+    },
+    {
+      "symbol": "GRIA3",
+      "name": "Glutamate ionotropic receptor AMPA type subunit 3",
+      "variantClass": "rare-coding",
+      "function": {
+        "id": "gria3-function",
+        "text": "GRIA3 encodes the GluA3 AMPA-receptor subunit that mediates fast excitatory transmission; rare coding variants are enriched in schizophrenia.",
+        "evidence": "strong",
+        "sourceIds": [
+          "schema-browser",
+          "schema-paper"
+        ],
+        "lastReviewed": "2026-09-28"
+      },
+      "constraint": {
+        "pLI": 0.9999999999983294,
+        "oeLoF": 0.04759558187839706,
+        "oeLoFLower": 0.021676906374822263,
+        "oeLoFUpper": 0.12301326471072997,
+        "obsLoF": 3,
+        "expLoF": 63.03106048088165,
+        "sourceId": "gnomad-browser",
+        "fetchedAt": "2026-09-30"
+      },
+      "ensemblId": "ENSG00000125675"
+    },
+    {
+      "symbol": "SETD1A",
+      "name": "SET domain containing 1A (histone methyltransferase)",
+      "variantClass": "rare-coding",
+      "function": {
+        "id": "setd1a-function",
+        "text": "SETD1A encodes a chromatin-modifying enzyme; rare loss-of-function variants carry large schizophrenia risk, pointing to neurodevelopmental gene regulation.",
+        "evidence": "strong",
+        "sourceIds": [
+          "schema-browser",
+          "schema-paper"
+        ],
+        "lastReviewed": "2026-09-28"
+      },
+      "constraint": {
+        "pLI": 1,
+        "oeLoF": 0.19345029803933173,
+        "oeLoFLower": 0.144046955769562,
+        "oeLoFUpper": 0.2637659608742106,
+        "obsLoF": 29,
+        "expLoF": 149.90930638992248,
+        "sourceId": "gnomad-browser",
+        "fetchedAt": "2026-09-30"
+      },
+      "ensemblId": "ENSG00000099381"
+    },
+    {
+      "symbol": "DEL22Q11",
+      "name": "22q11.2 deletion (DiGeorge/velocardiofacial region)",
+      "variantClass": "CNV",
+      "function": {
+        "id": "del22q11-function",
+        "text": "Deletion of the 22q11.2 region is among the largest known genetic risk factors for schizophrenia, also affecting cardiac, immune and cognitive development.",
+        "evidence": "strong",
+        "sourceIds": [
+          "enigma-consortium"
+        ],
+        "lastReviewed": "2026-09-28"
+      }
+    },
+    {
+      "symbol": "AKAP11",
+      "name": "A kinase anchor protein 11",
+      "variantClass": "rare-coding",
+      "effect": {
+        "text": "Ultra-rare protein-truncating variants in AKAP11 confer substantial bipolar disorder risk, with a reported odds ratio of about 7 and a gene-level p-value of 2.83e-9.",
+        "sourceId": "bipolar-exome-akap11-2022"
+      },
+      "function": {
+        "id": "akap11-function",
+        "text": "AKAP11 encodes a scaffold that localises PKA signalling to specific substrates; at protein level AKAP-11 interacts with GSK3B, the kinase hypothesised as a key target of lithium.",
+        "evidence": "strong",
+        "sourceIds": [
+          "bipolar-exome-akap11-2022"
+        ],
+        "lastReviewed": "2026-09-29"
+      },
+      "constraint": {
+        "pLI": 0.999999999999353,
+        "oeLoF": 0.24645893875968963,
+        "oeLoFLower": 0.1889149906030946,
+        "oeLoFUpper": 0.3254677412641181,
+        "obsLoF": 36,
+        "expLoF": 146.06895648082735,
+        "sourceId": "gnomad-browser",
+        "fetchedAt": "2026-09-30"
+      },
+      "ensemblId": "ENSG00000023516"
+    },
+    {
+      "symbol": "GSK3B",
+      "name": "Glycogen synthase kinase 3 beta",
+      "variantClass": "other",
+      "function": {
+        "id": "gsk3b-function",
+        "text": "GSK3B is a constitutively active kinase that suppresses signalling including beta-catenin and is the long-hypothesised cellular target of lithium in bipolar disorder, linked to AKAP11 at the protein level.",
+        "evidence": "moderate",
+        "sourceIds": [
+          "bipolar-exome-akap11-2022",
+          "canmat-bipolar-2018-summary"
+        ],
+        "lastReviewed": "2026-09-29"
+      },
+      "constraint": {
+        "pLI": 0.9998881642451246,
+        "oeLoF": 0.265842832227111,
+        "oeLoFLower": 0.1778658107877667,
+        "oeLoFUpper": 0.40934709278350045,
+        "obsLoF": 15,
+        "expLoF": 56.42431610563574,
+        "sourceId": "gnomad-browser",
+        "fetchedAt": "2026-09-30"
+      },
+      "ensemblId": "ENSG00000082701"
+    },
+    {
+      "symbol": "CHD8",
+      "name": "Chromodomain helicase DNA binding protein 8",
+      "variantClass": "rare-coding",
+      "function": {
+        "id": "chd8-function",
+        "text": "CHD8 is a chromatin remodeler regulating neuronal development; ultra-rare disruptive variants are enriched among bipolar disorder cases and it interacts with schizophrenia risk genes.",
+        "evidence": "strong",
+        "sourceIds": [
+          "bipolar-exome-akap11-2022"
+        ],
+        "lastReviewed": "2026-09-29"
+      },
+      "constraint": {
+        "pLI": 1,
+        "oeLoF": 0.11101211647102627,
+        "oeLoFLower": 0.0834290168673142,
+        "oeLoFUpper": 0.14982206115023283,
+        "obsLoF": 31,
+        "expLoF": 279.2487972075632,
+        "sourceId": "gnomad-browser",
+        "fetchedAt": "2026-09-30"
+      },
+      "ensemblId": "ENSG00000100888"
+    },
+    {
+      "symbol": "BDNF",
+      "name": "Brain-derived neurotrophic factor",
+      "variantClass": "common-GWAS",
+      "function": {
+        "id": "bdnf-function",
+        "text": "BDNF supports neuronal survival and synaptic plasticity through TrkB and p75 receptors, and BDNF-pathway genes and synaptic gene sets are enriched in large genome-wide studies of depression.",
+        "evidence": "strong",
+        "sourceIds": [
+          "pgc-depression-2019"
+        ],
+        "lastReviewed": "2026-09-29"
+      },
+      "linkedReceptorIds": [
+        "NTRK2"
+      ],
+      "constraint": {
+        "pLI": 0.9996001757319627,
+        "oeLoF": 0.051410688266022526,
+        "oeLoFLower": 0.01826937984827174,
+        "oeLoFUpper": 0.24388533993122305,
+        "obsLoF": 1,
+        "expLoF": 19.4512081772868,
+        "sourceId": "gnomad-browser",
+        "fetchedAt": "2026-09-30"
+      },
+      "ensemblId": "ENSG00000176697"
+    },
+    {
+      "symbol": "SLC6A4",
+      "name": "Serotonin transporter gene (SERT)",
+      "variantClass": "common-GWAS",
+      "function": {
+        "id": "slc6a4-gene",
+        "text": "SLC6A4 encodes the serotonin transporter targeted by SSRIs; a promoter polymorphism affecting expression has been studied extensively as a moderator of stress and antidepressant response, though its effect size is small and debated.",
+        "evidence": "moderate",
+        "sourceIds": [
+          "iuphar",
+          "canmat-depression-2023"
+        ],
+        "lastReviewed": "2026-09-29"
+      },
+      "constraint": {
+        "pLI": 0.9998745655239175,
+        "oeLoF": 0.29970591664080554,
+        "oeLoFLower": 0.2141466566970771,
+        "oeLoFUpper": 0.427963840399885,
+        "obsLoF": 22,
+        "expLoF": 73.40529091511655,
+        "sourceId": "gnomad-browser",
+        "fetchedAt": "2026-09-30"
+      },
+      "ensemblId": "ENSG00000108576"
+    },
+    {
+      "symbol": "GRIA1",
+      "name": "Glutamate ionotropic receptor AMPA type subunit 1",
+      "variantClass": "common-GWAS",
+      "function": {
+        "id": "gria1-gene",
+        "text": "GRIA1 encodes the GluA1 AMPA-receptor subunit mediating fast excitatory transmission and plasticity, the pathway through which rapid-acting antidepressants such as ketamine are thought to act.",
+        "evidence": "moderate",
+        "sourceIds": [
+          "ketamine-dep-2026",
+          "iuphar"
+        ],
+        "lastReviewed": "2026-09-29"
+      },
+      "linkedReceptorIds": [
+        "GRIA1"
+      ],
+      "constraint": {
+        "pLI": 0.9999793704168497,
+        "oeLoF": 0.312653670673863,
+        "oeLoFLower": 0.2349688411812718,
+        "oeLoFUpper": 0.42195770025490775,
+        "obsLoF": 31,
+        "expLoF": 99.15124275747553,
+        "sourceId": "gnomad-browser",
+        "fetchedAt": "2026-09-30"
+      },
+      "ensemblId": "ENSG00000155511"
+    },
+    {
+      "symbol": "DLGAP1",
+      "name": "Discs large associated protein 1",
+      "variantClass": "common-GWAS",
+      "function": {
+        "id": "dlgap1-gene",
+        "text": "DLGAP1 encodes a postsynaptic scaffold at excitatory synapses that assembles glutamate receptor and signalling complexes, a candidate gene for cortico-striatal synapse dysfunction in obsessive-compulsive disorder.",
+        "evidence": "moderate",
+        "sourceIds": [
+          "ocd-gwas-2013",
+          "ocd-neurocircuit-taxonomy-2021"
+        ],
+        "lastReviewed": "2026-09-29"
+      },
+      "constraint": {
+        "pLI": 0.9999999999999699,
+        "oeLoF": 0.12120358719824635,
+        "oeLoFLower": 0.07629449046995464,
+        "oeLoFUpper": 0.20061964010661035,
+        "obsLoF": 11,
+        "expLoF": 90.75638975938787,
+        "sourceId": "gnomad-browser",
+        "fetchedAt": "2026-09-30"
+      },
+      "ensemblId": "ENSG00000170579"
+    },
+    {
+      "symbol": "SLC1A1",
+      "name": "Solute carrier family 1 member 1 (EAAT3)",
+      "variantClass": "common-GWAS",
+      "function": {
+        "id": "slc1a1-gene",
+        "text": "SLC1A1 encodes a presynaptic glutamate reuptake transporter that clears synaptic glutamate, central to cortico-striatal glutamatergic signalling implicated in obsessive-compulsive disorder.",
+        "evidence": "moderate",
+        "sourceIds": [
+          "ocd-gwas-2013",
+          "ocd-neurocircuit-taxonomy-2021"
+        ],
+        "lastReviewed": "2026-09-29"
+      },
+      "constraint": {
+        "pLI": 2.0327744630083277e-12,
+        "oeLoF": 0.8062477728897917,
+        "oeLoFLower": 0.6316223286294385,
+        "oeLoFUpper": 1.0396659045780834,
+        "obsLoF": 43,
+        "expLoF": 53.33348065679283,
+        "sourceId": "gnomad-browser",
+        "fetchedAt": "2026-09-30"
+      },
+      "ensemblId": "ENSG00000106688"
+    },
+    {
+      "symbol": "BTBD3",
+      "name": "BTB domain containing 3",
+      "variantClass": "common-GWAS",
+      "function": {
+        "id": "btbd3-gene",
+        "text": "BTBD3 regulates transcriptional programmes and circadian timing and has been implicated as a rare-variant risk gene in obsessive-compulsive disorder alongside immunologically related genes.",
+        "evidence": "moderate",
+        "sourceIds": [
+          "ocd-gwas-2013",
+          "ocd-exome-2016"
+        ],
+        "lastReviewed": "2026-09-29"
+      },
+      "constraint": {
+        "pLI": 0.9493838152566315,
+        "oeLoF": 0.33647718385419234,
+        "oeLoFLower": 0.22222708889921433,
+        "oeLoFUpper": 0.52602165317338,
+        "obsLoF": 14,
+        "expLoF": 41.607576001547564,
+        "sourceId": "gnomad-browser",
+        "fetchedAt": "2026-09-30"
+      },
+      "ensemblId": "ENSG00000132640"
+    },
+    {
+      "symbol": "PARK2",
+      "name": "Parkinson's disease (PARK2) associated protein",
+      "variantClass": "common-GWAS",
+      "function": {
+        "id": "park2-function",
+        "text": "PARK2 encodes parkin, an E3 ubiquitin ligase in the PINK1-PARKIN mitophagy pathway. In a large multi-ancestry PTSD genome-wide study it was the named gene associated with PTSD, and it is also a known Parkinson's disease gene involved in dopamine regulation.",
+        "evidence": "moderate",
+        "sourceIds": [
+          "duncan-ptsd-gwas-2019",
+          "iuphar"
+        ],
+        "lastReviewed": "2026-09-29"
+      },
+      "linkedReceptorIds": [
+        "SLC6A3"
+      ],
+      "constraint": {
+        "geneQueried": "PRKN",
+        "note": "PARK2 is an alias of PRKN; constraint values are PRKN’s.",
+        "pLI": 2.0239024792377776e-18,
+        "oeLoF": 0.9405728253919998,
+        "oeLoFLower": 0.7587660721105522,
+        "oeLoFUpper": 1.1750506931848697,
+        "obsLoF": 56,
+        "expLoF": 59.5381861863392,
+        "sourceId": "gnomad-browser",
+        "fetchedAt": "2026-09-30"
+      },
+      "ensemblId": "ENSG00000185345",
+      "ensemblNote": "Ensembl record is PRKN (PARK2 is an alias)."
+    },
+    {
+      "symbol": "SLC5A12",
+      "name": "Solute carrier family 5 member 12",
+      "variantClass": "other",
+      "function": {
+        "id": "slc5a12-function",
+        "text": "SLC5A12 encodes a sodium-dependent transporter expressed in brain. In a study of 18362 people with attention deficit hyperactivity disorder starting stimulants it was the only locus to reach genome-wide significance, and only in children, for discontinuation of treatment rather than for the disorder itself.",
+        "evidence": "moderate",
+        "sourceIds": [
+          "adhd-stimulant-genetics-2026"
+        ],
+        "lastReviewed": "2026-09-29"
+      },
+      "constraint": {
+        "pLI": 8.94364163190465e-10,
+        "oeLoF": 0.6330823185269476,
+        "oeLoFLower": 0.4998581805124671,
+        "oeLoFUpper": 0.8094621569277076,
+        "obsLoF": 46,
+        "expLoF": 72.66037710077347,
+        "sourceId": "gnomad-browser",
+        "fetchedAt": "2026-09-30"
+      },
+      "ensemblId": "ENSG00000148942"
+    }
+  ]
+}

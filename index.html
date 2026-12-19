@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+    <title>NeuroCircuitry Atlas — 3D Brain &amp; Clinical Psychopharmacology Explorer</title>
+    <meta
+      name="description"
+      content="Interactive 437-structure 3D Brain, Neurocircuitry, Disorder, and Clinical Psychopharmacology Atlas built for psychiatry residents (DNB/MD) and clinicians."
+    />
+    <meta property="og:title" content="NeuroCircuitry Atlas — 3D Brain & Clinical Psychopharmacology Explorer" />
+    <meta
+      property="og:description"
+      content="Interactive 437-structure 3D Brain, Neurocircuitry, Disorder, and Clinical Psychopharmacology Atlas built for psychiatry residents (DNB/MD) and clinicians."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles/atlas.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <!-- ARIA Live Announcements -->
+    <div id="sr-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- 3D Viewport & Projected Labels -->
+    <div id="viewport-container" role="application" aria-label="Interactive 3D Brain Atlas Canvas"></div>
+    <div id="labels-layer" aria-hidden="false"></div>
+
+    <!-- Hover Tooltip -->
+    <div id="hover-tooltip" class="hud-surface" role="tooltip" aria-hidden="true">
+      <div id="tooltip-name" class="tooltip-name"></div>
+      <div id="tooltip-meta" class="tooltip-meta"></div>
+    </div>
+
+    <!-- Initial Model Load Progress -->
+    <div id="atlas-loader" class="hud-surface" role="status" aria-label="Loading 3D Brain Atlas">
+      <div class="loader-row">
+        <span id="loader-msg">Initializing 3D NeuroCircuitry Atlas…</span>
+        <span id="loader-pct" class="sys-count">10%</span>
+      </div>
+      <div class="loader-track">
+        <div id="loader-fill" class="loader-fill"></div>
+      </div>
+    </div>
+
+    <!-- Top Navigation & Live Search Bar -->
+    <header class="top-bar hud-surface" role="banner">
+      <div class="top-left">
+        <span class="brand-title">NeuroCircuitry Atlas</span>
+        <div class="top-search-wrap">
+          <input
+            type="search"
+            id="top-search-input"
+            class="top-search-input"
+            placeholder="Search 437 structures (/)…"
+            aria-label="Search brain structures"
+            autocomplete="off"
+          />
+          <div id="search-results-pop" class="search-results-pop hud-surface" role="listbox" aria-label="Structure matches"></div>
+        </div>
+      </div>
+
+      <nav class="top-nav-links" aria-label="Camera views">
+        <button type="button" class="nav-btn active" data-preset="reset">Reset</button>
+        <button type="button" class="nav-btn" data-preset="lateral">Lateral</button>
+        <button type="button" class="nav-btn" data-preset="medial">Medial</button>
+        <button type="button" class="nav-btn" data-preset="dorsal">Dorsal</button>
+        <button type="button" class="nav-btn" data-preset="anterior">Anterior</button>
+      </nav>
+
+      <div class="top-actions">
+        <button type="button" class="action-btn" id="btn-toggle-systems" aria-label="Toggle anatomy systems panel">Systems</button>
+        <button type="button" class="action-btn hide-xs" id="btn-labels" aria-label="Toggle 3D labels (L)">Labels</button>
+        <button type="button" class="action-btn hide-xs" id="btn-focus-mode" aria-label="Toggle focus mode (F)">Focus</button>
+        <button type="button" class="action-btn hide-xs" id="btn-depth-toggle" aria-label="Toggle Resident or Quick Revision depth">Resident</button>
+        <button type="button" class="action-btn active" id="btn-resident-lab" aria-label="Open Resident Study Lab (K)">Resident Lab</button>
+        <button type="button" class="action-btn hide-xs" id="btn-revision" aria-label="Open DNB Exam Revision Flashcards">Flashcards</button>
+        <button type="button" class="action-btn hide-xs" id="btn-screenshot" aria-label="Export PNG screenshot">PNG</button>
+        <button type="button" class="action-btn hide-xs" id="btn-shortcuts" aria-label="Keyboard shortcuts (?)">?</button>
+        <button type="button" class="action-btn" id="btn-toggle-inspector" aria-label="Toggle clinical inspector">Inspector</button>
+      </div>
+    </header>
+
+    <!-- Left Collapsible Systems Tree & Slicing Planes Drawer -->
+    <aside id="left-drawer" class="left-drawer hud-surface" aria-label="Anatomy systems and slicing planes">
+      <div class="drawer-head">
+        <div>
+          <div class="drawer-head-title">Anatomy Systems</div>
+          <div id="systems-count-sub" class="drawer-head-sub">Loading…</div>
+        </div>
+        <button type="button" class="icon-btn" id="btn-close-systems" aria-label="Close systems drawer">✕</button>
+      </div>
+      <div class="drawer-body">
+        <div class="tree-actions">
+          <button type="button" class="mini-btn" id="btn-sys-show-all">Show All</button>
+          <button type="button" class="mini-btn" id="btn-sys-hide-all">Hide All</button>
+          <button type="button" class="mini-btn" id="btn-sys-reset">Reset</button>
+        </div>
+        <div id="systems-tree-list"></div>
+
+        <div class="slice-box">
+          <div class="section-label" style="margin-bottom:0">Cross-Sectional Slicing Plane</div>
+          <div class="slice-seg" role="group" aria-label="Slice axis">
+            <button type="button" class="mini-btn active" data-slice-axis="off">Off</button>
+            <button type="button" class="mini-btn" data-slice-axis="x">Sagittal</button>
+            <button type="button" class="mini-btn" data-slice-axis="z">Coronal</button>
+            <button type="button" class="mini-btn" data-slice-axis="y">Axial</button>
+          </div>
+          <div class="slider-group" style="justify-content:space-between">
+            <span>Position</span>
+            <input type="range" id="slider-slice" min="0" max="1" step="0.01" value="0.50" disabled aria-label="Slice position" style="flex:1" />
+            <span id="val-slice" class="slider-val">50%</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Guided Tour & 3D Pinpoint Drill Floating Banners -->
+    <section id="tour-banner" class="hud-surface" aria-label="Guided disorder tour"></section>
+    <section id="pinpoint-banner" class="hud-surface" aria-label="3D Anatomy Pinpoint Drill"></section>
+
+    <!-- Right Inspector Drawer (Structure / Clinical / Disorder) -->
+    <aside id="inspector-drawer" class="inspector-drawer hud-surface" aria-label="Clinical and anatomical inspector">
+      <div class="inspector-header">
+        <div style="min-width:0;flex:1">
+          <div id="inspector-kicker" class="inspector-kicker"><span>Psychiatry Resident Learning Atlas</span></div>
+          <h1 id="inspector-title" class="inspector-title">Select a structure, circuit, drug, or disorder</h1>
+        </div>
+        <div class="inspector-head-actions">
+          <button type="button" class="icon-btn" id="btn-star-inspector" hidden aria-label="Star for high-yield revision" title="Star for High-Yield Revision">★</button>
+          <button type="button" class="icon-btn" id="btn-print-inspector" hidden aria-label="Print one-page summary" title="Print One-Page Summary">⎙</button>
+          <button type="button" class="icon-btn" id="btn-close-inspector" aria-label="Close inspector">✕</button>
+        </div>
+      </div>
+      <div id="inspector-body" class="inspector-body">
+        <div class="inspector-section">
+          <div class="section-label">Resident Quick Start</div>
+          <p class="inspector-prose">
+            Click any of the <strong>437 TA2-classified meshes</strong> on the 3D brain to inspect its anatomical path, plain-language function, cited receptors expressed there, linked psychiatric circuits, and your personal viva notes.
+          </p>
+          <p class="inspector-prose" style="margin-top:8px">
+            Open <strong>Resident Lab (K)</strong> for 10 structured clinical case rounds, an interactive 18-target <strong>3D Pinpoint Anatomy Drill (P)</strong>, a 39-drug side-by-side comparator, a 21-receptor side-effect map, and your DNB readiness tracker.
+          </p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Bottom Unified Control Dock -->
+    <div id="bottom-dock-wrap" class="bottom-dock-wrap">
+      <button type="button" id="dock-collapse-btn" class="dock-collapse-btn" aria-expanded="true">▼ Hide Dock (H)</button>
+      <section class="bottom-dock hud-surface" aria-label="Explorer control dock">
+        <div class="dock-header-row">
+          <div class="dock-tabs" role="tablist" aria-label="Explorer tabs">
+            <button type="button" class="dock-tab active" role="tab" aria-selected="true" data-tab="pathways">Pathways</button>
+            <button type="button" class="dock-tab" role="tab" aria-selected="false" data-tab="transmitters">Transmitters</button>
+            <button type="button" class="dock-tab" role="tab" aria-selected="false" data-tab="syndromes">Syndromes</button>
+            <button type="button" class="dock-tab" role="tab" aria-selected="false" data-tab="drugs">Pharmacology (39)</button>
+            <button type="button" class="dock-tab" role="tab" aria-selected="false" data-tab="disorders">Disorders (11)</button>
+            <button type="button" class="dock-tab" role="tab" aria-selected="false" data-tab="study">Resident Study</button>
+            <button type="button" class="dock-tab" role="tab" aria-selected="false" data-tab="view">View &amp; Model</button>
+          </div>
+          <div id="dock-summary" class="dock-summary">Loading 3D atlas…</div>
+        </div>
+
+        <!-- Pathways / Circuits Panel -->
+        <div id="panel-pathways" class="dock-panel active" role="tabpanel">
+          <div id="pathways-strip" class="dock-strip"></div>
+          <div class="dock-filter-row">
+            <button type="button" class="ctrl-btn is-active" id="btn-circuit-play">Pause Pulse</button>
+            <div class="slider-group">
+              <span>Speed</span>
+              <input type="range" id="slider-pulse-speed" min="0.2" max="2.5" step="0.1" value="1.0" aria-label="Circuit pulse speed" />
+              <span id="val-pulse-speed" class="slider-val">1.0×</span>
+            </div>
+            <button type="button" class="ctrl-btn" id="btn-circuit-clear">Reset Overlay</button>
+            <span id="pathways-omitted-line" class="metric-key" hidden style="color:#fde68a"></span>
+          </div>
+        </div>
+
+        <!-- Transmitters Panel -->
+        <div id="panel-transmitters" class="dock-panel" role="tabpanel">
+          <div class="dock-filter-row">
+            <input type="search" id="search-transmitters" class="dock-search" placeholder="Filter neurotransmitters…" aria-label="Filter neurotransmitters" />
+            <div id="transmitters-strip" class="dock-strip" style="flex:1"></div>
+          </div>
+        </div>
+
+        <!-- Syndromes Panel -->
+        <div id="panel-syndromes" class="dock-panel" role="tabpanel">
+          <div class="dock-filter-row">
+            <input type="search" id="search-syndromes" class="dock-search" placeholder="Filter syndromes…" aria-label="Filter syndromes" />
+            <div id="syndromes-strip" class="dock-strip" style="flex:1"></div>
+          </div>
+        </div>
+
+        <!-- Pharmacology / Drugs Panel (39 Psychotropics + Class Filter + Comparator) -->
+        <div id="panel-drugs" class="dock-panel" role="tabpanel">
+          <div class="dock-filter-row">
+            <input type="search" id="search-drugs" class="dock-search" placeholder="Filter 39 psychotropics…" aria-label="Filter psychotropics" />
+            <div style="display:flex;gap:4px;flex-wrap:wrap" role="group" aria-label="Drug class filter">
+              <button type="button" class="mini-btn active" data-drug-class="all">All</button>
+              <button type="button" class="mini-btn" data-drug-class="antipsychotic">Antipsychotics</button>
+              <button type="button" class="mini-btn" data-drug-class="antidepressant">Antidepressants</button>
+              <button type="button" class="mini-btn" data-drug-class="mood">Mood</button>
+              <button type="button" class="mini-btn" data-drug-class="anxiolytic">Anxiolytics</button>
+              <button type="button" class="mini-btn" data-drug-class="adhd_other">ADHD / Other</button>
+            </div>
+            <button type="button" class="mini-btn active" id="btn-open-drug-compare-inline" style="margin-left:auto">Compare 2–3 Drugs ↗</button>
+          </div>
+          <div id="drugs-strip" class="dock-strip"></div>
+        </div>
+
+        <!-- 11 Disorders Panel (ICD-11 Block Grouped) -->
+        <div id="panel-disorders" class="dock-panel" role="tabpanel">
+          <div class="dock-filter-row">
+            <input type="search" id="search-disorders" class="dock-search" placeholder="Filter disorders or ICD-11 block…" aria-label="Filter disorders" />
+            <div id="disorders-strip" class="dock-strip" style="flex:1"></div>
+          </div>
+        </div>
+
+        <!-- Resident Study Hub Panel -->
+        <div id="panel-study" class="dock-panel" role="tabpanel">
+          <div class="dock-strip">
+            <button type="button" class="ctrl-btn is-active" id="btn-dock-cases">Clinical Case Rounds (10)</button>
+            <button type="button" class="ctrl-btn is-amber" id="btn-dock-pinpoint">3D Anatomy Pinpoint Drill (18)</button>
+            <button type="button" class="ctrl-btn" id="btn-dock-compare">Side-by-Side Drug Comparator</button>
+            <button type="button" class="ctrl-btn" id="btn-dock-receptors">Receptor → Side-Effect Map (21)</button>
+            <button type="button" class="ctrl-btn" id="btn-dock-flashcards">DNB Flashcards</button>
+            <button type="button" class="ctrl-btn" id="btn-dock-dashboard">DNB Readiness &amp; Notebook</button>
+          </div>
+        </div>
+
+        <!-- View & Model Panel (Preserves All Existing Controls) -->
+        <div id="panel-view" class="dock-panel" role="tabpanel">
+          <div class="view-controls-row">
+            <div class="slider-group">
+              <label for="slider-cortex">Cortex α</label>
+              <input type="range" id="slider-cortex" min="0.05" max="1" step="0.05" value="0.88" />
+              <span id="val-cortex" class="slider-val">88%</span>
+            </div>
+            <div class="slider-group">
+              <label for="slider-explode">Explode</label>
+              <input type="range" id="slider-explode" min="0" max="1" step="0.02" value="0" />
+              <span id="val-explode" class="slider-val">0%</span>
+            </div>
+            <div style="display:flex;gap:4px" role="group" aria-label="Hemisphere isolation">
+              <button type="button" class="ctrl-btn is-active" id="hemi-both">Both</button>
+              <button type="button" class="ctrl-btn" id="hemi-left">Left</button>
+              <button type="button" class="ctrl-btn" id="hemi-right">Right</button>
+            </div>
+            <button type="button" class="ctrl-btn" id="btn-lobe-colors">Lobe Colors</button>
+            <button type="button" class="ctrl-btn" id="btn-func-colors">Function Colors</button>
+            <button type="button" class="ctrl-btn" id="btn-autorotate">Auto-Rotate</button>
+            <select id="select-structure" class="select-input" aria-label="Jump to structure">
+              <option value="">Jump to structure…</option>
+            </select>
+            <label class="ctrl-btn file-btn">
+              Load .glb
+              <input type="file" id="input-glb" accept=".glb" aria-label="Load custom GLB brain file" />
+            </label>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Always-Visible Compliance & Attribution Footer -->
+    <footer id="compliance-footer" class="compliance-footer" role="contentinfo">
+      <div class="footer-disclaimer">
+        Educational reference, not for clinical decision-making. Deep-nuclei/tract positions are approximate (~7 mm, MNI-registered).
+      </div>
+      <div class="footer-links">
+        <button type="button" class="footer-link-btn" id="btn-footer-about">About &amp; Licences</button>
+        <button type="button" class="footer-link-btn" id="btn-footer-shortcuts">Shortcuts (?)</button>
+      </div>
+    </footer>
+
+    <!-- Modal 1: Resident Study Lab (Cases / Drug Comparator / Receptor Map / DNB Readiness) -->
+    <div id="resident-lab-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="resident-lab-title">
+      <div class="modal-card modal-card-wide hud-surface">
+        <div class="drawer-head">
+          <div>
+            <div id="resident-lab-title" class="drawer-head-title">Psychiatry Resident Learning Lab</div>
+            <div class="drawer-head-sub">Case Rounds · Drug Comparator · Receptor Map · DNB Readiness &amp; Notebook</div>
+          </div>
+          <button type="button" class="icon-btn" data-close-modal aria-label="Close Resident Study Lab">✕</button>
+        </div>
+        <div id="resident-lab-body" class="modal-body"></div>
+      </div>
+    </div>
+
+    <!-- Modal 2: Synaptic Zoom Schematic -->
+    <div id="synapse-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="synapse-title">
+      <div class="modal-card hud-surface">
+        <div class="drawer-head">
+          <div id="synapse-title" class="drawer-head-title">Synaptic Zoom Schematic</div>
+          <button type="button" class="icon-btn" data-close-modal aria-label="Close synaptic zoom">✕</button>
+        </div>
+        <div id="synapse-body" class="modal-body"></div>
+      </div>
+    </div>
+
+    <!-- Modal 3: DNB Exam Revision Flashcards -->
+    <div id="revision-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="revision-title">
+      <div class="modal-card hud-surface">
+        <div class="drawer-head">
+          <div id="revision-title" class="drawer-head-title">DNB Exam-Revision Flashcards</div>
+          <button type="button" class="icon-btn" data-close-modal aria-label="Close exam revision">✕</button>
+        </div>
+        <div id="revision-body" class="modal-body"></div>
+      </div>
+    </div>
+
+    <!-- Modal 4: Keyboard Shortcuts -->
+    <div id="shortcuts-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="shortcuts-title">
+      <div class="modal-card hud-surface">
+        <div class="drawer-head">
+          <div id="shortcuts-title" class="drawer-head-title">Keyboard Shortcuts</div>
+          <button type="button" class="icon-btn" data-close-modal aria-label="Close shortcuts">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="kbd-grid">
+            <div class="kbd-row"><span>Open Resident Study Lab</span><kbd>K</kbd></div>
+            <div class="kbd-row"><span>Launch 3D Anatomy Pinpoint Drill</span><kbd>P</kbd></div>
+            <div class="kbd-row"><span>Focus structure search</span><kbd>/</kbd></div>
+            <div class="kbd-row"><span>Toggle shortcuts overlay</span><kbd>?</kbd></div>
+            <div class="kbd-row"><span>Collapse / expand bottom dock</span><kbd>H</kbd></div>
+            <div class="kbd-row"><span>Toggle projected 3D labels</span><kbd>L</kbd></div>
+            <div class="kbd-row"><span>Toggle Focus mode</span><kbd>F</kbd></div>
+            <div class="kbd-row"><span>Reset camera view</span><kbd>R</kbd></div>
+            <div class="kbd-row"><span>Flip flashcard (in Revision)</span><kbd>Space</kbd></div>
+            <div class="kbd-row"><span>Close modal / exit drill</span><kbd>Esc</kbd></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal 5: About, Scope & Third-Party Licences -->
+    <div id="about-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="about-title">
+      <div class="modal-card hud-surface">
+        <div class="drawer-head">
+          <div id="about-title" class="drawer-head-title">About NeuroCircuitry Atlas &amp; Licences</div>
+          <button type="button" class="icon-btn" data-close-modal aria-label="Close about modal">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="omitted-note">
+            <strong>Educational Reference Only:</strong> Designed for psychiatry residents (DNB/MD) and clinicians as a visual learning aid. It is not a medical device, diagnostic tool, or prescribing guide. Always verify clinical decisions and dosages against current Indian Psychiatric Society (IPS) Clinical Practice Guidelines, CDSCO/BNF labels, and institutional protocols.
+          </div>
+          <div>
+            <div class="section-label">Anatomical Accuracy &amp; Precision Badges</div>
+            <p class="inspector-prose">
+              Cortical and macro-anatomical meshes are derived from Z-Anatomy / BodyParts3D. Deep nuclei and tract placements are MNI-registered approximations (~7 mm registration tolerance). Omitted brainstem nuclei (e.g., VTA, Locus Coeruleus) are disclosed transparently or displayed with a <code>schematic</code> marker badge rather than fabricated as segmented geometry.
+            </p>
+          </div>
+          <div>
+            <div class="section-label">Licences &amp; Attribution</div>
+            <ul class="source-list">
+              <li class="inspector-prose"><strong>3D Brain Anatomy (brain.glb, manifest.json):</strong> Z-Anatomy &amp; BodyParts3D (DBCLS) — licensed under <strong>CC BY-SA 4.0</strong>.</li>
+              <li class="inspector-prose"><strong>Educational Clinical &amp; Disorder Content (/content, /public/data):</strong> Adapted from NeuroMap Brain 3D — licensed under <strong>CC BY-SA 4.0</strong>.</li>
+              <li class="inspector-prose"><strong>Application Code &amp; Google Draco Decoder:</strong> Licensed under <strong>Apache License 2.0</strong>.</li>
+              <li class="inspector-prose"><strong>Three.js (v0.160.0):</strong> Licensed under the <strong>MIT License</strong>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Printable One-Page Summary Sheet (Print Media Only) -->
+    <article id="print-summary-sheet" aria-hidden="true"></article>
+
+    <!-- WebGL Fallback Screen -->
+    <div id="webgl-fallback" role="alert">
+      <div class="modal-card hud-surface" style="padding:24px;max-width:480px">
+        <h2 class="inspector-title" style="margin-bottom:8px">WebGL 3D Context Unavailable</h2>
+        <p class="inspector-prose">
+          Your browser or graphics driver does not currently support WebGL rendering. Enable hardware acceleration or open NeuroCircuitry Atlas in a modern Chromium, Firefox, or Safari browser to inspect the 437-structure 3D brain.
+        </p>
+      </div>
+    </div>
+
+    <script type="module" src="/src/app.js"></script>
+  </body>
+</html>
