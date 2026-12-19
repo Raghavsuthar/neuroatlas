@@ -74,11 +74,13 @@ Covered knowledge domains per structure:
 - **Psychiatry:** disorder circuit role, symptom domains, imaging/genetic findings, treatment targets.
 - **Clinical:** lesion signs, eponymous syndromes, imaging biomarkers, relevant measurements.
 
-Coverage: 208 structures across cortex, deep grey / basal ganglia, diencephalon (thalamus & hypothalamus), brainstem (incl. schematic VTA / raphe / locus coeruleus), cerebellum, white-matter tracts, ventricular system, cranial nerves, arteries, and dural venous sinuses & meninges.
+Coverage: 209 structures across cortex, deep grey / basal ganglia, diencephalon (thalamus & hypothalamus), brainstem (incl. schematic VTA / raphe / locus coeruleus), cerebellum, white-matter tracts, ventricular system, cranial nerves, arteries, and dural venous sinuses & meninges.
 
 Structures not separately meshed in the source atlas (e.g. glossopharyngeal nerve, Sylvian fissure as a discrete mesh) are flagged with empty `atlasLabels` / `schematic` precision rather than guessed.
 
-## Licences & Attribution
+### Surface in the UI
+
+Click any 3D mesh (or use `/` live search) to open the Structure Inspector. In **Resident** depth, a "Whole Medical Knowledge" section appears below the plain-language function, showing cited anatomy, physiology, psychiatry and clinical correlation with evidence badges and source links. Switch to **Quick Rev** (`F` / depth toggle) to hide the detailed citations and keep the concise summary. The Resident ↔ Quick Rev toggle re-renders the panel instantly.
 
 ## Licences & Attribution
 

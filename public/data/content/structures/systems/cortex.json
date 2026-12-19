@@ -1810,6 +1810,105 @@
       "lastReviewed": "2026-12-19"
     },
     {
+      "id": "hippocampus",
+      "label": "Hippocampus",
+      "system": "cortex",
+      "category": "cortex",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": ["Hippocampus"],
+      "synonyms": ["hippocampus proper", "cornu ammonis (CA1-CA4), dentate gyrus, subiculum"],
+      "ta2": ["Central nervous system", "Brain", "Cerebrum", "Limbic lobe", "Telencephalon"],
+      "anatomy": {
+        "summary": "Medial temporal limbic cortex (archicortex) essential for forming new episodic memories and spatial navigation; affected early in Alzheimer's disease.",
+        "details": [
+          {
+            "id": "hip-anat-1",
+            "text": "The hippocampus lies in the medial temporal lobe, inside the temporal horn of the lateral ventricle; it includes the cornu ammonis (CA1–CA4), dentate gyrus and subiculum, with a three-layered archicortical histology.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "anatomy"
+          },
+          {
+            "id": "hip-anat-2",
+            "text": "It connects via the fornix to the mamillary bodies and septal nuclei, and via the entorhinal cortex (parahippocampal gyrus) to neocortex — the main gateway of the Papez memory circuit.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": ["duus-neuroanatomy", "paxinos-human-brain-atlas"],
+            "lastReviewed": "2026-12-19",
+            "domain": "histology"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Encodes and consolidates new episodic (declara­tive) memories and supports spatial navigation and contextual learning.",
+        "details": [
+          {
+            "id": "hip-phys-1",
+            "text": "Place cells in the hippocampus encode spatial location; hippocampal long-term potentiation (LTP) underlies memory formation, with consolidation gradually shifting memories to neocortex over time.",
+            "evidence": "strong",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          },
+          {
+            "id": "hip-phys-2",
+            "text": "The hippocampus binds together what, where and when elements of an episode via theta and sharp-wave-ripple oscillations, replaying experiences during rest and sleep.",
+            "evidence": "moderate",
+            "sourceIds": ["paxinos-human-brain-atlas", "duus-neuroanatomy"],
+            "lastReviewed": "2026-12-19",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Smaller hippocampal volume in recurrent/early-onset depression and PTSD; central to memory and stress-related disorders.",
+        "details": [
+          {
+            "id": "hip-psych-1",
+            "text": "ENIGMA found smaller hippocampi (~1% volume reduction, d ≈ −0.14) in depression, stronger in recurrent/early-onset illness and absent at first episode; smaller hippocampi are also reported in PTSD.",
+            "evidence": "strong",
+            "sourceIds": ["enigma-mdd-subcort-2016", "logue-ptsd-2018"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          },
+          {
+            "id": "hip-psych-2",
+            "text": "Chronic stress and elevated cortisol can impair hippocampal neurogenesis and dendritic integrity, contributing to memory complaints in depression and PTSD.",
+            "evidence": "moderate",
+            "sourceIds": ["canmat-depression-2023", "logue-ptsd-2018"],
+            "lastReviewed": "2026-12-19",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Hippocampal sclerosis causes mesial temporal lobe epilepsy; early Alzheimer's pathology affects entorhinal cortex and hippocampus.",
+        "details": [
+          {
+            "id": "hip-clin-1",
+            "text": "Mesial temporal sclerosis (hippocampal neuronal loss and gliosis) is a common cause of drug-resistant temporal lobe epilepsy with aura, déjà vu and impaired awareness seizures.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          },
+          {
+            "id": "hip-clin-2",
+            "text": "Bilateral hippocampal damage (e.g., hypoxia, encephalitis) causes severe anterograde amnesia with relatively preserved short-term and procedural memory.",
+            "evidence": "established",
+            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "lastReviewed": "2026-12-19",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": ["medial-occipitotemporal-gyrus", "fornix", "mamillary-body", "anterior-nuclei-thalamus", "entorhinal-cortex", "amygdala"],
+      "disorderLinks": ["mdd", "ptsd"],
+      "circuitLinks": ["default_mode_network"],
+      "lastReviewed": "2026-12-19"
+    },
+    {
       "id": "lateral-occipitotemporal-gyrus",
       "label": "Lateral occipitotemporal gyrus",
       "system": "cortex",

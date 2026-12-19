@@ -18,6 +18,7 @@ import { createClinicalLayer } from './clinical.js';
 import { createDisorderEngine } from './disorder.js';
 import { createRevisionTools } from './revision.js';
 import { createResidentLab } from './resident-lab.js';
+import { renderStructureMedicalHtml } from './structure-medical.js';
 
 let viewer;
 let circuitEngine;
@@ -26,14 +27,22 @@ let disorderEngine;
 let revisionTools;
 let residentLab;
 
+// Last inspected structure, used to re-render the medical-knowledge panel
+// when the Resident / Quick Rev depth toggle changes.
+let lastInspectedAnat = null;
+let lastInspectedMesh = null;
+
 /* =========================================================================
    STRUCTURE CLICK-TO-INSPECT RENDERER (P1 + P2 + RECEPTOR MAP + NOTES)
    ========================================================================= */
 
-function renderStructureInspector(anat, mesh) {
+async function renderStructureInspector(anat, mesh) {
   if (appState.pinpointActive && residentLab?.handleStructureClick(anat, mesh)) {
     return;
   }
+
+  lastInspectedAnat = anat;
+  lastInspectedMesh = mesh;
 
   appState.inspectorMode = 'structure';
   appState.inspectorOpen = true;
@@ -134,9 +143,22 @@ function renderStructureInspector(anat, mesh) {
       ${circuitsHtml}
     </div>
     ${noteHtml}
+    <div id="inspector-medical" class="inspector-section"></div>
   `;
 
   bindResidentNoteInputs(body);
+
+  // Whole-medical-knowledge panel: Resident depth only, cited anatomy/physiology/psychiatry/clinical.
+  const medicalEl = document.getElementById('inspector-medical');
+  if (medicalEl) {
+    const isResident = appState.depth === 'resident';
+    medicalEl.style.display = isResident ? '' : 'none';
+    if (isResident) {
+      const medicalHtml = await renderStructureMedicalHtml(anat.label);
+      if (medicalHtml) medicalEl.innerHTML = medicalHtml;
+      else medicalEl.style.display = 'none';
+    }
+  }
 
   // Sync structure <select>
   const selectEl = document.getElementById('select-structure');
@@ -666,6 +688,8 @@ async function init() {
     if (appState.inspectorMode === 'disorder') disorderEngine.renderDisorderInspector();
     else if (appState.inspectorMode === 'clinical' && appState.activeClinical) {
       clinicalLayer.renderDetail(appState.activeClinical.layer, appState.activeClinical.id, { pushHash: false });
+    } else if (appState.inspectorMode === 'structure' && lastInspectedAnat) {
+      renderStructureInspector(lastInspectedAnat, lastInspectedMesh);
     }
   });
 

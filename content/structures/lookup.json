@@ -1,0 +1,3681 @@
+{
+  "note": "Flat lookup: atlas label / markerId -> structure medical-content entry(s). Built from content/structures/systems/*.json.",
+  "totalStructures": 209,
+  "totalLabelMappings": 237,
+  "uniqueKeys": 213,
+  "lookup": {
+    "Internal carotid artery": [
+      {
+        "id": "internal-carotid-artery",
+        "label": "Internal carotid artery",
+        "system": "arteries",
+        "systemLabel": "Arteries (circle of Willis)",
+        "category": "arteries",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Internal carotid artery"
+        ]
+      }
+    ],
+    "Anterior cerebral artery": [
+      {
+        "id": "anterior-cerebral-artery",
+        "label": "Anterior cerebral artery",
+        "system": "arteries",
+        "systemLabel": "Arteries (circle of Willis)",
+        "category": "arteries",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Anterior cerebral artery"
+        ]
+      }
+    ],
+    "Anterior communicating artery": [
+      {
+        "id": "anterior-communicating-artery",
+        "label": "Anterior communicating artery",
+        "system": "arteries",
+        "systemLabel": "Arteries (circle of Willis)",
+        "category": "arteries",
+        "side": "midline",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Anterior communicating artery"
+        ]
+      }
+    ],
+    "Middle cerebral artery (M1-segment)": [
+      {
+        "id": "middle-cerebral-artery-m1",
+        "label": "Middle cerebral artery (M1-segment)",
+        "system": "arteries",
+        "systemLabel": "Arteries (circle of Willis)",
+        "category": "arteries",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Middle cerebral artery (M1-segment)"
+        ]
+      }
+    ],
+    "Posterior cerebral artery": [
+      {
+        "id": "posterior-cerebral-artery",
+        "label": "Posterior cerebral artery",
+        "system": "arteries",
+        "systemLabel": "Arteries (circle of Willis)",
+        "category": "arteries",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Posterior cerebral artery"
+        ]
+      }
+    ],
+    "Posterior communicating artery": [
+      {
+        "id": "posterior-communicating-artery",
+        "label": "Posterior communicating artery",
+        "system": "arteries",
+        "systemLabel": "Arteries (circle of Willis)",
+        "category": "arteries",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Posterior communicating artery"
+        ]
+      }
+    ],
+    "Basilar artery": [
+      {
+        "id": "basilar-artery",
+        "label": "Basilar artery",
+        "system": "arteries",
+        "systemLabel": "Arteries (circle of Willis)",
+        "category": "arteries",
+        "side": "midline",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Basilar artery"
+        ]
+      }
+    ],
+    "Vertebral artery": [
+      {
+        "id": "vertebral-artery",
+        "label": "Vertebral artery",
+        "system": "arteries",
+        "systemLabel": "Arteries (circle of Willis)",
+        "category": "arteries",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Vertebral artery"
+        ]
+      }
+    ],
+    "Anterior inferior cerebellar artery": [
+      {
+        "id": "anterior-inferior-cerebellar-artery",
+        "label": "Anterior inferior cerebellar artery",
+        "system": "arteries",
+        "systemLabel": "Arteries (circle of Willis)",
+        "category": "arteries",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Anterior inferior cerebellar artery"
+        ]
+      }
+    ],
+    "Posterior inferior cerebellar artery": [
+      {
+        "id": "posterior-inferior-cerebellar-artery",
+        "label": "Posterior inferior cerebellar artery",
+        "system": "arteries",
+        "systemLabel": "Arteries (circle of Willis)",
+        "category": "arteries",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Posterior inferior cerebellar artery"
+        ]
+      }
+    ],
+    "Superior cerebellar artery": [
+      {
+        "id": "superior-cerebellar-artery",
+        "label": "Superior cerebellar artery",
+        "system": "arteries",
+        "systemLabel": "Arteries (circle of Willis)",
+        "category": "arteries",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Superior cerebellar artery"
+        ]
+      }
+    ],
+    "Anterior spinal artery": [
+      {
+        "id": "anterior-spinal-artery",
+        "label": "Anterior spinal artery",
+        "system": "arteries",
+        "systemLabel": "Arteries (circle of Willis)",
+        "category": "arteries",
+        "side": "midline",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Anterior spinal artery"
+        ]
+      }
+    ],
+    "Ophthalmic artery": [
+      {
+        "id": "ophthalmic-artery",
+        "label": "Ophthalmic artery",
+        "system": "arteries",
+        "systemLabel": "Arteries (circle of Willis)",
+        "category": "arteries",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Ophthalmic artery"
+        ]
+      }
+    ],
+    "Callosomarginal artery": [
+      {
+        "id": "callosomarginal-artery",
+        "label": "Callosomarginal artery",
+        "system": "arteries",
+        "systemLabel": "Arteries (circle of Willis)",
+        "category": "arteries",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Callosomarginal artery"
+        ]
+      }
+    ],
+    "Pericallosal artery": [
+      {
+        "id": "pericallosal-artery",
+        "label": "Pericallosal artery",
+        "system": "arteries",
+        "systemLabel": "Arteries (circle of Willis)",
+        "category": "arteries",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Pericallosal artery"
+        ]
+      }
+    ],
+    "Distal lateral striate branches": [
+      {
+        "id": "distal-lateral-striate-branches",
+        "label": "Distal lateral striate branches (lenticulostriate)",
+        "system": "arteries",
+        "systemLabel": "Arteries (circle of Willis)",
+        "category": "arteries",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Distal lateral striate branches"
+        ]
+      }
+    ],
+    "Proximal lateral striate branches": [
+      {
+        "id": "proximal-lateral-striate-branches",
+        "label": "Proximal lateral striate branches",
+        "system": "arteries",
+        "systemLabel": "Arteries (circle of Willis)",
+        "category": "arteries",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Proximal lateral striate branches"
+        ]
+      }
+    ],
+    "Lateral pontine branches of basilar artery": [
+      {
+        "id": "lateral-pontine-branches-basilar",
+        "label": "Lateral pontine branches of basilar artery",
+        "system": "arteries",
+        "systemLabel": "Arteries (circle of Willis)",
+        "category": "arteries",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Lateral pontine branches of basilar artery"
+        ]
+      }
+    ],
+    "Medial pontine branches of basilar artery": [
+      {
+        "id": "medial-pontine-branches-basilar",
+        "label": "Medial pontine branches of basilar artery",
+        "system": "arteries",
+        "systemLabel": "Arteries (circle of Willis)",
+        "category": "arteries",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Medial pontine branches of basilar artery"
+        ]
+      }
+    ],
+    "Insular branches of middle cerebral artery (M2)": [
+      {
+        "id": "insular-branches-mca-m2",
+        "label": "Insular branches of middle cerebral artery (M2)",
+        "system": "arteries",
+        "systemLabel": "Arteries (circle of Willis)",
+        "category": "arteries",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Insular branches of middle cerebral artery (M2)",
+          "Insular branches of middle cerebral artery (M2-segment)"
+        ]
+      }
+    ],
+    "Insular branches of middle cerebral artery (M2-segment)": [
+      {
+        "id": "insular-branches-mca-m2",
+        "label": "Insular branches of middle cerebral artery (M2)",
+        "system": "arteries",
+        "systemLabel": "Arteries (circle of Willis)",
+        "category": "arteries",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Insular branches of middle cerebral artery (M2)",
+          "Insular branches of middle cerebral artery (M2-segment)"
+        ]
+      }
+    ],
+    "Parietal branches of middle cerebral artery": [
+      {
+        "id": "parietal-branches-mca",
+        "label": "Parietal branches of middle cerebral artery",
+        "system": "arteries",
+        "systemLabel": "Arteries (circle of Willis)",
+        "category": "arteries",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Parietal branches of middle cerebral artery"
+        ]
+      }
+    ],
+    "Temporal branches of middle cerebral artery": [
+      {
+        "id": "temporal-branches-mca",
+        "label": "Temporal branches of middle cerebral artery",
+        "system": "arteries",
+        "systemLabel": "Arteries (circle of Willis)",
+        "category": "arteries",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Temporal branches of middle cerebral artery"
+        ]
+      }
+    ],
+    "Frontal branches of callosomarginal artery": [
+      {
+        "id": "frontal-branches-callosomarginal",
+        "label": "Frontal branches of callosomarginal artery",
+        "system": "arteries",
+        "systemLabel": "Arteries (circle of Willis)",
+        "category": "arteries",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Frontal branches of callosomarginal artery"
+        ]
+      }
+    ],
+    "Orbitofrontal branches of anterior cerebral artery": [
+      {
+        "id": "orbitofrontal-branches-aca",
+        "label": "Orbitofrontal branches of anterior cerebral artery",
+        "system": "arteries",
+        "systemLabel": "Arteries (circle of Willis)",
+        "category": "arteries",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Orbitofrontal branches of anterior cerebral artery"
+        ]
+      }
+    ],
+    "Midbrain": [
+      {
+        "id": "midbrain",
+        "label": "Midbrain",
+        "system": "brainstem",
+        "systemLabel": "Brainstem",
+        "category": "brainstem",
+        "side": "midline",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Midbrain"
+        ]
+      }
+    ],
+    "Pons": [
+      {
+        "id": "pons",
+        "label": "Pons",
+        "system": "brainstem",
+        "systemLabel": "Brainstem",
+        "category": "brainstem",
+        "side": "midline",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Pons"
+        ]
+      }
+    ],
+    "Medulla oblongata": [
+      {
+        "id": "medulla-oblongata",
+        "label": "Medulla oblongata",
+        "system": "brainstem",
+        "systemLabel": "Brainstem",
+        "category": "brainstem",
+        "side": "midline",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Medulla oblongata"
+        ]
+      }
+    ],
+    "Red nucleus": [
+      {
+        "id": "red-nucleus",
+        "label": "Red nucleus",
+        "system": "brainstem",
+        "systemLabel": "Brainstem",
+        "category": "brainstem",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Red nucleus"
+        ]
+      }
+    ],
+    "Superior colliculus": [
+      {
+        "id": "superior-colliculus",
+        "label": "Superior colliculus",
+        "system": "brainstem",
+        "systemLabel": "Brainstem",
+        "category": "brainstem",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Superior colliculus"
+        ]
+      }
+    ],
+    "Inferior colliculus": [
+      {
+        "id": "inferior-colliculus",
+        "label": "Inferior colliculus",
+        "system": "brainstem",
+        "systemLabel": "Brainstem",
+        "category": "brainstem",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Inferior colliculus"
+        ]
+      }
+    ],
+    "Olive": [
+      {
+        "id": "olive",
+        "label": "Olive (inferior olivary nucleus)",
+        "system": "brainstem",
+        "systemLabel": "Brainstem",
+        "category": "brainstem",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Olive"
+        ]
+      }
+    ],
+    "Interpeduncular fossa": [
+      {
+        "id": "interpeduncular-fossa",
+        "label": "Interpeduncular fossa",
+        "system": "brainstem",
+        "systemLabel": "Brainstem",
+        "category": "brainstem",
+        "side": "midline",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Interpeduncular fossa"
+        ]
+      }
+    ],
+    "Base of peduncle": [
+      {
+        "id": "base-of-peduncle",
+        "label": "Base of peduncle (cerebral peduncle)",
+        "system": "brainstem",
+        "systemLabel": "Brainstem",
+        "category": "brainstem",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Base of peduncle"
+        ]
+      }
+    ],
+    "vta": [
+      {
+        "id": "marker-vta",
+        "label": "Ventral tegmental area (VTA)",
+        "system": "brainstem",
+        "systemLabel": "Brainstem",
+        "category": "brainstem",
+        "side": "both",
+        "precision": "schematic",
+        "markerId": "vta",
+        "atlasLabels": []
+      }
+    ],
+    "raphe-drn": [
+      {
+        "id": "marker-raphe-drn",
+        "label": "Dorsal raphe nucleus (DRN)",
+        "system": "brainstem",
+        "systemLabel": "Brainstem",
+        "category": "brainstem",
+        "side": "midline",
+        "precision": "schematic",
+        "markerId": "raphe-drn",
+        "atlasLabels": []
+      }
+    ],
+    "raphe-medial": [
+      {
+        "id": "marker-raphe-medial",
+        "label": "Medial raphe nucleus",
+        "system": "brainstem",
+        "systemLabel": "Brainstem",
+        "category": "brainstem",
+        "side": "midline",
+        "precision": "schematic",
+        "markerId": "raphe-medial",
+        "atlasLabels": []
+      }
+    ],
+    "lc": [
+      {
+        "id": "marker-lc",
+        "label": "Locus coeruleus (LC)",
+        "system": "brainstem",
+        "systemLabel": "Brainstem",
+        "category": "brainstem",
+        "side": "both",
+        "precision": "schematic",
+        "markerId": "lc",
+        "atlasLabels": []
+      }
+    ],
+    "Vestibular nuclei": [
+      {
+        "id": "vestibular-nuclei",
+        "label": "Vestibular nuclei",
+        "system": "brainstem",
+        "systemLabel": "Brainstem",
+        "category": "brainstem",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Vestibular nuclei"
+        ]
+      }
+    ],
+    "Superior salivatory nucleus": [
+      {
+        "id": "superior-salivatory-nucleus",
+        "label": "Superior salivatory nucleus",
+        "system": "brainstem",
+        "systemLabel": "Brainstem",
+        "category": "brainstem",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Superior salivatory nucleus"
+        ]
+      }
+    ],
+    "Nucleus of oculomotor nerve": [
+      {
+        "id": "nucleus-oculomotor",
+        "label": "Nucleus of oculomotor nerve",
+        "system": "brainstem",
+        "systemLabel": "Brainstem",
+        "category": "brainstem",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Nucleus of oculomotor nerve"
+        ]
+      }
+    ],
+    "Nucleus of abducens nerve": [
+      {
+        "id": "nucleus-abducens",
+        "label": "Nucleus of abducens nerve",
+        "system": "brainstem",
+        "systemLabel": "Brainstem",
+        "category": "brainstem",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Nucleus of abducens nerve"
+        ]
+      }
+    ],
+    "Motor nucleus of facial nerve": [
+      {
+        "id": "motor-nucleus-facial",
+        "label": "Motor nucleus of facial nerve",
+        "system": "brainstem",
+        "systemLabel": "Brainstem",
+        "category": "brainstem",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Motor nucleus of facial nerve"
+        ]
+      }
+    ],
+    "Accessory nucleus of oculomotor nerve": [
+      {
+        "id": "accessory-nucleus-oculomotor",
+        "label": "Accessory nucleus of oculomotor nerve (Edinger-Westphal)",
+        "system": "brainstem",
+        "systemLabel": "Brainstem",
+        "category": "brainstem",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Accessory nucleus of oculomotor nerve"
+        ]
+      }
+    ],
+    "Gracile lobule": [
+      {
+        "id": "cerebellar-hemisphere-cortex",
+        "label": "Cerebellar hemisphere cortex",
+        "system": "cerebellum",
+        "systemLabel": "Cerebellum",
+        "category": "cerebellum",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Gracile lobule",
+          "Superior semilunar lobule",
+          "Inferior semilunar lobule",
+          "Flocculus"
+        ]
+      },
+      {
+        "id": "gracile-lobule",
+        "label": "Gracile lobule",
+        "system": "cerebellum",
+        "systemLabel": "Cerebellum",
+        "category": "cerebellum",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Gracile lobule"
+        ]
+      }
+    ],
+    "Superior semilunar lobule": [
+      {
+        "id": "cerebellar-hemisphere-cortex",
+        "label": "Cerebellar hemisphere cortex",
+        "system": "cerebellum",
+        "systemLabel": "Cerebellum",
+        "category": "cerebellum",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Gracile lobule",
+          "Superior semilunar lobule",
+          "Inferior semilunar lobule",
+          "Flocculus"
+        ]
+      },
+      {
+        "id": "superior-semilunar-lobule",
+        "label": "Superior semilunar lobule",
+        "system": "cerebellum",
+        "systemLabel": "Cerebellum",
+        "category": "cerebellum",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Superior semilunar lobule"
+        ]
+      }
+    ],
+    "Inferior semilunar lobule": [
+      {
+        "id": "cerebellar-hemisphere-cortex",
+        "label": "Cerebellar hemisphere cortex",
+        "system": "cerebellum",
+        "systemLabel": "Cerebellum",
+        "category": "cerebellum",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Gracile lobule",
+          "Superior semilunar lobule",
+          "Inferior semilunar lobule",
+          "Flocculus"
+        ]
+      },
+      {
+        "id": "inferior-semilunar-lobule",
+        "label": "Inferior semilunar lobule",
+        "system": "cerebellum",
+        "systemLabel": "Cerebellum",
+        "category": "cerebellum",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Inferior semilunar lobule"
+        ]
+      }
+    ],
+    "Flocculus": [
+      {
+        "id": "cerebellar-hemisphere-cortex",
+        "label": "Cerebellar hemisphere cortex",
+        "system": "cerebellum",
+        "systemLabel": "Cerebellum",
+        "category": "cerebellum",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Gracile lobule",
+          "Superior semilunar lobule",
+          "Inferior semilunar lobule",
+          "Flocculus"
+        ]
+      },
+      {
+        "id": "flocculus",
+        "label": "Flocculus",
+        "system": "cerebellum",
+        "systemLabel": "Cerebellum",
+        "category": "cerebellum",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Flocculus"
+        ]
+      }
+    ],
+    "Folium of vermis": [
+      {
+        "id": "cerebellar-vermis",
+        "label": "Cerebellar vermis",
+        "system": "cerebellum",
+        "systemLabel": "Cerebellum",
+        "category": "cerebellum",
+        "side": "midline",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Folium of vermis",
+          "Tuber of vermis",
+          "Uvula of vermis",
+          "Nodule of vermis",
+          "Pyramis of vermis",
+          "Culmen",
+          "Declive"
+        ]
+      },
+      {
+        "id": "folium-of-vermis",
+        "label": "Folium of vermis",
+        "system": "cerebellum",
+        "systemLabel": "Cerebellum",
+        "category": "cerebellum",
+        "side": "midline",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Folium of vermis"
+        ]
+      }
+    ],
+    "Tuber of vermis": [
+      {
+        "id": "cerebellar-vermis",
+        "label": "Cerebellar vermis",
+        "system": "cerebellum",
+        "systemLabel": "Cerebellum",
+        "category": "cerebellum",
+        "side": "midline",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Folium of vermis",
+          "Tuber of vermis",
+          "Uvula of vermis",
+          "Nodule of vermis",
+          "Pyramis of vermis",
+          "Culmen",
+          "Declive"
+        ]
+      },
+      {
+        "id": "tuber-of-vermis",
+        "label": "Tuber of vermis",
+        "system": "cerebellum",
+        "systemLabel": "Cerebellum",
+        "category": "cerebellum",
+        "side": "midline",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Tuber of vermis"
+        ]
+      }
+    ],
+    "Uvula of vermis": [
+      {
+        "id": "cerebellar-vermis",
+        "label": "Cerebellar vermis",
+        "system": "cerebellum",
+        "systemLabel": "Cerebellum",
+        "category": "cerebellum",
+        "side": "midline",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Folium of vermis",
+          "Tuber of vermis",
+          "Uvula of vermis",
+          "Nodule of vermis",
+          "Pyramis of vermis",
+          "Culmen",
+          "Declive"
+        ]
+      },
+      {
+        "id": "uvula-of-vermis",
+        "label": "Uvula of vermis",
+        "system": "cerebellum",
+        "systemLabel": "Cerebellum",
+        "category": "cerebellum",
+        "side": "midline",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Uvula of vermis"
+        ]
+      }
+    ],
+    "Nodule of vermis": [
+      {
+        "id": "cerebellar-vermis",
+        "label": "Cerebellar vermis",
+        "system": "cerebellum",
+        "systemLabel": "Cerebellum",
+        "category": "cerebellum",
+        "side": "midline",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Folium of vermis",
+          "Tuber of vermis",
+          "Uvula of vermis",
+          "Nodule of vermis",
+          "Pyramis of vermis",
+          "Culmen",
+          "Declive"
+        ]
+      },
+      {
+        "id": "nodule-of-vermis",
+        "label": "Nodule of vermis",
+        "system": "cerebellum",
+        "systemLabel": "Cerebellum",
+        "category": "cerebellum",
+        "side": "midline",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Nodule of vermis"
+        ]
+      }
+    ],
+    "Pyramis of vermis": [
+      {
+        "id": "cerebellar-vermis",
+        "label": "Cerebellar vermis",
+        "system": "cerebellum",
+        "systemLabel": "Cerebellum",
+        "category": "cerebellum",
+        "side": "midline",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Folium of vermis",
+          "Tuber of vermis",
+          "Uvula of vermis",
+          "Nodule of vermis",
+          "Pyramis of vermis",
+          "Culmen",
+          "Declive"
+        ]
+      }
+    ],
+    "Culmen": [
+      {
+        "id": "cerebellar-vermis",
+        "label": "Cerebellar vermis",
+        "system": "cerebellum",
+        "systemLabel": "Cerebellum",
+        "category": "cerebellum",
+        "side": "midline",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Folium of vermis",
+          "Tuber of vermis",
+          "Uvula of vermis",
+          "Nodule of vermis",
+          "Pyramis of vermis",
+          "Culmen",
+          "Declive"
+        ]
+      },
+      {
+        "id": "culmen",
+        "label": "Culmen",
+        "system": "cerebellum",
+        "systemLabel": "Cerebellum",
+        "category": "cerebellum",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Culmen"
+        ]
+      }
+    ],
+    "Declive": [
+      {
+        "id": "cerebellar-vermis",
+        "label": "Cerebellar vermis",
+        "system": "cerebellum",
+        "systemLabel": "Cerebellum",
+        "category": "cerebellum",
+        "side": "midline",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Folium of vermis",
+          "Tuber of vermis",
+          "Uvula of vermis",
+          "Nodule of vermis",
+          "Pyramis of vermis",
+          "Culmen",
+          "Declive"
+        ]
+      },
+      {
+        "id": "declive",
+        "label": "Declive",
+        "system": "cerebellum",
+        "systemLabel": "Cerebellum",
+        "category": "cerebellum",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Declive"
+        ]
+      }
+    ],
+    "Lingula of cerebellum": [
+      {
+        "id": "lingula-of-cerebellum",
+        "label": "Lingula of cerebellum",
+        "system": "cerebellum",
+        "systemLabel": "Cerebellum",
+        "category": "cerebellum",
+        "side": "midline",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Lingula of cerebellum"
+        ]
+      }
+    ],
+    "Central lobule": [
+      {
+        "id": "central-lobule",
+        "label": "Central lobule",
+        "system": "cerebellum",
+        "systemLabel": "Cerebellum",
+        "category": "cerebellum",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Central lobule"
+        ]
+      }
+    ],
+    "Wing of central lobule": [
+      {
+        "id": "wing-of-central-lobule",
+        "label": "Wing of central lobule",
+        "system": "cerebellum",
+        "systemLabel": "Cerebellum",
+        "category": "cerebellum",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Wing of central lobule"
+        ]
+      }
+    ],
+    "Biventral lobule": [
+      {
+        "id": "biventral-lobule",
+        "label": "Biventral lobule",
+        "system": "cerebellum",
+        "systemLabel": "Cerebellum",
+        "category": "cerebellum",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Biventral lobule"
+        ]
+      }
+    ],
+    "Anterior quadrangular lobule": [
+      {
+        "id": "anterior-quadrangular-lobule",
+        "label": "Anterior quadrangular lobule",
+        "system": "cerebellum",
+        "systemLabel": "Cerebellum",
+        "category": "cerebellum",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Anterior quadrangular lobule"
+        ]
+      }
+    ],
+    "Posterior quadrangular lobule": [
+      {
+        "id": "posterior-quadrangular-lobule",
+        "label": "Posterior quadrangular lobule",
+        "system": "cerebellum",
+        "systemLabel": "Cerebellum",
+        "category": "cerebellum",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Posterior quadrangular lobule"
+        ]
+      }
+    ],
+    "Peduncle of flocculus": [
+      {
+        "id": "peduncle-of-flocculus",
+        "label": "Peduncle of flocculus",
+        "system": "cerebellum",
+        "systemLabel": "Cerebellum",
+        "category": "cerebellum",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Peduncle of flocculus"
+        ]
+      }
+    ],
+    "Superior cerebellar peduncle": [
+      {
+        "id": "superior-cerebellar-peduncle",
+        "label": "Superior cerebellar peduncle",
+        "system": "cerebellum",
+        "systemLabel": "Cerebellum",
+        "category": "cerebellum",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Superior cerebellar peduncle"
+        ]
+      }
+    ],
+    "Middle cerebellar peduncle": [
+      {
+        "id": "middle-cerebellar-peduncle",
+        "label": "Middle cerebellar peduncle",
+        "system": "cerebellum",
+        "systemLabel": "Cerebellum",
+        "category": "cerebellum",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Middle cerebellar peduncle"
+        ]
+      }
+    ],
+    "Inferior cerebellar peduncle": [
+      {
+        "id": "inferior-cerebellar-peduncle",
+        "label": "Inferior cerebellar peduncle",
+        "system": "cerebellum",
+        "systemLabel": "Cerebellum",
+        "category": "cerebellum",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Inferior cerebellar peduncle"
+        ]
+      }
+    ],
+    "Middle frontal gyrus": [
+      {
+        "id": "middle-frontal-gyrus",
+        "label": "Middle frontal gyrus",
+        "system": "cortex",
+        "systemLabel": "Cortex – gyri, sulci & lobes",
+        "category": "cortex",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Middle frontal gyrus"
+        ]
+      }
+    ],
+    "Superior frontal gyrus": [
+      {
+        "id": "superior-frontal-gyrus",
+        "label": "Superior frontal gyrus",
+        "system": "cortex",
+        "systemLabel": "Cortex – gyri, sulci & lobes",
+        "category": "cortex",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Superior frontal gyrus"
+        ]
+      }
+    ],
+    "Precentral gyrus": [
+      {
+        "id": "precentral-gyrus",
+        "label": "Precentral gyrus",
+        "system": "cortex",
+        "systemLabel": "Cortex – gyri, sulci & lobes",
+        "category": "cortex",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Precentral gyrus"
+        ]
+      }
+    ],
+    "Postcentral gyrus": [
+      {
+        "id": "postcentral-gyrus",
+        "label": "Postcentral gyrus",
+        "system": "cortex",
+        "systemLabel": "Cortex – gyri, sulci & lobes",
+        "category": "cortex",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Postcentral gyrus"
+        ]
+      }
+    ],
+    "Opercular part of inferior frontal gyrus": [
+      {
+        "id": "inferior-frontal-gyrus-opercular",
+        "label": "Opercular part of inferior frontal gyrus (Broca)",
+        "system": "cortex",
+        "systemLabel": "Cortex – gyri, sulci & lobes",
+        "category": "cortex",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Opercular part of inferior frontal gyrus"
+        ]
+      }
+    ],
+    "Triangular part of inferior frontal gyrus": [
+      {
+        "id": "inferior-frontal-gyrus-triangular",
+        "label": "Triangular part of inferior frontal gyrus (Broca)",
+        "system": "cortex",
+        "systemLabel": "Cortex – gyri, sulci & lobes",
+        "category": "cortex",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Triangular part of inferior frontal gyrus"
+        ]
+      }
+    ],
+    "Orbital part of inferior frontal gyrus": [
+      {
+        "id": "orbital-part-inferior-frontal-gyrus",
+        "label": "Orbital part of inferior frontal gyrus",
+        "system": "cortex",
+        "systemLabel": "Cortex – gyri, sulci & lobes",
+        "category": "cortex",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Orbital part of inferior frontal gyrus"
+        ]
+      }
+    ],
+    "Orbital gyri": [
+      {
+        "id": "orbital-gyri",
+        "label": "Orbital gyri (orbitofrontal cortex)",
+        "system": "cortex",
+        "systemLabel": "Cortex – gyri, sulci & lobes",
+        "category": "cortex",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Orbital gyri"
+        ]
+      }
+    ],
+    "Straight gyrus (Gyrus rectus)": [
+      {
+        "id": "straight-gyrus",
+        "label": "Straight gyrus (Gyrus rectus)",
+        "system": "cortex",
+        "systemLabel": "Cortex – gyri, sulci & lobes",
+        "category": "cortex",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Straight gyrus (Gyrus rectus)"
+        ]
+      }
+    ],
+    "Cingulate gyrus and sulcus (Middle anterior part)": [
+      {
+        "id": "cingulate-gyrus-anterior",
+        "label": "Cingulate gyrus and sulcus (Middle anterior part)",
+        "system": "cortex",
+        "systemLabel": "Cortex – gyri, sulci & lobes",
+        "category": "cortex",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Cingulate gyrus and sulcus (Middle anterior part)"
+        ]
+      }
+    ],
+    "Cingulate gyrus and sulcus (Middle posterior part)": [
+      {
+        "id": "cingulate-gyrus-posterior",
+        "label": "Cingulate gyrus and sulcus (Middle posterior part)",
+        "system": "cortex",
+        "systemLabel": "Cortex – gyri, sulci & lobes",
+        "category": "cortex",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Cingulate gyrus and sulcus (Middle posterior part)"
+        ]
+      }
+    ],
+    "Cingulate gyrus and sulcus (Posterior dorsal part)": [
+      {
+        "id": "cingulate-posterodorsal",
+        "label": "Cingulate gyrus and sulcus (Posterior dorsal part)",
+        "system": "cortex",
+        "systemLabel": "Cortex – gyri, sulci & lobes",
+        "category": "cortex",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Cingulate gyrus and sulcus (Posterior dorsal part)"
+        ]
+      }
+    ],
+    "Precuneus": [
+      {
+        "id": "precuneus",
+        "label": "Precuneus",
+        "system": "cortex",
+        "systemLabel": "Cortex – gyri, sulci & lobes",
+        "category": "cortex",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Precuneus"
+        ]
+      }
+    ],
+    "Insula (Subcentral gyrus and ant. and post. sulci)": [
+      {
+        "id": "insula",
+        "label": "Insula (Subcentral gyrus and ant. and post. sulci)",
+        "system": "cortex",
+        "systemLabel": "Cortex – gyri, sulci & lobes",
+        "category": "cortex",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Insula (Subcentral gyrus and ant. and post. sulci)"
+        ]
+      }
+    ],
+    "Superior temporal gyrus (Lateral part)": [
+      {
+        "id": "superior-temporal-gyrus",
+        "label": "Superior temporal gyrus (Lateral part)",
+        "system": "cortex",
+        "systemLabel": "Cortex – gyri, sulci & lobes",
+        "category": "cortex",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Superior temporal gyrus (Lateral part)"
+        ]
+      }
+    ],
+    "Middle temporal gyrus": [
+      {
+        "id": "middle-temporal-gyrus",
+        "label": "Middle temporal gyrus",
+        "system": "cortex",
+        "systemLabel": "Cortex – gyri, sulci & lobes",
+        "category": "cortex",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Middle temporal gyrus"
+        ]
+      }
+    ],
+    "Inferior temporal gyrus": [
+      {
+        "id": "inferior-temporal-gyrus",
+        "label": "Inferior temporal gyrus",
+        "system": "cortex",
+        "systemLabel": "Cortex – gyri, sulci & lobes",
+        "category": "cortex",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Inferior temporal gyrus"
+        ]
+      }
+    ],
+    "Transverse temporal gyri": [
+      {
+        "id": "transverse-temporal-gyri",
+        "label": "Transverse temporal gyri (Heschl)",
+        "system": "cortex",
+        "systemLabel": "Cortex – gyri, sulci & lobes",
+        "category": "cortex",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Transverse temporal gyri"
+        ]
+      }
+    ],
+    "Angular gyrus": [
+      {
+        "id": "angular-gyrus",
+        "label": "Angular gyrus",
+        "system": "cortex",
+        "systemLabel": "Cortex – gyri, sulci & lobes",
+        "category": "cortex",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Angular gyrus"
+        ]
+      }
+    ],
+    "Supramarginal gyrus": [
+      {
+        "id": "supramarginal-gyrus",
+        "label": "Supramarginal gyrus",
+        "system": "cortex",
+        "systemLabel": "Cortex – gyri, sulci & lobes",
+        "category": "cortex",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Supramarginal gyrus"
+        ]
+      }
+    ],
+    "Superior parietal lobule": [
+      {
+        "id": "superior-parietal-lobule",
+        "label": "Superior parietal lobule",
+        "system": "cortex",
+        "systemLabel": "Cortex – gyri, sulci & lobes",
+        "category": "cortex",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Superior parietal lobule"
+        ]
+      }
+    ],
+    "Cuneus": [
+      {
+        "id": "cuneus",
+        "label": "Cuneus",
+        "system": "cortex",
+        "systemLabel": "Cortex – gyri, sulci & lobes",
+        "category": "cortex",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Cuneus"
+        ]
+      }
+    ],
+    "Lingual gyrus": [
+      {
+        "id": "lingual-gyrus",
+        "label": "Lingual gyrus",
+        "system": "cortex",
+        "systemLabel": "Cortex – gyri, sulci & lobes",
+        "category": "cortex",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Lingual gyrus"
+        ]
+      }
+    ],
+    "Occipital pole": [
+      {
+        "id": "occipital-pole",
+        "label": "Occipital pole",
+        "system": "cortex",
+        "systemLabel": "Cortex – gyri, sulci & lobes",
+        "category": "cortex",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Occipital pole"
+        ]
+      }
+    ],
+    "Temporal pole": [
+      {
+        "id": "temporal-pole",
+        "label": "Temporal pole",
+        "system": "cortex",
+        "systemLabel": "Cortex – gyri, sulci & lobes",
+        "category": "cortex",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Temporal pole"
+        ]
+      }
+    ],
+    "Medial occipitotemporal gyrus (Parahippocampal)": [
+      {
+        "id": "medial-occipitotemporal-gyrus",
+        "label": "Medial occipitotemporal gyrus (Parahippocampal)",
+        "system": "cortex",
+        "systemLabel": "Cortex – gyri, sulci & lobes",
+        "category": "cortex",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Medial occipitotemporal gyrus (Parahippocampal)"
+        ]
+      }
+    ],
+    "Hippocampus": [
+      {
+        "id": "hippocampus",
+        "label": "Hippocampus",
+        "system": "cortex",
+        "systemLabel": "Cortex – gyri, sulci & lobes",
+        "category": "cortex",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Hippocampus"
+        ]
+      }
+    ],
+    "Lateral occipitotemporal gyrus": [
+      {
+        "id": "lateral-occipitotemporal-gyrus",
+        "label": "Lateral occipitotemporal gyrus",
+        "system": "cortex",
+        "systemLabel": "Cortex – gyri, sulci & lobes",
+        "category": "cortex",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Lateral occipitotemporal gyrus"
+        ]
+      }
+    ],
+    "Calcarine sulcus": [
+      {
+        "id": "calcarine-sulcus",
+        "label": "Calcarine sulcus",
+        "system": "cortex",
+        "systemLabel": "Cortex – gyri, sulci & lobes",
+        "category": "cortex",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Calcarine sulcus"
+        ]
+      }
+    ],
+    "Central sulcus": [
+      {
+        "id": "central-sulcus",
+        "label": "Central sulcus",
+        "system": "cortex",
+        "systemLabel": "Cortex – gyri, sulci & lobes",
+        "category": "cortex",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Central sulcus"
+        ]
+      }
+    ],
+    "Collateral sulcus": [
+      {
+        "id": "collateral-sulcus",
+        "label": "Collateral sulcus",
+        "system": "cortex",
+        "systemLabel": "Cortex – gyri, sulci & lobes",
+        "category": "cortex",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Collateral sulcus"
+        ]
+      }
+    ],
+    "Circular sulcus of insula": [
+      {
+        "id": "circular-sulcus-insula",
+        "label": "Circular sulcus of insula",
+        "system": "cortex",
+        "systemLabel": "Cortex – gyri, sulci & lobes",
+        "category": "cortex",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Circular sulcus of insula"
+        ]
+      }
+    ],
+    "Paracentral gyrus and sulcus": [
+      {
+        "id": "paracentral-gyrus-sulcus",
+        "label": "Paracentral gyrus and sulcus",
+        "system": "cortex",
+        "systemLabel": "Cortex – gyri, sulci & lobes",
+        "category": "cortex",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Paracentral gyrus and sulcus"
+        ]
+      }
+    ],
+    "Paracentral sulcus": [
+      {
+        "id": "paracentral-sulcus",
+        "label": "Paracentral sulcus",
+        "system": "cortex",
+        "systemLabel": "Cortex – gyri, sulci & lobes",
+        "category": "cortex",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Paracentral sulcus"
+        ]
+      }
+    ],
+    "Parieto-occipital sulcus": [
+      {
+        "id": "parieto-occipital-sulcus",
+        "label": "Parieto-occipital sulcus",
+        "system": "cortex",
+        "systemLabel": "Cortex – gyri, sulci & lobes",
+        "category": "cortex",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Parieto-occipital sulcus"
+        ]
+      }
+    ],
+    "Inferior frontal sulcus": [
+      {
+        "id": "inferior-frontal-sulcus",
+        "label": "Inferior frontal sulcus",
+        "system": "cortex",
+        "systemLabel": "Cortex – gyri, sulci & lobes",
+        "category": "cortex",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Inferior frontal sulcus"
+        ]
+      }
+    ],
+    "Superior frontal sulcus": [
+      {
+        "id": "superior-frontal-sulcus",
+        "label": "Superior frontal sulcus",
+        "system": "cortex",
+        "systemLabel": "Cortex – gyri, sulci & lobes",
+        "category": "cortex",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Superior frontal sulcus"
+        ]
+      }
+    ],
+    "Inferior temporal sulcus": [
+      {
+        "id": "inferior-temporal-sulcus",
+        "label": "Inferior temporal sulcus",
+        "system": "cortex",
+        "systemLabel": "Cortex – gyri, sulci & lobes",
+        "category": "cortex",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Inferior temporal sulcus"
+        ]
+      }
+    ],
+    "Intraparietal sulcus": [
+      {
+        "id": "intraparietal-sulcus",
+        "label": "Intraparietal sulcus",
+        "system": "cortex",
+        "systemLabel": "Cortex – gyri, sulci & lobes",
+        "category": "cortex",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Intraparietal sulcus"
+        ]
+      }
+    ],
+    "Subparietal sulcus": [
+      {
+        "id": "subparietal-sulcus",
+        "label": "Subparietal sulcus",
+        "system": "cortex",
+        "systemLabel": "Cortex – gyri, sulci & lobes",
+        "category": "cortex",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Subparietal sulcus"
+        ]
+      }
+    ],
+    "Olfactory sulcus": [
+      {
+        "id": "olfactory-sulcus",
+        "label": "Olfactory sulcus",
+        "system": "cortex",
+        "systemLabel": "Cortex – gyri, sulci & lobes",
+        "category": "cortex",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Olfactory sulcus"
+        ]
+      }
+    ],
+    "Orbital sulci (H-shaped orbital sulci)": [
+      {
+        "id": "orbital-sulci",
+        "label": "Orbital sulci (H-shaped / lateral orbital sulcus)",
+        "system": "cortex",
+        "systemLabel": "Cortex – gyri, sulci & lobes",
+        "category": "cortex",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Orbital sulci (H-shaped orbital sulci)",
+          "Orbital sulci (Lateral Orbital sulcus)"
+        ]
+      }
+    ],
+    "Orbital sulci (Lateral Orbital sulcus)": [
+      {
+        "id": "orbital-sulci",
+        "label": "Orbital sulci (H-shaped / lateral orbital sulcus)",
+        "system": "cortex",
+        "systemLabel": "Cortex – gyri, sulci & lobes",
+        "category": "cortex",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Orbital sulci (H-shaped orbital sulci)",
+          "Orbital sulci (Lateral Orbital sulcus)"
+        ]
+      }
+    ],
+    "Transverse frontopolar gyrus and sulcus": [
+      {
+        "id": "transverse-frontopolar-gyrus-sulcus",
+        "label": "Transverse frontopolar gyrus and sulcus",
+        "system": "cortex",
+        "systemLabel": "Cortex – gyri, sulci & lobes",
+        "category": "cortex",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Transverse frontopolar gyrus and sulcus"
+        ]
+      }
+    ],
+    "Lunate sulcus": [
+      {
+        "id": "lunate-sulcus",
+        "label": "Lunate sulcus",
+        "system": "cortex",
+        "systemLabel": "Cortex – gyri, sulci & lobes",
+        "category": "cortex",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Lunate sulcus"
+        ]
+      }
+    ],
+    "Superior occipital gyri": [
+      {
+        "id": "superior-occipital-gyri",
+        "label": "Superior occipital gyri",
+        "system": "cortex",
+        "systemLabel": "Cortex – gyri, sulci & lobes",
+        "category": "cortex",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Superior occipital gyri"
+        ]
+      }
+    ],
+    "Inferior occipital gyrus and sulcus": [
+      {
+        "id": "inferior-occipital-gyrus-sulcus",
+        "label": "Inferior occipital gyrus and sulcus",
+        "system": "cortex",
+        "systemLabel": "Cortex – gyri, sulci & lobes",
+        "category": "cortex",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Inferior occipital gyrus and sulcus"
+        ]
+      }
+    ],
+    "Occipitotemporal sulcus (Lateral part)": [
+      {
+        "id": "occipitotemporal-sulcus-lateral",
+        "label": "Occipitotemporal sulcus (Lateral part)",
+        "system": "cortex",
+        "systemLabel": "Cortex – gyri, sulci & lobes",
+        "category": "cortex",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Occipitotemporal sulcus (Lateral part)"
+        ]
+      }
+    ],
+    "Sulcus interm prim-Jensen": [
+      {
+        "id": "sulcus-interm-prim-Jensen",
+        "label": "Sulcus interm prim-Jensen",
+        "system": "cortex",
+        "systemLabel": "Cortex – gyri, sulci & lobes",
+        "category": "cortex",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Sulcus interm prim-Jensen"
+        ]
+      }
+    ],
+    "Posterior transverse collateral sulcus": [
+      {
+        "id": "posterior-transverse-collateral-sulcus",
+        "label": "Posterior transverse collateral sulcus",
+        "system": "cortex",
+        "systemLabel": "Cortex – gyri, sulci & lobes",
+        "category": "cortex",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Posterior transverse collateral sulcus"
+        ]
+      }
+    ],
+    "Anterior occipital sulcus": [
+      {
+        "id": "anterior-occipital-sulcus",
+        "label": "Anterior occipital sulcus",
+        "system": "cortex",
+        "systemLabel": "Cortex – gyri, sulci & lobes",
+        "category": "cortex",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Anterior occipital sulcus"
+        ]
+      }
+    ],
+    "Transverse occipital sulcus": [
+      {
+        "id": "transverse-occipital-sulcus",
+        "label": "Transverse occipital sulcus",
+        "system": "cortex",
+        "systemLabel": "Cortex – gyri, sulci & lobes",
+        "category": "cortex",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Transverse occipital sulcus"
+        ]
+      }
+    ],
+    "Olfactory nerve (I)": [
+      {
+        "id": "olfactory-nerve",
+        "label": "Olfactory nerve (I)",
+        "system": "cranial-nerves",
+        "systemLabel": "Cranial nerves (I–XII)",
+        "category": "cranial_nerves",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Olfactory nerve (I)"
+        ]
+      }
+    ],
+    "Optic nerve (II)": [
+      {
+        "id": "optic-nerve",
+        "label": "Optic nerve (II)",
+        "system": "cranial-nerves",
+        "systemLabel": "Cranial nerves (I–XII)",
+        "category": "cranial_nerves",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Optic nerve (II)"
+        ]
+      }
+    ],
+    "Oculomotor nerve (III)": [
+      {
+        "id": "oculomotor-nerve",
+        "label": "Oculomotor nerve (III)",
+        "system": "cranial-nerves",
+        "systemLabel": "Cranial nerves (I–XII)",
+        "category": "cranial_nerves",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Oculomotor nerve (III)"
+        ]
+      }
+    ],
+    "Trochlear nerve (IV)": [
+      {
+        "id": "trochlear-nerve",
+        "label": "Trochlear nerve (IV)",
+        "system": "cranial-nerves",
+        "systemLabel": "Cranial nerves (I–XII)",
+        "category": "cranial_nerves",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Trochlear nerve (IV)"
+        ]
+      }
+    ],
+    "Trigeminal nerve (V)": [
+      {
+        "id": "trigeminal-nerve",
+        "label": "Trigeminal nerve (V)",
+        "system": "cranial-nerves",
+        "systemLabel": "Cranial nerves (I–XII)",
+        "category": "cranial_nerves",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Trigeminal nerve (V)"
+        ]
+      }
+    ],
+    "Abducens nerve (VI)": [
+      {
+        "id": "abducens-nerve",
+        "label": "Abducens nerve (VI)",
+        "system": "cranial-nerves",
+        "systemLabel": "Cranial nerves (I–XII)",
+        "category": "cranial_nerves",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Abducens nerve (VI)"
+        ]
+      }
+    ],
+    "Facial nerve (VII)": [
+      {
+        "id": "facial-nerve",
+        "label": "Facial nerve (VII)",
+        "system": "cranial-nerves",
+        "systemLabel": "Cranial nerves (I–XII)",
+        "category": "cranial_nerves",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Facial nerve (VII)"
+        ]
+      }
+    ],
+    "Vestibular nerve": [
+      {
+        "id": "vestibulocochlear-nerve",
+        "label": "Vestibular nerve (VIII)",
+        "system": "cranial-nerves",
+        "systemLabel": "Cranial nerves (I–XII)",
+        "category": "cranial_nerves",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Vestibular nerve"
+        ]
+      }
+    ],
+    "Vagus nerve (X)": [
+      {
+        "id": "vagus-nerve",
+        "label": "Vagus nerve (X)",
+        "system": "cranial-nerves",
+        "systemLabel": "Cranial nerves (I–XII)",
+        "category": "cranial_nerves",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Vagus nerve (X)"
+        ]
+      }
+    ],
+    "Accessory nerve (XI)": [
+      {
+        "id": "accessory-nerve",
+        "label": "Accessory nerve (XI)",
+        "system": "cranial-nerves",
+        "systemLabel": "Cranial nerves (I–XII)",
+        "category": "cranial_nerves",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Accessory nerve (XI)"
+        ]
+      }
+    ],
+    "Hypoglossal nerve (XII)": [
+      {
+        "id": "hypoglossal-nerve",
+        "label": "Hypoglossal nerve (XII)",
+        "system": "cranial-nerves",
+        "systemLabel": "Cranial nerves (I–XII)",
+        "category": "cranial_nerves",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Hypoglossal nerve (XII)"
+        ]
+      }
+    ],
+    "Caudate nucleus": [
+      {
+        "id": "caudate-nucleus",
+        "label": "Caudate nucleus",
+        "system": "deep-grey",
+        "systemLabel": "Deep grey / basal ganglia",
+        "category": "deep_grey",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Caudate nucleus"
+        ]
+      }
+    ],
+    "Putamen": [
+      {
+        "id": "putamen",
+        "label": "Putamen",
+        "system": "deep-grey",
+        "systemLabel": "Deep grey / basal ganglia",
+        "category": "deep_grey",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Putamen"
+        ]
+      }
+    ],
+    "Globus pallidus external": [
+      {
+        "id": "globus-pallidus-external",
+        "label": "Globus pallidus external",
+        "system": "deep-grey",
+        "systemLabel": "Deep grey / basal ganglia",
+        "category": "deep_grey",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Globus pallidus external"
+        ]
+      }
+    ],
+    "Globus pallidus internal": [
+      {
+        "id": "globus-pallidus-internal",
+        "label": "Globus pallidus internal",
+        "system": "deep-grey",
+        "systemLabel": "Deep grey / basal ganglia",
+        "category": "deep_grey",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Globus pallidus internal"
+        ]
+      }
+    ],
+    "Nucleus accumbens": [
+      {
+        "id": "nucleus-accumbens",
+        "label": "Nucleus accumbens",
+        "system": "deep-grey",
+        "systemLabel": "Deep grey / basal ganglia",
+        "category": "deep_grey",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Nucleus accumbens"
+        ]
+      }
+    ],
+    "Subthalamic nucleus": [
+      {
+        "id": "subthalamic-nucleus",
+        "label": "Subthalamic nucleus",
+        "system": "deep-grey",
+        "systemLabel": "Deep grey / basal ganglia",
+        "category": "deep_grey",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Subthalamic nucleus"
+        ]
+      }
+    ],
+    "Substantia nigra": [
+      {
+        "id": "substantia-nigra",
+        "label": "Substantia nigra",
+        "system": "deep-grey",
+        "systemLabel": "Deep grey / basal ganglia",
+        "category": "deep_grey",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Substantia nigra"
+        ]
+      }
+    ],
+    "Basolateral complex": [
+      {
+        "id": "amygdala",
+        "label": "Amygdala (complex)",
+        "system": "deep-grey",
+        "systemLabel": "Deep grey / basal ganglia",
+        "category": "deep_grey",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Basolateral complex",
+          "Central nucleus",
+          "Lateral nucleus",
+          "Corticomedial group"
+        ]
+      }
+    ],
+    "Central nucleus": [
+      {
+        "id": "amygdala",
+        "label": "Amygdala (complex)",
+        "system": "deep-grey",
+        "systemLabel": "Deep grey / basal ganglia",
+        "category": "deep_grey",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Basolateral complex",
+          "Central nucleus",
+          "Lateral nucleus",
+          "Corticomedial group"
+        ]
+      }
+    ],
+    "Lateral nucleus": [
+      {
+        "id": "amygdala",
+        "label": "Amygdala (complex)",
+        "system": "deep-grey",
+        "systemLabel": "Deep grey / basal ganglia",
+        "category": "deep_grey",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Basolateral complex",
+          "Central nucleus",
+          "Lateral nucleus",
+          "Corticomedial group"
+        ]
+      }
+    ],
+    "Corticomedial group": [
+      {
+        "id": "amygdala",
+        "label": "Amygdala (complex)",
+        "system": "deep-grey",
+        "systemLabel": "Deep grey / basal ganglia",
+        "category": "deep_grey",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Basolateral complex",
+          "Central nucleus",
+          "Lateral nucleus",
+          "Corticomedial group"
+        ]
+      }
+    ],
+    "Septal nuclei": [
+      {
+        "id": "septal-nuclei",
+        "label": "Septal nuclei",
+        "system": "deep-grey",
+        "systemLabel": "Deep grey / basal ganglia",
+        "category": "deep_grey",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Septal nuclei"
+        ]
+      }
+    ],
+    "Habenula": [
+      {
+        "id": "habenula",
+        "label": "Habenula",
+        "system": "deep-grey",
+        "systemLabel": "Deep grey / basal ganglia",
+        "category": "deep_grey",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Habenula"
+        ]
+      }
+    ],
+    "Anterior nuclei of thalamus": [
+      {
+        "id": "thalamus",
+        "label": "Thalamus (major nuclei)",
+        "system": "diencephalon",
+        "systemLabel": "Diencephalon (thalamus, hypothalamus)",
+        "category": "diencephalon",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Anterior nuclei of thalamus",
+          "Mediodorsal nucleus",
+          "Ventral anterior nucleus",
+          "Ventral laterodorsal nucleus",
+          "Ventral lateroventral nucleus",
+          "Lateral geniculate body",
+          "Medial geniculate body",
+          "Pulvinar",
+          "Intralaminar and lateral posterior nuclei"
+        ]
+      },
+      {
+        "id": "anterior-nuclei-thalamus",
+        "label": "Anterior nuclei of thalamus",
+        "system": "diencephalon",
+        "systemLabel": "Diencephalon (thalamus, hypothalamus)",
+        "category": "diencephalon",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Anterior nuclei of thalamus"
+        ]
+      }
+    ],
+    "Mediodorsal nucleus": [
+      {
+        "id": "thalamus",
+        "label": "Thalamus (major nuclei)",
+        "system": "diencephalon",
+        "systemLabel": "Diencephalon (thalamus, hypothalamus)",
+        "category": "diencephalon",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Anterior nuclei of thalamus",
+          "Mediodorsal nucleus",
+          "Ventral anterior nucleus",
+          "Ventral laterodorsal nucleus",
+          "Ventral lateroventral nucleus",
+          "Lateral geniculate body",
+          "Medial geniculate body",
+          "Pulvinar",
+          "Intralaminar and lateral posterior nuclei"
+        ]
+      },
+      {
+        "id": "mediodorsal-nucleus",
+        "label": "Mediodorsal nucleus",
+        "system": "diencephalon",
+        "systemLabel": "Diencephalon (thalamus, hypothalamus)",
+        "category": "diencephalon",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Mediodorsal nucleus"
+        ]
+      }
+    ],
+    "Ventral anterior nucleus": [
+      {
+        "id": "thalamus",
+        "label": "Thalamus (major nuclei)",
+        "system": "diencephalon",
+        "systemLabel": "Diencephalon (thalamus, hypothalamus)",
+        "category": "diencephalon",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Anterior nuclei of thalamus",
+          "Mediodorsal nucleus",
+          "Ventral anterior nucleus",
+          "Ventral laterodorsal nucleus",
+          "Ventral lateroventral nucleus",
+          "Lateral geniculate body",
+          "Medial geniculate body",
+          "Pulvinar",
+          "Intralaminar and lateral posterior nuclei"
+        ]
+      },
+      {
+        "id": "ventral-anterior-nucleus",
+        "label": "Ventral anterior nucleus",
+        "system": "diencephalon",
+        "systemLabel": "Diencephalon (thalamus, hypothalamus)",
+        "category": "diencephalon",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Ventral anterior nucleus"
+        ]
+      }
+    ],
+    "Ventral laterodorsal nucleus": [
+      {
+        "id": "thalamus",
+        "label": "Thalamus (major nuclei)",
+        "system": "diencephalon",
+        "systemLabel": "Diencephalon (thalamus, hypothalamus)",
+        "category": "diencephalon",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Anterior nuclei of thalamus",
+          "Mediodorsal nucleus",
+          "Ventral anterior nucleus",
+          "Ventral laterodorsal nucleus",
+          "Ventral lateroventral nucleus",
+          "Lateral geniculate body",
+          "Medial geniculate body",
+          "Pulvinar",
+          "Intralaminar and lateral posterior nuclei"
+        ]
+      },
+      {
+        "id": "ventral-laterodorsal-nucleus",
+        "label": "Ventral laterodorsal nucleus",
+        "system": "diencephalon",
+        "systemLabel": "Diencephalon (thalamus, hypothalamus)",
+        "category": "diencephalon",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Ventral laterodorsal nucleus"
+        ]
+      }
+    ],
+    "Ventral lateroventral nucleus": [
+      {
+        "id": "thalamus",
+        "label": "Thalamus (major nuclei)",
+        "system": "diencephalon",
+        "systemLabel": "Diencephalon (thalamus, hypothalamus)",
+        "category": "diencephalon",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Anterior nuclei of thalamus",
+          "Mediodorsal nucleus",
+          "Ventral anterior nucleus",
+          "Ventral laterodorsal nucleus",
+          "Ventral lateroventral nucleus",
+          "Lateral geniculate body",
+          "Medial geniculate body",
+          "Pulvinar",
+          "Intralaminar and lateral posterior nuclei"
+        ]
+      },
+      {
+        "id": "ventral-lateroventral-nucleus",
+        "label": "Ventral lateroventral nucleus",
+        "system": "diencephalon",
+        "systemLabel": "Diencephalon (thalamus, hypothalamus)",
+        "category": "diencephalon",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Ventral lateroventral nucleus"
+        ]
+      }
+    ],
+    "Lateral geniculate body": [
+      {
+        "id": "thalamus",
+        "label": "Thalamus (major nuclei)",
+        "system": "diencephalon",
+        "systemLabel": "Diencephalon (thalamus, hypothalamus)",
+        "category": "diencephalon",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Anterior nuclei of thalamus",
+          "Mediodorsal nucleus",
+          "Ventral anterior nucleus",
+          "Ventral laterodorsal nucleus",
+          "Ventral lateroventral nucleus",
+          "Lateral geniculate body",
+          "Medial geniculate body",
+          "Pulvinar",
+          "Intralaminar and lateral posterior nuclei"
+        ]
+      },
+      {
+        "id": "lateral-geniculate-body",
+        "label": "Lateral geniculate body",
+        "system": "diencephalon",
+        "systemLabel": "Diencephalon (thalamus, hypothalamus)",
+        "category": "diencephalon",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Lateral geniculate body"
+        ]
+      }
+    ],
+    "Medial geniculate body": [
+      {
+        "id": "thalamus",
+        "label": "Thalamus (major nuclei)",
+        "system": "diencephalon",
+        "systemLabel": "Diencephalon (thalamus, hypothalamus)",
+        "category": "diencephalon",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Anterior nuclei of thalamus",
+          "Mediodorsal nucleus",
+          "Ventral anterior nucleus",
+          "Ventral laterodorsal nucleus",
+          "Ventral lateroventral nucleus",
+          "Lateral geniculate body",
+          "Medial geniculate body",
+          "Pulvinar",
+          "Intralaminar and lateral posterior nuclei"
+        ]
+      },
+      {
+        "id": "medial-geniculate-body",
+        "label": "Medial geniculate body",
+        "system": "diencephalon",
+        "systemLabel": "Diencephalon (thalamus, hypothalamus)",
+        "category": "diencephalon",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Medial geniculate body"
+        ]
+      }
+    ],
+    "Pulvinar": [
+      {
+        "id": "thalamus",
+        "label": "Thalamus (major nuclei)",
+        "system": "diencephalon",
+        "systemLabel": "Diencephalon (thalamus, hypothalamus)",
+        "category": "diencephalon",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Anterior nuclei of thalamus",
+          "Mediodorsal nucleus",
+          "Ventral anterior nucleus",
+          "Ventral laterodorsal nucleus",
+          "Ventral lateroventral nucleus",
+          "Lateral geniculate body",
+          "Medial geniculate body",
+          "Pulvinar",
+          "Intralaminar and lateral posterior nuclei"
+        ]
+      },
+      {
+        "id": "pulvinar",
+        "label": "Pulvinar",
+        "system": "diencephalon",
+        "systemLabel": "Diencephalon (thalamus, hypothalamus)",
+        "category": "diencephalon",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Pulvinar"
+        ]
+      }
+    ],
+    "Intralaminar and lateral posterior nuclei": [
+      {
+        "id": "thalamus",
+        "label": "Thalamus (major nuclei)",
+        "system": "diencephalon",
+        "systemLabel": "Diencephalon (thalamus, hypothalamus)",
+        "category": "diencephalon",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Anterior nuclei of thalamus",
+          "Mediodorsal nucleus",
+          "Ventral anterior nucleus",
+          "Ventral laterodorsal nucleus",
+          "Ventral lateroventral nucleus",
+          "Lateral geniculate body",
+          "Medial geniculate body",
+          "Pulvinar",
+          "Intralaminar and lateral posterior nuclei"
+        ]
+      },
+      {
+        "id": "intralaminar-lateral-posterior-nuclei",
+        "label": "Intralaminar and lateral posterior nuclei",
+        "system": "diencephalon",
+        "systemLabel": "Diencephalon (thalamus, hypothalamus)",
+        "category": "diencephalon",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Intralaminar and lateral posterior nuclei"
+        ]
+      }
+    ],
+    "Preoptic hypothalamus": [
+      {
+        "id": "hypothalamus",
+        "label": "Hypothalamus (nuclear groups)",
+        "system": "diencephalon",
+        "systemLabel": "Diencephalon (thalamus, hypothalamus)",
+        "category": "diencephalon",
+        "side": "midline",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Preoptic hypothalamus",
+          "Tuberal hypothalamus",
+          "Anterior hypothalamus",
+          "Lateral hypothalamus",
+          "Posterior hypothalamus"
+        ]
+      },
+      {
+        "id": "preoptic-hypothalamus",
+        "label": "Preoptic hypothalamus",
+        "system": "diencephalon",
+        "systemLabel": "Diencephalon (thalamus, hypothalamus)",
+        "category": "diencephalon",
+        "side": "midline",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Preoptic hypothalamus"
+        ]
+      }
+    ],
+    "Tuberal hypothalamus": [
+      {
+        "id": "hypothalamus",
+        "label": "Hypothalamus (nuclear groups)",
+        "system": "diencephalon",
+        "systemLabel": "Diencephalon (thalamus, hypothalamus)",
+        "category": "diencephalon",
+        "side": "midline",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Preoptic hypothalamus",
+          "Tuberal hypothalamus",
+          "Anterior hypothalamus",
+          "Lateral hypothalamus",
+          "Posterior hypothalamus"
+        ]
+      },
+      {
+        "id": "tuberal-hypothalamus",
+        "label": "Tuberal hypothalamus",
+        "system": "diencephalon",
+        "systemLabel": "Diencephalon (thalamus, hypothalamus)",
+        "category": "diencephalon",
+        "side": "midline",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Tuberal hypothalamus"
+        ]
+      }
+    ],
+    "Anterior hypothalamus": [
+      {
+        "id": "hypothalamus",
+        "label": "Hypothalamus (nuclear groups)",
+        "system": "diencephalon",
+        "systemLabel": "Diencephalon (thalamus, hypothalamus)",
+        "category": "diencephalon",
+        "side": "midline",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Preoptic hypothalamus",
+          "Tuberal hypothalamus",
+          "Anterior hypothalamus",
+          "Lateral hypothalamus",
+          "Posterior hypothalamus"
+        ]
+      },
+      {
+        "id": "anterior-hypothalamus",
+        "label": "Anterior hypothalamus",
+        "system": "diencephalon",
+        "systemLabel": "Diencephalon (thalamus, hypothalamus)",
+        "category": "diencephalon",
+        "side": "midline",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Anterior hypothalamus"
+        ]
+      }
+    ],
+    "Lateral hypothalamus": [
+      {
+        "id": "hypothalamus",
+        "label": "Hypothalamus (nuclear groups)",
+        "system": "diencephalon",
+        "systemLabel": "Diencephalon (thalamus, hypothalamus)",
+        "category": "diencephalon",
+        "side": "midline",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Preoptic hypothalamus",
+          "Tuberal hypothalamus",
+          "Anterior hypothalamus",
+          "Lateral hypothalamus",
+          "Posterior hypothalamus"
+        ]
+      },
+      {
+        "id": "lateral-hypothalamus",
+        "label": "Lateral hypothalamus",
+        "system": "diencephalon",
+        "systemLabel": "Diencephalon (thalamus, hypothalamus)",
+        "category": "diencephalon",
+        "side": "midline",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Lateral hypothalamus"
+        ]
+      }
+    ],
+    "Posterior hypothalamus": [
+      {
+        "id": "hypothalamus",
+        "label": "Hypothalamus (nuclear groups)",
+        "system": "diencephalon",
+        "systemLabel": "Diencephalon (thalamus, hypothalamus)",
+        "category": "diencephalon",
+        "side": "midline",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Preoptic hypothalamus",
+          "Tuberal hypothalamus",
+          "Anterior hypothalamus",
+          "Lateral hypothalamus",
+          "Posterior hypothalamus"
+        ]
+      },
+      {
+        "id": "posterior-hypothalamus",
+        "label": "Posterior hypothalamus",
+        "system": "diencephalon",
+        "systemLabel": "Diencephalon (thalamus, hypothalamus)",
+        "category": "diencephalon",
+        "side": "midline",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Posterior hypothalamus"
+        ]
+      }
+    ],
+    "Mamillary body": [
+      {
+        "id": "mamillary-body",
+        "label": "Mamillary body",
+        "system": "diencephalon",
+        "systemLabel": "Diencephalon (thalamus, hypothalamus)",
+        "category": "diencephalon",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Mamillary body"
+        ]
+      }
+    ],
+    "Pineal gland": [
+      {
+        "id": "pineal-gland",
+        "label": "Pineal gland",
+        "system": "diencephalon",
+        "systemLabel": "Diencephalon (thalamus, hypothalamus)",
+        "category": "diencephalon",
+        "side": "midline",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Pineal gland"
+        ]
+      }
+    ],
+    "Adenohypophysis": [
+      {
+        "id": "adenohypophysis",
+        "label": "Adenohypophysis (anterior pituitary)",
+        "system": "diencephalon",
+        "systemLabel": "Diencephalon (thalamus, hypothalamus)",
+        "category": "diencephalon",
+        "side": "midline",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Adenohypophysis"
+        ]
+      }
+    ],
+    "Neurohypophysis": [
+      {
+        "id": "neurohypophysis",
+        "label": "Neurohypophysis (posterior pituitary)",
+        "system": "diencephalon",
+        "systemLabel": "Diencephalon (thalamus, hypothalamus)",
+        "category": "diencephalon",
+        "side": "midline",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Neurohypophysis"
+        ]
+      }
+    ],
+    "Falx cerebri": [
+      {
+        "id": "falx-cerebri",
+        "label": "Falx cerebri",
+        "system": "meninges-dura",
+        "systemLabel": "Meninges & dura (falx, tentorium)",
+        "category": "meninges_dura",
+        "side": "midline",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Falx cerebri"
+        ]
+      }
+    ],
+    "Tentorium cerebelli": [
+      {
+        "id": "tentorium-cerebelli",
+        "label": "Tentorium cerebelli",
+        "system": "meninges-dura",
+        "systemLabel": "Meninges & dura (falx, tentorium)",
+        "category": "meninges_dura",
+        "side": "midline",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Tentorium cerebelli"
+        ]
+      }
+    ],
+    "Superior sagittal sinus": [
+      {
+        "id": "superior-sagittal-sinus",
+        "label": "Superior sagittal sinus",
+        "system": "veins-sinuses",
+        "systemLabel": "Dural venous sinuses & veins",
+        "category": "veins_sinuses",
+        "side": "midline",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Superior sagittal sinus"
+        ]
+      }
+    ],
+    "Inferior sagittal sinus": [
+      {
+        "id": "inferior-sagittal-sinus",
+        "label": "Inferior sagittal sinus",
+        "system": "veins-sinuses",
+        "systemLabel": "Dural venous sinuses & veins",
+        "category": "veins_sinuses",
+        "side": "midline",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Inferior sagittal sinus"
+        ]
+      }
+    ],
+    "Straight sinus": [
+      {
+        "id": "straight-sinus",
+        "label": "Straight sinus",
+        "system": "veins-sinuses",
+        "systemLabel": "Dural venous sinuses & veins",
+        "category": "veins_sinuses",
+        "side": "midline",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Straight sinus"
+        ]
+      }
+    ],
+    "Transverse sinus": [
+      {
+        "id": "transverse-sinus",
+        "label": "Transverse sinus",
+        "system": "veins-sinuses",
+        "systemLabel": "Dural venous sinuses & veins",
+        "category": "veins_sinuses",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Transverse sinus"
+        ]
+      }
+    ],
+    "Sigmoid sinus": [
+      {
+        "id": "sigmoid-sinus",
+        "label": "Sigmoid sinus",
+        "system": "veins-sinuses",
+        "systemLabel": "Dural venous sinuses & veins",
+        "category": "veins_sinuses",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Sigmoid sinus"
+        ]
+      }
+    ],
+    "Superior petrosal sinus": [
+      {
+        "id": "superior-petrosal-sinus",
+        "label": "Superior petrosal sinus",
+        "system": "veins-sinuses",
+        "systemLabel": "Dural venous sinuses & veins",
+        "category": "veins_sinuses",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Superior petrosal sinus"
+        ]
+      }
+    ],
+    "Inferior petrosal sinus": [
+      {
+        "id": "inferior-petrosal-sinus",
+        "label": "Inferior petrosal sinus",
+        "system": "veins-sinuses",
+        "systemLabel": "Dural venous sinuses & veins",
+        "category": "veins_sinuses",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Inferior petrosal sinus"
+        ]
+      }
+    ],
+    "Occipital sinus": [
+      {
+        "id": "occipital-sinus",
+        "label": "Occipital sinus",
+        "system": "veins-sinuses",
+        "systemLabel": "Dural venous sinuses & veins",
+        "category": "veins_sinuses",
+        "side": "midline",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Occipital sinus"
+        ]
+      }
+    ],
+    "Cavernous sinus": [
+      {
+        "id": "cavernous-sinus",
+        "label": "Cavernous sinus",
+        "system": "veins-sinuses",
+        "systemLabel": "Dural venous sinuses & veins",
+        "category": "veins_sinuses",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Cavernous sinus"
+        ]
+      }
+    ],
+    "Basilar venous plexus": [
+      {
+        "id": "basilar-venous-plexus",
+        "label": "Basilar venous plexus",
+        "system": "veins-sinuses",
+        "systemLabel": "Dural venous sinuses & veins",
+        "category": "veins_sinuses",
+        "side": "midline",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Basilar venous plexus"
+        ]
+      }
+    ],
+    "Anterior intercavernous sinus": [
+      {
+        "id": "anterior-intercavernous-sinus",
+        "label": "Anterior intercavernous sinus",
+        "system": "veins-sinuses",
+        "systemLabel": "Dural venous sinuses & veins",
+        "category": "veins_sinuses",
+        "side": "midline",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Anterior intercavernous sinus"
+        ]
+      }
+    ],
+    "Posterior intercavernous sinus": [
+      {
+        "id": "posterior-intercavernous-sinus",
+        "label": "Posterior intercavernous sinus",
+        "system": "veins-sinuses",
+        "systemLabel": "Dural venous sinuses & veins",
+        "category": "veins_sinuses",
+        "side": "midline",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Posterior intercavernous sinus"
+        ]
+      }
+    ],
+    "Lateral ventricle": [
+      {
+        "id": "lateral-ventricle",
+        "label": "Lateral ventricle",
+        "system": "ventricular-system",
+        "systemLabel": "Ventricular system",
+        "category": "ventricles",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Lateral ventricle"
+        ]
+      }
+    ],
+    "Third ventricle": [
+      {
+        "id": "third-ventricle",
+        "label": "Third ventricle",
+        "system": "ventricular-system",
+        "systemLabel": "Ventricular system",
+        "category": "ventricles",
+        "side": "midline",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Third ventricle"
+        ]
+      }
+    ],
+    "Fourth ventricle": [
+      {
+        "id": "fourth-ventricle",
+        "label": "Fourth ventricle",
+        "system": "ventricular-system",
+        "systemLabel": "Ventricular system",
+        "category": "ventricles",
+        "side": "midline",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Fourth ventricle"
+        ]
+      }
+    ],
+    "Aqueduct of midbrain": [
+      {
+        "id": "aqueduct-of-midbrain",
+        "label": "Aqueduct of midbrain (cerebral aqueduct)",
+        "system": "ventricular-system",
+        "systemLabel": "Ventricular system",
+        "category": "ventricles",
+        "side": "midline",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Aqueduct of midbrain"
+        ]
+      }
+    ],
+    "Choroid plexus": [
+      {
+        "id": "choroid-plexus",
+        "label": "Choroid plexus",
+        "system": "ventricular-system",
+        "systemLabel": "Ventricular system",
+        "category": "ventricles",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Choroid plexus"
+        ]
+      }
+    ],
+    "Septum pellucidum": [
+      {
+        "id": "septum-pellucidum",
+        "label": "Septum pellucidum",
+        "system": "ventricular-system",
+        "systemLabel": "Ventricular system",
+        "category": "ventricles",
+        "side": "midline",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Septum pellucidum"
+        ]
+      }
+    ],
+    "Corpus callosum": [
+      {
+        "id": "corpus-callosum",
+        "label": "Corpus callosum",
+        "system": "white-matter-tracts",
+        "systemLabel": "White-matter tracts (pathways)",
+        "category": "white_matter",
+        "side": "midline",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Corpus callosum"
+        ]
+      }
+    ],
+    "Anterior commissure": [
+      {
+        "id": "anterior-commissure",
+        "label": "Anterior commissure",
+        "system": "white-matter-tracts",
+        "systemLabel": "White-matter tracts (pathways)",
+        "category": "tracts",
+        "side": "midline",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Anterior commissure"
+        ]
+      }
+    ],
+    "Posterior commissure": [
+      {
+        "id": "posterior-commissure",
+        "label": "Posterior commissure",
+        "system": "white-matter-tracts",
+        "systemLabel": "White-matter tracts (pathways)",
+        "category": "tracts",
+        "side": "midline",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Posterior commissure"
+        ]
+      }
+    ],
+    "Hippocampal commissure": [
+      {
+        "id": "hippocampal-commissure",
+        "label": "Hippocampal commissure",
+        "system": "white-matter-tracts",
+        "systemLabel": "White-matter tracts (pathways)",
+        "category": "tracts",
+        "side": "midline",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Hippocampal commissure"
+        ]
+      }
+    ],
+    "Fornix": [
+      {
+        "id": "fornix",
+        "label": "Fornix",
+        "system": "white-matter-tracts",
+        "systemLabel": "White-matter tracts (pathways)",
+        "category": "tracts",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Fornix"
+        ]
+      }
+    ],
+    "Stria terminalis": [
+      {
+        "id": "stria-terminalis",
+        "label": "Stria terminalis",
+        "system": "white-matter-tracts",
+        "systemLabel": "White-matter tracts (pathways)",
+        "category": "tracts",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Stria terminalis"
+        ]
+      }
+    ],
+    "Stria medullaris thalami": [
+      {
+        "id": "stria-medullaris-thalami",
+        "label": "Stria medullaris thalami",
+        "system": "white-matter-tracts",
+        "systemLabel": "White-matter tracts (pathways)",
+        "category": "tracts",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Stria medullaris thalami"
+        ]
+      }
+    ],
+    "Arcuate fasciculus": [
+      {
+        "id": "arcuate-fasciculus",
+        "label": "Arcuate fasciculus",
+        "system": "white-matter-tracts",
+        "systemLabel": "White-matter tracts (pathways)",
+        "category": "tracts",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Arcuate fasciculus"
+        ]
+      }
+    ],
+    "Uncinate fasciculus": [
+      {
+        "id": "uncinate-fasciculus",
+        "label": "Uncinate fasciculus",
+        "system": "white-matter-tracts",
+        "systemLabel": "White-matter tracts (pathways)",
+        "category": "tracts",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Uncinate fasciculus"
+        ]
+      }
+    ],
+    "Superior longitudinal fasciculus I": [
+      {
+        "id": "superior-longitudinal-fasciculus-i",
+        "label": "Superior longitudinal fasciculus I",
+        "system": "white-matter-tracts",
+        "systemLabel": "White-matter tracts (pathways)",
+        "category": "tracts",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Superior longitudinal fasciculus I"
+        ]
+      }
+    ],
+    "Superior longitudinal fasciculus II": [
+      {
+        "id": "superior-longitudinal-fasciculus-ii",
+        "label": "Superior longitudinal fasciculus II",
+        "system": "white-matter-tracts",
+        "systemLabel": "White-matter tracts (pathways)",
+        "category": "tracts",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Superior longitudinal fasciculus II"
+        ]
+      }
+    ],
+    "Superior longitudinal fasciculus III": [
+      {
+        "id": "superior-longitudinal-fasciculus-iii",
+        "label": "Superior longitudinal fasciculus III",
+        "system": "white-matter-tracts",
+        "systemLabel": "White-matter tracts (pathways)",
+        "category": "tracts",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Superior longitudinal fasciculus III"
+        ]
+      }
+    ],
+    "Inferior longitudinal fasciculus": [
+      {
+        "id": "inferior-longitudinal-fasciculus",
+        "label": "Inferior longitudinal fasciculus",
+        "system": "white-matter-tracts",
+        "systemLabel": "White-matter tracts (pathways)",
+        "category": "tracts",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Inferior longitudinal fasciculus"
+        ]
+      }
+    ],
+    "Inferior fronto-occipital fasciculus": [
+      {
+        "id": "inferior-fronto-occipital-fasciculus",
+        "label": "Inferior fronto-occipital fasciculus",
+        "system": "white-matter-tracts",
+        "systemLabel": "White-matter tracts (pathways)",
+        "category": "tracts",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Inferior fronto-occipital fasciculus"
+        ]
+      }
+    ],
+    "Middle longitudinal fasciculus": [
+      {
+        "id": "middle-longitudinal-fasciculus",
+        "label": "Middle longitudinal fasciculus",
+        "system": "white-matter-tracts",
+        "systemLabel": "White-matter tracts (pathways)",
+        "category": "tracts",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Middle longitudinal fasciculus"
+        ]
+      }
+    ],
+    "Frontal aslant tract": [
+      {
+        "id": "frontal-aslant-tract",
+        "label": "Frontal aslant tract",
+        "system": "white-matter-tracts",
+        "systemLabel": "White-matter tracts (pathways)",
+        "category": "tracts",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Frontal aslant tract"
+        ]
+      }
+    ],
+    "Corticospinal tract": [
+      {
+        "id": "corticospinal-tract",
+        "label": "Corticospinal tract",
+        "system": "white-matter-tracts",
+        "systemLabel": "White-matter tracts (pathways)",
+        "category": "tracts",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Corticospinal tract"
+        ]
+      }
+    ],
+    "Corticobulbar tract": [
+      {
+        "id": "corticobulbar-tract",
+        "label": "Corticobulbar tract",
+        "system": "white-matter-tracts",
+        "systemLabel": "White-matter tracts (pathways)",
+        "category": "tracts",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Corticobulbar tract"
+        ]
+      }
+    ],
+    "Corticopontine tract (frontal)": [
+      {
+        "id": "corticopontine-tract",
+        "label": "Corticopontine tract",
+        "system": "white-matter-tracts",
+        "systemLabel": "White-matter tracts (pathways)",
+        "category": "tracts",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Corticopontine tract (frontal)",
+          "Corticopontine tract (occipital)",
+          "Corticopontine tract (parietal)"
+        ]
+      }
+    ],
+    "Corticopontine tract (occipital)": [
+      {
+        "id": "corticopontine-tract",
+        "label": "Corticopontine tract",
+        "system": "white-matter-tracts",
+        "systemLabel": "White-matter tracts (pathways)",
+        "category": "tracts",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Corticopontine tract (frontal)",
+          "Corticopontine tract (occipital)",
+          "Corticopontine tract (parietal)"
+        ]
+      }
+    ],
+    "Corticopontine tract (parietal)": [
+      {
+        "id": "corticopontine-tract",
+        "label": "Corticopontine tract",
+        "system": "white-matter-tracts",
+        "systemLabel": "White-matter tracts (pathways)",
+        "category": "tracts",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Corticopontine tract (frontal)",
+          "Corticopontine tract (occipital)",
+          "Corticopontine tract (parietal)"
+        ]
+      }
+    ],
+    "Corticostriatal tract (anterior)": [
+      {
+        "id": "corticostriatal-tract",
+        "label": "Corticostriatal tract",
+        "system": "white-matter-tracts",
+        "systemLabel": "White-matter tracts (pathways)",
+        "category": "tracts",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Corticostriatal tract (anterior)",
+          "Corticostriatal tract (posterior)",
+          "Corticostriatal tract (superior)"
+        ]
+      }
+    ],
+    "Corticostriatal tract (posterior)": [
+      {
+        "id": "corticostriatal-tract",
+        "label": "Corticostriatal tract",
+        "system": "white-matter-tracts",
+        "systemLabel": "White-matter tracts (pathways)",
+        "category": "tracts",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Corticostriatal tract (anterior)",
+          "Corticostriatal tract (posterior)",
+          "Corticostriatal tract (superior)"
+        ]
+      }
+    ],
+    "Corticostriatal tract (superior)": [
+      {
+        "id": "corticostriatal-tract",
+        "label": "Corticostriatal tract",
+        "system": "white-matter-tracts",
+        "systemLabel": "White-matter tracts (pathways)",
+        "category": "tracts",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Corticostriatal tract (anterior)",
+          "Corticostriatal tract (posterior)",
+          "Corticostriatal tract (superior)"
+        ]
+      }
+    ],
+    "Dentatorubrothalamic tract": [
+      {
+        "id": "dentatorubrothalamic-tract",
+        "label": "Dentatorubrothalamic tract",
+        "system": "white-matter-tracts",
+        "systemLabel": "White-matter tracts (pathways)",
+        "category": "tracts",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Dentatorubrothalamic tract"
+        ]
+      }
+    ],
+    "Reticulospinal tract": [
+      {
+        "id": "reticulospinal-tract",
+        "label": "Reticulospinal tract",
+        "system": "white-matter-tracts",
+        "systemLabel": "White-matter tracts (pathways)",
+        "category": "tracts",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Reticulospinal tract"
+        ]
+      }
+    ],
+    "Medial lemniscus": [
+      {
+        "id": "medial-lemniscus",
+        "label": "Medial lemniscus",
+        "system": "white-matter-tracts",
+        "systemLabel": "White-matter tracts (pathways)",
+        "category": "tracts",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Medial lemniscus"
+        ]
+      }
+    ],
+    "Optic radiation": [
+      {
+        "id": "optic-radiation",
+        "label": "Optic radiation (geniculocalcarine)",
+        "system": "white-matter-tracts",
+        "systemLabel": "White-matter tracts (pathways)",
+        "category": "tracts",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Optic radiation"
+        ]
+      }
+    ],
+    "Optic tract": [
+      {
+        "id": "optic-tract",
+        "label": "Optic tract",
+        "system": "white-matter-tracts",
+        "systemLabel": "White-matter tracts (pathways)",
+        "category": "tracts",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Optic tract"
+        ]
+      }
+    ],
+    "Acoustic radiation": [
+      {
+        "id": "acoustic-radiation",
+        "label": "Acoustic radiation",
+        "system": "white-matter-tracts",
+        "systemLabel": "White-matter tracts (pathways)",
+        "category": "tracts",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Acoustic radiation"
+        ]
+      }
+    ],
+    "Anterior thalamic radiation": [
+      {
+        "id": "anterior-thalamic-radiation",
+        "label": "Anterior thalamic radiation",
+        "system": "white-matter-tracts",
+        "systemLabel": "White-matter tracts (pathways)",
+        "category": "tracts",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Anterior thalamic radiation"
+        ]
+      }
+    ],
+    "Superior thalamic radiation": [
+      {
+        "id": "superior-thalamic-radiation",
+        "label": "Superior thalamic radiation",
+        "system": "white-matter-tracts",
+        "systemLabel": "White-matter tracts (pathways)",
+        "category": "tracts",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Superior thalamic radiation"
+        ]
+      }
+    ],
+    "Posterior thalamic radiation": [
+      {
+        "id": "posterior-thalamic-radiation",
+        "label": "Posterior thalamic radiation",
+        "system": "white-matter-tracts",
+        "systemLabel": "White-matter tracts (pathways)",
+        "category": "tracts",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "Posterior thalamic radiation"
+        ]
+      }
+    ],
+    "White matter of telencephalon": [
+      {
+        "id": "white-matter-telencephalon",
+        "label": "White matter of telencephalon",
+        "system": "white-matter-tracts",
+        "systemLabel": "White-matter tracts (pathways)",
+        "category": "white_matter",
+        "side": "both",
+        "precision": "exact",
+        "markerId": null,
+        "atlasLabels": [
+          "White matter of telencephalon"
+        ]
+      }
+    ]
+  }
+}

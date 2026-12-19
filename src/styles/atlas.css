@@ -607,6 +607,32 @@ label.file-btn:focus-within {
   padding-bottom: 0;
 }
 
+/* Whole Medical Knowledge blocks (structure inspector, Resident depth) */
+.medical-block {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(120, 99, 75, 0.08);
+  background: rgba(120, 99, 75, 0.03);
+}
+.medical-block + .medical-block {
+  margin-top: 6px;
+}
+.medical-claim {
+  margin-top: 6px;
+  padding-left: 10px;
+  border-left: 3px solid rgba(120, 99, 75, 0.18);
+}
+.medical-claim .inspector-prose {
+  margin: 0 0 4px 0;
+}
+.medical-knowledge-section .section-label {
+  color: var(--text-primary);
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
 .section-label {
   font-size: 0.75rem;
   font-weight: 700;
