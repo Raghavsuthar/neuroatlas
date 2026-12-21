@@ -11,6 +11,7 @@ import {
   subscribeState,
   renderResidentNoteBoxHtml,
   bindResidentNoteInputs,
+  getPathwayProgress,
 } from './state.js';
 import { createBrainViewer, CATEGORY_META } from './viewer.js';
 import { createCircuitEngine } from './circuits.js';
@@ -34,6 +35,99 @@ let sensoryExplorer;
 // when the Resident / Quick Rev depth toggle changes.
 let lastInspectedAnat = null;
 let lastInspectedMesh = null;
+
+/* =========================================================================
+   IN-BRAIN LEARNING BRIDGES (notes pinned in the brain, walkthrough context)
+   ========================================================================= */
+
+function refreshNotePins() {
+  if (!viewer?.setNotePins) return;
+  const pins = [];
+  const notes = appState.progress?.notes || {};
+  const meshes = viewer.getAnatomyMeshes ? viewer.getAnatomyMeshes() : [];
+  for (const [key, raw] of Object.entries(notes)) {
+    const text = String(raw || '').trim();
+    if (!text) continue;
+    if (key.startsWith('structure:')) {
+      const id = key.slice('structure:'.length);
+      const mesh = meshes.find((m) => String(m.userData?.anat?.id) === id);
+      const pos = viewer.getStructureAnchorById?.(id);
+      if (!mesh || !pos) continue;
+      const label = mesh.userData.anat.label;
+      pins.push({
+        id: key,
+        text: `✎ ${label.length > 18 ? `${label.slice(0, 17)}…` : label}`,
+        title: `${label} — my note: ${text.length > 140 ? `${text.slice(0, 139)}…` : text}`,
+        pos,
+        onClick: () => viewer.selectById(id, { focus: true, pushHash: true }),
+      });
+    } else if (key.startsWith('circuits:')) {
+      const cid = key.slice('circuits:'.length);
+      const pos = sensoryExplorer?.getCircuitAnchor?.(cid);
+      const c3d = circuitEngine?.getCircuits?.().find((c) => c.id === cid);
+      if (!pos || !c3d) continue;
+      pins.push({
+        id: key,
+        text: `✎ ${c3d.name.length > 16 ? `${c3d.name.slice(0, 15)}…` : c3d.name}`,
+        title: `${c3d.name} — my note: ${text.length > 140 ? `${text.slice(0, 139)}…` : text}`,
+        pos,
+        onClick: async () => {
+          await sensoryExplorer?.openCircuit(cid);
+          switchDockTab('pathways');
+        },
+      });
+    }
+  }
+  viewer.setNotePins(pins);
+}
+
+function walkContextBannerHtml(anat) {
+  const walk = sensoryExplorer?.getActive?.();
+  if (!walk || !walk.steps?.length) return '';
+  const label = String(anat?.label || '').toLowerCase();
+  const stationIdx = walk.steps.findIndex((s) =>
+    (s.atlasRef?.atlasLabels || []).some((l) => String(l).toLowerCase() === label),
+  );
+  const activeStep = walk.steps[walk.activeStep];
+  if (!activeStep) return '';
+  const isOnPath = stationIdx >= 0;
+  const isActiveStation = stationIdx === walk.activeStep;
+  const canAdvance = isActiveStation && walk.activeStep < walk.steps.length - 1;
+  const kicker = isOnPath
+    ? `In-brain walkthrough · station ${walk.steps[stationIdx].n} of ${walk.steps.length}`
+    : `In-brain walkthrough active · station ${walk.activeStep + 1} of ${walk.steps.length}`;
+  const sub = isActiveStation
+    ? `This is the station “${activeStep.title}” you arrived at inside the brain. Full medical entry below; jump back whenever you are ready to keep walking.`
+    : isOnPath
+      ? `“${walk.steps[stationIdx].title}” is also a station on this walk.`
+      : `Your sticky note stays pinned to “${activeStep.title}” while you inspect this structure.`;
+  return `
+    <div class="walk-return-banner${isActiveStation ? ' is-current' : ''}" role="note">
+      <div class="walk-return-text">
+        <span class="walk-return-kicker">${escHtml(kicker)}</span>
+        <strong>${escHtml(walk.shortName || walk.name)}</strong>
+        <span class="walk-return-sub">${escHtml(sub)}</span>
+      </div>
+      <div class="walk-return-actions">
+        <button type="button" class="link-chip primary-chip" data-walk-return>← Back to walkthrough</button>
+        ${canAdvance ? `<button type="button" class="link-chip amber-chip" data-walk-next>Next station →</button>` : ''}
+      </div>
+    </div>`;
+}
+
+async function openCircuitSheet(cid, { pushHash = true } = {}) {
+  await clinicalLayer.ensureLoaded();
+  const activeWalk = sensoryExplorer?.getActive?.();
+  const sameCircuitWalk = activeWalk?.kind === 'circuit' && activeWalk.id === cid;
+  if (!sameCircuitWalk) {
+    if (activeWalk) sensoryExplorer?.clear();
+    circuitEngine.activateCircuitById(cid);
+  }
+  clinicalLayer.renderDetail('circuits', cid, { pushHash });
+  document.getElementById('inspector-drawer')?.classList.remove('collapsed');
+  appState.inspectorOpen = true;
+  document.getElementById('btn-toggle-inspector')?.classList.add('active');
+}
 
 /* =========================================================================
    STRUCTURE CLICK-TO-INSPECT RENDERER (P1 + P2 + RECEPTOR MAP + NOTES)
@@ -105,6 +199,7 @@ async function renderStructureInspector(anat, mesh) {
   const noteHtml = renderResidentNoteBoxHtml(starKey, anat.label);
 
   body.innerHTML = `
+    ${walkContextBannerHtml(anat)}
     <div class="inspector-section">
       <div class="chip-bar">
         <button type="button" class="link-chip${isIso ? ' amber-chip' : ' primary-chip'}" id="btn-isolate-struct">${
@@ -150,6 +245,9 @@ async function renderStructureInspector(anat, mesh) {
   `;
 
   bindResidentNoteInputs(body);
+
+  body.querySelector('[data-walk-return]')?.addEventListener('click', () => sensoryExplorer?.resumeActive());
+  body.querySelector('[data-walk-next]')?.addEventListener('click', () => sensoryExplorer?.nextStation());
 
   // Whole-medical-knowledge panel: Resident depth only, cited anatomy/physiology/psychiatry/clinical.
   const medicalEl = document.getElementById('inspector-medical');
@@ -213,18 +311,22 @@ async function jumpToEntityKey(rawKey) {
   } else if (prefix === 'disorder-quiz') {
     await disorderEngine.openDisorder(id, { tab: 'quiz', pushHash: true });
     switchDockTab('disorders');
-  } else if (['circuits', 'transmitters', 'syndromes', 'drugs'].includes(prefix)) {
+  } else if (prefix === 'circuits-walk') {
+    await sensoryExplorer?.ensureLoaded();
+    const opened = await sensoryExplorer?.openCircuit(id);
+    if (!opened) announceSR(`Circuit ${id} was not found.`);
+    switchDockTab('pathways');
+    if (appState.dockCollapsed) toggleDockCollapse(false);
+  } else if (prefix === 'circuits') {
+    await openCircuitSheet(id, { pushHash: true });
+    switchDockTab('pathways');
+  } else if (['transmitters', 'syndromes', 'drugs'].includes(prefix)) {
     await clinicalLayer.ensureLoaded();
     clinicalLayer.renderDetail(prefix, id, { pushHash: true });
     document.getElementById('inspector-drawer')?.classList.remove('collapsed');
     appState.inspectorOpen = true;
     document.getElementById('btn-toggle-inspector')?.classList.add('active');
-    if (prefix === 'circuits') {
-      circuitEngine.activateCircuitById(id);
-      switchDockTab('pathways');
-    } else {
-      switchDockTab(prefix);
-    }
+    switchDockTab(prefix);
   }
 }
 
@@ -331,6 +433,8 @@ function renderPathwaysDock() {
   const clinCircuits = clinicalLayer.getData().circuits || [];
   const clinById = new Map(clinCircuits.map((x) => [x.id, x]));
   const active = circuitEngine.getActiveCircuit();
+  const activeWalk = sensoryExplorer?.getActive?.();
+  const walkCircuitId = activeWalk?.kind === 'circuit' ? activeWalk.id : null;
   const q = (document.getElementById('search-pathways')?.value || '').trim().toLowerCase();
 
   const matches = (c, meta) => {
@@ -350,9 +454,20 @@ function renderPathwaysDock() {
     renderedCount++;
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = `ctrl-btn${active?.id === c.id ? ' is-active' : ''}`;
-    btn.innerHTML = `<span class="swatch-tiny" style="background:${escHtml(c.color || '#0f766e')}"></span>${escHtml(c.name)}`;
+    const isActiveWalk = walkCircuitId === c.id;
+    btn.className = `ctrl-btn${isActiveWalk || (!walkCircuitId && active?.id === c.id) ? ' is-active' : ''}`;
+    const visited = getPathwayProgress(`circuit:${c.id}`);
+    const total = (meta?.route || []).length || (c.nodes || []).length;
+    const pill = visited.length
+      ? `<span class="walk-pill" title="${visited.length}/${total} stations visited">${visited.length}/${total}${visited.length >= total ? ' ✓' : ''}</span>`
+      : '';
+    btn.innerHTML = `<span class="swatch-tiny" style="background:${escHtml(c.color || '#0f766e')}"></span>${escHtml(c.name)}${pill}`;
+    btn.title = 'Walk this circuit station-by-station inside the 3D brain (sticky pins + notes)';
     btn.addEventListener('click', async () => {
+      if (sensoryExplorer) {
+        await sensoryExplorer.openCircuit(c.id);
+        return;
+      }
       circuitEngine.activateCircuitById(c.id);
       renderPathwaysDock();
       await clinicalLayer.ensureLoaded();
@@ -387,9 +502,10 @@ function renderPathwaysDock() {
   }
 
   if (omittedEl) {
-    if (active?.omitted?.length) {
+    const omittedList = activeWalk?.omitted?.length ? activeWalk.omitted : active?.omitted;
+    if (omittedList?.length) {
       omittedEl.hidden = false;
-      omittedEl.textContent = `Omitted — not in source 3D model: ${active.omitted.join('; ')}`;
+      omittedEl.textContent = `Omitted — not in source 3D model: ${omittedList.join('; ')}`;
     } else {
       omittedEl.hidden = true;
     }
@@ -529,16 +645,18 @@ async function applyCurrentHash() {
     viewer.selectById(parsed.structureId, { focus: !parsed.cam, isolate: parsed.isolated, pushHash: false });
     if (parsed.cam) viewer.restoreCamera(parsed.cam);
   } else if (parsed.kind === 'clinical' && parsed.layer && parsed.id) {
-    await clinicalLayer.ensureLoaded();
-    clinicalLayer.renderDetail(parsed.layer, parsed.id, { pushHash: false });
-    document.getElementById('inspector-drawer')?.classList.remove('collapsed');
-    appState.inspectorOpen = true;
-    document.getElementById('btn-toggle-inspector')?.classList.add('active');
     if (parsed.layer === 'circuits') {
-      circuitEngine.activateCircuitById(parsed.id);
+      await openCircuitSheet(parsed.id, { pushHash: false });
       switchDockTab('pathways');
-    } else if (['transmitters', 'syndromes', 'drugs'].includes(parsed.layer)) {
-      switchDockTab(parsed.layer);
+    } else {
+      await clinicalLayer.ensureLoaded();
+      clinicalLayer.renderDetail(parsed.layer, parsed.id, { pushHash: false });
+      document.getElementById('inspector-drawer')?.classList.remove('collapsed');
+      appState.inspectorOpen = true;
+      document.getElementById('btn-toggle-inspector')?.classList.add('active');
+      if (['transmitters', 'syndromes', 'drugs'].includes(parsed.layer)) {
+        switchDockTab(parsed.layer);
+      }
     }
     if (parsed.cam) viewer.restoreCamera(parsed.cam);
   } else if (parsed.kind === 'disorder' && parsed.disorderId) {
@@ -675,6 +793,21 @@ async function init() {
     onOpenPrint: (payload) => revisionTools.openPrintSummary(payload),
     onCompareDrug: (drugId) => residentLab.openResidentLab('compare', { compareDrugId: drugId }),
     onOpenPathwayGuide: () => residentLab.openResidentLab('pathways'),
+    onWalkCircuit: async (circuitId) => {
+      await sensoryExplorer?.ensureLoaded();
+      const opened = await sensoryExplorer?.openCircuit(circuitId);
+      if (opened) {
+        await switchDockTab('pathways');
+        if (appState.dockCollapsed) toggleDockCollapse(false);
+      }
+    },
+    onResumeWalkthrough: () => sensoryExplorer?.resumeActive(),
+    onClearOverlay: () => {
+      circuitEngine?.clearCircuit();
+      sensoryExplorer?.clear();
+      renderPathwaysDock();
+    },
+    getActiveWalkthrough: () => sensoryExplorer?.getActive?.() || null,
   });
   disorderEngine = createDisorderEngine({
     viewer,
@@ -690,7 +823,12 @@ async function init() {
     disorderEngine,
     onJumpEntity: jumpToEntityKey,
   });
-  sensoryExplorer = createSensoryPathwayExplorer({ viewer, circuitEngine });
+  sensoryExplorer = createSensoryPathwayExplorer({
+    viewer,
+    circuitEngine,
+    onOpenCircuitSheet: (circuitId) => openCircuitSheet(circuitId, { pushHash: true }),
+    onChange: () => renderPathwaysDock(),
+  });
 
   // Initial panel state
   const leftDrawer = document.getElementById('left-drawer');
@@ -721,6 +859,9 @@ async function init() {
     } else if (appState.inspectorMode === 'sensory') {
       sensoryExplorer?.rerenderActive();
     }
+    // Keep the in-brain sticky note / station sheet in step with the depth
+    // even while a structure or clinical sheet is open in the inspector.
+    if (appState.inspectorMode !== 'sensory') sensoryExplorer?.refreshOverlay();
   });
 
   // Top Bar Controls
@@ -1003,6 +1144,12 @@ async function init() {
         if (listEl) disorderEngine.renderDisorderPicker(listEl, q);
       }
     }
+    if (topic === 'notes' || topic === 'all') refreshNotePins();
+    if (topic === 'all') {
+      sensoryExplorer?.renderStrip();
+      renderPathwaysDock();
+      sensoryExplorer?.refreshOverlay();
+    }
   });
 
   // Load Primary 437-Mesh Draco Atlas, 3D Circuits, and Clinical Receptors in parallel
@@ -1015,6 +1162,10 @@ async function init() {
     circuitEngine.loadCircuits3D(),
     clinicalLayer.ensureLoaded(),
   ]);
+
+  // In-brain walkthrough data + personal Resident Notes pinned inside the brain
+  await sensoryExplorer.ensureLoaded();
+  refreshNotePins();
 
   loaderEl?.classList.add('done');
 

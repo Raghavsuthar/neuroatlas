@@ -794,6 +794,14 @@ export function createBrainViewer({ mountEl, labelsLayerEl, onSelectStructure, o
     return box.getCenter(new THREE.Vector3());
   }
 
+  function getStructureAnchorById(id) {
+    const mesh = anatomyMeshes.find((m) => String(m.userData.anat?.id) === String(id));
+    if (!mesh) return null;
+    if (mesh.userData.worldCenter) return mesh.userData.worldCenter.clone();
+    const box = new THREE.Box3().setFromObject(mesh);
+    return box.getCenter(new THREE.Vector3());
+  }
+
   function applyHighlightSet({ labels = [], colorHex = '#14b8a6', markerIds = [], focus = true, ghost = 0.09 } = {}) {
     highlightMap.clear();
     const matched = findMeshesByLabels(labels);
@@ -810,6 +818,14 @@ export function createBrainViewer({ mountEl, labelsLayerEl, onSelectStructure, o
       for (const m of matched) box.expandByObject(m);
       const center = box.getCenter(new THREE.Vector3());
       const dist = Math.max(modelSize * 0.85, box.getSize(new THREE.Vector3()).length() * 2.1);
+      const dir = camera.position.clone().sub(controls.target).normalize();
+      if (dir.lengthSq() < 0.01) dir.set(0.5, 0.25, 0.85).normalize();
+      flyCameraTo(center.clone().addScaledVector(dir, dist), center);
+    } else if (shownMarkers.length) {
+      // Schematic-only station (e.g. VTA / raphe / locus coeruleus): arrive at the
+      // marker itself rather than leaving the camera at the whole-brain view.
+      const center = resolveMarkerPosition(shownMarkers[0]).clone();
+      const dist = Math.max(modelSize * 0.85, modelSize * 0.42);
       const dir = camera.position.clone().sub(controls.target).normalize();
       if (dir.lengthSq() < 0.01) dir.set(0.5, 0.25, 0.85).normalize();
       flyCameraTo(center.clone().addScaledVector(dir, dist), center);
@@ -1037,9 +1053,16 @@ export function createBrainViewer({ mountEl, labelsLayerEl, onSelectStructure, o
 
   // In-brain sticky pins (pathway stations): [{ id, text, pos:Vector3, active, visited, color, onClick }]
   let stickyPins = [];
+  // Personal Resident Notes pinned in the brain: [{ id, text, title, pos:Vector3, onClick }]
+  let notePins = [];
 
   function setStickyPins(pins) {
     stickyPins = Array.isArray(pins) ? pins : [];
+    rebuildLabelsDom();
+  }
+
+  function setNotePins(pins) {
+    notePins = Array.isArray(pins) ? pins : [];
     rebuildLabelsDom();
   }
 
@@ -1068,6 +1091,23 @@ export function createBrainViewer({ mountEl, labelsLayerEl, onSelectStructure, o
       btn.textContent = pin.text || '';
       btn.title = pin.title || pin.text || '';
       btn.setAttribute('aria-label', pin.title || pin.text || 'Pathway station');
+      btn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        if (typeof pin.onClick === 'function') pin.onClick();
+      });
+      labelsLayerEl.appendChild(btn);
+      labelDomEntries.push({ el: btn, pos: pin.pos, always: true });
+    }
+
+    // Personal Resident Notes surfaced as sticky notes inside the brain
+    for (const pin of notePins) {
+      if (!pin || !pin.pos) continue;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pin-label is-note-pin';
+      btn.textContent = pin.text || 'Note';
+      btn.title = pin.title || pin.text || 'My resident note';
+      btn.setAttribute('aria-label', pin.title || pin.text || 'My resident note');
       btn.addEventListener('click', (ev) => {
         ev.stopPropagation();
         if (typeof pin.onClick === 'function') pin.onClick();
@@ -1338,11 +1378,13 @@ export function createBrainViewer({ mountEl, labelsLayerEl, onSelectStructure, o
     },
     findMeshesByLabels,
     getCentroidForLabels,
+    getStructureAnchorById,
     projectPoint,
     setStickyPins,
     clearStickyPins() {
       setStickyPins([]);
     },
+    setNotePins,
     applyHighlightSet,
     clearHighlights,
     showSchematicMarkers,

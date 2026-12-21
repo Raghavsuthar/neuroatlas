@@ -1038,7 +1038,11 @@ export function createResidentLab({ viewer, circuitEngine, clinicalLayer, disord
     body.querySelectorAll('[data-pg-3d]').forEach((btn) => {
       btn.addEventListener('click', () => {
         document.getElementById('resident-lab-modal')?.classList.remove('open');
-        onJumpEntity?.(`circuits:${btn.dataset.pg3d}`);
+        // Note: data-pg-3d maps to dataset['pg-3d'] (camelCase only applies before letters)
+        const circuitId = btn.getAttribute('data-pg-3d');
+        if (!circuitId) return;
+        // Launch the in-brain station walkthrough (pins + sticky notes in 3D)
+        onJumpEntity?.(`circuits-walk:${circuitId}`);
       });
     });
     body.querySelectorAll('[data-pg-open]').forEach((btn) => {

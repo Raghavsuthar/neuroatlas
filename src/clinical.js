@@ -25,7 +25,18 @@ function classifyDrugBucket(drugClass = '') {
   return 'adhd_other';
 }
 
-export function createClinicalLayer({ viewer, circuitEngine, onNavigateDisorder, onOpenPrint, onCompareDrug, onOpenPathwayGuide }) {
+export function createClinicalLayer({
+  viewer,
+  circuitEngine,
+  onNavigateDisorder,
+  onOpenPrint,
+  onCompareDrug,
+  onOpenPathwayGuide,
+  onWalkCircuit,
+  onResumeWalkthrough,
+  onClearOverlay,
+  getActiveWalkthrough,
+}) {
   let loaded = false;
   let loadingPromise = null;
   let drugClassFilter = 'all';
@@ -321,6 +332,21 @@ export function createClinicalLayer({ viewer, circuitEngine, onNavigateDisorder,
 
     if (layer === 'circuits') {
       const c3d = circuitEngine.getCircuits().find((c) => c.id === item.id);
+      const activeWalk = getActiveWalkthrough?.();
+      const isWalking = Boolean(activeWalk && activeWalk.kind === 'circuit' && activeWalk.id === item.id);
+      const walkBannerHtml = isWalking
+        ? `
+        <div class="walk-return-banner is-current" role="note">
+          <div class="walk-return-text">
+            <span class="walk-return-kicker">In-brain walkthrough active</span>
+            <strong>${escHtml(activeWalk.shortName || activeWalk.name)}</strong>
+            <span class="walk-return-sub">Station ${activeWalk.activeStep + 1} of ${activeWalk.steps.length} is highlighted inside the brain — your sticky note stays pinned.</span>
+          </div>
+          <div class="walk-return-actions">
+            <button type="button" class="link-chip primary-chip" data-clin-walk-resume>← Back to in-brain walkthrough</button>
+          </div>
+        </div>`
+        : '';
       kicker.innerHTML = `<span>${escHtml(item.categoryLabel || 'Psychiatric Pathway')}</span><span aria-hidden="true">·</span><span>${escHtml(item.tierCode || 'Circuit')}</span>`;
       title.textContent = item.name;
       const omittedHtml = c3d?.omitted?.length
@@ -451,9 +477,11 @@ export function createClinicalLayer({ viewer, circuitEngine, onNavigateDisorder,
         : '';
 
       body.innerHTML = `
+        ${walkBannerHtml}
         <div class="inspector-section">
           <div class="chip-bar">
-            ${c3d ? `<button type="button" class="link-chip primary-chip" id="btn-show-circuit-3d">Show on 3D Brain</button>` : ''}
+            ${c3d ? `<button type="button" class="link-chip primary-chip" id="btn-walk-circuit-3d">▶ Walk this circuit in the brain (sticky notes)</button>` : ''}
+            ${c3d ? `<button type="button" class="link-chip" id="btn-show-circuit-3d">Whole-circuit overlay</button>` : ''}
             <button type="button" class="link-chip" id="btn-clear-3d-hl">Reset Overlay</button>
             <button type="button" class="link-chip amber-chip" id="btn-open-all-pathways">All 19 Pathways Guide ↗</button>
           </div>
@@ -495,9 +523,27 @@ export function createClinicalLayer({ viewer, circuitEngine, onNavigateDisorder,
         ${noteHtml}
       `;
 
-      document.getElementById('btn-show-circuit-3d')?.addEventListener('click', () => circuitEngine.activateCircuitById(item.id));
-      document.getElementById('btn-clear-3d-hl')?.addEventListener('click', () => circuitEngine.clearCircuit());
+      const clearOverlay = () => {
+        if (onClearOverlay) onClearOverlay();
+        else circuitEngine.clearCircuit();
+      };
+      document.getElementById('btn-walk-circuit-3d')?.addEventListener('click', () => {
+        if (onWalkCircuit) onWalkCircuit(item.id);
+        else circuitEngine.activateCircuitById(item.id);
+      });
+      document.getElementById('btn-show-circuit-3d')?.addEventListener('click', () => {
+        clearOverlay();
+        circuitEngine.activateCircuitById(item.id);
+        renderDetail('circuits', item.id, { pushHash: false });
+      });
+      document.getElementById('btn-clear-3d-hl')?.addEventListener('click', () => {
+        clearOverlay();
+        renderDetail('circuits', item.id, { pushHash: false });
+      });
       document.getElementById('btn-open-all-pathways')?.addEventListener('click', () => onOpenPathwayGuide?.(item.id));
+      body.querySelectorAll('[data-clin-walk-resume]').forEach((btn) => {
+        btn.addEventListener('click', () => onResumeWalkthrough?.());
+      });
     } else if (layer === 'transmitters') {
       kicker.innerHTML = `<span>Neurotransmitter System</span><span aria-hidden="true">·</span><span>${escHtml(item.symbol || '')}</span>`;
       title.textContent = item.name;

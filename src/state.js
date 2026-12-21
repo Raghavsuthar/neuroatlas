@@ -30,12 +30,21 @@ function loadProgress() {
     notes: {}, // entityKey -> string (personal resident notes)
     completedCases: [], // caseId[]
     pinpointStats: { attempts: 0, correct: 0, masteredIds: [] },
+    pathwayProgress: {}, // pathwayKey -> visited station numbers
+    lastPathwayKey: null,
   };
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return fallback;
     const parsed = JSON.parse(raw);
     const ps = parsed.pinpointStats && typeof parsed.pinpointStats === 'object' ? parsed.pinpointStats : {};
+    const pp = parsed.pathwayProgress && typeof parsed.pathwayProgress === 'object' ? parsed.pathwayProgress : {};
+    const pathwayProgress = {};
+    for (const [k, v] of Object.entries(pp)) {
+      if (!Array.isArray(v)) continue;
+      const clean = [...new Set(v.map(Number).filter(Number.isFinite))];
+      if (clean.length) pathwayProgress[k] = clean;
+    }
     return {
       depth: parsed.depth === 'quick' ? 'quick' : 'resident',
       starred: Array.isArray(parsed.starred) ? parsed.starred : [],
@@ -48,6 +57,8 @@ function loadProgress() {
         correct: Number.isFinite(ps.correct) ? ps.correct : 0,
         masteredIds: Array.isArray(ps.masteredIds) ? ps.masteredIds : [],
       },
+      pathwayProgress,
+      lastPathwayKey: typeof parsed.lastPathwayKey === 'string' ? parsed.lastPathwayKey : null,
     };
   } catch {
     return fallback;
@@ -67,7 +78,7 @@ const progress = loadProgress();
 export const appState = {
   // Active high-level view / inspector mode
   dockTab: 'pathways', // 'pathways' | 'transmitters' | 'syndromes' | 'drugs' | 'disorders' | 'view'
-  inspectorMode: 'structure', // 'structure' | 'clinical' | 'disorder'
+  inspectorMode: 'structure', // 'structure' | 'clinical' | 'disorder' | 'sensory' (in-brain walkthrough)
   inspectorOpen: window.innerWidth > 960,
   systemsOpen: window.innerWidth > 1200,
   dockCollapsed: false,
@@ -180,6 +191,46 @@ export function saveResidentNote(entityKey, text) {
   notifyState('notes');
 }
 
+export function getPathwayProgress(key) {
+  const list = appState.progress.pathwayProgress?.[key];
+  return Array.isArray(list) ? list.slice() : [];
+}
+
+export function getLastPathwayKey() {
+  return appState.progress.lastPathwayKey || null;
+}
+
+/**
+ * Record that a station in an in-brain pathway walk has been reached.
+ * Returns true when this is the first visit (so callers can refresh badges).
+ */
+export function recordPathwayStation(key, stationN) {
+  if (!key || !Number.isFinite(Number(stationN))) return false;
+  if (!appState.progress.pathwayProgress || typeof appState.progress.pathwayProgress !== 'object') {
+    appState.progress.pathwayProgress = {};
+  }
+  const map = appState.progress.pathwayProgress;
+  const list = Array.isArray(map[key]) ? map[key] : (map[key] = []);
+  appState.progress.lastPathwayKey = key;
+  const n = Number(stationN);
+  if (!list.includes(n)) {
+    list.push(n);
+    persistProgress(appState.progress);
+    notifyState('pathway');
+    return true;
+  }
+  persistProgress(appState.progress);
+  return false;
+}
+
+export function resetPathwayProgress(key) {
+  const map = appState.progress.pathwayProgress;
+  if (!map || !map[key]) return;
+  delete map[key];
+  persistProgress(appState.progress);
+  notifyState('pathway');
+}
+
 export function markCaseCompleted(caseId) {
   if (!appState.progress.completedCases.includes(caseId)) {
     appState.progress.completedCases.push(caseId);
@@ -229,6 +280,16 @@ export function importStudyProgressJson(rawText) {
       masteredIds: Array.isArray(src.pinpointStats.masteredIds) ? src.pinpointStats.masteredIds : [],
     };
   }
+  if (src.pathwayProgress && typeof src.pathwayProgress === 'object') {
+    const clean = {};
+    for (const [k, v] of Object.entries(src.pathwayProgress)) {
+      if (!Array.isArray(v)) continue;
+      const nums = [...new Set(v.map(Number).filter(Number.isFinite))];
+      if (nums.length) clean[k] = nums;
+    }
+    appState.progress.pathwayProgress = clean;
+  }
+  if (typeof src.lastPathwayKey === 'string') appState.progress.lastPathwayKey = src.lastPathwayKey;
   persistProgress(appState.progress);
   notifyState('all');
 }
@@ -250,6 +311,11 @@ export function renderResidentNoteBoxHtml(entityKey, label) {
           placeholder="Jot DNB viva points, ward pearls, or mnemonics for ${escHtml(label)} (saved locally in browser)…"
           aria-label="Personal resident notes for ${escHtml(label)}"
         >${escHtml(existing)}</textarea>
+        <p class="note-pin-hint">Saved locally in this browser${
+          entityKey.startsWith('structure:') || entityKey.startsWith('circuits:')
+            ? ' — notes on structures and circuits also appear as sticky notes pinned inside the 3D brain.'
+            : '.'
+        }</p>
       </details>
     </div>
   `;

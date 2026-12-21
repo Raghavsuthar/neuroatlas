@@ -1,5 +1,21 @@
 # Changelog
 
+## Unreleased — Learn inside the 3D brain: unified walkthrough, recall, progress, note pins
+
+### Added
+- **Unified in-brain walkthrough engine (`src/sensory-pathways.js`)** for both the 19 psychiatric circuits (`circuits.json` route hops + `circuits3d.json` colors/omissions) and the 11 sensory/integrative pathways (PPT "High-Tech Brain" dataset). Each station pins a numbered sticky note to its structure in 3D, flies the camera to the highlighted meshes (or to the schematic marker for VTA / raphe / locus coeruleus), and anchors a floating sticky-note card that follows orbit/zoom.
+- **Sticky-card Resident depth:** full plain-language role, location, circuit pearl (best-matching clinical pearl per hop), hyper/hypo state effects, demarcation/psychiatry/evidence; Quick Rev keeps the one-sentence version. Notes are owned and the card clamps/flips to avoid the bottom dock and inspector drawer.
+- **Active recall inside the brain:** Recall check hides answers in both the sticky note and active station sheet until Reveal answer; persists station-to-station and resets on pathway open/clear.
+- **Persisted walkthrough progress & resume:** `pathwayProgress` / `lastPathwayKey` in the study-progress store (+ import/export), progress pills on dock strips and pins, auto-resume at first unvisited station, and per-pathway Reset progress.
+- **Personal Resident Notes pinned inside the brain:** structure and circuit notes render as amber note pins (visible even with anatomy Labels off); clicking a note pin reopens the structure or circuit walkthrough. Resident note box explains the behaviour.
+- **No dead ends:** structure entries opened from a station show a "Back to walkthrough / Next station" banner; circuit clinical sheets keep the active walkthrough pins/card with a return banner and offer "Walk this circuit in the brain (sticky notes)" plus Whole-circuit overlay. Pathways Guide 3D buttons now launch the walkthrough (also fixes `data-pg-3d` dataset key lookup).
+
+### Changed
+- Pathways dock circuit buttons launch the in-brain walkthrough instead of only static tubes; active circuit/sensory state, omitted-nuclei line and progress are unified in the dock. ESC, Reset Overlay and `btn-circuit-clear` clear walkthrough pins/card as well as the 3D overlay.
+- Depth toggle refreshes the sticky card even when a structure or clinical sheet is open in the inspector.
+- `src/viewer.js` gains `setNotePins`, `getCentroidForLabels`, `getStructureAnchorById`, and schematic-only highlight sets now move the camera to the marker.
+- README rewritten for the unified in-brain learning loop.
+
 ## v2.0.0 — NeuroMap Brain 3D Feature & Dataset Upgrade (P1 → P6)
 
 ### Added

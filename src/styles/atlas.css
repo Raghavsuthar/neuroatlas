@@ -2311,3 +2311,230 @@ code {
   font-family: var(--font-sans);
   font-weight: 600;
 }
+
+/* =========================================================================
+   UNIFIED IN-BRAIN WALKTHROUGHS (19 circuits + sensory pathways)
+   ========================================================================= */
+.walk-pill {
+  display: inline-block;
+  margin-left: 5px;
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: rgba(15, 118, 110, 0.14);
+  color: var(--turquoise-ink, #0f766e);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  line-height: 1.4;
+  vertical-align: middle;
+}
+
+/* Personal Resident Notes pinned inside the brain */
+.pin-label.is-note-pin {
+  transform: translate3d(-50%, -250%, 0);
+  border-radius: 4px;
+  border: 1.5px solid #d97706;
+  background: #fff7d6;
+  color: #713f12;
+  font-weight: 700;
+  font-size: 0.68rem;
+  padding: 3px 8px;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 3px 10px rgba(120, 83, 9, 0.26);
+  z-index: 4;
+}
+.pin-label.is-note-pin:hover {
+  background: #fef0b3;
+  border-color: var(--amber, #b45309);
+}
+
+#sticky-station-card {
+  max-height: min(72vh, 540px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.sticky-card-recall {
+  margin: 7px 0 0;
+  padding: 7px 9px;
+  border-radius: 7px;
+  background: var(--amber-soft, #fef3c7);
+  border: 1px dashed rgba(180, 83, 9, 0.45);
+  font-size: 0.76rem;
+  line-height: 1.45;
+  color: var(--amber-ink, #92400e);
+  font-weight: 600;
+}
+.sticky-card-pearl {
+  margin: 7px 0 0;
+  padding: 7px 9px;
+  border-radius: 7px;
+  background: rgba(15, 118, 110, 0.08);
+  border: 1px solid rgba(15, 118, 110, 0.25);
+  font-size: 0.76rem;
+  line-height: 1.48;
+  color: var(--text-primary);
+}
+.sticky-card-more {
+  margin-top: 7px;
+  padding: 5px 8px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(120, 99, 75, 0.22);
+  font-size: 0.74rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+.sticky-card-more summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--text-primary);
+  min-height: 24px;
+}
+.sticky-card-more p {
+  margin: 5px 0 0;
+  line-height: 1.45;
+}
+.sticky-card-note {
+  margin: 7px 0 0;
+  padding: 6px 9px;
+  border-radius: 4px;
+  background: #fff3bf;
+  border: 1px solid rgba(180, 83, 9, 0.35);
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: #713f12;
+  overflow-wrap: anywhere;
+}
+.sticky-card-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px dashed rgba(120, 99, 75, 0.25);
+}
+.sticky-link-btn {
+  border: none;
+  background: transparent;
+  color: var(--turquoise-ink, #0f766e);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 4px 2px;
+  min-height: 28px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.sticky-link-btn[aria-pressed="true"] {
+  color: var(--amber-ink, #92400e);
+}
+.sticky-card-progress {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  color: var(--text-muted);
+}
+.mini-btn.is-reveal {
+  background: var(--amber-soft, #fef3c7);
+  border-color: var(--amber, #b45309);
+  color: var(--amber-ink, #92400e);
+  font-weight: 700;
+}
+
+/* Contextual return banner (structure inspector, clinical sheet) */
+.walk-return-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  background: var(--amber-soft, #fef3c7);
+  border: 1px solid rgba(180, 83, 9, 0.32);
+  border-left: 4px solid var(--amber, #b45309);
+}
+.walk-return-banner.is-current {
+  background: var(--turquoise-soft, #d1fae5);
+  border-color: rgba(15, 118, 110, 0.32);
+  border-left-color: var(--turquoise, #0f766e);
+}
+.walk-return-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1 1 220px;
+  min-width: 0;
+}
+.walk-return-kicker {
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--amber-ink, #92400e);
+}
+.walk-return-banner.is-current .walk-return-kicker {
+  color: var(--turquoise-ink, #0f766e);
+}
+.walk-return-text strong {
+  font-size: 0.86rem;
+  line-height: 1.3;
+  color: var(--text-primary);
+}
+.walk-return-sub {
+  font-size: 0.76rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+.walk-return-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Active recall inside the walkthrough */
+.walk-recall-hint {
+  margin: 8px 0 0;
+  padding: 7px 9px;
+  border-radius: 7px;
+  background: var(--amber-soft, #fef3c7);
+  border: 1px dashed rgba(180, 83, 9, 0.42);
+  font-size: 0.77rem;
+  line-height: 1.45;
+  color: var(--amber-ink, #92400e);
+}
+.walk-recall-prompt {
+  margin: 0 0 8px;
+  padding: 8px 10px;
+  border-radius: 7px;
+  background: rgba(180, 83, 9, 0.08);
+  border: 1px dashed rgba(180, 83, 9, 0.42);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--amber-ink, #92400e);
+}
+.step-visited-tick {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--turquoise, #0f766e);
+}
+.note-pin-hint {
+  margin: 6px 0 0;
+  font-size: 0.7rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+@media (max-width: 640px) {
+  #sticky-station-card {
+    max-height: 62vh;
+  }
+  .walk-return-actions {
+    width: 100%;
+  }
+}
