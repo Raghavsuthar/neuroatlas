@@ -1,0 +1,62 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://raghavsuthar.github.io/neuroatlas/content/schema/pathway.schema.json",
+  "title": "NeuroAtlas sensory pathway file (PPT '8 Sensory Inputs' integration)",
+  "description": "One pathway = ordered steps from receptor to cortex/response. atlasLabels must match public/data/brain-atlas/models/manifest.json; markerId must exist in content/markers.json; sourceIds must resolve in content/registries/sources.json. precision: exact|proxy|schematic. type: excitatory (slide non-red), inhibitory (slide red/GABA), modulatory.",
+  "type": "object",
+  "required": ["pathways"],
+  "properties": {
+    "pathways": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "number", "name", "color", "oneLiner", "steps"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "number": { "type": "integer" },
+          "shortName": { "type": "string" },
+          "name": { "type": "string" },
+          "color": { "type": "string" },
+          "oneLiner": { "type": "string" },
+          "pptFact": { "type": "string" },
+          "receptor": { "type": "string" },
+          "wardTip": { "type": "string" },
+          "omitted": { "type": "array", "items": { "type": "string" } },
+          "steps": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "object",
+              "required": ["n", "title", "plain", "location", "atlasRef", "type", "evidence", "sourceIds", "lastReviewed"],
+              "properties": {
+                "n": { "type": "integer" },
+                "key": { "type": "string" },
+                "title": { "type": "string" },
+                "plain": { "type": "string" },
+                "location": { "type": "string" },
+                "demarcation": { "type": "string" },
+                "atlasRef": {
+                  "type": "object",
+                  "required": ["precision"],
+                  "properties": {
+                    "atlasLabels": { "type": "array", "items": { "type": "string" } },
+                    "markerId": { "type": "string" },
+                    "precision": { "enum": ["exact", "proxy", "schematic"] }
+                  }
+                },
+                "type": { "enum": ["excitatory", "inhibitory", "modulatory"] },
+                "transmitter": { "type": "string" },
+                "clinicalPearl": { "type": "string" },
+                "psychiatryLink": { "type": "string" },
+                "camera": { "enum": ["lateral", "medial", "dorsal", "anterior", "posterior", "home", "reset", "front", "side", "top"] },
+                "evidence": { "enum": ["established", "strong", "moderate", "emerging", "hypothesis", "unsourced", "anatomy-textbook"] },
+                "sourceIds": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+                "lastReviewed": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

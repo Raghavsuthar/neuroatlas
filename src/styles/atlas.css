@@ -2076,3 +2076,123 @@ code {
     margin-bottom: 4px;
   }
 }
+
+/* Sensory Pathways Explorer (PPT "8 Sensory Inputs") */
+.sensory-strip-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin: 2px 0 4px;
+}
+.pathway-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin-top: 10px;
+}
+.pathway-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 4px 0 8px;
+}
+.pathway-step {
+  border: 1px solid rgba(120, 99, 75, 0.18);
+  border-left: 4px solid var(--pathway-color, #14b8a6);
+  border-radius: 8px;
+  background: var(--panel-inset, rgba(120, 99, 75, 0.04));
+  overflow: hidden;
+}
+.pathway-step-active {
+  border-color: var(--pathway-color, #14b8a6);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--pathway-color, #14b8a6) 35%, transparent);
+}
+.pathway-step-head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+  background: transparent;
+  border: none;
+  padding: 9px 10px;
+  cursor: pointer;
+  min-height: 44px;
+}
+.pathway-step-num {
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--pathway-color, #0f766e);
+}
+.pathway-step-title {
+  flex: 1;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.35;
+}
+.pathway-step-state {
+  flex: 0 0 auto;
+  font-size: 0.7rem;
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+}
+.pathway-step-body {
+  padding: 0 12px 12px 44px;
+}
+.pathway-step-body .inspector-prose {
+  margin: 0 0 6px;
+}
+.pathway-clinical,
+.pathway-psych {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(120, 99, 75, 0.12);
+}
+.pathway-pptfact {
+  margin-top: 6px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: rgba(180, 83, 9, 0.08);
+  border: 1px solid rgba(180, 83, 9, 0.22);
+  font-size: 0.8rem;
+}
+.pathway-wardtip {
+  margin-top: 4px;
+}
+.path-type-excitatory {
+  background: #ecfdf5;
+  border-color: rgba(5, 122, 85, 0.4);
+  color: #065f46;
+}
+.path-type-inhibitory {
+  background: #fef2f2;
+  border-color: rgba(185, 28, 28, 0.45);
+  color: #991b1b;
+}
+.path-type-modulatory {
+  background: #fffbeb;
+  border-color: rgba(180, 83, 9, 0.4);
+  color: #92400e;
+}
+.path-transmitter {
+  background: var(--panel-elevated, #fff);
+  border-color: rgba(120, 99, 75, 0.3);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-weight: 600;
+}

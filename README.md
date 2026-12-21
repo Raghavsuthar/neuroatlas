@@ -82,6 +82,15 @@ Structures not separately meshed in the source atlas (e.g. glossopharyngeal nerv
 
 Click any 3D mesh (or use `/` live search) to open the Structure Inspector. In **Resident** depth, a "Whole Medical Knowledge" section appears below the plain-language function, showing cited anatomy, physiology, psychiatry and clinical correlation with evidence badges and source links. Switch to **Quick Rev** (`F` / depth toggle) to hide the detailed citations and keep the concise summary. The Resident ↔ Quick Rev toggle re-renders the panel instantly.
 
+## Sensory Pathways Explorer — “Follow the 8 Sensory Inputs” (new)
+
+Integrated from the teaching slide *Your High-Tech Brain — Follow the 8 Sensory Inputs* (Rev 28; pathway sequence/counts paraphrased, artwork not reproduced):
+
+- **Data:** `content/pathways/sensory-pathways.json` (schema: `content/schema/pathway.schema.json`), mirrored to `/public/data/content/pathways/`. 11 pathways, 60 stations: neuron FIRE-rule foundation, 1 Sight (+ Visual Processing System V1→V2/V4/MT→face/place/word/dorsal streams), 2 Smell, 3 Taste, 4 Touch/Pain, 5 Hearing, 6 Balance & Acceleration, 7 Joint Position (proprioception), 8 Facial Expressions, plus integrative Executive–Motor–Reward and Cerebellar Learning loops from the slide centre.
+- **Per station:** plain-language function, precise atlas location, demarcation/borders, excitatory (go) vs inhibitory (red brake, GABA) vs modulatory tag per the slide's colour rule, transmitter, ward pearl (lesion/bedside test) and psychiatry link — all cite-only (`evidence` + `sourceIds`).
+- **Precision badges:** `exact` mesh label exists · `proxy` nearest segmented neighbour (e.g. fusiform face area → lateral occipitotemporal gyrus) · `schematic` no mesh (retina, cochlea, solitary nucleus, VTA marker…) — disclosed, never fabricated.
+- **UI:** Pathways dock → second strip “8 Senses”. Click a sense → step-by-step walkthrough in the inspector; each station highlights its exact meshes in 3D with pulses and camera move. Use Prev/Next, ▶ auto-walk, “Show whole pathway”, or click a station’s area chip to open that structure’s full medical entry. Resident depth shows demarcation/pearls/sources; Quick Rev shows the one-sentence version.
+
 ## Licences & Attribution
 
 - **3D Brain Geometry (`brain.glb`, `manifest.json`)**: Derived from Z-Anatomy and BodyParts3D (DBCLS), licensed under **CC BY-SA 4.0** (see `DATA_LICENSES.md`).

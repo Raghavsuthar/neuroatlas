@@ -811,6 +811,14 @@
       "title": "Z-Anatomy / BodyParts3D (DBCLS) — 3D segmented brain atlas (CC BY-SA 4.0)",
       "authors": "Database Center for Life Science (DBCLS)",
       "url": "https://z-anatomy.org/"
+    },
+    {
+      "id": "ppt-high-tech-brain",
+      "type": "educational-slide",
+      "title": "Your High-Tech Brain — Follow the 8 Sensory Inputs (Rev 28, paraphrased pathway sequence and counts; artwork not reproduced)",
+      "authors": "User-supplied teaching slide Notes_260129_103156.pptx (© 2018–2023 thehighestofmountains.com)",
+      "year": 2023,
+      "url": "https://www.thehighestofmountains.com/"
     }
   ]
 }

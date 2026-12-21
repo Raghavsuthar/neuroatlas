@@ -842,6 +842,7 @@ export function createBrainViewer({ mountEl, labelsLayerEl, onSelectStructure, o
       medial: [-1, 0.1, 0.08],
       dorsal: [0, 1, 0.06],
       anterior: [0.05, 0.12, 1],
+      posterior: [-0.45, 0.28, -0.9],
       front: [0.05, 0.12, 1],
       side: [1, 0.12, 0.08],
       top: [0, 1, 0.08],

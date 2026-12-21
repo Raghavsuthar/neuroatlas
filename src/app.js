@@ -19,6 +19,7 @@ import { createDisorderEngine } from './disorder.js';
 import { createRevisionTools } from './revision.js';
 import { createResidentLab } from './resident-lab.js';
 import { renderStructureMedicalHtml } from './structure-medical.js';
+import { createSensoryPathwayExplorer } from './sensory-pathways.js';
 
 let viewer;
 let circuitEngine;
@@ -27,6 +28,7 @@ let disorderEngine;
 let revisionTools;
 let residentLab;
 let pathwayCatFilter = 'all';
+let sensoryExplorer;
 
 // Last inspected structure, used to re-render the medical-knowledge panel
 // when the Resident / Quick Rev depth toggle changes.
@@ -410,6 +412,7 @@ async function switchDockTab(tabId) {
   if (tabId === 'pathways') {
     await clinicalLayer.ensureLoaded();
     renderPathwaysDock();
+    sensoryExplorer?.ensureAndRenderStrip();
   } else if (tabId === 'transmitters' || tabId === 'syndromes' || tabId === 'drugs') {
     await clinicalLayer.ensureLoaded();
     const listEl = document.getElementById(`${tabId}-strip`);
@@ -686,6 +689,7 @@ async function init() {
     disorderEngine,
     onJumpEntity: jumpToEntityKey,
   });
+  sensoryExplorer = createSensoryPathwayExplorer({ viewer, circuitEngine });
 
   // Initial panel state
   const leftDrawer = document.getElementById('left-drawer');
@@ -713,6 +717,8 @@ async function init() {
       clinicalLayer.renderDetail(appState.activeClinical.layer, appState.activeClinical.id, { pushHash: false });
     } else if (appState.inspectorMode === 'structure' && lastInspectedAnat) {
       renderStructureInspector(lastInspectedAnat, lastInspectedMesh);
+    } else if (appState.inspectorMode === 'sensory') {
+      sensoryExplorer?.rerenderActive();
     }
   });
 
