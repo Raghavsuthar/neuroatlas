@@ -597,6 +597,7 @@ function wireModalsAndShortcuts() {
         return;
       }
       circuitEngine?.clearCircuit();
+      sensoryExplorer?.clear();
       viewer?.clearSelection();
       renderPathwaysDock();
       return;
@@ -872,6 +873,7 @@ async function init() {
 
   document.getElementById('btn-circuit-clear')?.addEventListener('click', () => {
     circuitEngine.clearCircuit();
+    sensoryExplorer?.clear();
     renderPathwaysDock();
   });
 

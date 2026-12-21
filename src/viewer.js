@@ -1035,6 +1035,14 @@ export function createBrainViewer({ mountEl, labelsLayerEl, onSelectStructure, o
   // Projected DOM Labels (for selected structure, schematic markers, or key structures when Labels=On)
   const labelDomEntries = [];
 
+  // In-brain sticky pins (pathway stations): [{ id, text, pos:Vector3, active, visited, color, onClick }]
+  let stickyPins = [];
+
+  function setStickyPins(pins) {
+    stickyPins = Array.isArray(pins) ? pins : [];
+    rebuildLabelsDom();
+  }
+
   function rebuildLabelsDom() {
     labelsLayerEl.innerHTML = '';
     labelDomEntries.length = 0;
@@ -1048,6 +1056,24 @@ export function createBrainViewer({ mountEl, labelsLayerEl, onSelectStructure, o
       btn.title = mk.note;
       labelsLayerEl.appendChild(btn);
       labelDomEntries.push({ el: btn, pos: mk.pos, always: true });
+    }
+
+    // In-brain sticky pins for the active pathway walkthrough (always when set)
+    for (const pin of stickyPins) {
+      if (!pin || !pin.pos) continue;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `pin-label is-sticky${pin.active ? ' is-sticky-active' : ''}${pin.visited ? ' is-sticky-visited' : ''}`;
+      if (pin.color) btn.style.borderColor = pin.color;
+      btn.textContent = pin.text || '';
+      btn.title = pin.title || pin.text || '';
+      btn.setAttribute('aria-label', pin.title || pin.text || 'Pathway station');
+      btn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        if (typeof pin.onClick === 'function') pin.onClick();
+      });
+      labelsLayerEl.appendChild(btn);
+      labelDomEntries.push({ el: btn, pos: pin.pos, always: true });
     }
 
     if (!labelsVisible) return;
@@ -1112,6 +1138,19 @@ export function createBrainViewer({ mountEl, labelsLayerEl, onSelectStructure, o
       item.el.style.left = `${sx.toFixed(1)}px`;
       item.el.style.top = `${sy.toFixed(1)}px`;
     }
+  }
+
+  // Project a world Vector3 to screen px (for externally-anchored sticky cards)
+  function projectPoint(vec3) {
+    if (!vec3) return { x: 0, y: 0, w: window.innerWidth, h: window.innerHeight, behind: true };
+    _proj.copy(vec3).project(camera);
+    return {
+      x: (_proj.x * 0.5 + 0.5) * window.innerWidth,
+      y: (-_proj.y * 0.5 + 0.5) * window.innerHeight,
+      w: window.innerWidth,
+      h: window.innerHeight,
+      behind: _proj.z > 1,
+    };
   }
 
   /* =======================================================================
@@ -1299,6 +1338,11 @@ export function createBrainViewer({ mountEl, labelsLayerEl, onSelectStructure, o
     },
     findMeshesByLabels,
     getCentroidForLabels,
+    projectPoint,
+    setStickyPins,
+    clearStickyPins() {
+      setStickyPins([]);
+    },
     applyHighlightSet,
     clearHighlights,
     showSchematicMarkers,

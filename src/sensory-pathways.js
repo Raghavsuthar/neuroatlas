@@ -26,6 +26,17 @@ export function createSensoryPathwayExplorer({ viewer, circuitEngine }) {
   let activePathwayId = null;
   let activeStep = 0;
   let playTimer = null;
+  // In-brain sticky notes state
+  const anchorCache = new Map(); // pathwayId -> Vector3[]
+  let currentAnchor = null;
+  let cardEl = null;
+  let cardDismissed = false;
+  let showAllMode = false;
+
+  // Keep the floating sticky-note card glued to the active structure in 3D
+  try {
+    viewer.addTickHook?.(() => positionStickyCard());
+  } catch { /* viewer without tick hooks — card positions on activate only */ }
 
   const activePathway = () => pathways.find((p) => p.id === activePathwayId) || null;
 
@@ -193,6 +204,141 @@ export function createSensoryPathwayExplorer({ viewer, circuitEngine }) {
     });
   }
 
+  /* =======================================================================
+     IN-BRAIN STICKY NOTES: numbered pins on every station + floating
+     station card anchored to the active structure (follows orbit/zoom).
+     ======================================================================= */
+
+  function shortTitle(t) {
+    const s = String(t || '');
+    return s.length > 28 ? `${s.slice(0, 27)}…` : s;
+  }
+
+  function computeAnchors(p) {
+    if (anchorCache.has(p.id)) return anchorCache.get(p.id);
+    const raw = (p.steps || []).map((s) => {
+      const ref = s.atlasRef || {};
+      try {
+        return viewer.getCentroidForLabels(ref.atlasLabels || [], ref.markerId || null);
+      } catch {
+        return null;
+      }
+    });
+    const anchors = raw.map((v, i) => {
+      if (v) return v;
+      // schematic station (retina, cochlea…): anchor to nearest resolvable station in this pathway
+      for (let d = 1; d < raw.length; d++) {
+        if (raw[i - d]) return raw[i - d];
+        if (raw[i + d]) return raw[i + d];
+      }
+      try { return viewer.getModelCenter?.() || null; } catch { return null; }
+    });
+    anchorCache.set(p.id, anchors);
+    return anchors;
+  }
+
+  function ensureCardEl() {
+    if (cardEl && document.body.contains(cardEl)) return cardEl;
+    cardEl = document.createElement('div');
+    cardEl.id = 'sticky-station-card';
+    cardEl.setAttribute('role', 'dialog');
+    cardEl.setAttribute('aria-label', 'Pathway station sticky note');
+    document.body.appendChild(cardEl);
+    return cardEl;
+  }
+
+  function hideStickyCard() {
+    if (cardEl) cardEl.style.display = 'none';
+  }
+
+  function positionStickyCard() {
+    if (!cardEl || cardDismissed || !currentAnchor || typeof viewer.projectPoint !== 'function') return;
+    const pr = viewer.projectPoint(currentAnchor);
+    if (!pr || pr.behind || pr.x < -40 || pr.x > pr.w + 40 || pr.y < 40 || pr.y > pr.h) {
+      cardEl.style.visibility = 'hidden';
+      return;
+    }
+    cardEl.style.visibility = 'visible';
+    const left = Math.max(8, Math.min(pr.x + 16, Math.max(8, pr.w - 296)));
+    const top = Math.max(64, Math.min(pr.y + 16, Math.max(64, pr.h - 230)));
+    cardEl.style.left = `${left}px`;
+    cardEl.style.top = `${top}px`;
+  }
+
+  function renderStickyCard() {
+    const p = activePathway();
+    const el = ensureCardEl();
+    if (!p || cardDismissed) {
+      hideStickyCard();
+      return;
+    }
+    const step = p.steps[activeStep];
+    if (!step) {
+      hideStickyCard();
+      return;
+    }
+    const isQuick = appState.depth === 'quick';
+    const plain = isQuick
+      ? String(step.plain || '').split(/(?<=[.!?])\s+/)[0]
+      : step.plain;
+    const locShort = String(step.location || '').split(/(?<=[.!?])\s+/)[0];
+    const firstLabel = (step.atlasRef?.atlasLabels || [])[0] || null;
+    el.style.display = 'block';
+    el.style.borderTopColor = p.color || '#b45309';
+    el.innerHTML = `
+      <button type="button" class="sticky-card-close" data-sticky-close aria-label="Hide sticky note">✕</button>
+      <div class="sticky-card-head">
+        <span class="sticky-card-num" style="background:${escHtml(p.color || '#b45309')}">${escHtml(step.n)}</span>
+        <span class="sticky-card-title">${escHtml(step.title)}</span>
+      </div>
+      <p class="sticky-card-plain">${escHtml(plain)}</p>
+      ${locShort ? `<p class="sticky-card-loc"><strong>Here:</strong> ${escHtml(locShort)}</p>` : ''}
+      <div class="badge-row">
+        ${typeBadge(step.type)}
+        ${precBadge(step.atlasRef?.precision)}
+        ${step.transmitter ? `<span class="badge path-transmitter">${escHtml(step.transmitter)}</span>` : ''}
+      </div>
+      <div class="sticky-card-actions">
+        <button type="button" class="mini-btn" data-sticky-prev ${activeStep <= 0 ? 'disabled' : ''}>← Prev</button>
+        <button type="button" class="mini-btn" data-sticky-next ${activeStep >= p.steps.length - 1 ? 'disabled' : ''}>Next →</button>
+        <button type="button" class="mini-btn" data-sticky-learn ${firstLabel ? '' : 'disabled'} title="${firstLabel ? `Learn ${escHtml(firstLabel)} in full` : 'No mesh for this station'}">Learn this structure ↗</button>
+      </div>
+      <p class="sticky-card-hint">Sticky note — pinned to this structure in 3D. Orbit/zoom and it follows. Click a numbered pin to travel there.</p>
+    `;
+    el.querySelector('[data-sticky-close]')?.addEventListener('click', () => {
+      cardDismissed = true;
+      hideStickyCard();
+    });
+    el.querySelector('[data-sticky-prev]')?.addEventListener('click', () => activateStep(Math.max(0, activeStep - 1)));
+    el.querySelector('[data-sticky-next]')?.addEventListener('click', () => activateStep(Math.min(p.steps.length - 1, activeStep + 1)));
+    el.querySelector('[data-sticky-learn]')?.addEventListener('click', () => {
+      if (firstLabel) jumpToLabel(firstLabel);
+    });
+    positionStickyCard();
+  }
+
+  function refreshPins() {
+    const p = activePathway();
+    if (!p || typeof viewer.setStickyPins !== 'function') {
+      hideStickyCard();
+      return;
+    }
+    const anchors = computeAnchors(p);
+    currentAnchor = anchors[activeStep] || null;
+    const pins = (p.steps || []).map((s, i) => ({
+      id: `${p.id}:${i}`,
+      text: i === activeStep ? `${s.n} · ${shortTitle(s.title)}` : `${s.n}`,
+      title: `Station ${s.n}: ${s.title} — click to travel here in 3D`,
+      pos: anchors[i],
+      active: i === activeStep,
+      visited: showAllMode ? i !== activeStep : i < activeStep,
+      color: p.color || '#14b8a6',
+      onClick: () => activateStep(i),
+    }));
+    viewer.setStickyPins(pins);
+    renderStickyCard();
+  }
+
   function jumpToLabel(label) {
     const mesh = (viewer.getAnatomyMeshes() || []).find((m) => m.userData?.anat?.label === label);
     if (mesh) {
@@ -221,12 +367,17 @@ export function createSensoryPathwayExplorer({ viewer, circuitEngine }) {
     } else {
       circuitEngine.clearCircuit();
     }
-    if (step.camera && viewer.setCameraPreset) {
+    // Only schematic (no-mesh) stations use a whole-brain preset; meshed
+    // stations are flown to directly by the highlight above (arrive INSIDE).
+    if (!(labels.length || markerIds.length) && step.camera && viewer.setCameraPreset) {
       try { viewer.setCameraPreset(step.camera); } catch { /* preset fallback = home */ }
     }
+    showAllMode = false;
+    cardDismissed = false;
     announceSR(`Pathway ${p.shortName || p.name}, station ${step.n}: ${step.title}`);
     renderDetail();
     renderStrip();
+    refreshPins();
   }
 
   function showWholePathway() {
@@ -243,8 +394,11 @@ export function createSensoryPathwayExplorer({ viewer, circuitEngine }) {
       if ((ref.atlasLabels || []).length || ref.markerId) nodeRefs.push(ref);
     }
     circuitEngine.activateCustomPathway({ labels, markerIds, nodeRefs, colorHex: p.color || '#14b8a6', ghost: 0.08 });
-    announceSR(`Showing whole pathway ${p.name} in 3D`);
+    showAllMode = true;
+    cardDismissed = false;
+    announceSR(`Showing whole pathway ${p.name} in 3D — numbered sticky pins mark every station`);
     renderDetail();
+    refreshPins();
   }
 
   function togglePlay() {
@@ -274,6 +428,9 @@ export function createSensoryPathwayExplorer({ viewer, circuitEngine }) {
     stopPlay();
     activePathwayId = id;
     activeStep = 0;
+    showAllMode = false;
+    cardDismissed = false;
+    anchorCache.delete(id);
     appState.activeSensoryPathwayId = id;
     const p = activePathway();
     const first = p.steps[0];
@@ -289,6 +446,7 @@ export function createSensoryPathwayExplorer({ viewer, circuitEngine }) {
     }
     renderStrip();
     renderDetail();
+    refreshPins();
   }
 
   function renderStrip() {
@@ -312,13 +470,20 @@ export function createSensoryPathwayExplorer({ viewer, circuitEngine }) {
   }
 
   function rerenderActive() {
-    if (activePathwayId) renderDetail();
+    if (activePathwayId) {
+      renderDetail();
+      refreshPins();
+    }
   }
 
   function clear() {
     stopPlay();
     activePathwayId = null;
     activeStep = 0;
+    showAllMode = false;
+    currentAnchor = null;
+    try { viewer.clearStickyPins?.(); } catch { /* noop */ }
+    hideStickyCard();
     renderStrip();
   }
 
