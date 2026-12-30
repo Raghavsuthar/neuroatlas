@@ -1,25 +1,12 @@
-import {
-  appState,
-  escHtml,
-  debounce,
-  setDepth,
-  toggleStar,
-  isStarred,
-  parseDeepHash,
-  isHashSuppressed,
-  announceSR,
-  subscribeState,
-  renderResidentNoteBoxHtml,
-  bindResidentNoteInputs,
-  getPathwayProgress,
-} from './state.js';
+import * as THREE from 'three';
+import { appState, escHtml, debounce, setDepth, toggleStar, isStarred, parseDeepHash, isHashSuppressed, announceSR, subscribeState, renderResidentNoteBoxHtml, bindResidentNoteInputs, getPathwayProgress } from './state.js';
 import { createBrainViewer, CATEGORY_META } from './viewer.js';
 import { createCircuitEngine } from './circuits.js';
 import { createClinicalLayer } from './clinical.js';
 import { createDisorderEngine } from './disorder.js';
 import { createRevisionTools } from './revision.js';
 import { createResidentLab } from './resident-lab.js';
-import { renderStructureMedicalHtml } from './structure-medical.js';
+import { renderStructureMedicalHtml, getLastStructureConnections, warmConnectionData } from './structure-medical.js';
 import { createSensoryPathwayExplorer } from './sensory-pathways.js';
 import { createScaleLab } from './scale-lab.js';
 import { createEvidenceHub } from './evidence.js';
@@ -85,6 +72,101 @@ function refreshNotePins() {
   viewer.setNotePins(pins);
 }
 
+/* ── Structure connection lines in 3D (inspector "Show connections in 3D") ── */
+let connOverlay = { group: null, hook: null, on: false, btn: null };
+
+function clearStructureConnections3d(restoreHighlights = true) {
+  if (connOverlay.hook) viewer?.removeTickHook?.(connOverlay.hook);
+  if (connOverlay.group) {
+    connOverlay.group.traverse((o) => {
+      o.geometry?.dispose?.();
+      if (Array.isArray(o.material)) o.material.forEach((m) => m.dispose?.());
+      else o.material?.dispose?.();
+    });
+    viewer?.overlayGroup?.remove(connOverlay.group);
+  }
+  const wasOn = connOverlay.on;
+  connOverlay = { group: null, hook: null, on: false, btn: null };
+  void wasOn;
+}
+
+function toggleStructureConnections3d(anat, btn) {
+  if (connOverlay.on) {
+    clearStructureConnections3d(true);
+    btn?.setAttribute('aria-pressed', 'false');
+    announceSR('Connection lines hidden.');
+    return;
+  }
+  const conn = getLastStructureConnections();
+  if (!conn) return;
+  const centerPos =
+    viewer.getCentroidForLabels?.(conn.atlasLabels || [], conn.markerId || null) ||
+    viewer.getStructureAnchorById?.(anat.id);
+  if (!centerPos) {
+    announceSR('No 3D anchor is available for this structure yet (schematic placement).');
+    return;
+  }
+  const size = viewer.getModelSize?.() || 1;
+  const reduced = viewer.prefersReducedMotion;
+  const group = new THREE.Group();
+  group.name = 'structure-connections';
+  viewer.overlayGroup.add(group);
+  const pulses = [];
+  const addConn = (c, dir) => {
+    if (!c.atlasLabel) return;
+    const target = viewer.getCentroidForLabels?.([c.atlasLabel], c.markerId || null);
+    if (!target) return;
+    const a = dir === 'in' ? target : centerPos;
+    const b = dir === 'in' ? centerPos : target;
+    const mid = a.clone().add(b).multiplyScalar(0.5);
+    mid.y += a.distanceTo(b) * 0.16 + size * 0.02;
+    const curve = new THREE.QuadraticBezierCurve3(a.clone(), mid, b.clone());
+    const color = dir === 'in' ? 0xd97706 : dir === 'out' ? 0x0f766e : 0x8a7f6d;
+    const tube = new THREE.Mesh(
+      new THREE.TubeGeometry(curve, 24, Math.max(0.0012, size * 0.0016), 6, false),
+      new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.85, depthTest: false }),
+    );
+    tube.renderOrder = 50;
+    group.add(tube);
+    const pulse = new THREE.Mesh(
+      new THREE.SphereGeometry(Math.max(0.0026, size * 0.0032), 10, 8),
+      new THREE.MeshBasicMaterial({ color: dir === 'out' ? 0x2dd4bf : dir === 'in' ? 0xffb84d : 0xb8ab94, depthTest: false }),
+    );
+    pulse.renderOrder = 51;
+    group.add(pulse);
+    const dot = new THREE.Mesh(
+      new THREE.SphereGeometry(Math.max(0.0034, size * 0.0042), 10, 8),
+      new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.95, depthTest: false }),
+    );
+    dot.renderOrder = 51;
+    dot.position.copy(target);
+    group.add(dot);
+    pulses.push({ curve, pulse, dir, off: Math.random() });
+  };
+  // Directional lines only (related links stay in the panel lists — drawing
+  // every related entry would bury the brain); capped for legibility.
+  conn.inputs.slice(0, 6).forEach((c) => addConn(c, 'in'));
+  conn.outputs.slice(0, 6).forEach((c) => addConn(c, 'out'));
+  if (!pulses.length) {
+    viewer.overlayGroup.remove(group);
+    announceSR('No connected structures could be located in the 3D atlas for this selection.');
+    return;
+  }
+  const hook = (dt, elapsed) => {
+    for (const p of pulses) {
+      let t;
+      if (reduced) t = p.dir === 'related' ? 0.5 : 0.85;
+      else if (p.dir === 'related') t = 0.5 + 0.5 * Math.sin(elapsed * 1.4 + p.off * 9);
+      else t = (elapsed * 0.22 + p.off) % 1;
+      p.pulse.position.copy(p.curve.getPoint(t));
+    }
+  };
+  viewer.addTickHook(hook);
+  connOverlay = { group, hook, on: true, btn: btn || null };
+  btn?.setAttribute('aria-pressed', 'true');
+  announceSR(`Showing ${pulses.length} connection lines in 3D: gold pulses travel into ${conn.centerName}, teal pulses travel out of it.`);
+}
+
 function walkContextBannerHtml(anat) {
   const walk = sensoryExplorer?.getActive?.();
   if (!walk || !walk.steps?.length) return '';
@@ -144,6 +226,7 @@ async function renderStructureInspector(anat, mesh) {
 
   lastInspectedAnat = anat;
   lastInspectedMesh = mesh;
+  clearStructureConnections3d();
 
   appState.inspectorMode = 'structure';
   appState.inspectorOpen = true;
@@ -216,6 +299,7 @@ async function renderStructureInspector(anat, mesh) {
       <div class="section-label">Plain-Language Function</div>
       <p class="inspector-prose">${escHtml(summaryText)}</p>
     </div>
+    <div id="inspector-connections-slot"></div>
     <div class="inspector-section">
       <div class="section-label">TA2 Anatomical Classification</div>
       <div class="metric-row">
@@ -259,9 +343,21 @@ async function renderStructureInspector(anat, mesh) {
     const isResident = appState.depth === 'resident';
     medicalEl.style.display = isResident ? '' : 'none';
     if (isResident) {
-      const medicalHtml = await renderStructureMedicalHtml(anat.label);
-      if (medicalHtml) medicalEl.innerHTML = medicalHtml;
-      else medicalEl.style.display = 'none';
+      const medicalHtml = await renderStructureMedicalHtml(anat.label, anat.summary);
+      if (medicalHtml) {
+        medicalEl.innerHTML = medicalHtml;
+        // Promote the connections section to just under Plain-Language Function
+        // so pathways/connections are visible immediately for every structure.
+        const connEl = medicalEl.querySelector('.connections-section');
+        const slot = document.getElementById('inspector-connections-slot');
+        if (connEl && slot) slot.replaceWith(connEl);
+        else if (slot) slot.remove();
+      } else {
+        medicalEl.style.display = 'none';
+        document.getElementById('inspector-connections-slot')?.remove();
+      }
+    } else {
+      document.getElementById('inspector-connections-slot')?.remove();
     }
   }
 
@@ -293,6 +389,18 @@ async function renderStructureInspector(anat, mesh) {
       clinicalLayer.renderDetail('circuits', cid, { pushHash: true });
       switchDockTab('pathways');
     });
+  });
+
+  // Connections: jump-to-connected-structure chips + animated 3D connection lines
+  body.querySelectorAll('[data-structure-label]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const meshes = viewer.findMeshesByLabels([btn.dataset.structureLabel]);
+      if (meshes?.length) viewer.selectMesh(meshes[0], { focus: true, pushHash: true });
+      else announceSR(`${btn.dataset.structureLabel} is not meshed in this atlas (schematic or text-only connection).`);
+    });
+  });
+  body.querySelector('[data-connections-3d]')?.addEventListener('click', (e) => {
+    toggleStructureConnections3d(anat, e.currentTarget);
   });
 }
 
@@ -730,6 +838,7 @@ function wireModalsAndShortcuts() {
         return;
       }
       circuitEngine?.clearCircuit();
+      clearStructureConnections3d();
       sensoryExplorer?.clear();
       viewer?.clearSelection();
       renderPathwaysDock();
@@ -874,6 +983,7 @@ async function init() {
     if (scaleLab.isActive()) scaleLab.close();
     else scaleLab.open();
   });
+  warmConnectionData();
 
   // Initial panel state
   const leftDrawer = document.getElementById('left-drawer');
@@ -937,6 +1047,7 @@ async function init() {
   });
 
   document.getElementById('btn-close-inspector')?.addEventListener('click', () => {
+    clearStructureConnections3d();
     appState.inspectorOpen = false;
     inspectorDrawer?.classList.add('collapsed');
     document.getElementById('btn-toggle-inspector')?.classList.remove('active');

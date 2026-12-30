@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased — Neuron pathways & connections for every brain structure
+
+### Added
+- **Connections section in the Structure Inspector (`src/structure-medical.js`)** for all structures: animated vertical flow diagram (gold input pulses → structure → teal output pulses; disabled under reduced-motion), Inputs/Outputs/Related chip lists with cited *via* labels and jump-to-structure chips, mined cited connection statements with evidence badges/sources, and the structure's function-inside summary. Direction is classified only from cited wording; unspecified links remain "related".
+- **Derivation from cited data only:** `relatedStructures` + reverse links (all 209 entries), white-matter tracts referencing the structure, psychiatric-circuit route neighbours, and sensory-pathway station neighbours; labels without a full entry still surface pathways through them. Index pre-warmed at startup.
+- **`Show connections in 3D`** (`src/app.js`): x-ray animated tubes + travelling pulses in the brain (gold in, teal out; cap 6+6), with clean cleanup on toggle-off/new selection/inspector close/Esc. `src/viewer.js` gains `removeTickHook`.
+- Section promoted to just under Plain-Language Function; remains Resident-depth with the rest of Whole Medical Knowledge.
+
+### Verification
+- `node --check` clean on edited JS; CSS braces balanced; content/evidence validators still clean.
+- Headless-Edge CDP (0 runtime errors): Putamen, Globus pallidus internal, Substantia nigra, Caudate nucleus, Thalamus, Superior frontal gyrus, Corpus callosum, Hippocampus and a mesh-only sulcus all render correct sections (diagram pulses, in/out/related counts, statements); 3D toggle on/off, connected-chip jump, and screenshots reviewed (basal ganglia diagram + x-ray lines visible through cortex).
+
 ## Unreleased — Brain → Ion Scale Lab (7 zoom levels, live sims, hands + VR)
 
 ### Added

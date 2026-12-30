@@ -89,6 +89,16 @@ Structures not separately meshed in the source atlas (e.g. glossopharyngeal nerv
 
 Click any 3D mesh (or use `/` live search) to open the Structure Inspector. In **Resident** depth, a "Whole Medical Knowledge" section appears below the plain-language function, showing cited anatomy, physiology, psychiatry and clinical correlation with evidence badges and source links. Switch to **Quick Rev** (`F` / depth toggle) to hide the detailed citations and keep the concise summary. The Resident ↔ Quick Rev toggle re-renders the panel instantly.
 
+### Neuron Pathways & Connections — for every structure
+
+Selecting **any** brain structure (e.g. Putamen → basal ganglia) now opens with a **Neuron Pathways & Connections** section directly under Plain-Language Function, answering three questions in order: **1) Structure** — what/where it is (full cited anatomy below), **2) Function inside** — what it computes (its cited physiology summary), **3) Signal flow** — who talks to it and whom it talks to:
+
+- **Animated vertical flow diagram** (inspector-friendly): input structures on top with gold pulses travelling down into the structure box ("computes here"), output structures below with teal pulses leaving. Pulses are disabled under `prefers-reduced-motion`.
+- **Inputs / Outputs / Related lists** with cited *via* labels (circuit, pathway station, tract, or "cited anatomical relationship"); connected names are clickable chips that jump the 3D selection to that structure.
+- **Cited connection statements** mined from the structure's own anatomy/physiology claims, classified input/output from the cited wording only, each with evidence badge + source links. Links whose direction the cited text does not specify stay honestly labelled **Related** — never guessed.
+- **Show connections in 3D**: x-ray animated lines in the brain itself (cap 6 in + 6 out) — gold pulses travel *into* the selected structure, teal pulses travel *out*; drawn through the cortex (depth-tested off) so deep nuclei like the basal ganglia remain visible. Toggle off (or pick another structure / close inspector / Esc) removes them cleanly.
+- **Coverage:** all 209 medical entries (every one carries `relatedStructures`) plus reverse related links, white-matter tracts referencing the structure, psychiatric-circuit route neighbours (previous hop = input, next hop = output), and sensory-pathway station neighbours. Labels without a full medical entry still show whatever pathways/circuits pass through them, with an honest "no full entry yet" note. The index pre-warms at startup (`warmConnectionData`) so the first click is instant.
+
 ## In-Brain Learning Walkthroughs — 19 Psychiatric Circuits + 11 Sensory/Integrative Pathways
 
 A single learning loop stays **inside the 3D brain**: arrive at a structure, read the sticky note pinned to it, recall the answer, save your own note there, and step to the next station.

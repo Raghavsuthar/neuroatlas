@@ -1420,6 +1420,10 @@ export function createBrainViewer({ mountEl, labelsLayerEl, onSelectStructure, o
     addTickHook(fn) {
       tickHooks.push(fn);
     },
+    removeTickHook(fn) {
+      const i = tickHooks.indexOf(fn);
+      if (i >= 0) tickHooks.splice(i, 1);
+    },
     dispose() {
       cancelAnimationFrame(frameId);
       clearTimeout(frameId);
