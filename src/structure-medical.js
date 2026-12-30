@@ -468,6 +468,65 @@ function connectionsSectionHtml(conn) {
   `;
 }
 
+const hoverCache = new Map();
+
+/**
+ * Compact, evidence-based hover preview for a structure: function (physiology
+ * summary), first cited anatomy + physiology (+ psychiatry) claims with badges
+ * and resolved source links, and its top input/output connection names.
+ * Cached per label; used by the cursor hover card and hand-pointing.
+ */
+export async function getStructureHoverData(label, anat) {
+  if (!label) return null;
+  if (hoverCache.has(label)) return hoverCache.get(label);
+  await ensureSources();
+  const entry = await getStructureMedical(label);
+  const conn = await buildConnections(entry, label, anat?.summary || '');
+  const isQuick = appState.depth === 'quick';
+  const clip = (text) => {
+    const t = String(text || '');
+    if (isQuick) return t.split(/(?<=[.!?])\s+/)[0];
+    return t.length > 280 ? `${t.slice(0, 277)}…` : t;
+  };
+  const claimOf = (sec) => {
+    const d = entry?.[sec]?.details?.[0];
+    if (!d) return null;
+    return { text: clip(d.text), evidence: d.evidence, sourceIds: d.sourceIds || [], lastReviewed: d.lastReviewed || null };
+  };
+  const anatomy = claimOf('anatomy');
+  const physiology = claimOf('physiology');
+  const psychiatry = claimOf('psychiatry');
+  const seenSrc = new Set();
+  const sourceLinks = [];
+  for (const c of [anatomy, physiology, psychiatry]) {
+    for (const sid of c?.sourceIds || []) {
+      if (seenSrc.has(sid)) continue;
+      seenSrc.add(sid);
+      const s = sources?.get(sid);
+      if (s) sourceLinks.push({ id: sid, title: s.title, url: s.doi ? `https://doi.org/${s.doi}` : s.url || '' });
+    }
+  }
+  const data = {
+    label: entry?.label || label,
+    precision: entry?.precision || null,
+    markerId: entry?.markerId || null,
+    systemLabel: entry?.systemLabel || '',
+    side: entry?.side || anat?.side || '',
+    region: anat?.region || '',
+    functionText: entry?.physiology?.summary || anat?.summary || '',
+    anatomy,
+    physiology,
+    psychiatry,
+    inputs: conn.inputs.slice(0, 3).map((c) => c.name),
+    outputs: conn.outputs.slice(0, 3).map((c) => c.name),
+    hasEntry: Boolean(entry),
+    sourceLinks: sourceLinks.slice(0, 4),
+    sourceCount: seenSrc.size,
+  };
+  hoverCache.set(label, data);
+  return data;
+}
+
 /**
  * Render the full whole-medical-knowledge HTML for a structure entry, preceded
  * by the neuron pathways & connections section. Returns '' when neither an

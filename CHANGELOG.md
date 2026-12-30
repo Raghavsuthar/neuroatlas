@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased — Point-at-structure evidence cards (cursor hover + hand pointing)
+
+### Added
+- **Rich evidence hover card** (`src/app.js` + `src/viewer.js` `onHoverPreview`, data from `getStructureHoverData` in `src/structure-medical.js`): hovering any mesh shows, right beside the cursor, its function, first cited anatomy/physiology/psychiatry claims with evidence badges + review dates, top connection inputs/outputs, and resolved source links. Follows the cursor, flips/clamps at edges, hides on drag-off/mouse-down, shortens in Quick Rev, cached per label.
+- **Hand Point mode** (`src/hand-pointer.js`, top-bar button): webcam MediaPipe pointing in the main atlas — ring cursor at the fingertip, evidence card beside it on dwell, hold ~1.1 s to open the full entry; thumb zoom and fist grab-turn included; local-only processing with graceful unavailable-camera messaging; mutually exclusive with the Scale Lab's hand control.
+- `src/viewer.js` exposes `pickAt` for hand-mode picking.
+
+### Verification
+- `node --check` clean on edited JS; CSS braces balanced; strict content/evidence validators still clean.
+- Headless-Edge CDP (0 runtime errors): real mouse-move hover renders the card beside the cursor (screenshot reviewed: Function/Anatomy/Physiology/Psychiatry + badges + Connections), card hides on move-away, Hand Point panel shows the permission-denied fallback and toggles off cleanly.
+
 ## Unreleased — Neuron pathways & connections for every brain structure
 
 ### Added

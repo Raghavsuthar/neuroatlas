@@ -61,7 +61,7 @@ function foldText(str) {
     .trim();
 }
 
-export function createBrainViewer({ mountEl, labelsLayerEl, onSelectStructure, onModelStatus }) {
+export function createBrainViewer({ mountEl, labelsLayerEl, onSelectStructure, onModelStatus, onHoverPreview }) {
   const isSoftwareGl = detectSoftwareGl();
   if (isSoftwareGl) document.body.classList.add('software-gl');
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -988,6 +988,12 @@ export function createBrainViewer({ mountEl, labelsLayerEl, onSelectStructure, o
       refreshMaterialsAndVisibility();
     }
 
+    if (onHoverPreview) {
+      // Rich evidence hover card is rendered by the app (beside the cursor).
+      onHoverPreview(hit ? hit.userData.anat : null, hit, e.clientX, e.clientY, e.buttons);
+      return;
+    }
+
     if (hit && tooltipEl) {
       const a = hit.userData.anat;
       const sideText = a.side ? ` (${a.side})` : '';
@@ -1004,6 +1010,7 @@ export function createBrainViewer({ mountEl, labelsLayerEl, onSelectStructure, o
   });
 
   renderer.domElement.addEventListener('pointerleave', () => {
+    if (onHoverPreview) onHoverPreview(null, null, 0, 0, 0);
     tooltipEl?.classList.remove('visible');
     if (hoveredMesh) {
       hoveredMesh = null;
@@ -1298,6 +1305,7 @@ export function createBrainViewer({ mountEl, labelsLayerEl, onSelectStructure, o
       if (!pickingEnabled) {
         hoveredMesh = null;
         tooltipEl?.classList.remove('visible');
+        onHoverPreview?.(null, null, 0, 0, 0);
         renderer.domElement.style.cursor = '';
       }
     },
@@ -1404,6 +1412,7 @@ export function createBrainViewer({ mountEl, labelsLayerEl, onSelectStructure, o
       return [...exactPrefix, ...contains].slice(0, limit);
     },
     findMeshesByLabels,
+    pickAt: (clientX, clientY) => pickAt(clientX, clientY),
     getCentroidForLabels,
     getStructureAnchorById,
     projectPoint,

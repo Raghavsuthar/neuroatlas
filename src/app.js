@@ -6,7 +6,8 @@ import { createClinicalLayer } from './clinical.js';
 import { createDisorderEngine } from './disorder.js';
 import { createRevisionTools } from './revision.js';
 import { createResidentLab } from './resident-lab.js';
-import { renderStructureMedicalHtml, getLastStructureConnections, warmConnectionData } from './structure-medical.js';
+import { renderStructureMedicalHtml, getLastStructureConnections, warmConnectionData, getStructureHoverData } from './structure-medical.js';
+import { createHandPointer } from './hand-pointer.js';
 import { createSensoryPathwayExplorer } from './sensory-pathways.js';
 import { createScaleLab } from './scale-lab.js';
 import { createEvidenceHub } from './evidence.js';
@@ -21,6 +22,7 @@ let pathwayCatFilter = 'all';
 let sensoryExplorer;
 let evidenceHub;
 let scaleLab;
+let handPointer;
 
 // Last inspected structure, used to re-render the medical-knowledge panel
 // when the Resident / Quick Rev depth toggle changes.
@@ -218,6 +220,60 @@ async function openCircuitSheet(cid, { pushHash = true } = {}) {
 /* =========================================================================
    STRUCTURE CLICK-TO-INSPECT RENDERER (P1 + P2 + RECEPTOR MAP + NOTES)
    ========================================================================= */
+
+/* ── Rich evidence hover card (beside cursor / fingertip) ── */
+let hoverCardTimer = null;
+let hoverCardLabel = null;
+
+function hideHoverCard() {
+  if (hoverCardTimer) { clearTimeout(hoverCardTimer); hoverCardTimer = null; }
+  hoverCardLabel = null;
+  document.getElementById('hover-tooltip')?.classList.remove('visible');
+}
+
+function positionHoverCard(x, y) {
+  const el = document.getElementById('hover-tooltip');
+  if (!el) return;
+  const w = el.offsetWidth || 332;
+  const h = el.offsetHeight || 180;
+  let tx = x + 16;
+  let ty = y + 14;
+  if (tx + w > window.innerWidth - 8) tx = x - w - 16;
+  if (ty + h > window.innerHeight - 8) ty = y - h - 14;
+  tx = Math.max(8, tx);
+  ty = Math.max(64, ty);
+  el.style.transform = `translate3d(${tx}px, ${ty}px, 0)`;
+}
+
+async function showHoverCard(anat, x, y) {
+  const data = await getStructureHoverData(anat.label, anat).catch(() => null);
+  if (!data || hoverCardLabel !== anat.label) return;
+  const el = document.getElementById('hover-tooltip');
+  if (!el) return;
+  const badge = (lv) => (lv ? `<span class="badge ev-${escHtml(lv)}">${escHtml(lv)}</span>` : '');
+  const sec = (title, claim) => (claim ? `<div class="hover-card-sec"><span>${escHtml(title)}</span><p>${escHtml(claim.text)}</p><div class="badge-row">${badge(claim.evidence)}${claim.lastReviewed ? `<span class="metric-key">Reviewed ${escHtml(claim.lastReviewed)}</span>` : ''}</div></div>` : '');
+  const sideLabel = data.side ? data.side.charAt(0).toUpperCase() + data.side.slice(1) : '';
+  el.innerHTML = `
+    <div class="hover-card-title">${escHtml(data.label)}${data.precision ? ` <span class="badge prec-${escHtml(data.precision)}">${escHtml(data.precision)}</span>` : ''}${data.markerId ? ` <span class="badge prec-schematic">marker ${escHtml(data.markerId)}</span>` : ''}</div>
+    <div class="hover-card-meta">${escHtml([data.systemLabel, sideLabel, data.region].filter(Boolean).join(' · '))}</div>
+    ${data.functionText ? `<div class="hover-card-sec"><span>Function</span><p>${escHtml(data.functionText)}</p></div>` : ''}
+    ${sec('Anatomy', data.anatomy)}
+    ${sec('Physiology', data.physiology)}
+    ${sec('Psychiatry', data.psychiatry)}
+    ${data.inputs.length || data.outputs.length ? `<div class="hover-card-sec"><span>Connections</span><p class="hover-card-conn">${data.inputs.length ? `<strong>← In:</strong> ${escHtml(data.inputs.join(', '))}` : ''}${data.outputs.length ? `<br><strong>Out →</strong> ${escHtml(data.outputs.join(', '))}` : ''}</p></div>` : ''}
+    <div class="hover-card-foot">Click the structure for the full cited entry (anatomy · physiology · connections in 3D).${data.sourceLinks.length ? ` Sources: ${data.sourceLinks.map((s) => (s.url ? `<a href="${escHtml(s.url)}" target="_blank" rel="noopener noreferrer">${escHtml(s.title)}</a>` : escHtml(s.title))).join(' · ')}` : ''}</div>
+  `;
+  positionHoverCard(x, y);
+  el.classList.add('visible');
+}
+
+function onHoverPreview(anat, mesh, x = 0, y = 0, buttons = 0) {
+  if (!anat || buttons > 0) { hideHoverCard(); return; }
+  if (hoverCardLabel === anat.label) { positionHoverCard(x, y); return; }
+  hoverCardLabel = anat.label;
+  if (hoverCardTimer) clearTimeout(hoverCardTimer);
+  hoverCardTimer = setTimeout(() => showHoverCard(anat, x, y), 180);
+}
 
 async function renderStructureInspector(anat, mesh) {
   if (appState.pinpointActive && residentLab?.handleStructureClick(anat, mesh)) {
@@ -888,6 +944,7 @@ async function init() {
       mountEl,
       labelsLayerEl,
       onSelectStructure: (anat, mesh) => renderStructureInspector(anat, mesh),
+      onHoverPreview: (anat, mesh, x, y, buttons) => onHoverPreview(anat, mesh, x, y, buttons),
       onModelStatus: ({ label, count, categories }) => {
         categoriesMeta = categories;
         const summaryEl = document.getElementById('dock-summary');
@@ -981,8 +1038,18 @@ async function init() {
   });
   document.getElementById('btn-scale-lab')?.addEventListener('click', () => {
     if (scaleLab.isActive()) scaleLab.close();
-    else scaleLab.open();
+    else { handPointer?.stop(); scaleLab.open(); }
   });
+  handPointer = createHandPointer({
+    viewer,
+    onHoverPreview: (anat, mesh, x, y, buttons) => onHoverPreview(anat, mesh, x, y, buttons),
+    onSelectMesh: (mesh) => viewer.selectMesh(mesh, { focus: true, pushHash: true }),
+    isBlocked: () => Boolean(scaleLab?.isActive()),
+  });
+  document.getElementById('btn-hand-pointer')?.addEventListener('click', () => {
+    handPointer.toggle().catch?.(() => {});
+  });
+
   warmConnectionData();
 
   // Initial panel state

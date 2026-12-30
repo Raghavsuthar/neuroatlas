@@ -89,6 +89,13 @@ Structures not separately meshed in the source atlas (e.g. glossopharyngeal nerv
 
 Click any 3D mesh (or use `/` live search) to open the Structure Inspector. In **Resident** depth, a "Whole Medical Knowledge" section appears below the plain-language function, showing cited anatomy, physiology, psychiatry and clinical correlation with evidence badges and source links. Switch to **Quick Rev** (`F` / depth toggle) to hide the detailed citations and keep the concise summary. The Resident ↔ Quick Rev toggle re-renders the panel instantly.
 
+**Point at a structure — info right beside you (two ways):**
+
+- **Cursor hover:** simply move the mouse onto any structure and hold briefly — a rich evidence card appears right beside the cursor (title + precision badge, system/side/region, **Function**, first cited **Anatomy / Physiology / Psychiatry** claims with evidence badges and review dates, top **Connections** in/out names, and resolved source links, ending with “click for the full entry”). It follows the cursor, flips/clamps at screen edges, hides when you move off the structure or start dragging, and shortens to first sentences in **Quick Rev**.
+- **Hand Point (webcam):** press **Hand Point** in the top bar, then point one finger at the structure on screen (e.g. Hippocampus). A ring cursor tracks your fingertip (mirrored), the same evidence card appears beside your fingertip while you hold the point, and holding still ~1.1 s opens the full inspector entry. Thumb up/down zooms, a fist grabs and turns — same gesture set as the Brain → Ion lab, processed locally in your browser (denied/unavailable cameras degrade to a clear message; mouse hover always works). Opening the Brain → Ion lab stops Hand Point (the lab has its own hand control).
+
+Both cards are built from the same cite-only data (`getStructureHoverData`: entry claims + derived connections + resolved `sources.json` links) — nothing is shown without its evidence level and sources.
+
 ### Neuron Pathways & Connections — for every structure
 
 Selecting **any** brain structure (e.g. Putamen → basal ganglia) now opens with a **Neuron Pathways & Connections** section directly under Plain-Language Function, answering three questions in order: **1) Structure** — what/where it is (full cited anatomy below), **2) Function inside** — what it computes (its cited physiology summary), **3) Signal flow** — who talks to it and whom it talks to:

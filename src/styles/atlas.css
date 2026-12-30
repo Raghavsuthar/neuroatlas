@@ -3810,3 +3810,159 @@ body.lab-active #sticky-station-card {
     grid-template-columns: 1fr;
   }
 }
+
+/* Rich evidence hover card (beside cursor / fingertip) */
+#hover-tooltip.rich {
+  width: 332px;
+  max-width: calc(100vw - 16px);
+  max-height: 72vh;
+  overflow-y: auto;
+  padding: 12px 14px;
+  border-radius: 12px;
+  scrollbar-width: thin;
+}
+
+.hover-card-title {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.hover-card-meta {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  margin: 2px 0 8px;
+}
+
+.hover-card-sec {
+  margin-top: 8px;
+}
+
+.hover-card-sec > span {
+  display: block;
+  font-size: 0.66rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--turquoise-ink);
+  margin-bottom: 2px;
+}
+
+.hover-card-sec p {
+  margin: 0;
+  font-size: 0.79rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.hover-card-conn {
+  font-size: 0.76rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  margin: 4px 0 0;
+}
+
+.hover-card-conn strong {
+  color: var(--text-primary);
+}
+
+.hover-card-foot {
+  margin-top: 9px;
+  padding-top: 7px;
+  border-top: 1px dashed var(--panel-border);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.hover-card-foot a {
+  color: var(--sky-ink);
+}
+
+/* Hand pointing overlay */
+.hand-cam {
+  position: fixed;
+  right: 12px;
+  top: 76px;
+  z-index: 65;
+  width: 176px;
+  border-radius: 12px;
+  padding: 8px;
+}
+
+.hand-cam video {
+  display: none;
+}
+
+.hand-cam canvas {
+  width: 160px;
+  height: 120px;
+  border-radius: 8px;
+  background: #17110e;
+  transform: scaleX(-1);
+}
+
+.hand-cam p {
+  margin: 6px 0;
+  font-size: 0.72rem;
+  color: var(--turquoise-ink);
+  min-height: 2.2em;
+}
+
+.hand-cam ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+}
+
+.hand-cam li.active {
+  color: var(--turquoise-ink);
+  font-weight: 700;
+}
+
+.hand-cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 64px;
+  height: 64px;
+  z-index: 66;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.hand-cursor svg {
+  width: 100%;
+  height: 100%;
+}
+
+.hand-cursor-track {
+  fill: none;
+  stroke: rgba(62, 48, 34, 0.35);
+  stroke-width: 3;
+}
+
+.hand-cursor-ring {
+  fill: none;
+  stroke: #0f766e;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  transform: rotate(-90deg);
+  transform-origin: 32px 32px;
+}
+
+.hand-cursor-dot {
+  fill: #0f766e;
+}

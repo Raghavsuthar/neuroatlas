@@ -41,9 +41,25 @@
     <div id="labels-layer" aria-hidden="false"></div>
 
     <!-- Hover Tooltip -->
-    <div id="hover-tooltip" class="hud-surface" role="tooltip" aria-hidden="true">
+    <div id="hover-tooltip" class="hud-surface rich" role="tooltip" aria-hidden="true">
       <div id="tooltip-name" class="tooltip-name"></div>
       <div id="tooltip-meta" class="tooltip-meta"></div>
+    </div>
+
+    <!-- Hand Pointing (webcam) — point at a structure, hold still to open it -->
+    <div id="hand-cam" class="hand-cam hud-surface" hidden>
+      <video id="hand-cam-video" playsinline muted aria-hidden="true"></video>
+      <canvas id="hand-cam-canvas" width="160" height="120" aria-hidden="true"></canvas>
+      <p id="hand-cam-mode">Show one hand to the camera.</p>
+      <ul id="hand-guide" aria-label="Hand gestures">
+        <li data-m="in"><span aria-hidden="true">👍</span> Thumb up — zoom in</li>
+        <li data-m="out"><span aria-hidden="true">👎</span> Thumb down — zoom out</li>
+        <li data-m="grab"><span aria-hidden="true">✊</span> Fist — grab &amp; turn</li>
+        <li data-m="point"><span aria-hidden="true">☝️</span> Point &amp; hold — card, then open</li>
+      </ul>
+    </div>
+    <div id="hand-cursor" class="hand-cursor" hidden aria-hidden="true">
+      <svg viewBox="0 0 64 64"><circle class="hand-cursor-track" cx="32" cy="32" r="26"/><circle class="hand-cursor-ring" cx="32" cy="32" r="26" pathLength="100"/><circle class="hand-cursor-dot" cx="32" cy="32" r="4"/></svg>
     </div>
 
     <!-- Initial Model Load Progress -->
@@ -89,6 +105,7 @@
         <button type="button" class="action-btn hide-xs" id="btn-depth-toggle" aria-label="Toggle Resident or Quick Revision depth">Resident</button>
         <button type="button" class="action-btn active" id="btn-resident-lab" aria-label="Open Resident Study Lab (K)">Resident Lab</button>
         <button type="button" class="action-btn" id="btn-scale-lab" aria-label="Open Brain to Ion scale lab: zoom from whole brain to a single ion (with hand gestures and VR)" title="Brain → Ion: zoom 17 cm → 1 nm with live neuron, synapse, channel and ion simulations">Brain → Ion</button>
+        <button type="button" class="action-btn hide-xs" id="btn-hand-pointer" aria-pressed="false" aria-label="Point at a structure with your hand (webcam): hover card beside your fingertip, hold still to open it" title="Hand Point: point one finger at a structure — its evidence card appears beside your fingertip; hold still to open the full entry">Hand Point</button>
         <button type="button" class="action-btn hide-xs" id="btn-revision" aria-label="Open DNB Exam Revision Flashcards">Flashcards</button>
         <button type="button" class="action-btn hide-xs" id="btn-screenshot" aria-label="Export PNG screenshot">PNG</button>
         <button type="button" class="action-btn hide-xs" id="btn-shortcuts" aria-label="Keyboard shortcuts (?)">?</button>
