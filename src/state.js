@@ -399,6 +399,16 @@ export function parseDeepHash(rawHash = window.location.hash) {
     }
   }
 
+  if (params.has('ev')) {
+    const val = params.get('ev') || '';
+    return {
+      kind: 'evidence',
+      sourceId: val && val !== '1' && val !== 'hub' ? val : null,
+      view: params.get('view') || null,
+      cam: parseCameraParam(params.get('cam')),
+    };
+  }
+
   if (params.has('d')) {
     return {
       kind: 'disorder',

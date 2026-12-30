@@ -10,9 +10,21 @@
       "category": "cerebellum",
       "side": "both",
       "precision": "exact",
-      "atlasLabels": ["Gracile lobule", "Superior semilunar lobule", "Inferior semilunar lobule", "Flocculus"],
-      "synonyms": ["cerebellar cortex, hemispheres", "neocerebellum"],
-      "ta2": ["Central nervous system", "Brain", "Cerebellum"],
+      "atlasLabels": [
+        "Gracile lobule",
+        "Superior semilunar lobule",
+        "Inferior semilunar lobule",
+        "Flocculus"
+      ],
+      "synonyms": [
+        "cerebellar cortex, hemispheres",
+        "neocerebellum"
+      ],
+      "ta2": [
+        "Central nervous system",
+        "Brain",
+        "Cerebellum"
+      ],
       "anatomy": {
         "summary": "The laterally situated cerebellar cortex (neocerebellum/cerebrocerebellum) organized into microzones with Purkinje cells, granule cells and deep nuclei output.",
         "details": [
@@ -20,7 +32,12 @@
             "id": "chc-anat-1",
             "text": "The cerebellar hemisphere cortex is a three-layered structure: molecular layer (stellate/basket interneurons, parallel fibres), Purkinje cell layer (sole output, GABAergic), and granular layer (dense granule cells, Golgi interneurons); receives mossy fibres (pontine/spinal) and climbing fibres (inferior olive).",
             "evidence": "anatomy-textbook",
-            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "sourceIds": [
+              "gray-anatomy-42",
+              "openstax-a-p",
+              "braininfo-neurolog",
+              "nih-neuroanatomy"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "anatomy"
           },
@@ -28,7 +45,12 @@
             "id": "chc-anat-2",
             "text": "Anatomically divided into lobules and lobule groups (anterior, posterior, flocculonodular lobes) resolved in the atlas as culmen, declive, lobules, vermis and flocculus.",
             "evidence": "anatomy-textbook",
-            "sourceIds": ["duus-neuroanatomy", "paxinos-human-brain-atlas"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "paxinos-human-brain-atlas",
+              "braininfo-neurolog",
+              "nih-neuroanatomy"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "anatomy"
           }
@@ -41,7 +63,10 @@
             "id": "chc-phys-1",
             "text": "Purkinje cells inhibit deep cerebellar nuclei; mossy-fibre/granule-cell/parallel-fibre input and climbing-fibre error signals from the inferior olive drive long-term depression to calibrate movement timing and force.",
             "evidence": "strong",
-            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "openstax-a-p"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "physiology"
           },
@@ -49,7 +74,10 @@
             "id": "chc-phys-2",
             "text": "Cerebrocerebellum (lateral hemispheres, crus I/II) connects with prefrontal and parietal association cortex and supports executive function, language, working memory and emotional regulation.",
             "evidence": "moderate",
-            "sourceIds": ["duus-neuroanatomy", "paxinos-human-brain-atlas"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "paxinos-human-brain-atlas"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "physiology"
           }
@@ -62,7 +90,10 @@
             "id": "chc-psych-1",
             "text": "Cerebellar injury (especially posterior lobes) produces the cerebellar cognitive affective syndrome: executive dysfunction, language impairment, visual-spatial deficits and personality/affective change.",
             "evidence": "moderate",
-            "sourceIds": ["duus-neuroanatomy", "enigma-asd-2018"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "enigma-asd-2018"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "psychiatry"
           },
@@ -70,7 +101,11 @@
             "id": "chc-psych-2",
             "text": "ENIGMA ASD and ENIGMA ADHD/schizophrenia working groups report cerebellar volume and morphology differences across autism, ADHD and schizophrenia.",
             "evidence": "moderate",
-            "sourceIds": ["enigma-asd-2018", "hoogman-adhd-sub-2017", "enigma-cross-disorder-2020"],
+            "sourceIds": [
+              "enigma-asd-2018",
+              "hoogman-adhd-sub-2017",
+              "enigma-cross-disorder-2020"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "psychiatry"
           }
@@ -83,7 +118,10 @@
             "id": "chc-clin-1",
             "text": "Cerebellar hemisphere infarction or haemorrhage causes ipsilateral limb ataxia: dysmetria (overshoot), intention tremor, dysdiadochokinesia and truncal/limb ataxia, with preserved strength.",
             "evidence": "established",
-            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "lesion"
           },
@@ -91,14 +129,27 @@
             "id": "chc-clin-2",
             "text": "Acute cerebellar infarction can cause downward tonsillar herniation compressing the medulla — life-threatening; posterior fossa stroke needs urgent imaging and triage.",
             "evidence": "established",
-            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "lesion"
           }
         ]
       },
-      "relatedStructures": ["cerebellar-vermis", "inferior-cerebellar-peduncle", "middle-cerebellar-peduncle", "superior-cerebellar-peduncle", "olive"],
-      "disorderLinks": ["asd", "adhd", "schizophrenia"],
+      "relatedStructures": [
+        "cerebellar-vermis",
+        "inferior-cerebellar-peduncle",
+        "middle-cerebellar-peduncle",
+        "superior-cerebellar-peduncle",
+        "olive"
+      ],
+      "disorderLinks": [
+        "asd",
+        "adhd",
+        "schizophrenia"
+      ],
       "circuitLinks": [],
       "lastReviewed": "2026-12-19"
     },
@@ -109,9 +160,23 @@
       "category": "cerebellum",
       "side": "midline",
       "precision": "exact",
-      "atlasLabels": ["Folium of vermis", "Tuber of vermis", "Uvula of vermis", "Nodule of vermis", "Pyramis of vermis", "Culmen", "Declive"],
-      "synonyms": ["vermis cerebelli"],
-      "ta2": ["Central nervous system", "Brain", "Cerebellum"],
+      "atlasLabels": [
+        "Folium of vermis",
+        "Tuber of vermis",
+        "Uvula of vermis",
+        "Nodule of vermis",
+        "Pyramis of vermis",
+        "Culmen",
+        "Declive"
+      ],
+      "synonyms": [
+        "vermis cerebelli"
+      ],
+      "ta2": [
+        "Central nervous system",
+        "Brain",
+        "Cerebellum"
+      ],
       "anatomy": {
         "summary": "The midline cerebellar cortex between the hemispheres (paleocerebellum/spinocerebellum); controls trunk posture, gait and eye movements.",
         "details": [
@@ -119,7 +184,12 @@
             "id": "cv-anat-1",
             "text": "The vermis is the unpaired midline strip of cerebellar cortex separating the hemispheres, with lobules (lingula, central lobule, culmen, declive, folium, tuber, pyramid, uvula, nodule) resolved in the atlas.",
             "evidence": "anatomy-textbook",
-            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "sourceIds": [
+              "gray-anatomy-42",
+              "openstax-a-p",
+              "braininfo-neurolog",
+              "nih-neuroanatomy"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "anatomy"
           },
@@ -127,7 +197,12 @@
             "id": "cv-anat-2",
             "text": "Receives spinocerebellar and vestibulocerebellar input and projects via the fastigial nucleus to vestibular and reticular centres for posture and gaze.",
             "evidence": "anatomy-textbook",
-            "sourceIds": ["duus-neuroanatomy", "paxinos-human-brain-atlas"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "paxinos-human-brain-atlas",
+              "braininfo-neurolog",
+              "nih-neuroanatomy"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "histology"
           }
@@ -140,7 +215,10 @@
             "id": "cv-phys-1",
             "text": "Vermis–fastigial nucleus circuits regulate axial muscle tone, stance and gait and calibrate the vestibulo-ocular reflex for gaze stability.",
             "evidence": "strong",
-            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "openstax-a-p"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "physiology"
           }
@@ -153,7 +231,10 @@
             "id": "cv-psych-1",
             "text": "Vermis and posterior cerebellar volume/functional differences are reported in mood disorders and autism, consistent with a cerebellar role in affective regulation.",
             "evidence": "moderate",
-            "sourceIds": ["enigma-asd-2018", "enigma-cross-disorder-2020"],
+            "sourceIds": [
+              "enigma-asd-2018",
+              "enigma-cross-disorder-2020"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "psychiatry"
           }
@@ -166,14 +247,25 @@
             "id": "cv-clin-1",
             "text": "Vermis lesions cause truncal ataxia, a wide-based unsteady gait and titubation (head/trunk tremor); chronic alcohol use causes anterior superior vermis degeneration with gait ataxia.",
             "evidence": "established",
-            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "lesion"
           }
         ]
       },
-      "relatedStructures": ["cerebellar-hemisphere-cortex", "fastigial-nucleus", "vestibular-nuclei", "superior-cerebellar-peduncle"],
-      "disorderLinks": ["mdd", "asd"],
+      "relatedStructures": [
+        "cerebellar-hemisphere-cortex",
+        "fastigial-nucleus",
+        "vestibular-nuclei",
+        "superior-cerebellar-peduncle"
+      ],
+      "disorderLinks": [
+        "mdd",
+        "asd"
+      ],
       "circuitLinks": [],
       "lastReviewed": "2026-12-19"
     },
@@ -184,9 +276,17 @@
       "category": "cerebellum",
       "side": "both",
       "precision": "exact",
-      "atlasLabels": ["Culmen"],
-      "synonyms": ["culmen of vermis"],
-      "ta2": ["Central nervous system", "Brain", "Cerebellum"],
+      "atlasLabels": [
+        "Culmen"
+      ],
+      "synonyms": [
+        "culmen of vermis"
+      ],
+      "ta2": [
+        "Central nervous system",
+        "Brain",
+        "Cerebellum"
+      ],
       "anatomy": {
         "summary": "Vermis lobule forming the rostral part of the vermis on the superomedial cerebellar surface; part of the spinocerebellum.",
         "details": [
@@ -194,7 +294,12 @@
             "id": "cul-anat-1",
             "text": "The culmen is the anterior superior vermis lobule continuous with the anterior lobe, bordering the primary fissure; implicated in spinocerebellar body representation.",
             "evidence": "anatomy-textbook",
-            "sourceIds": ["gray-anatomy-42", "duus-neuroanatomy"],
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy",
+              "braininfo-neurolog",
+              "nih-neuroanatomy"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "anatomy"
           }
@@ -207,7 +312,10 @@
             "id": "cul-phys-1",
             "text": "Culmen receives dorsal and ventral spinocerebellar input for proprioception and contributes to coordination of body movement.",
             "evidence": "moderate",
-            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "openstax-a-p"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "physiology"
           }
@@ -220,7 +328,9 @@
             "id": "cul-psych-1",
             "text": "No direct psychiatric syndrome; cerebellar cognitive affective syndrome can involve posterior vermis and adjacent lobules.",
             "evidence": "hypothesis",
-            "sourceIds": ["duus-neuroanatomy"],
+            "sourceIds": [
+              "duus-neuroanatomy"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "psychiatry"
           }
@@ -233,13 +343,20 @@
             "id": "cul-clin-1",
             "text": "Culmen or anterior vermis injury produces ipsilateral limb dysmetria and truncal ataxia.",
             "evidence": "moderate",
-            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "lesion"
           }
         ]
       },
-      "relatedStructures": ["cerebellar-vermis", "declive", "superior-cerebellar-peduncle"],
+      "relatedStructures": [
+        "cerebellar-vermis",
+        "declive",
+        "superior-cerebellar-peduncle"
+      ],
       "disorderLinks": [],
       "circuitLinks": [],
       "lastReviewed": "2026-12-19"
@@ -251,9 +368,17 @@
       "category": "cerebellum",
       "side": "both",
       "precision": "exact",
-      "atlasLabels": ["Declive"],
-      "synonyms": ["lobule VI"],
-      "ta2": ["Central nervous system", "Brain", "Cerebellum"],
+      "atlasLabels": [
+        "Declive"
+      ],
+      "synonyms": [
+        "lobule VI"
+      ],
+      "ta2": [
+        "Central nervous system",
+        "Brain",
+        "Cerebellum"
+      ],
       "anatomy": {
         "summary": "Vermis lobule VI of the posterior lobe (spinocerebellum); body movement coordination.",
         "details": [
@@ -261,7 +386,12 @@
             "id": "dec-anat-1",
             "text": "The declive (lobule VI) lies in the posterior vermis below the primary fissure, part of the spinocerebellum.",
             "evidence": "anatomy-textbook",
-            "sourceIds": ["gray-anatomy-42", "duus-neuroanatomy"],
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy",
+              "braininfo-neurolog",
+              "nih-neuroanatomy"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "anatomy"
           }
@@ -274,7 +404,10 @@
             "id": "dec-phys-1",
             "text": "Declive contributes to coordination and timing of body movements via spinocerebellar and cerebrocerebellar loops.",
             "evidence": "moderate",
-            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "openstax-a-p"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "physiology"
           }
@@ -287,7 +420,9 @@
             "id": "dec-psych-1",
             "text": "Cerebellar lobular volume differences are reported in autism, ADHD and schizophrenia research; no syndrome localises specifically to the declive.",
             "evidence": "hypothesis",
-            "sourceIds": ["enigma-cross-disorder-2020"],
+            "sourceIds": [
+              "enigma-cross-disorder-2020"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "psychiatry"
           }
@@ -300,13 +435,20 @@
             "id": "dec-clin-1",
             "text": "Declive injury contributes to ipsilateral limb and truncal ataxia.",
             "evidence": "moderate",
-            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "lesion"
           }
         ]
       },
-      "relatedStructures": ["cerebellar-vermis", "culmen", "folium-of-vermis"],
+      "relatedStructures": [
+        "cerebellar-vermis",
+        "culmen",
+        "folium-of-vermis"
+      ],
       "disorderLinks": [],
       "circuitLinks": [],
       "lastReviewed": "2026-12-19"
@@ -318,9 +460,17 @@
       "category": "cerebellum",
       "side": "midline",
       "precision": "exact",
-      "atlasLabels": ["Folium of vermis"],
-      "synonyms": ["lobule VIIA vermis"],
-      "ta2": ["Central nervous system", "Brain", "Cerebellum"],
+      "atlasLabels": [
+        "Folium of vermis"
+      ],
+      "synonyms": [
+        "lobule VIIA vermis"
+      ],
+      "ta2": [
+        "Central nervous system",
+        "Brain",
+        "Cerebellum"
+      ],
       "anatomy": {
         "summary": "Vermis lobule of the posterior lobe; spinocerebellar body coordination.",
         "details": [
@@ -328,7 +478,12 @@
             "id": "folv-anat-1",
             "text": "The folium of the vermis is a posterior vermis lobule (part of lobule VII), within the spinocerebellum.",
             "evidence": "anatomy-textbook",
-            "sourceIds": ["gray-anatomy-42", "duus-neuroanatomy"],
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy",
+              "braininfo-neurolog",
+              "nih-neuroanatomy"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "anatomy"
           }
@@ -341,7 +496,10 @@
             "id": "folv-phys-1",
             "text": "Folium contributes to vermis-mediated posture, balance and eye-movement coordination.",
             "evidence": "moderate",
-            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "openstax-a-p"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "physiology"
           }
@@ -354,7 +512,9 @@
             "id": "folv-psych-1",
             "text": "No isolated psychiatric syndrome; part of the posterior vermis implicated broadly in affective regulation research.",
             "evidence": "hypothesis",
-            "sourceIds": ["enigma-cross-disorder-2020"],
+            "sourceIds": [
+              "enigma-cross-disorder-2020"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "psychiatry"
           }
@@ -367,13 +527,20 @@
             "id": "folv-clin-1",
             "text": "Folium/vermis injury produces truncal ataxia and gait instability.",
             "evidence": "moderate",
-            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "lesion"
           }
         ]
       },
-      "relatedStructures": ["cerebellar-vermis", "declive", "tuber-of-vermis"],
+      "relatedStructures": [
+        "cerebellar-vermis",
+        "declive",
+        "tuber-of-vermis"
+      ],
       "disorderLinks": [],
       "circuitLinks": [],
       "lastReviewed": "2026-12-19"
@@ -385,9 +552,17 @@
       "category": "cerebellum",
       "side": "both",
       "precision": "exact",
-      "atlasLabels": ["Gracile lobule"],
-      "synonyms": ["lobule VII"],
-      "ta2": ["Central nervous system", "Brain", "Cerebellum"],
+      "atlasLabels": [
+        "Gracile lobule"
+      ],
+      "synonyms": [
+        "lobule VII"
+      ],
+      "ta2": [
+        "Central nervous system",
+        "Brain",
+        "Cerebellum"
+      ],
       "anatomy": {
         "summary": "Hemisphere lobule of the posterior lobe; cerebrocerebellar association and motor planning.",
         "details": [
@@ -395,7 +570,12 @@
             "id": "gl-anat-1",
             "text": "The gracile lobule (lobule VII) is a cerebellar hemisphere lobule in the posterior lobe.",
             "evidence": "anatomy-textbook",
-            "sourceIds": ["gray-anatomy-42", "duus-neuroanatomy"],
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy",
+              "braininfo-neurolog",
+              "nih-neuroanatomy"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "anatomy"
           }
@@ -408,7 +588,10 @@
             "id": "gl-phys-1",
             "text": "Gracile lobule participates in cerebrocerebellar loops with prefrontal/parietal cortex for movement planning and sequencing.",
             "evidence": "moderate",
-            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "openstax-a-p"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "physiology"
           }
@@ -421,7 +604,9 @@
             "id": "gl-psych-1",
             "text": "Posterior lobe hemisphere lobules support cognitive/affective cerebellar functions; abnormalities reported across psychiatric disorders.",
             "evidence": "hypothesis",
-            "sourceIds": ["enigma-asd-2018"],
+            "sourceIds": [
+              "enigma-asd-2018"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "psychiatry"
           }
@@ -434,13 +619,20 @@
             "id": "gl-clin-1",
             "text": "Gracile lobule injury contributes to ipsilateral limb dysmetria and intention tremor.",
             "evidence": "moderate",
-            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "lesion"
           }
         ]
       },
-      "relatedStructures": ["cerebellar-hemisphere-cortex", "superior-semilunar-lobule", "inferior-semilunar-lobule"],
+      "relatedStructures": [
+        "cerebellar-hemisphere-cortex",
+        "superior-semilunar-lobule",
+        "inferior-semilunar-lobule"
+      ],
       "disorderLinks": [],
       "circuitLinks": [],
       "lastReviewed": "2026-12-19"
@@ -452,9 +644,17 @@
       "category": "cerebellum",
       "side": "both",
       "precision": "exact",
-      "atlasLabels": ["Inferior semilunar lobule"],
-      "synonyms": ["lobule VIII"],
-      "ta2": ["Central nervous system", "Brain", "Cerebellum"],
+      "atlasLabels": [
+        "Inferior semilunar lobule"
+      ],
+      "synonyms": [
+        "lobule VIII"
+      ],
+      "ta2": [
+        "Central nervous system",
+        "Brain",
+        "Cerebellum"
+      ],
       "anatomy": {
         "summary": "Posterior lobe hemisphere lobule VIII; motor coordination.",
         "details": [
@@ -462,7 +662,12 @@
             "id": "isl-anat-1",
             "text": "The inferior semilunar lobule is lobule VIII of the cerebellar hemisphere posterior lobe.",
             "evidence": "anatomy-textbook",
-            "sourceIds": ["gray-anatomy-42", "duus-neuroanatomy"],
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy",
+              "braininfo-neurolog",
+              "nih-neuroanatomy"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "anatomy"
           }
@@ -475,7 +680,10 @@
             "id": "isl-phys-1",
             "text": "Lobule VIII contributes to coordination and precision of voluntary movement.",
             "evidence": "moderate",
-            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "openstax-a-p"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "physiology"
           }
@@ -488,7 +696,9 @@
             "id": "isl-psych-1",
             "text": "No isolated psychiatric syndrome; cerebellar research spans motor and cognitive-affective domains.",
             "evidence": "hypothesis",
-            "sourceIds": ["enigma-cross-disorder-2020"],
+            "sourceIds": [
+              "enigma-cross-disorder-2020"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "psychiatry"
           }
@@ -501,13 +711,20 @@
             "id": "isl-clin-1",
             "text": "Inferior semilunar lobule injury contributes to ipsilateral limb ataxia.",
             "evidence": "moderate",
-            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "lesion"
           }
         ]
       },
-      "relatedStructures": ["cerebellar-hemisphere-cortex", "gracile-lobule", "superior-semilunar-lobule"],
+      "relatedStructures": [
+        "cerebellar-hemisphere-cortex",
+        "gracile-lobule",
+        "superior-semilunar-lobule"
+      ],
       "disorderLinks": [],
       "circuitLinks": [],
       "lastReviewed": "2026-12-19"
@@ -519,9 +736,17 @@
       "category": "cerebellum",
       "side": "both",
       "precision": "exact",
-      "atlasLabels": ["Superior semilunar lobule"],
-      "synonyms": ["lobule VIIb/c"],
-      "ta2": ["Central nervous system", "Brain", "Cerebellum"],
+      "atlasLabels": [
+        "Superior semilunar lobule"
+      ],
+      "synonyms": [
+        "lobule VIIb/c"
+      ],
+      "ta2": [
+        "Central nervous system",
+        "Brain",
+        "Cerebellum"
+      ],
       "anatomy": {
         "summary": "Posterior lobe hemisphere lobule; cerebrocerebellar association.",
         "details": [
@@ -529,7 +754,12 @@
             "id": "ssl-anat-1",
             "text": "The superior semilunar lobule is a posterior-lobe hemisphere lobule adjacent to the simple and superior pyramids.",
             "evidence": "anatomy-textbook",
-            "sourceIds": ["gray-anatomy-42", "duus-neuroanatomy"],
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy",
+              "braininfo-neurolog",
+              "nih-neuroanatomy"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "anatomy"
           }
@@ -542,7 +772,10 @@
             "id": "ssl-phys-1",
             "text": "Lobule VII supports movement sequencing and timing through cerebrocerebellar loops.",
             "evidence": "moderate",
-            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "openstax-a-p"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "physiology"
           }
@@ -555,7 +788,9 @@
             "id": "ssl-psych-1",
             "text": "No isolated psychiatric syndrome; broadly implicated in cerebellar cognitive-affective research.",
             "evidence": "hypothesis",
-            "sourceIds": ["enigma-asd-2018"],
+            "sourceIds": [
+              "enigma-asd-2018"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "psychiatry"
           }
@@ -568,13 +803,20 @@
             "id": "ssl-clin-1",
             "text": "Superior semilunar lobule injury contributes to ipsilateral limb dysmetria and intention tremor.",
             "evidence": "moderate",
-            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "lesion"
           }
         ]
       },
-      "relatedStructures": ["cerebellar-hemisphere-cortex", "gracile-lobule", "inferior-semilunar-lobule"],
+      "relatedStructures": [
+        "cerebellar-hemisphere-cortex",
+        "gracile-lobule",
+        "inferior-semilunar-lobule"
+      ],
       "disorderLinks": [],
       "circuitLinks": [],
       "lastReviewed": "2026-12-19"
@@ -586,9 +828,17 @@
       "category": "cerebellum",
       "side": "midline",
       "precision": "exact",
-      "atlasLabels": ["Tuber of vermis"],
-      "synonyms": ["lobule VIII vermis"],
-      "ta2": ["Central nervous system", "Brain", "Cerebellum"],
+      "atlasLabels": [
+        "Tuber of vermis"
+      ],
+      "synonyms": [
+        "lobule VIII vermis"
+      ],
+      "ta2": [
+        "Central nervous system",
+        "Brain",
+        "Cerebellum"
+      ],
       "anatomy": {
         "summary": "Vermis lobule VIII; spinocerebellar truncal coordination.",
         "details": [
@@ -596,7 +846,12 @@
             "id": "tv-anat-1",
             "text": "The tuber of the vermis is lobule VIII of the vermis in the posterior lobe.",
             "evidence": "anatomy-textbook",
-            "sourceIds": ["gray-anatomy-42", "duus-neuroanatomy"],
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy",
+              "braininfo-neurolog",
+              "nih-neuroanatomy"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "anatomy"
           }
@@ -609,7 +864,10 @@
             "id": "tv-phys-1",
             "text": "Tuber contributes to vermis-mediated axial muscle tone and gait stability.",
             "evidence": "moderate",
-            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "openstax-a-p"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "physiology"
           }
@@ -622,7 +880,9 @@
             "id": "tv-psych-1",
             "text": "No isolated psychiatric syndrome; posterior vermis implicated broadly in affective regulation research.",
             "evidence": "hypothesis",
-            "sourceIds": ["enigma-cross-disorder-2020"],
+            "sourceIds": [
+              "enigma-cross-disorder-2020"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "psychiatry"
           }
@@ -635,13 +895,20 @@
             "id": "tv-clin-1",
             "text": "Tuber/vermis injury produces truncal ataxia and unsteady gait.",
             "evidence": "moderate",
-            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "lesion"
           }
         ]
       },
-      "relatedStructures": ["cerebellar-vermis", "folium-of-vermis", "uvula-of-vermis"],
+      "relatedStructures": [
+        "cerebellar-vermis",
+        "folium-of-vermis",
+        "uvula-of-vermis"
+      ],
       "disorderLinks": [],
       "circuitLinks": [],
       "lastReviewed": "2026-12-19"
@@ -653,9 +920,17 @@
       "category": "cerebellum",
       "side": "midline",
       "precision": "exact",
-      "atlasLabels": ["Uvula of vermis"],
-      "synonyms": ["lobule IX vermis"],
-      "ta2": ["Central nervous system", "Brain", "Cerebellum"],
+      "atlasLabels": [
+        "Uvula of vermis"
+      ],
+      "synonyms": [
+        "lobule IX vermis"
+      ],
+      "ta2": [
+        "Central nervous system",
+        "Brain",
+        "Cerebellum"
+      ],
       "anatomy": {
         "summary": "Vermis lobule IX, adjacent to the nodulus and flocculus; vestibulocerebellum for eye and head movement control.",
         "details": [
@@ -663,7 +938,12 @@
             "id": "uv-anat-1",
             "text": "The uvula is vermis lobule IX, continuous with the nodulus and flocculonodular lobe, receiving vestibular input.",
             "evidence": "anatomy-textbook",
-            "sourceIds": ["gray-anatomy-42", "duus-neuroanatomy"],
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy",
+              "braininfo-neurolog",
+              "nih-neuroanatomy"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "anatomy"
           }
@@ -676,7 +956,10 @@
             "id": "uv-phys-1",
             "text": "Uvula/nodulus calibrate the vestibulo-ocular reflex and contribute to balance and motion sickness adaptation.",
             "evidence": "strong",
-            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "openstax-a-p"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "physiology"
           }
@@ -689,7 +972,9 @@
             "id": "uv-psych-1",
             "text": "No isolated psychiatric syndrome; vestibulocerebellar dysfunction can present with dizziness and anxiety comorbidity.",
             "evidence": "hypothesis",
-            "sourceIds": ["sad-neuroimaging-2014"],
+            "sourceIds": [
+              "sad-neuroimaging-2014"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "psychiatry"
           }
@@ -702,13 +987,21 @@
             "id": "uv-clin-1",
             "text": "Uvulonodular lesions cause imbalance, gaze instability and motion sickness susceptibility.",
             "evidence": "moderate",
-            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "lesion"
           }
         ]
       },
-      "relatedStructures": ["cerebellar-vermis", "nodule-of-vermis", "flocculus", "vestibular-nuclei"],
+      "relatedStructures": [
+        "cerebellar-vermis",
+        "nodule-of-vermis",
+        "flocculus",
+        "vestibular-nuclei"
+      ],
       "disorderLinks": [],
       "circuitLinks": [],
       "lastReviewed": "2026-12-19"
@@ -720,9 +1013,18 @@
       "category": "cerebellum",
       "side": "midline",
       "precision": "exact",
-      "atlasLabels": ["Nodule of vermis"],
-      "synonyms": ["lobule X vermis", "nodulus"],
-      "ta2": ["Central nervous system", "Brain", "Cerebellum"],
+      "atlasLabels": [
+        "Nodule of vermis"
+      ],
+      "synonyms": [
+        "lobule X vermis",
+        "nodulus"
+      ],
+      "ta2": [
+        "Central nervous system",
+        "Brain",
+        "Cerebellum"
+      ],
       "anatomy": {
         "summary": "Vermis lobule X with the flocculus forming the flocculonodular lobe (archicerebellum/vestibulocerebellum).",
         "details": [
@@ -730,7 +1032,12 @@
             "id": "nod-anat-1",
             "text": "The nodule is vermis lobule X; together with the flocculus it forms the flocculonodular lobe, the oldest cerebellar part, closely tied to vestibular nuclei.",
             "evidence": "anatomy-textbook",
-            "sourceIds": ["gray-anatomy-42", "duus-neuroanatomy"],
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy",
+              "braininfo-neurolog",
+              "nih-neuroanatomy"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "anatomy"
           }
@@ -743,7 +1050,10 @@
             "id": "nod-phys-1",
             "text": "The flocculonodular lobe modulates vestibular nuclei for balance and calibrates the vestibulo-ocular reflex.",
             "evidence": "strong",
-            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "openstax-a-p"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "physiology"
           }
@@ -756,7 +1066,9 @@
             "id": "nod-psych-1",
             "text": "No isolated psychiatric syndrome; vestibulocerebellar dysfunction can co-present with dizziness and anxiety.",
             "evidence": "hypothesis",
-            "sourceIds": ["enigma-cross-disorder-2020"],
+            "sourceIds": [
+              "enigma-cross-disorder-2020"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "psychiatry"
           }
@@ -769,13 +1081,21 @@
             "id": "nod-clin-1",
             "text": "Nodulus/flocculus lesions cause truncal ataxia, nystagmus and imbalance (e.g., in cerebellar degeneration).",
             "evidence": "moderate",
-            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "lesion"
           }
         ]
       },
-      "relatedStructures": ["cerebellar-vermis", "uvula-of-vermis", "flocculus", "vestibular-nuclei"],
+      "relatedStructures": [
+        "cerebellar-vermis",
+        "uvula-of-vermis",
+        "flocculus",
+        "vestibular-nuclei"
+      ],
       "disorderLinks": [],
       "circuitLinks": [],
       "lastReviewed": "2026-12-19"
@@ -787,9 +1107,17 @@
       "category": "cerebellum",
       "side": "midline",
       "precision": "exact",
-      "atlasLabels": ["Lingula of cerebellum"],
-      "synonyms": ["lobule I vermis"],
-      "ta2": ["Central nervous system", "Brain", "Cerebellum"],
+      "atlasLabels": [
+        "Lingula of cerebellum"
+      ],
+      "synonyms": [
+        "lobule I vermis"
+      ],
+      "ta2": [
+        "Central nervous system",
+        "Brain",
+        "Cerebellum"
+      ],
       "anatomy": {
         "summary": "Vermis lobule I, the most anterior vermis lobule; spinocerebellum.",
         "details": [
@@ -797,7 +1125,12 @@
             "id": "lin-anat-1",
             "text": "The lingula is vermis lobule I, the most rostral vermis lobule on the anterior cerebellar surface.",
             "evidence": "anatomy-textbook",
-            "sourceIds": ["gray-anatomy-42", "duus-neuroanatomy"],
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy",
+              "braininfo-neurolog",
+              "nih-neuroanatomy"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "anatomy"
           }
@@ -810,7 +1143,10 @@
             "id": "lin-phys-1",
             "text": "Lingula participates in spinocerebellar coordination of body movement and posture.",
             "evidence": "moderate",
-            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "openstax-a-p"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "physiology"
           }
@@ -823,7 +1159,9 @@
             "id": "lin-psych-1",
             "text": "No isolated psychiatric syndrome.",
             "evidence": "hypothesis",
-            "sourceIds": ["enigma-cross-disorder-2020"],
+            "sourceIds": [
+              "enigma-cross-disorder-2020"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "psychiatry"
           }
@@ -836,13 +1174,20 @@
             "id": "lin-clin-1",
             "text": "Lingula/anterior vermis injury produces ipsilateral limb dysmetria and truncal ataxia.",
             "evidence": "moderate",
-            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "lesion"
           }
         ]
       },
-      "relatedStructures": ["cerebellar-vermis", "culmen", "central-lobule"],
+      "relatedStructures": [
+        "cerebellar-vermis",
+        "culmen",
+        "central-lobule"
+      ],
       "disorderLinks": [],
       "circuitLinks": [],
       "lastReviewed": "2026-12-19"
@@ -854,9 +1199,17 @@
       "category": "cerebellum",
       "side": "both",
       "precision": "exact",
-      "atlasLabels": ["Central lobule"],
-      "synonyms": ["lobules IV-V"],
-      "ta2": ["Central nervous system", "Brain", "Cerebellum"],
+      "atlasLabels": [
+        "Central lobule"
+      ],
+      "synonyms": [
+        "lobules IV-V"
+      ],
+      "ta2": [
+        "Central nervous system",
+        "Brain",
+        "Cerebellum"
+      ],
       "anatomy": {
         "summary": "Anterior lobe vermis/paravermal lobules IV–V; spinocerebellar limb coordination.",
         "details": [
@@ -864,7 +1217,12 @@
             "id": "cl-anat-1",
             "text": "The central lobule comprises vermis lobules IV–V of the anterior lobe (spinocerebellum).",
             "evidence": "anatomy-textbook",
-            "sourceIds": ["gray-anatomy-42", "duus-neuroanatomy"],
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy",
+              "braininfo-neurolog",
+              "nih-neuroanatomy"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "anatomy"
           }
@@ -877,7 +1235,10 @@
             "id": "cl-phys-1",
             "text": "Lobules IV–V coordinate limb movement using dorsal/ventral spinocerebellar proprioceptive input.",
             "evidence": "moderate",
-            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "openstax-a-p"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "physiology"
           }
@@ -890,7 +1251,9 @@
             "id": "cl-psych-1",
             "text": "No isolated psychiatric syndrome.",
             "evidence": "hypothesis",
-            "sourceIds": ["enigma-cross-disorder-2020"],
+            "sourceIds": [
+              "enigma-cross-disorder-2020"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "psychiatry"
           }
@@ -903,13 +1266,21 @@
             "id": "cl-clin-1",
             "text": "Central lobule injury contributes to ipsilateral limb dysmetria and ataxia.",
             "evidence": "moderate",
-            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "lesion"
           }
         ]
       },
-      "relatedStructures": ["cerebellar-vermis", "lingula-of-cerebellum", "culmen", "wing-of-central-lobule"],
+      "relatedStructures": [
+        "cerebellar-vermis",
+        "lingula-of-cerebellum",
+        "culmen",
+        "wing-of-central-lobule"
+      ],
       "disorderLinks": [],
       "circuitLinks": [],
       "lastReviewed": "2026-12-19"
@@ -921,9 +1292,17 @@
       "category": "cerebellum",
       "side": "both",
       "precision": "exact",
-      "atlasLabels": ["Wing of central lobule"],
-      "synonyms": ["paravermal lobules IV-V"],
-      "ta2": ["Central nervous system", "Brain", "Cerebellum"],
+      "atlasLabels": [
+        "Wing of central lobule"
+      ],
+      "synonyms": [
+        "paravermal lobules IV-V"
+      ],
+      "ta2": [
+        "Central nervous system",
+        "Brain",
+        "Cerebellum"
+      ],
       "anatomy": {
         "summary": "Paravermal wings of the central lobule (lobules IV–V hemisphere extension); limb coordination.",
         "details": [
@@ -931,7 +1310,12 @@
             "id": "wcl-anat-1",
             "text": "The wing of the central lobule is the paravermal hemispheric extension of lobules IV–V.",
             "evidence": "anatomy-textbook",
-            "sourceIds": ["gray-anatomy-42", "duus-neuroanatomy"],
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy",
+              "braininfo-neurolog",
+              "nih-neuroanatomy"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "anatomy"
           }
@@ -944,7 +1328,10 @@
             "id": "wcl-phys-1",
             "text": "Paravermal lobules IV–V coordinate ipsilateral limb movement.",
             "evidence": "moderate",
-            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "openstax-a-p"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "physiology"
           }
@@ -957,7 +1344,9 @@
             "id": "wcl-psych-1",
             "text": "No isolated psychiatric syndrome.",
             "evidence": "hypothesis",
-            "sourceIds": ["enigma-cross-disorder-2020"],
+            "sourceIds": [
+              "enigma-cross-disorder-2020"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "psychiatry"
           }
@@ -970,13 +1359,20 @@
             "id": "wcl-clin-1",
             "text": "Wing of central lobule injury contributes to ipsilateral limb dysmetria and intention tremor.",
             "evidence": "moderate",
-            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "lesion"
           }
         ]
       },
-      "relatedStructures": ["central-lobule", "cerebellar-hemisphere-cortex", "culmen"],
+      "relatedStructures": [
+        "central-lobule",
+        "cerebellar-hemisphere-cortex",
+        "culmen"
+      ],
       "disorderLinks": [],
       "circuitLinks": [],
       "lastReviewed": "2026-12-19"
@@ -988,9 +1384,17 @@
       "category": "cerebellum",
       "side": "both",
       "precision": "exact",
-      "atlasLabels": ["Biventral lobule"],
-      "synonyms": ["lobule IX"],
-      "ta2": ["Central nervous system", "Brain", "Cerebellum"],
+      "atlasLabels": [
+        "Biventral lobule"
+      ],
+      "synonyms": [
+        "lobule IX"
+      ],
+      "ta2": [
+        "Central nervous system",
+        "Brain",
+        "Cerebellum"
+      ],
       "anatomy": {
         "summary": "Posterior vermis lobule IX adjacent to uvula; vestibulocerebellar balance.",
         "details": [
@@ -998,7 +1402,12 @@
             "id": "bv-anat-1",
             "text": "The biventral lobule is vermis lobule IX near the uvula, part of the vestibulocerebellum.",
             "evidence": "anatomy-textbook",
-            "sourceIds": ["gray-anatomy-42", "duus-neuroanatomy"],
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy",
+              "braininfo-neurolog",
+              "nih-neuroanatomy"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "anatomy"
           }
@@ -1011,7 +1420,10 @@
             "id": "bv-phys-1",
             "text": "Lobule IX supports vestibular modulation of balance and gaze.",
             "evidence": "moderate",
-            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "openstax-a-p"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "physiology"
           }
@@ -1024,7 +1436,9 @@
             "id": "bv-psych-1",
             "text": "No isolated psychiatric syndrome.",
             "evidence": "hypothesis",
-            "sourceIds": ["enigma-cross-disorder-2020"],
+            "sourceIds": [
+              "enigma-cross-disorder-2020"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "psychiatry"
           }
@@ -1037,13 +1451,20 @@
             "id": "bv-clin-1",
             "text": "Biventral lobule/uvula injury produces imbalance and ataxia.",
             "evidence": "moderate",
-            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "lesion"
           }
         ]
       },
-      "relatedStructures": ["cerebellar-vermis", "uvula-of-vermis", "nodule-of-vermis"],
+      "relatedStructures": [
+        "cerebellar-vermis",
+        "uvula-of-vermis",
+        "nodule-of-vermis"
+      ],
       "disorderLinks": [],
       "circuitLinks": [],
       "lastReviewed": "2026-12-19"
@@ -1055,9 +1476,17 @@
       "category": "cerebellum",
       "side": "both",
       "precision": "exact",
-      "atlasLabels": ["Anterior quadrangular lobule"],
-      "synonyms": ["lobule V hemisphere"],
-      "ta2": ["Central nervous system", "Brain", "Cerebellum"],
+      "atlasLabels": [
+        "Anterior quadrangular lobule"
+      ],
+      "synonyms": [
+        "lobule V hemisphere"
+      ],
+      "ta2": [
+        "Central nervous system",
+        "Brain",
+        "Cerebellum"
+      ],
       "anatomy": {
         "summary": "Hemisphere extension of anterior lobe lobule V; limb coordination.",
         "details": [
@@ -1065,7 +1494,12 @@
             "id": "aql-anat-1",
             "text": "The anterior quadrangular lobule is the hemispheric part of anterior lobe lobule V.",
             "evidence": "anatomy-textbook",
-            "sourceIds": ["gray-anatomy-42", "duus-neuroanatomy"],
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy",
+              "braininfo-neurolog",
+              "nih-neuroanatomy"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "anatomy"
           }
@@ -1078,7 +1512,10 @@
             "id": "aql-phys-1",
             "text": "Lobule V hemisphere coordinates ipsilateral limb movement.",
             "evidence": "moderate",
-            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "openstax-a-p"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "physiology"
           }
@@ -1091,7 +1528,9 @@
             "id": "aql-psych-1",
             "text": "No isolated psychiatric syndrome.",
             "evidence": "hypothesis",
-            "sourceIds": ["enigma-cross-disorder-2020"],
+            "sourceIds": [
+              "enigma-cross-disorder-2020"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "psychiatry"
           }
@@ -1104,13 +1543,20 @@
             "id": "aql-clin-1",
             "text": "Anterior quadrangular lobule injury contributes to ipsilateral limb dysmetria.",
             "evidence": "moderate",
-            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "lesion"
           }
         ]
       },
-      "relatedStructures": ["cerebellar-hemisphere-cortex", "central-lobule", "culmen"],
+      "relatedStructures": [
+        "cerebellar-hemisphere-cortex",
+        "central-lobule",
+        "culmen"
+      ],
       "disorderLinks": [],
       "circuitLinks": [],
       "lastReviewed": "2026-12-19"
@@ -1122,9 +1568,17 @@
       "category": "cerebellum",
       "side": "both",
       "precision": "exact",
-      "atlasLabels": ["Posterior quadrangular lobule"],
-      "synonyms": ["lobule VI hemisphere"],
-      "ta2": ["Central nervous system", "Brain", "Cerebellum"],
+      "atlasLabels": [
+        "Posterior quadrangular lobule"
+      ],
+      "synonyms": [
+        "lobule VI hemisphere"
+      ],
+      "ta2": [
+        "Central nervous system",
+        "Brain",
+        "Cerebellum"
+      ],
       "anatomy": {
         "summary": "Hemisphere extension of posterior lobe lobule VI; motor coordination.",
         "details": [
@@ -1132,7 +1586,12 @@
             "id": "pql-anat-1",
             "text": "The posterior quadrangular lobule is the hemispheric part of posterior lobe lobule VI.",
             "evidence": "anatomy-textbook",
-            "sourceIds": ["gray-anatomy-42", "duus-neuroanatomy"],
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy",
+              "braininfo-neurolog",
+              "nih-neuroanatomy"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "anatomy"
           }
@@ -1145,7 +1604,10 @@
             "id": "pql-phys-1",
             "text": "Lobule VI hemisphere contributes to movement coordination and timing.",
             "evidence": "moderate",
-            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "openstax-a-p"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "physiology"
           }
@@ -1158,7 +1620,9 @@
             "id": "pql-psych-1",
             "text": "No isolated psychiatric syndrome.",
             "evidence": "hypothesis",
-            "sourceIds": ["enigma-cross-disorder-2020"],
+            "sourceIds": [
+              "enigma-cross-disorder-2020"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "psychiatry"
           }
@@ -1171,13 +1635,20 @@
             "id": "pql-clin-1",
             "text": "Posterior quadrangular lobule injury contributes to ipsilateral limb dysmetria and intention tremor.",
             "evidence": "moderate",
-            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "lesion"
           }
         ]
       },
-      "relatedStructures": ["cerebellar-hemisphere-cortex", "declive", "folium-of-vermis"],
+      "relatedStructures": [
+        "cerebellar-hemisphere-cortex",
+        "declive",
+        "folium-of-vermis"
+      ],
       "disorderLinks": [],
       "circuitLinks": [],
       "lastReviewed": "2026-12-19"
@@ -1189,9 +1660,17 @@
       "category": "cerebellum",
       "side": "both",
       "precision": "exact",
-      "atlasLabels": ["Flocculus"],
-      "synonyms": ["flocculus of cerebellum"],
-      "ta2": ["Central nervous system", "Brain", "Cerebellum"],
+      "atlasLabels": [
+        "Flocculus"
+      ],
+      "synonyms": [
+        "flocculus of cerebellum"
+      ],
+      "ta2": [
+        "Central nervous system",
+        "Brain",
+        "Cerebellum"
+      ],
       "anatomy": {
         "summary": "Small cerebellar lobe at the cerebellopontine angle with the nodulus; flocculonodular lobe (vestibulocerebellum) for VOR and balance.",
         "details": [
@@ -1199,7 +1678,12 @@
             "id": "floc-anat-1",
             "text": "The flocculus is a small lobule at the cerebellopontine angle, paired with the nodulus as the flocculonodular lobe (archicerebellum), strongly connected to the vestibular nuclei.",
             "evidence": "anatomy-textbook",
-            "sourceIds": ["gray-anatomy-42", "duus-neuroanatomy"],
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy",
+              "braininfo-neurolog",
+              "nih-neuroanatomy"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "anatomy"
           }
@@ -1212,7 +1696,10 @@
             "id": "floc-phys-1",
             "text": "The flocculus adapts the vestibulo-ocular reflex and contributes to pursuit eye movements and gaze stability.",
             "evidence": "strong",
-            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "openstax-a-p"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "physiology"
           }
@@ -1225,7 +1712,9 @@
             "id": "floc-psych-1",
             "text": "No isolated psychiatric syndrome; vestibulocerebellar dysfunction can co-occur with dizziness and anxiety.",
             "evidence": "hypothesis",
-            "sourceIds": ["sad-neuroimaging-2014"],
+            "sourceIds": [
+              "sad-neuroimaging-2014"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "psychiatry"
           }
@@ -1238,13 +1727,21 @@
             "id": "floc-clin-1",
             "text": "Flocculus lesions cause gaze-evoked nystagmus, impaired smooth pursuit and VOR adaptation defects.",
             "evidence": "moderate",
-            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "lesion"
           }
         ]
       },
-      "relatedStructures": ["nodule-of-vermis", "vestibular-nuclei", "inferior-cerebellar-peduncle", "peduncle-of-flocculus"],
+      "relatedStructures": [
+        "nodule-of-vermis",
+        "vestibular-nuclei",
+        "inferior-cerebellar-peduncle",
+        "peduncle-of-flocculus"
+      ],
       "disorderLinks": [],
       "circuitLinks": [],
       "lastReviewed": "2026-12-19"
@@ -1256,9 +1753,17 @@
       "category": "cerebellum",
       "side": "both",
       "precision": "exact",
-      "atlasLabels": ["Peduncle of flocculus"],
-      "synonyms": ["floccular peduncle"],
-      "ta2": ["Central nervous system", "Brain", "Cerebellum"],
+      "atlasLabels": [
+        "Peduncle of flocculus"
+      ],
+      "synonyms": [
+        "floccular peduncle"
+      ],
+      "ta2": [
+        "Central nervous system",
+        "Brain",
+        "Cerebellum"
+      ],
       "anatomy": {
         "summary": "The white-matter peduncle connecting the flocculus to the vestibular nuclei and brainstem.",
         "details": [
@@ -1266,7 +1771,12 @@
             "id": "pf-anat-1",
             "text": "The peduncle of the flocculus carries fibres between the flocculus/nodulus and the vestibular nuclei.",
             "evidence": "anatomy-textbook",
-            "sourceIds": ["gray-anatomy-42", "duus-neuroanatomy"],
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy",
+              "braininfo-neurolog",
+              "nih-neuroanatomy"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "anatomy"
           }
@@ -1279,7 +1789,10 @@
             "id": "pf-phys-1",
             "text": "Transmits vestibular and floccular signals for VOR and postural control.",
             "evidence": "strong",
-            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "openstax-a-p"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "physiology"
           }
@@ -1292,7 +1805,9 @@
             "id": "pf-psych-1",
             "text": "No isolated psychiatric syndrome.",
             "evidence": "hypothesis",
-            "sourceIds": ["enigma-cross-disorder-2020"],
+            "sourceIds": [
+              "enigma-cross-disorder-2020"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "psychiatry"
           }
@@ -1305,13 +1820,20 @@
             "id": "pf-clin-1",
             "text": "Peduncle of flocculus injury contributes to imbalance and nystagmus.",
             "evidence": "moderate",
-            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "lesion"
           }
         ]
       },
-      "relatedStructures": ["flocculus", "vestibular-nuclei", "cerebellar-vermis"],
+      "relatedStructures": [
+        "flocculus",
+        "vestibular-nuclei",
+        "cerebellar-vermis"
+      ],
       "disorderLinks": [],
       "circuitLinks": [],
       "lastReviewed": "2026-12-19"
@@ -1323,9 +1845,18 @@
       "category": "cerebellum",
       "side": "both",
       "precision": "exact",
-      "atlasLabels": ["Superior cerebellar peduncle"],
-      "synonyms": ["brachium conjunctivum"],
-      "ta2": ["Central nervous system", "Brain", "Cerebellum", "Midbrain"],
+      "atlasLabels": [
+        "Superior cerebellar peduncle"
+      ],
+      "synonyms": [
+        "brachium conjunctivum"
+      ],
+      "ta2": [
+        "Central nervous system",
+        "Brain",
+        "Cerebellum",
+        "Midbrain"
+      ],
       "anatomy": {
         "summary": "Major cerebellar output pathway from the dentate and interpositus nuclei to the midbrain (red nucleus, thalamus).",
         "details": [
@@ -1333,7 +1864,12 @@
             "id": "scp-anat-1",
             "text": "The superior cerebellar peduncle (brachium conjunctivum) carries cerebellar output from the dentate and interpositus nuclei decussating in the midbrain to the red nucleus and ventral anterior/lateral thalamus.",
             "evidence": "anatomy-textbook",
-            "sourceIds": ["gray-anatomy-42", "duus-neuroanatomy"],
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy",
+              "braininfo-neurolog",
+              "nih-neuroanatomy"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "anatomy"
           }
@@ -1346,7 +1882,10 @@
             "id": "scp-phys-1",
             "text": "Dentate nucleus output via the superior cerebellar peduncle to thalamus (VL/VA) and red nucleus coordinates limb movement and motor learning.",
             "evidence": "strong",
-            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "openstax-a-p"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "physiology"
           }
@@ -1359,7 +1898,9 @@
             "id": "scp-psych-1",
             "text": "Cerebellar output pathways are implicated in cerebellar cognitive affective syndrome research across psychiatric disorders.",
             "evidence": "hypothesis",
-            "sourceIds": ["enigma-asd-2018"],
+            "sourceIds": [
+              "enigma-asd-2018"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "psychiatry"
           }
@@ -1372,13 +1913,21 @@
             "id": "scp-clin-1",
             "text": "Superior cerebellar peduncle injury produces ipsilateral limb ataxia, dysmetria and intention tremor.",
             "evidence": "moderate",
-            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "lesion"
           }
         ]
       },
-      "relatedStructures": ["cerebellar-hemisphere-cortex", "red-nucleus", "ventral-laterodorsal-nucleus", "ventral-anterior-nucleus"],
+      "relatedStructures": [
+        "cerebellar-hemisphere-cortex",
+        "red-nucleus",
+        "ventral-laterodorsal-nucleus",
+        "ventral-anterior-nucleus"
+      ],
       "disorderLinks": [],
       "circuitLinks": [],
       "lastReviewed": "2026-12-19"
@@ -1390,9 +1939,18 @@
       "category": "cerebellum",
       "side": "both",
       "precision": "exact",
-      "atlasLabels": ["Middle cerebellar peduncle"],
-      "synonyms": ["brachium pontis"],
-      "ta2": ["Central nervous system", "Brain", "Cerebellum", "Pons"],
+      "atlasLabels": [
+        "Middle cerebellar peduncle"
+      ],
+      "synonyms": [
+        "brachium pontis"
+      ],
+      "ta2": [
+        "Central nervous system",
+        "Brain",
+        "Cerebellum",
+        "Pons"
+      ],
       "anatomy": {
         "summary": "Massive afferent peduncle carrying pontine nuclei (corticopontocerebellar) fibres to the cerebellar hemisphere cortex.",
         "details": [
@@ -1400,7 +1958,12 @@
             "id": "mcp-anat-1",
             "text": "The middle cerebellar peduncle (brachium pontis) is the largest cerebellar peduncle, carrying corticopontine fibres from pontine nuclei to the cerebellar hemispheres.",
             "evidence": "anatomy-textbook",
-            "sourceIds": ["gray-anatomy-42", "duus-neuroanatomy"],
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy",
+              "braininfo-neurolog",
+              "nih-neuroanatomy"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "anatomy"
           }
@@ -1413,7 +1976,10 @@
             "id": "mcp-phys-1",
             "text": "Pontocerebellar fibres via the middle peduncle inform the cerebellum of intended cortical movement for comparison with actual movement.",
             "evidence": "strong",
-            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "openstax-a-p"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "physiology"
           }
@@ -1426,7 +1992,9 @@
             "id": "mcp-psych-1",
             "text": "Corticopontocerebellar pathways support cognitive and affective cerebellar functions.",
             "evidence": "hypothesis",
-            "sourceIds": ["enigma-asd-2018"],
+            "sourceIds": [
+              "enigma-asd-2018"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "psychiatry"
           }
@@ -1439,13 +2007,20 @@
             "id": "mcp-clin-1",
             "text": "Middle cerebellar peduncle lesions cause ipsilateral ataxia; 'hot cross bun' sign in the pons on MRI (middle/peduncle involvement) is seen in multiple system atrophy.",
             "evidence": "moderate",
-            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "lesion"
           }
         ]
       },
-      "relatedStructures": ["pons", "cerebellar-hemisphere-cortex", "inferior-cerebellar-peduncle"],
+      "relatedStructures": [
+        "pons",
+        "cerebellar-hemisphere-cortex",
+        "inferior-cerebellar-peduncle"
+      ],
       "disorderLinks": [],
       "circuitLinks": [],
       "lastReviewed": "2026-12-19"
@@ -1457,9 +2032,18 @@
       "category": "cerebellum",
       "side": "both",
       "precision": "exact",
-      "atlasLabels": ["Inferior cerebellar peduncle"],
-      "synonyms": ["restiform body"],
-      "ta2": ["Central nervous system", "Brain", "Cerebellum", "Medulla oblongata"],
+      "atlasLabels": [
+        "Inferior cerebellar peduncle"
+      ],
+      "synonyms": [
+        "restiform body"
+      ],
+      "ta2": [
+        "Central nervous system",
+        "Brain",
+        "Cerebellum",
+        "Medulla oblongata"
+      ],
       "anatomy": {
         "summary": "Cerebellar afferent/efferent peduncle carrying spinocerebellar, vestibulocerebellar and olivocerebellar (climbing fibre) fibres.",
         "details": [
@@ -1467,7 +2051,12 @@
             "id": "icp-anat-1",
             "text": "The inferior cerebellar peduncle (restiform body) carries spinocerebellar, vestibular and inferior olive climbing-fibre fibres to the cerebellum.",
             "evidence": "anatomy-textbook",
-            "sourceIds": ["gray-anatomy-42", "duus-neuroanatomy"],
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy",
+              "braininfo-neurolog",
+              "nih-neuroanatomy"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "anatomy"
           }
@@ -1480,7 +2069,10 @@
             "id": "icp-phys-1",
             "text": "Spinocerebellar proprioception, vestibular input and inferior olive climbing fibres via the inferior peduncle calibrate movement and balance.",
             "evidence": "strong",
-            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "openstax-a-p"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "physiology"
           }
@@ -1493,7 +2085,9 @@
             "id": "icp-psych-1",
             "text": "Climbing-fibre pathways contribute to cerebellar motor learning and are studied in cognitive affective cerebellar research.",
             "evidence": "hypothesis",
-            "sourceIds": ["enigma-asd-2018"],
+            "sourceIds": [
+              "enigma-asd-2018"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "psychiatry"
           }
@@ -1506,13 +2100,21 @@
             "id": "icp-clin-1",
             "text": "Inferior cerebellar peduncle injury produces ipsilateral limb and truncal ataxia, nystagmus and imbalance.",
             "evidence": "moderate",
-            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "lesion"
           }
         ]
       },
-      "relatedStructures": ["medulla-oblongata", "olive", "vestibular-nuclei", "cerebellar-vermis"],
+      "relatedStructures": [
+        "medulla-oblongata",
+        "olive",
+        "vestibular-nuclei",
+        "cerebellar-vermis"
+      ],
       "disorderLinks": [],
       "circuitLinks": [],
       "lastReviewed": "2026-12-19"

@@ -483,10 +483,12 @@ export function createDisorderEngine({ viewer, circuitEngine, clinicalLayer, onO
         .map((sym) => {
           const g = registries.genes.get(sym);
           if (!g) return `<div class="claim-block"><div class="claim-title">${escHtml(sym)}</div><p class="inspector-prose">Not available</p></div>`;
-          const constraintLine =
-            g.constraint && g.constraint.sourceId
-              ? `<span class="metric-val">pLI ${escHtml(g.constraint.pLI)} · LOEUF/o/e ${escHtml(g.constraint.oeLoF)}</span>${sourcesDetailsHtml([g.constraint.sourceId])}`
-              : '<span class="metric-key">Constraint metrics: Not available</span>';
+          const constraintSourceIds = g.constraint
+            ? g.constraint.sourceIds || (g.constraint.sourceId ? [g.constraint.sourceId] : [])
+            : [];
+          const constraintLine = constraintSourceIds.length
+            ? `<span class="metric-val">pLI ${escHtml(g.constraint.pLI)} · LOEUF/o/e ${escHtml(g.constraint.oeLoF)}</span>${sourcesDetailsHtml(constraintSourceIds)}`
+            : '<span class="metric-key">Constraint metrics: Not available</span>';
           return `
             <div class="claim-block">
               <div class="claim-title">${escHtml(g.symbol)} — ${escHtml(g.name)}</div>

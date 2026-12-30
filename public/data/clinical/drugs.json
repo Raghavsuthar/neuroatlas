@@ -11,21 +11,24 @@
         "action": "Inhibitor",
         "kiNm": 0.4,
         "affinityRating": "High",
-        "clinicalRelevance": "Potent 5-HT reuptake blockade; therapeutic threshold reached at >80% transporter occupancy"
+        "clinicalRelevance": "Potent 5-HT reuptake blockade; therapeutic threshold reached at >80% transporter occupancy",
+        "kiSourceId": "pdsp"
       },
       {
         "target": "DAT",
         "action": "Inhibitor",
         "kiNm": 25,
         "affinityRating": "Moderate",
-        "clinicalRelevance": "Weak dopamine transporter inhibition; provides unique activating/energizing profile distinguishing from other SSRIs"
+        "clinicalRelevance": "Weak dopamine transporter inhibition; provides unique activating/energizing profile distinguishing from other SSRIs",
+        "kiSourceId": "pdsp"
       },
       {
         "target": "Sigma-1",
         "action": "Agonist",
         "kiNm": 32,
         "affinityRating": "Moderate",
-        "clinicalRelevance": "May contribute to anxiolytic and anti-inflammatory properties in psychotic depression"
+        "clinicalRelevance": "May contribute to anxiolytic and anti-inflammatory properties in psychotic depression",
+        "kiSourceId": "pdsp"
       }
     ],
     "pharmacokinetics": {
@@ -113,21 +116,24 @@
         "action": "Inhibitor",
         "kiNm": 1.1,
         "affinityRating": "High",
-        "clinicalRelevance": "High-affinity competitive serotonin transporter inhibition"
+        "clinicalRelevance": "High-affinity competitive serotonin transporter inhibition",
+        "kiSourceId": "pdsp"
       },
       {
         "target": "SERT (Allosteric site)",
         "action": "Allosteric Modulator",
         "kiNm": 25,
         "affinityRating": "Moderate",
-        "clinicalRelevance": "Allosteric binding locks SERT in conformation with delayed dissociation; pure S-enantiomer"
+        "clinicalRelevance": "Allosteric binding locks SERT in conformation with delayed dissociation; pure S-enantiomer",
+        "kiSourceId": "pdsp"
       },
       {
         "target": "5-HT2C",
         "action": "Antagonist",
         "kiNm": 2500,
         "affinityRating": "Negligible",
-        "clinicalRelevance": "No meaningful off-target receptor interaction at clinical doses"
+        "clinicalRelevance": "No meaningful off-target receptor interaction at clinical doses",
+        "kiSourceId": "pdsp"
       }
     ],
     "pharmacokinetics": {
@@ -208,21 +214,24 @@
         "action": "Inhibitor",
         "kiNm": 30,
         "affinityRating": "High",
-        "clinicalRelevance": "Inhibited across all therapeutic dose ranges (dominant at <150 mg/day)"
+        "clinicalRelevance": "Inhibited across all therapeutic dose ranges (dominant at <150 mg/day)",
+        "kiSourceId": "pdsp"
       },
       {
         "target": "NET",
         "action": "Inhibitor",
         "kiNm": 650,
         "affinityRating": "Moderate",
-        "clinicalRelevance": "Norepinephrine reuptake blocked in a dose-dependent fashion, primarily at doses >=150-225 mg/day"
+        "clinicalRelevance": "Norepinephrine reuptake blocked in a dose-dependent fashion, primarily at doses >=150-225 mg/day",
+        "kiSourceId": "pdsp"
       },
       {
         "target": "DAT",
         "action": "Inhibitor",
         "kiNm": 4500,
         "affinityRating": "Low",
-        "clinicalRelevance": "Weak inhibition at very high doses (>300 mg/day)"
+        "clinicalRelevance": "Weak inhibition at very high doses (>300 mg/day)",
+        "kiSourceId": "pdsp"
       }
     ],
     "pharmacokinetics": {
@@ -305,21 +314,24 @@
         "action": "Inhibitor",
         "kiNm": 520,
         "affinityRating": "Moderate",
-        "clinicalRelevance": "Inhibits dopamine reuptake (~20-25% striatal occupancy), enhancing drive and reward"
+        "clinicalRelevance": "Inhibits dopamine reuptake (~20-25% striatal occupancy), enhancing drive and reward",
+        "kiSourceId": "pdsp"
       },
       {
         "target": "NET",
         "action": "Inhibitor",
         "kiNm": 1400,
         "affinityRating": "Moderate",
-        "clinicalRelevance": "Inhibits norepinephrine reuptake via active metabolites hydroxybupropion"
+        "clinicalRelevance": "Inhibits norepinephrine reuptake via active metabolites hydroxybupropion",
+        "kiSourceId": "pdsp"
       },
       {
         "target": "Alpha-3-Beta-4 Nicotinic",
         "action": "Antagonist",
         "kiNm": 1800,
         "affinityRating": "Moderate",
-        "clinicalRelevance": "Antagonism of neuronal nicotinic receptors underpins anti-craving efficacy in smoking cessation"
+        "clinicalRelevance": "Antagonism of neuronal nicotinic receptors underpins anti-craving efficacy in smoking cessation",
+        "kiSourceId": "pdsp"
       }
     ],
     "pharmacokinetics": {
@@ -398,35 +410,40 @@
         "action": "Antagonist",
         "kiNm": 18,
         "affinityRating": "High",
-        "clinicalRelevance": "Disinhibits presynaptic NE and 5-HT release by blocking autoinhibitory alpha-2 brakes"
+        "clinicalRelevance": "Disinhibits presynaptic NE and 5-HT release by blocking autoinhibitory alpha-2 brakes",
+        "kiSourceId": "pdsp"
       },
       {
         "target": "5-HT2A",
         "action": "Antagonist",
         "kiNm": 6.3,
         "affinityRating": "High",
-        "clinicalRelevance": "Blocks 5-HT2A: preserves sexual function and reduces anxiety"
+        "clinicalRelevance": "Blocks 5-HT2A: preserves sexual function and reduces anxiety",
+        "kiSourceId": "pdsp"
       },
       {
         "target": "5-HT2C",
         "action": "Antagonist",
         "kiNm": 39,
         "affinityRating": "High",
-        "clinicalRelevance": "Synergizes with H1 to stimulate voracious appetite and carbohydrate craving"
+        "clinicalRelevance": "Synergizes with H1 to stimulate voracious appetite and carbohydrate craving",
+        "kiSourceId": "pdsp"
       },
       {
         "target": "5-HT3",
         "action": "Antagonist",
         "kiNm": 7.9,
         "affinityRating": "High",
-        "clinicalRelevance": "Complete anti-emetic protection; zero SSRI-like nausea"
+        "clinicalRelevance": "Complete anti-emetic protection; zero SSRI-like nausea",
+        "kiSourceId": "pdsp"
       },
       {
         "target": "H1 Histamine",
         "action": "Antagonist",
         "kiNm": 0.14,
         "affinityRating": "Very High",
-        "clinicalRelevance": "Potent sedation and metabolic orexigenic weight gain (saturates even at 7.5 mg)"
+        "clinicalRelevance": "Potent sedation and metabolic orexigenic weight gain (saturates even at 7.5 mg)",
+        "kiSourceId": "pdsp"
       }
     ],
     "pharmacokinetics": {
@@ -507,35 +524,40 @@
         "action": "Partial Agonist",
         "kiNm": 0.34,
         "affinityRating": "Very High",
-        "clinicalRelevance": "Intrinsic activity ~30%; acts as functional antagonist in hyperdopaminergic states and agonist in hypodopaminergic states"
+        "clinicalRelevance": "Intrinsic activity ~30%; acts as functional antagonist in hyperdopaminergic states and agonist in hypodopaminergic states",
+        "kiSourceId": "pdsp"
       },
       {
         "target": "D3",
         "action": "Partial Agonist",
         "kiNm": 0.8,
         "affinityRating": "Very High",
-        "clinicalRelevance": "Strong limbic affinity; enhances motivation and cognitive processing"
+        "clinicalRelevance": "Strong limbic affinity; enhances motivation and cognitive processing",
+        "kiSourceId": "pdsp"
       },
       {
         "target": "5-HT1A",
         "action": "Partial Agonist",
         "kiNm": 1.7,
         "affinityRating": "High",
-        "clinicalRelevance": "Potent anxiolytic and antidepressant synergy; increases prefrontal cortical DA release"
+        "clinicalRelevance": "Potent anxiolytic and antidepressant synergy; increases prefrontal cortical DA release",
+        "kiSourceId": "pdsp"
       },
       {
         "target": "5-HT2A",
         "action": "Antagonist",
         "kiNm": 3.4,
         "affinityRating": "High",
-        "clinicalRelevance": "Reduces risk of EPS and promotes cortical dopamine transmission"
+        "clinicalRelevance": "Reduces risk of EPS and promotes cortical dopamine transmission",
+        "kiSourceId": "pdsp"
       },
       {
         "target": "H1",
         "action": "Antagonist",
         "kiNm": 61,
         "affinityRating": "Moderate",
-        "clinicalRelevance": "Low affinity: low risk of sedation and weight gain compared to other SGAs"
+        "clinicalRelevance": "Low affinity: low risk of sedation and weight gain compared to other SGAs",
+        "kiSourceId": "pdsp"
       }
     ],
     "pharmacokinetics": {
@@ -618,35 +640,40 @@
         "action": "Antagonist",
         "kiNm": 11,
         "affinityRating": "High",
-        "clinicalRelevance": "Potent sedation and hypnotic effect dominating at low doses (25-50 mg)"
+        "clinicalRelevance": "Potent sedation and hypnotic effect dominating at low doses (25-50 mg)",
+        "kiSourceId": "pdsp"
       },
       {
         "target": "5-HT2A",
         "action": "Antagonist",
         "kiNm": 38,
         "affinityRating": "High",
-        "clinicalRelevance": "SGA signature; active at moderate doses (150-300 mg)"
+        "clinicalRelevance": "SGA signature; active at moderate doses (150-300 mg)",
+        "kiSourceId": "pdsp"
       },
       {
         "target": "Alpha-1",
         "action": "Antagonist",
         "kiNm": 22,
         "affinityRating": "High",
-        "clinicalRelevance": "Orthostatic hypotension and sedation"
+        "clinicalRelevance": "Orthostatic hypotension and sedation",
+        "kiSourceId": "pdsp"
       },
       {
         "target": "NET (via Norquetiapine)",
         "action": "Inhibitor",
         "kiNm": 12,
         "affinityRating": "High",
-        "clinicalRelevance": "Active metabolite norquetiapine blocks NET, conferring unique antidepressant efficacy in bipolar depression"
+        "clinicalRelevance": "Active metabolite norquetiapine blocks NET, conferring unique antidepressant efficacy in bipolar depression",
+        "kiSourceId": "pdsp"
       },
       {
         "target": "D2",
         "action": "Antagonist",
         "kiNm": 300,
         "affinityRating": "Low",
-        "clinicalRelevance": "Transient, fast-off D2 binding ('hit-and-run'); requires high doses (>=600 mg) for antipsychotic efficacy"
+        "clinicalRelevance": "Transient, fast-off D2 binding ('hit-and-run'); requires high doses (>=600 mg) for antipsychotic efficacy",
+        "kiSourceId": "pdsp"
       }
     ],
     "pharmacokinetics": {
@@ -730,35 +757,40 @@
         "action": "Antagonist",
         "kiNm": 4,
         "affinityRating": "Very High",
-        "clinicalRelevance": "Extreme affinity; exceeds D2 occupancy, providing strong antimanic and antipsychotic stability"
+        "clinicalRelevance": "Extreme affinity; exceeds D2 occupancy, providing strong antimanic and antipsychotic stability",
+        "kiSourceId": "pdsp"
       },
       {
         "target": "D2",
         "action": "Antagonist",
         "kiNm": 11,
         "affinityRating": "High",
-        "clinicalRelevance": "Clean therapeutic window: 70-80% striatal occupancy without extreme EPS threshold"
+        "clinicalRelevance": "Clean therapeutic window: 70-80% striatal occupancy without extreme EPS threshold",
+        "kiSourceId": "pdsp"
       },
       {
         "target": "H1",
         "action": "Antagonist",
         "kiNm": 7,
         "affinityRating": "Very High",
-        "clinicalRelevance": "Profound sedation and rapid, marked orexigenic weight gain"
+        "clinicalRelevance": "Profound sedation and rapid, marked orexigenic weight gain",
+        "kiSourceId": "pdsp"
       },
       {
         "target": "M1",
         "action": "Antagonist",
         "kiNm": 1.9,
         "affinityRating": "Very High",
-        "clinicalRelevance": "Anticholinergic protection against EPS, but risk of constipation and cognitive slowing"
+        "clinicalRelevance": "Anticholinergic protection against EPS, but risk of constipation and cognitive slowing",
+        "kiSourceId": "pdsp"
       },
       {
         "target": "5-HT2C",
         "action": "Antagonist",
         "kiNm": 11,
         "affinityRating": "High",
-        "clinicalRelevance": "Synergizes with H1 to trigger intense carbohydrate craving and hypertriglyceridemia"
+        "clinicalRelevance": "Synergizes with H1 to trigger intense carbohydrate craving and hypertriglyceridemia",
+        "kiSourceId": "pdsp"
       }
     ],
     "pharmacokinetics": {
@@ -840,35 +872,40 @@
         "action": "Antagonist",
         "kiNm": 0.5,
         "affinityRating": "Very High",
-        "clinicalRelevance": "Sub-nanomolar affinity; blocks 5-HT2A completely before reaching full D2 blockade"
+        "clinicalRelevance": "Sub-nanomolar affinity; blocks 5-HT2A completely before reaching full D2 blockade",
+        "kiSourceId": "pdsp"
       },
       {
         "target": "D2",
         "action": "Antagonist",
         "kiNm": 3,
         "affinityRating": "High",
-        "clinicalRelevance": "Potent striatal D2 blockade; narrow therapeutic window: doses >4-6 mg/day frequently induce parkinsonian EPS"
+        "clinicalRelevance": "Potent striatal D2 blockade; narrow therapeutic window: doses >4-6 mg/day frequently induce parkinsonian EPS",
+        "kiSourceId": "pdsp"
       },
       {
         "target": "Alpha-1",
         "action": "Antagonist",
         "kiNm": 2,
         "affinityRating": "High",
-        "clinicalRelevance": "Causes orthostatic hypotension and nasal congestion"
+        "clinicalRelevance": "Causes orthostatic hypotension and nasal congestion",
+        "kiSourceId": "pdsp"
       },
       {
         "target": "Alpha-2",
         "action": "Antagonist",
         "kiNm": 8,
         "affinityRating": "High",
-        "clinicalRelevance": "Presynaptic noradrenergic release enhancement"
+        "clinicalRelevance": "Presynaptic noradrenergic release enhancement",
+        "kiSourceId": "pdsp"
       },
       {
         "target": "H1",
         "action": "Antagonist",
         "kiNm": 20,
         "affinityRating": "Moderate",
-        "clinicalRelevance": "Mild-to-moderate sedation and weight gain"
+        "clinicalRelevance": "Mild-to-moderate sedation and weight gain",
+        "kiSourceId": "pdsp"
       }
     ],
     "pharmacokinetics": {
@@ -947,42 +984,48 @@
         "action": "Antagonist",
         "kiNm": 9,
         "affinityRating": "High",
-        "clinicalRelevance": "High selectivity for limbic D4 over striatal D2"
+        "clinicalRelevance": "High selectivity for limbic D4 over striatal D2",
+        "kiSourceId": "pdsp"
       },
       {
         "target": "D2",
         "action": "Antagonist",
         "kiNm": 125,
         "affinityRating": "Low",
-        "clinicalRelevance": "Transient, low-affinity 'fast-off' binding (30-60% occupancy); virtually never causes EPS or tardive dyskinesia"
+        "clinicalRelevance": "Transient, low-affinity 'fast-off' binding (30-60% occupancy); virtually never causes EPS or tardive dyskinesia",
+        "kiSourceId": "pdsp"
       },
       {
         "target": "5-HT2A",
         "action": "Antagonist",
         "kiNm": 5,
         "affinityRating": "Very High",
-        "clinicalRelevance": "Strong serotonin antagonism balancing dopamine tone"
+        "clinicalRelevance": "Strong serotonin antagonism balancing dopamine tone",
+        "kiSourceId": "pdsp"
       },
       {
         "target": "M1/M4",
         "action": "Partial Agonist / Antagonist",
         "kiNm": 1.9,
         "affinityRating": "Very High",
-        "clinicalRelevance": "Complex muscarinic activity; paradoxically causes severe nocturnal hypersalivation (sialorrhea)"
+        "clinicalRelevance": "Complex muscarinic activity; paradoxically causes severe nocturnal hypersalivation (sialorrhea)",
+        "kiSourceId": "pdsp"
       },
       {
         "target": "H1",
         "action": "Antagonist",
         "kiNm": 6,
         "affinityRating": "Very High",
-        "clinicalRelevance": "Profound sedation and metabolic weight gain"
+        "clinicalRelevance": "Profound sedation and metabolic weight gain",
+        "kiSourceId": "pdsp"
       },
       {
         "target": "Alpha-1",
         "action": "Antagonist",
         "kiNm": 7,
         "affinityRating": "Very High",
-        "clinicalRelevance": "Significant orthostatic hypotension and syncope risk"
+        "clinicalRelevance": "Significant orthostatic hypotension and syncope risk",
+        "kiSourceId": "pdsp"
       }
     ],
     "pharmacokinetics": {
@@ -1358,7 +1401,8 @@
         "action": "Positive Allosteric Modulator (PAM)",
         "kiNm": 0.5,
         "affinityRating": "Very High",
-        "clinicalRelevance": "Binds the BZD allosteric pocket between alpha and gamma subunits, increasing channel opening frequency to Cl- ions and producing rapid hyperpolarization"
+        "clinicalRelevance": "Binds the BZD allosteric pocket between alpha and gamma subunits, increasing channel opening frequency to Cl- ions and producing rapid hyperpolarization",
+        "kiSourceId": "pdsp"
       }
     ],
     "pharmacokinetics": {
@@ -1437,21 +1481,24 @@
         "action": "Partial Agonist",
         "kiNm": 15,
         "affinityRating": "High",
-        "clinicalRelevance": "High intrinsic activity at somatodendritic autoreceptors in raphe; partial agonist at cortical post-synaptic sites"
+        "clinicalRelevance": "High intrinsic activity at somatodendritic autoreceptors in raphe; partial agonist at cortical post-synaptic sites",
+        "kiSourceId": "pdsp"
       },
       {
         "target": "D2",
         "action": "Antagonist / Presynaptic Modulator",
         "kiNm": 150,
         "affinityRating": "Moderate",
-        "clinicalRelevance": "Weak dopamine D2 antagonist; may increase prefrontal dopamine and norepinephrine release"
+        "clinicalRelevance": "Weak dopamine D2 antagonist; may increase prefrontal dopamine and norepinephrine release",
+        "kiSourceId": "pdsp"
       },
       {
         "target": "Alpha-1",
         "action": "Weak Ligand",
         "kiNm": 400,
         "affinityRating": "Low",
-        "clinicalRelevance": "Negligible clinical sedation or hypotension"
+        "clinicalRelevance": "Negligible clinical sedation or hypotension",
+        "kiSourceId": "pdsp"
       }
     ],
     "pharmacokinetics": {
@@ -1528,14 +1575,16 @@
         "action": "Inhibitor",
         "kiNm": 60,
         "affinityRating": "High",
-        "clinicalRelevance": "Allosterically blocks the dopamine transporter, preventing reuptake and elevating extracellular dopamine in the striatum and PFC"
+        "clinicalRelevance": "Allosterically blocks the dopamine transporter, preventing reuptake and elevating extracellular dopamine in the striatum and PFC",
+        "kiSourceId": "pdsp"
       },
       {
         "target": "NET",
         "action": "Inhibitor",
         "kiNm": 150,
         "affinityRating": "High",
-        "clinicalRelevance": "Blocks norepinephrine reuptake transporter in the prefrontal cortex, enhancing signal gain"
+        "clinicalRelevance": "Blocks norepinephrine reuptake transporter in the prefrontal cortex, enhancing signal gain",
+        "kiSourceId": "pdsp"
       },
       {
         "target": "5-HT1A",
@@ -1620,7 +1669,8 @@
         "action": "Non-Competitive Antagonist",
         "kiNm": 300,
         "affinityRating": "High",
-        "clinicalRelevance": "Blocks open NMDA channel pore on GABAergic cortical interneurons, disinhibiting pyramidal glutamate bursts"
+        "clinicalRelevance": "Blocks open NMDA channel pore on GABAergic cortical interneurons, disinhibiting pyramidal glutamate bursts",
+        "kiSourceId": "pdsp"
       },
       {
         "target": "AMPA Receptor",
@@ -1641,7 +1691,8 @@
         "action": "Low-Affinity Agonist",
         "kiNm": 11000,
         "affinityRating": "Low",
-        "clinicalRelevance": "Minor contributor; opioid blockade with naltrexone attenuates but does not eliminate acute antidepressant effect"
+        "clinicalRelevance": "Minor contributor; opioid blockade with naltrexone attenuates but does not eliminate acute antidepressant effect",
+        "kiSourceId": "pdsp"
       }
     ],
     "pharmacokinetics": {

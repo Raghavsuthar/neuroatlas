@@ -1,0 +1,28 @@
+Add evidence audit pipeline and Evidence Hub
+
+- scripts/audit-evidence.mjs (--strict/--json): validates every
+  *SourceId(s) reference across disorders, circuits, sensory pathways,
+  structure systems, clinical data and registries; writes
+  evidence-audit.json + content/generated/evidence-index.json
+  (mirrored). Wired into npm run build as lint:evidence.
+  Result: 93/93 sources cited, 2048 citations, 0 unresolved, 0 orphans.
+- src/evidence.js Evidence dock tab: summary tiles, searchable/filterable
+  source cards (DOI/PubMed links, copy citation, usage chips deep-linking
+  to disorder Evidence tabs, circuit sheets and sensory walkthroughs),
+  Coverage view (per-disorder/circuit/pathway/system tables, 176/176 quiz,
+  51/51 Ki cited) and Audit & levels view. Deep links #ev=<sourceId> and
+  evidence:<id> entity keys (src/state.js + src/app.js router).
+- Citation-gap closures: PDSP kiSourceId on all 51 clinical Ki rows and
+  Ki rendering on registry receptor profiles (clinical.js, via space-map
+  drugTargets); topical sourceIds on all 19 circuits (clinical sheet
+  Sources section); ips-cpg-2025 co-cited on 19 treatment indications;
+  gene constraint.sourceIds [gnomad-browser, karczewski-2020-constraint]
+  rendered in disorder.js; ENIGMA-ASD/ENIGMA-Toolbox attributions; MDD
+  brain-age biomarker (enigma-mdd-aging-2021); braininfo-neurolog +
+  nih-neuroanatomy on anatomy claims; 4 brainstem schematic disclosures
+  reclassified schematic with .ev-schematic CSS. All content mirrored to
+  public/data/content/.
+- README/CHANGELOG updated; inline SVG favicon.
+
+Verified: audit --strict and validate-disorders --strict clean,
+node --check clean, headless-Edge CDP checks with 0 runtime errors.

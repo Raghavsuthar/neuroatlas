@@ -1,0 +1,5938 @@
+{
+  "generatedAt": "2026-12-30T08:50:31.476Z",
+  "summary": {
+    "sources": 93,
+    "sourcesCited": 93,
+    "orphanSources": 0,
+    "withDoi": 54,
+    "withPmid": 58,
+    "withUrl": 93,
+    "withYear": 71,
+    "recentSources": 42,
+    "claims": 1747,
+    "citations": 2048,
+    "uniqueSourcesCited": 93,
+    "unresolved": 0,
+    "disorders": 11,
+    "quizItems": 176,
+    "quizSourced": 176,
+    "effectSizes": 24,
+    "circuits": 19,
+    "circuitHops": 78,
+    "sensoryPathways": 11,
+    "sensoryStations": 60,
+    "structureSystems": 11,
+    "structureEntries": 209,
+    "structureClaims": 934,
+    "transmitters": 6,
+    "syndromes": 15,
+    "drugs": 24,
+    "drugsWithKi": 51,
+    "drugsWithKiSource": 51,
+    "registryGenes": 16,
+    "registryReceptors": 21,
+    "registryTreatments": 84,
+    "registryDrugs": 36,
+    "registryClaims": 403
+  },
+  "evidenceLevels": [
+    {
+      "level": "established",
+      "count": 283
+    },
+    {
+      "level": "strong",
+      "count": 677
+    },
+    {
+      "level": "moderate",
+      "count": 434
+    },
+    {
+      "level": "emerging",
+      "count": 25
+    },
+    {
+      "level": "hypothesis",
+      "count": 58
+    },
+    {
+      "level": "anatomy-textbook",
+      "count": 266
+    },
+    {
+      "level": "schematic",
+      "count": 4
+    }
+  ],
+  "levelByScope": {
+    "disorder": {
+      "established": 64,
+      "strong": 200,
+      "moderate": 71,
+      "emerging": 15
+    },
+    "circuit": {},
+    "sensory": {
+      "strong": 20,
+      "established": 3,
+      "moderate": 25,
+      "anatomy-textbook": 12
+    },
+    "structure": {
+      "anatomy-textbook": 254,
+      "strong": 218,
+      "moderate": 248,
+      "established": 147,
+      "hypothesis": 58,
+      "schematic": 4,
+      "emerging": 5
+    },
+    "clinical": {},
+    "registry": {
+      "strong": 239,
+      "moderate": 90,
+      "established": 69,
+      "emerging": 5
+    }
+  },
+  "sourceTypes": [
+    {
+      "type": "meta-analysis",
+      "count": 30
+    },
+    {
+      "type": "guideline",
+      "count": 17
+    },
+    {
+      "type": "database",
+      "count": 12
+    },
+    {
+      "type": "review",
+      "count": 8
+    },
+    {
+      "type": "primary",
+      "count": 8
+    },
+    {
+      "type": "gwas",
+      "count": 6
+    },
+    {
+      "type": "anatomy-textbook",
+      "count": 4
+    },
+    {
+      "type": "classification",
+      "count": 3
+    },
+    {
+      "type": "announcement",
+      "count": 2
+    },
+    {
+      "type": "rct",
+      "count": 1
+    },
+    {
+      "type": "genomics",
+      "count": 1
+    },
+    {
+      "type": "educational-slide",
+      "count": 1
+    }
+  ],
+  "sources": [
+    {
+      "id": "ocd-microstructure-2026",
+      "type": "meta-analysis",
+      "title": "Altered frontal and occipital cortical microstructure in obsessive-compulsive disorder: a multisite mega-analysis",
+      "authors": null,
+      "year": 2026,
+      "journal": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41833995/",
+      "doi": "10.1038/s41380-026-03500-y",
+      "pmid": "41833995",
+      "usage": {
+        "total": 1,
+        "disorder": [
+          "ocd"
+        ]
+      }
+    },
+    {
+      "id": "adhd-stimulant-genetics-2026",
+      "type": "primary",
+      "title": "Common and rare variant contributions to discontinuation of stimulant treatment in ADHD",
+      "authors": "Transl Psychiatry",
+      "year": 2026,
+      "journal": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41764167/",
+      "doi": "10.1038/s41398-026-03925-7",
+      "pmid": "41764167",
+      "usage": {
+        "total": 4,
+        "disorder": [
+          "adhd"
+        ],
+        "registry": [
+          "drugs:methylphenidate",
+          "genes:SLC5A12",
+          "receptors:SLC6A3"
+        ]
+      }
+    },
+    {
+      "id": "ketamine-dep-2026",
+      "type": "review",
+      "title": "Ketamine pharmacotherapy for major depressive disorder: a narrative review",
+      "authors": null,
+      "year": 2026,
+      "journal": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41765199/",
+      "doi": "10.1016/j.pnpbp.2026.111651",
+      "pmid": "41765199",
+      "usage": {
+        "total": 7,
+        "disorder": [
+          "mdd"
+        ],
+        "structure": [
+          "deep-grey",
+          "white-matter-tracts"
+        ],
+        "registry": [
+          "drugs:esketamine",
+          "genes:GRIA1",
+          "receptors:GRIA1",
+          "treatments:tx-esketamine"
+        ]
+      }
+    },
+    {
+      "id": "enigma-bipolar-meds-2026",
+      "type": "meta-analysis",
+      "title": "Psychotropic medications and their interactions with subcortical brain volume in bipolar disorder: an ENIGMA mega-analysis",
+      "authors": null,
+      "year": 2026,
+      "journal": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41540091/",
+      "doi": "10.1038/s41380-025-03432-z",
+      "pmid": "41540091",
+      "usage": {
+        "total": 2,
+        "disorder": [
+          "bipolar-1",
+          "bipolar-2"
+        ]
+      }
+    },
+    {
+      "id": "recover-vns-2026",
+      "type": "rct",
+      "title": "The RECOVER trial of vagus nerve stimulation in markedly treatment-resistant depression: critical findings, lessons learned, and future directions",
+      "authors": null,
+      "year": 2026,
+      "journal": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42642808/",
+      "doi": "10.1176/appi.ajp.20251339",
+      "pmid": "42642808",
+      "usage": {
+        "total": 4,
+        "disorder": [
+          "mdd"
+        ],
+        "sensory": [
+          "sensory-taste"
+        ],
+        "structure": [
+          "cranial-nerves"
+        ],
+        "registry": [
+          "treatments:tx-vns-depression"
+        ]
+      }
+    },
+    {
+      "id": "asd-sex-2025",
+      "type": "primary",
+      "title": "Contribution of autosomal rare and de novo variants to sex differences in autism",
+      "authors": "Am J Hum Genet",
+      "year": 2025,
+      "journal": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39954678/",
+      "doi": "10.1016/j.ajhg.2025.01.016",
+      "pmid": "39954678",
+      "usage": {
+        "total": 1,
+        "disorder": [
+          "asd"
+        ]
+      }
+    },
+    {
+      "id": "ips-cpg-2025",
+      "type": "guideline",
+      "title": "Indian Psychiatric Society Clinical Practice Guidelines 2025 update (schizophrenia, bipolar disorder, depression, OCD)",
+      "authors": "Indian Psychiatric Society",
+      "year": 2025,
+      "journal": null,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12900045",
+      "doi": null,
+      "pmid": null,
+      "usage": {
+        "total": 19,
+        "registry": [
+          "treatments:tx-aripiprazole",
+          "treatments:tx-clomipramine-ocd",
+          "treatments:tx-clozapine-trs",
+          "treatments:tx-crt",
+          "treatments:tx-erp-ocd",
+          "treatments:tx-family-bipolar",
+          "treatments:tx-haloperidol",
+          "treatments:tx-lithium-bipolar",
+          "treatments:tx-lithium-bipolar2",
+          "treatments:tx-olanzapine",
+          "treatments:tx-psychoeducation-bipolar",
+          "treatments:tx-psychoeducation-bipolar2",
+          "treatments:tx-quetiapine",
+          "treatments:tx-risperidone",
+          "treatments:tx-risperidone-ocd",
+          "treatments:tx-snri",
+          "treatments:tx-ssri",
+          "treatments:tx-ssri-ocd",
+          "treatments:tx-valproate-bipolar"
+        ]
+      }
+    },
+    {
+      "id": "lithium-volumes-2025",
+      "type": "meta-analysis",
+      "title": "Lithium and valproate affect subcortical brain volumes in individuals with bipolar disorder: a mega-analysis",
+      "authors": "J Affect Disord",
+      "year": 2025,
+      "journal": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40189070/",
+      "doi": "10.1016/j.jad.2025.04.019",
+      "pmid": "40189070",
+      "usage": {
+        "total": 3,
+        "disorder": [
+          "bipolar-1"
+        ],
+        "registry": [
+          "drugs:lithium",
+          "drugs:valproate"
+        ]
+      }
+    },
+    {
+      "id": "canmat-depression-2023",
+      "type": "guideline",
+      "title": "CANMAT 2023 update on clinical guidelines for management of major depressive disorder in adults",
+      "authors": "Lam RW et al., CANMAT",
+      "year": 2024,
+      "journal": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38711351/",
+      "doi": "10.1177/07067437241245384",
+      "pmid": "38711351",
+      "usage": {
+        "total": 38,
+        "disorder": [
+          "mdd"
+        ],
+        "circuit": [
+          "habenula_aversion_pathway",
+          "hpa_axis"
+        ],
+        "sensory": [
+          "integrative-executive-motor-reward",
+          "sensory-facial-expressions",
+          "sensory-proprioception",
+          "sensory-touch"
+        ],
+        "structure": [
+          "arteries",
+          "brainstem",
+          "cortex",
+          "cranial-nerves",
+          "deep-grey",
+          "diencephalon",
+          "veins-sinuses",
+          "ventricular-system",
+          "white-matter-tracts"
+        ],
+        "registry": [
+          "drugs:amitriptyline",
+          "drugs:bupropion",
+          "drugs:duloxetine",
+          "drugs:escitalopram",
+          "drugs:fluoxetine",
+          "drugs:mirtazapine",
+          "drugs:paroxetine",
+          "drugs:sertraline",
+          "drugs:venlafaxine",
+          "genes:SLC6A4",
+          "receptors:SLC6A4",
+          "treatments:tx-bupropion",
+          "treatments:tx-ect-depression",
+          "treatments:tx-esketamine",
+          "treatments:tx-mirtazapine",
+          "treatments:tx-psych-depression",
+          "treatments:tx-rtms-depression",
+          "treatments:tx-snri",
+          "treatments:tx-ssri",
+          "treatments:tx-ssri-escitalopram",
+          "treatments:tx-ssri-sertraline",
+          "treatments:tx-tca"
+        ]
+      }
+    },
+    {
+      "id": "asd-cort-meta-2024",
+      "type": "meta-analysis",
+      "title": "Cortical thickness abnormalities in autism spectrum disorder: a coordinate-based meta-analysis",
+      "authors": "Eur Child Adolesc Psychiatry",
+      "year": 2024,
+      "journal": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36542200/",
+      "doi": "10.1007/s00787-022-02133-0",
+      "pmid": "36542200",
+      "usage": {
+        "total": 1,
+        "disorder": [
+          "asd"
+        ]
+      }
+    },
+    {
+      "id": "panic-pgs-2024",
+      "type": "primary",
+      "title": "Discrimination between healthy participants and people with panic disorder based on polygenic scores for psychiatric disorders and intermediate phenotypes using machine learning",
+      "authors": "Aust N Z Psychiatry",
+      "year": 2024,
+      "journal": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38581251/",
+      "doi": "10.1177/00048674241242936",
+      "pmid": "38581251",
+      "usage": {
+        "total": 5,
+        "disorder": [
+          "panic"
+        ],
+        "structure": [
+          "arteries",
+          "brainstem",
+          "cranial-nerves",
+          "white-matter-tracts"
+        ]
+      }
+    },
+    {
+      "id": "fda-cobenfy-2024",
+      "type": "announcement",
+      "title": "FDA approves drug with new mechanism of action for treatment of schizophrenia (Cobenfy, xanomeline and trospium chloride; 26 September 2024)",
+      "authors": "U.S. Food and Drug Administration",
+      "year": 2024,
+      "journal": null,
+      "url": "https://www.fda.gov/news-events/press-announcements/fda-approves-drug-new-mechanism-action-treatment-schizophrenia",
+      "doi": null,
+      "pmid": null,
+      "usage": {
+        "total": 5,
+        "disorder": [
+          "schizophrenia"
+        ],
+        "registry": [
+          "drugs:xanomeline-trospium",
+          "receptors:CHRM1",
+          "receptors:CHRM4",
+          "treatments:tx-xanomeline"
+        ]
+      }
+    },
+    {
+      "id": "vadod-ptsd-2023",
+      "type": "guideline",
+      "title": "The management of posttraumatic stress disorder and acute stress disorder: synopsis of the 2023 US Department of Veterans Affairs and Department of Defense clinical practice guideline",
+      "authors": "Ann Intern Med",
+      "year": 2024,
+      "journal": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38408360/",
+      "doi": "10.7326/M23-2757",
+      "pmid": "38408360",
+      "usage": {
+        "total": 11,
+        "disorder": [
+          "ptsd"
+        ],
+        "circuit": [
+          "fear_extinction_circuit"
+        ],
+        "registry": [
+          "drugs:diazepam",
+          "drugs:paroxetine",
+          "drugs:prazosin",
+          "treatments:tx-benzo-ptsd",
+          "treatments:tx-cpt",
+          "treatments:tx-emdr",
+          "treatments:tx-pe",
+          "treatments:tx-prazosin-ptsd",
+          "treatments:tx-ssri-ptsd"
+        ]
+      }
+    },
+    {
+      "id": "ptsd-drug-nma-2023",
+      "type": "meta-analysis",
+      "title": "Clinical outcomes of recommended active pharmacotherapy agents from NICE guideline for post-traumatic stress disorder: network meta-analysis",
+      "authors": "Prog Neuropsychopharmacol Biol Psychiatry",
+      "year": 2023,
+      "journal": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36934999/",
+      "doi": "10.1016/j.pnpbp.2023.110754",
+      "pmid": "36934999",
+      "usage": {
+        "total": 3,
+        "disorder": [
+          "ptsd"
+        ],
+        "registry": [
+          "drugs:paroxetine",
+          "treatments:tx-ssri-ptsd"
+        ]
+      }
+    },
+    {
+      "id": "ptsd-psych-nma-2023",
+      "type": "meta-analysis",
+      "title": "Comparative effectiveness of psychotherapies in adults with posttraumatic stress disorder: a network meta-analysis of randomised controlled trials",
+      "authors": "Psychol Med",
+      "year": 2023,
+      "journal": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36628572/",
+      "doi": "10.1017/S0033291722003737",
+      "pmid": "36628572",
+      "usage": {
+        "total": 5,
+        "disorder": [
+          "ptsd"
+        ],
+        "registry": [
+          "receptors:GRIN2B",
+          "treatments:tx-cpt",
+          "treatments:tx-emdr",
+          "treatments:tx-pe"
+        ]
+      }
+    },
+    {
+      "id": "enigma-subcort-mega-2023",
+      "type": "meta-analysis",
+      "title": "Subcortical volumetric alterations in four major psychiatric disorders: a mega-analysis study of 5604 subjects and a volumetric heterogeneity model",
+      "authors": "ENIGMA Consortium",
+      "year": 2023,
+      "journal": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37537281/",
+      "doi": "10.1038/s41380-023-02141-9",
+      "pmid": "37537281",
+      "usage": {
+        "total": 3,
+        "disorder": [
+          "bipolar-1",
+          "bipolar-2"
+        ],
+        "circuit": [
+          "mesolimbic_pathway"
+        ]
+      }
+    },
+    {
+      "id": "canmat-bipolar-2018-summary",
+      "type": "guideline",
+      "title": "The CANMAT and ISBD guidelines for the treatment of bipolar disorder: summary and a 2023 update of evidence",
+      "authors": null,
+      "year": 2023,
+      "journal": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38695002/",
+      "doi": "10.1176/appi.focus.20230009",
+      "pmid": "38695002",
+      "usage": {
+        "total": 26,
+        "disorder": [
+          "bipolar-1",
+          "bipolar-2"
+        ],
+        "registry": [
+          "drugs:carbamazepine",
+          "drugs:lamotrigine",
+          "drugs:lithium",
+          "drugs:lurasidone",
+          "drugs:valproate",
+          "genes:GSK3B",
+          "treatments:tx-aripiprazole-bipolar",
+          "treatments:tx-cbt-bipolar",
+          "treatments:tx-cbt-bipolar2",
+          "treatments:tx-ect-bipolar",
+          "treatments:tx-ect-bipolar2",
+          "treatments:tx-family-bipolar",
+          "treatments:tx-lamotrigine-bipolar",
+          "treatments:tx-lamotrigine-bipolar2",
+          "treatments:tx-lithium-bipolar",
+          "treatments:tx-lithium-bipolar2",
+          "treatments:tx-lurasidone-bipolar",
+          "treatments:tx-lurasidone-bipolar2",
+          "treatments:tx-psychoeducation-bipolar",
+          "treatments:tx-psychoeducation-bipolar2",
+          "treatments:tx-quetiapine-bipolar",
+          "treatments:tx-quetiapine-bipolar2",
+          "treatments:tx-rtms-bipolar",
+          "treatments:tx-valproate-bipolar"
+        ]
+      }
+    },
+    {
+      "id": "otsuka-diamond-2023",
+      "type": "announcement",
+      "title": "Topline results from Phase 3 DIAMOND 1 and DIAMOND 2 studies of ulotaront in schizophrenia (did not meet primary endpoints)",
+      "authors": "Sumitomo Pharma / Otsuka",
+      "year": 2023,
+      "journal": null,
+      "url": "https://otsuka-us.com/news/sumitomo-pharma-and-otsuka-announce-topline-results-phase-3-diamond-1-and-diamond-2-clinical",
+      "doi": null,
+      "pmid": null,
+      "usage": {
+        "total": 2,
+        "disorder": [
+          "schizophrenia"
+        ],
+        "registry": [
+          "receptors:TAAR1"
+        ]
+      }
+    },
+    {
+      "id": "achtyes-2023-taar1",
+      "type": "review",
+      "title": "Ulotaront: review of preliminary evidence for the efficacy and safety of a TAAR1 agonist in schizophrenia",
+      "authors": "Achtyes ED et al.",
+      "year": 2023,
+      "journal": null,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10465394/",
+      "doi": null,
+      "pmid": null,
+      "usage": {
+        "total": 2,
+        "disorder": [
+          "schizophrenia"
+        ],
+        "registry": [
+          "receptors:TAAR1"
+        ]
+      }
+    },
+    {
+      "id": "wfsbp-anxiety-2023",
+      "type": "guideline",
+      "title": "WFSBP guidelines for treatment of anxiety, obsessive-compulsive and posttraumatic stress disorders, version 3, part I: anxiety disorders",
+      "authors": "World Federation of Societies of Biological Psychiatry (WFSBP)",
+      "year": 2023,
+      "journal": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35900161/",
+      "doi": "10.1080/15622975.2022.2086295",
+      "pmid": "35900161",
+      "usage": {
+        "total": 28,
+        "disorder": [
+          "gad",
+          "panic",
+          "sad"
+        ],
+        "circuit": [
+          "frontolimbic_circuit",
+          "noradrenergic_lc_pathway",
+          "salience_network",
+          "serotonergic_raphe_pathway"
+        ],
+        "registry": [
+          "drugs:atenolol",
+          "drugs:buspirone",
+          "drugs:diazepam",
+          "drugs:hydroxyzine",
+          "drugs:pregabalin",
+          "receptors:HTR3A",
+          "treatments:tx-benzo-gad",
+          "treatments:tx-benzo-panic",
+          "treatments:tx-benzo-sad",
+          "treatments:tx-buspirone-gad",
+          "treatments:tx-buspirone-panic",
+          "treatments:tx-cbt-gad",
+          "treatments:tx-cbt-panic",
+          "treatments:tx-cbt-sad",
+          "treatments:tx-hydroxyzine-gad",
+          "treatments:tx-pregabalin-gad",
+          "treatments:tx-propranolol-sad",
+          "treatments:tx-snri-gad",
+          "treatments:tx-ssri-gad",
+          "treatments:tx-ssri-panic",
+          "treatments:tx-ssri-sad"
+        ]
+      }
+    },
+    {
+      "id": "wfsbp-ocd-2023",
+      "type": "guideline",
+      "title": "WFSBP guidelines for treatment of anxiety, obsessive-compulsive and posttraumatic stress disorders, version 3, part II: OCD and PTSD",
+      "authors": null,
+      "year": 2023,
+      "journal": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35900217/",
+      "doi": "10.1080/15622975.2022.2086296",
+      "pmid": "35900217",
+      "usage": {
+        "total": 9,
+        "disorder": [
+          "ocd"
+        ],
+        "circuit": [
+          "fear_extinction_circuit"
+        ],
+        "registry": [
+          "drugs:clomipramine",
+          "drugs:fluvoxamine",
+          "drugs:sertraline",
+          "treatments:tx-clomipramine-ocd",
+          "treatments:tx-erp-ocd",
+          "treatments:tx-risperidone-ocd",
+          "treatments:tx-ssri-ocd"
+        ]
+      }
+    },
+    {
+      "id": "ppt-high-tech-brain",
+      "type": "educational-slide",
+      "title": "Your High-Tech Brain — Follow the 8 Sensory Inputs (Rev 28, paraphrased pathway sequence and counts; artwork not reproduced)",
+      "authors": "User-supplied teaching slide Notes_260129_103156.pptx (© 2018–2023 thehighestofmountains.com)",
+      "year": 2023,
+      "journal": null,
+      "url": "https://www.thehighestofmountains.com/",
+      "doi": null,
+      "pmid": null,
+      "usage": {
+        "total": 5,
+        "sensory": [
+          "neuron-fire-rule",
+          "sensory-balance",
+          "sensory-hearing",
+          "sensory-sight",
+          "sensory-touch"
+        ]
+      }
+    },
+    {
+      "id": "nice-ng222",
+      "type": "guideline",
+      "title": "Depression in adults: treatment and management (NG222)",
+      "authors": "National Institute for Health and Care Excellence",
+      "year": 2022,
+      "journal": null,
+      "url": "https://www.nice.org.uk/guidance/ng222",
+      "doi": null,
+      "pmid": null,
+      "usage": {
+        "total": 6,
+        "disorder": [
+          "mdd"
+        ],
+        "structure": [
+          "cranial-nerves",
+          "deep-grey",
+          "diencephalon",
+          "white-matter-tracts"
+        ],
+        "registry": [
+          "treatments:tx-psych-depression"
+        ]
+      }
+    },
+    {
+      "id": "sadt-icd11-2022",
+      "type": "classification",
+      "title": "Disorders specifically associated with stress in ICD-11",
+      "authors": "Clin Psychol Eur",
+      "year": 2022,
+      "journal": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36760318/",
+      "doi": "10.32872/cpe.9711",
+      "pmid": "36760318",
+      "usage": {
+        "total": 1,
+        "disorder": [
+          "ptsd"
+        ]
+      }
+    },
+    {
+      "id": "bipolar-exome-akap11-2022",
+      "type": "meta-analysis",
+      "title": "Exome sequencing in bipolar disorder identifies AKAP11 as a risk gene shared with schizophrenia",
+      "authors": "Palmer DS et al., Bipolar Exome (BipEx) Collaboration",
+      "year": 2022,
+      "journal": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35410376/",
+      "doi": "10.1038/s41588-022-01034-x",
+      "pmid": "35410376",
+      "usage": {
+        "total": 7,
+        "disorder": [
+          "bipolar-1",
+          "bipolar-2"
+        ],
+        "registry": [
+          "drugs:lithium",
+          "genes:AKAP11",
+          "genes:CHD8",
+          "genes:GSK3B",
+          "treatments:tx-lithium-bipolar"
+        ]
+      }
+    },
+    {
+      "id": "hansen-2022",
+      "type": "database",
+      "title": "hansen_receptors: PET receptor/transporter density maps (19 targets, cortical)",
+      "authors": "Hansen JY et al.; Nature Neuroscience 2022;25:1569–1581",
+      "year": 2022,
+      "journal": null,
+      "url": "https://github.com/netneurolab/hansen_receptors",
+      "doi": null,
+      "pmid": null,
+      "usage": {
+        "total": 2,
+        "circuit": [
+          "serotonergic_raphe_pathway"
+        ],
+        "registry": [
+          "receptors:HTR2A"
+        ]
+      }
+    },
+    {
+      "id": "enigma-bipolar-longitudinal-2022",
+      "type": "meta-analysis",
+      "title": "Longitudinal structural brain changes in bipolar disorder: a multicenter neuroimaging study of 1232 individuals by the ENIGMA working group",
+      "authors": null,
+      "year": 2022,
+      "journal": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34809987/",
+      "doi": "10.1016/j.biopsych.2021.09.008",
+      "pmid": "34809987",
+      "usage": {
+        "total": 2,
+        "disorder": [
+          "bipolar-1",
+          "bipolar-2"
+        ]
+      }
+    },
+    {
+      "id": "pgc3-2022",
+      "type": "gwas",
+      "title": "Mapping genomic loci implicates genes and synaptic biology in schizophrenia",
+      "authors": "Trubetskoy V et al., Schizophrenia Working Group of the Psychiatric Genomics Consortium",
+      "year": 2022,
+      "journal": null,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9392466/",
+      "doi": "10.1038/s41586-022-04434-5",
+      "pmid": "35396580",
+      "usage": {
+        "total": 11,
+        "disorder": [
+          "bipolar-2",
+          "schizophrenia"
+        ],
+        "circuit": [
+          "mesocortical_pathway"
+        ],
+        "sensory": [
+          "sensory-hearing"
+        ],
+        "structure": [
+          "arteries",
+          "brainstem",
+          "cortex",
+          "cranial-nerves",
+          "deep-grey",
+          "diencephalon",
+          "white-matter-tracts"
+        ]
+      }
+    },
+    {
+      "id": "schema-paper",
+      "type": "meta-analysis",
+      "title": "Rare coding variants in ten genes confer substantial risk for schizophrenia",
+      "authors": "Singh T et al., SCHEMA consortium",
+      "year": 2022,
+      "journal": null,
+      "url": "https://doi.org/10.1038/s41586-022-04556-w",
+      "doi": "10.1038/s41586-022-04556-w",
+      "pmid": null,
+      "usage": {
+        "total": 5,
+        "disorder": [
+          "bipolar-1",
+          "schizophrenia"
+        ],
+        "registry": [
+          "genes:GRIA3",
+          "genes:GRIN2A",
+          "genes:SETD1A"
+        ]
+      }
+    },
+    {
+      "id": "asd-rare-2022",
+      "type": "meta-analysis",
+      "title": "Rare coding variation provides insight into the genetic architecture and phenotypic context of autism",
+      "authors": "Fu JM et al.",
+      "year": 2022,
+      "journal": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35982160/",
+      "doi": "10.1038/s41588-022-01104-0",
+      "pmid": "35982160",
+      "usage": {
+        "total": 1,
+        "disorder": [
+          "asd"
+        ]
+      }
+    },
+    {
+      "id": "enigma-mdd-aging-2021",
+      "type": "meta-analysis",
+      "title": "Brain aging in major depressive disorder: results from the ENIGMA major depressive disorder working group",
+      "authors": "McMahon KL et al., ENIGMA MDD Working Group",
+      "year": 2021,
+      "journal": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32424236/",
+      "doi": "10.1038/s41380-020-0754-0",
+      "pmid": "32424236",
+      "usage": {
+        "total": 2,
+        "disorder": [
+          "mdd"
+        ],
+        "circuit": [
+          "hpa_axis"
+        ]
+      }
+    },
+    {
+      "id": "canmat-bipolar-recommendations-2021",
+      "type": "guideline",
+      "title": "CANMAT and ISBD recommendations for the treatment of bipolar disorder",
+      "authors": null,
+      "year": 2021,
+      "journal": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34599629/",
+      "doi": "10.1111/bdi.13135",
+      "pmid": "34599629",
+      "usage": {
+        "total": 4,
+        "disorder": [
+          "bipolar-1",
+          "bipolar-2"
+        ],
+        "registry": [
+          "drugs:lithium",
+          "treatments:tx-lithium-bipolar"
+        ]
+      }
+    },
+    {
+      "id": "bipolar-de-novo-2021",
+      "type": "primary",
+      "title": "De novo variation in bipolar disorder",
+      "authors": "Goes FS et al.",
+      "year": 2021,
+      "journal": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31776463/",
+      "doi": "10.1038/s41380-019-0611-1",
+      "pmid": "31776463",
+      "usage": {
+        "total": 1,
+        "disorder": [
+          "bipolar-1"
+        ]
+      }
+    },
+    {
+      "id": "fregni-2021-tdcs",
+      "type": "meta-analysis",
+      "title": "Evidence-based guidelines and secondary meta-analysis for the use of transcranial direct current stimulation in neurological and psychiatric disorders",
+      "authors": "Fregni F et al., Neuromodulation Center Working Group",
+      "year": 2021,
+      "journal": null,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8059493/",
+      "doi": "10.1093/ijnp/pyaa051",
+      "pmid": "32710772",
+      "usage": {
+        "total": 2,
+        "disorder": [
+          "schizophrenia"
+        ],
+        "registry": [
+          "treatments:tx-tdcs"
+        ]
+      }
+    },
+    {
+      "id": "misiak-2021-inflammation",
+      "type": "meta-analysis",
+      "title": "Immune-inflammatory markers and psychosis risk: a systematic review and meta-analysis",
+      "authors": "Misiak B et al.",
+      "year": 2021,
+      "journal": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33740587/",
+      "doi": "10.1016/j.psyneuen.2021.105200",
+      "pmid": "33740587",
+      "usage": {
+        "total": 6,
+        "disorder": [
+          "bipolar-1",
+          "bipolar-2",
+          "mdd",
+          "ocd",
+          "schizophrenia"
+        ],
+        "circuit": [
+          "hpa_axis"
+        ]
+      }
+    },
+    {
+      "id": "ocd-neurocircuit-taxonomy-2021",
+      "type": "review",
+      "title": "Toward a neurocircuit-based taxonomy to guide treatment of obsessive-compulsive disorder",
+      "authors": "Shephard E et al.",
+      "year": 2021,
+      "journal": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33414496/",
+      "doi": "10.1038/s41380-020-01007-8",
+      "pmid": "33414496",
+      "usage": {
+        "total": 16,
+        "disorder": [
+          "ocd"
+        ],
+        "circuit": [
+          "cstc_loop"
+        ],
+        "sensory": [
+          "integrative-executive-motor-reward",
+          "sensory-facial-expressions",
+          "sensory-smell",
+          "sensory-taste"
+        ],
+        "structure": [
+          "arteries",
+          "cortex",
+          "deep-grey",
+          "diencephalon",
+          "white-matter-tracts"
+        ],
+        "registry": [
+          "genes:DLGAP1",
+          "genes:SLC1A1",
+          "treatments:tx-dbs-ocd",
+          "treatments:tx-rtms-ocd",
+          "treatments:tx-ssri-ocd"
+        ]
+      }
+    },
+    {
+      "id": "enigma-cross-disorder-2020",
+      "type": "meta-analysis",
+      "title": "Cross-disorder analysis of brain structural abnormalities in six major psychiatric disorders: a secondary analysis of mega- and meta-analytical findings from the ENIGMA consortium",
+      "authors": "Biol Psychiatry",
+      "year": 2020,
+      "journal": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32646651/",
+      "doi": "10.1016/j.biopsych.2020.04.027",
+      "pmid": "32646651",
+      "usage": {
+        "total": 23,
+        "disorder": [
+          "adhd",
+          "asd",
+          "gad"
+        ],
+        "circuit": [
+          "cerebello_thalamo_cortical",
+          "default_mode_network",
+          "mesocortical_pathway",
+          "salience_network"
+        ],
+        "sensory": [
+          "integrative-cerebellar-learning",
+          "integrative-executive-motor-reward",
+          "sensory-balance",
+          "sensory-facial-expressions",
+          "sensory-hearing",
+          "sensory-sight",
+          "sensory-taste",
+          "sensory-touch"
+        ],
+        "structure": [
+          "arteries",
+          "brainstem",
+          "cerebellum",
+          "cortex",
+          "deep-grey",
+          "diencephalon",
+          "ventricular-system",
+          "white-matter-tracts"
+        ]
+      }
+    },
+    {
+      "id": "lefaucheur-2020-rtms",
+      "type": "review",
+      "title": "Evidence-based guidelines on the therapeutic use of repetitive transcranial magnetic stimulation (rTMS): an update (2014–2018)",
+      "authors": "Lefaucheur JP et al.",
+      "year": 2020,
+      "journal": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31901449/",
+      "doi": "10.1016/j.clinph.2019.11.002",
+      "pmid": "31901449",
+      "usage": {
+        "total": 11,
+        "disorder": [
+          "bipolar-1",
+          "mdd",
+          "ocd",
+          "schizophrenia"
+        ],
+        "sensory": [
+          "integrative-executive-motor-reward"
+        ],
+        "structure": [
+          "cortex"
+        ],
+        "registry": [
+          "treatments:tx-rtms-avh",
+          "treatments:tx-rtms-bipolar",
+          "treatments:tx-rtms-depression",
+          "treatments:tx-rtms-neg",
+          "treatments:tx-rtms-ocd"
+        ]
+      }
+    },
+    {
+      "id": "gray-anatomy-42",
+      "type": "anatomy-textbook",
+      "title": "Gray's Anatomy: The Anatomical Basis of Clinical Practice, 42nd edition",
+      "authors": "Standring S (ed.)",
+      "year": 2020,
+      "journal": null,
+      "url": "https://www.elsevier.com/books/grays-anatomy/standring/978-0-7020-7707-4",
+      "doi": null,
+      "pmid": null,
+      "usage": {
+        "total": 24,
+        "circuit": [
+          "cerebello_thalamo_cortical",
+          "direct_indirect_basal_ganglia",
+          "nigrostriatal_pathway",
+          "papez_circuit"
+        ],
+        "sensory": [
+          "integrative-cerebellar-learning",
+          "sensory-balance",
+          "sensory-facial-expressions",
+          "sensory-hearing",
+          "sensory-proprioception",
+          "sensory-sight",
+          "sensory-smell",
+          "sensory-taste",
+          "sensory-touch"
+        ],
+        "structure": [
+          "arteries",
+          "brainstem",
+          "cerebellum",
+          "cortex",
+          "cranial-nerves",
+          "deep-grey",
+          "diencephalon",
+          "meninges-dura",
+          "veins-sinuses",
+          "ventricular-system",
+          "white-matter-tracts"
+        ]
+      }
+    },
+    {
+      "id": "ocd-asymmetry-2020",
+      "type": "meta-analysis",
+      "title": "Mapping cortical and subcortical asymmetry in obsessive-compulsive disorder: findings from the ENIGMA Consortium",
+      "authors": null,
+      "year": 2020,
+      "journal": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31178097/",
+      "doi": "10.1016/j.biopsych.2019.04.022",
+      "pmid": "31178097",
+      "usage": {
+        "total": 5,
+        "disorder": [
+          "ocd"
+        ],
+        "sensory": [
+          "sensory-proprioception",
+          "sensory-touch"
+        ],
+        "structure": [
+          "cortex",
+          "white-matter-tracts"
+        ]
+      }
+    },
+    {
+      "id": "karczewski-2020-constraint",
+      "type": "primary",
+      "title": "The mutational constraint spectrum quantified from variation in 141,456 humans",
+      "authors": "Karczewski KJ et al., Genome Aggregation Database Consortium",
+      "year": 2020,
+      "journal": null,
+      "url": "https://doi.org/10.1038/s41586-020-2308-7",
+      "doi": "10.1038/s41586-020-2308-7",
+      "pmid": "32461654",
+      "usage": {
+        "total": 15,
+        "registry": [
+          "genes:AKAP11",
+          "genes:BDNF",
+          "genes:BTBD3",
+          "genes:C4A",
+          "genes:CHD8",
+          "genes:DLGAP1",
+          "genes:GRIA1",
+          "genes:GRIA3",
+          "genes:GRIN2A",
+          "genes:GSK3B",
+          "genes:PARK2",
+          "genes:SETD1A",
+          "genes:SLC1A1",
+          "genes:SLC5A12",
+          "genes:SLC6A4"
+        ]
+      }
+    },
+    {
+      "id": "enigma-mdd-dti-2020",
+      "type": "meta-analysis",
+      "title": "White matter disturbances in major depressive disorder: a coordinated analysis across 20 international cohorts in the ENIGMA MDD working group",
+      "authors": null,
+      "year": 2020,
+      "journal": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31471575/",
+      "doi": "10.1038/s41380-019-0477-2",
+      "pmid": "31471575",
+      "usage": {
+        "total": 6,
+        "disorder": [
+          "mdd"
+        ],
+        "circuit": [
+          "default_mode_network",
+          "frontolimbic_circuit"
+        ],
+        "sensory": [
+          "neuron-fire-rule"
+        ],
+        "structure": [
+          "arteries",
+          "white-matter-tracts"
+        ]
+      }
+    },
+    {
+      "id": "hoogman-adhd-cort-2019",
+      "type": "meta-analysis",
+      "title": "Brain imaging of the cortex in ADHD: a coordinated analysis of large-scale clinical and population-based samples",
+      "authors": "Hoogman M et al., ENIGMA ADHD Working Group",
+      "year": 2019,
+      "journal": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31014101/",
+      "doi": "10.1176/appi.ajp.2019.18091033",
+      "pmid": "31014101",
+      "usage": {
+        "total": 12,
+        "disorder": [
+          "adhd"
+        ],
+        "circuit": [
+          "central_executive_network"
+        ],
+        "sensory": [
+          "integrative-executive-motor-reward",
+          "sensory-balance",
+          "sensory-sight"
+        ],
+        "structure": [
+          "arteries",
+          "brainstem",
+          "cortex",
+          "deep-grey",
+          "white-matter-tracts"
+        ],
+        "registry": [
+          "receptors:DRD4",
+          "treatments:tx-methylphenidate"
+        ]
+      }
+    },
+    {
+      "id": "ocd-neuroablation-dbs-2019",
+      "type": "meta-analysis",
+      "title": "Comparative effectiveness of neuroablation and deep brain stimulation for treatment-resistant obsessive-compulsive disorder: a meta-analytic study",
+      "authors": null,
+      "year": 2019,
+      "journal": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30679237/",
+      "doi": "10.1136/jnnp-2018-319318",
+      "pmid": "30679237",
+      "usage": {
+        "total": 5,
+        "disorder": [
+          "ocd"
+        ],
+        "circuit": [
+          "cstc_loop"
+        ],
+        "structure": [
+          "deep-grey",
+          "white-matter-tracts"
+        ],
+        "registry": [
+          "treatments:tx-dbs-ocd"
+        ]
+      }
+    },
+    {
+      "id": "pgc-depression-2019",
+      "type": "gwas",
+      "title": "Genome-wide meta-analysis of depression identifies 102 independent variants and highlights the importance of the prefrontal brain regions",
+      "authors": "Howard DM et al., Major Depressive Disorder Working Group of the Psychiatric Genomics Consortium",
+      "year": 2019,
+      "journal": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30718901/",
+      "doi": "10.1038/s41593-018-0326-7",
+      "pmid": "30718901",
+      "usage": {
+        "total": 6,
+        "disorder": [
+          "mdd"
+        ],
+        "circuit": [
+          "default_mode_network"
+        ],
+        "structure": [
+          "cortex",
+          "deep-grey"
+        ],
+        "registry": [
+          "genes:BDNF",
+          "receptors:NTRK2"
+        ]
+      }
+    },
+    {
+      "id": "duncan-ptsd-gwas-2019",
+      "type": "gwas",
+      "title": "International meta-analysis of PTSD genome-wide association studies identifies sex- and ancestry-specific genetic risk loci",
+      "authors": "Duncan LE et al.",
+      "year": 2019,
+      "journal": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31594949/",
+      "doi": "10.1038/s41467-019-12576-w",
+      "pmid": "31594949",
+      "usage": {
+        "total": 2,
+        "disorder": [
+          "ptsd"
+        ],
+        "registry": [
+          "genes:PARK2"
+        ]
+      }
+    },
+    {
+      "id": "nievergelt-ptsd-gwas-2019",
+      "type": "gwas",
+      "title": "Largest GWAS of PTSD (N=20070) yields genetic overlap with schizophrenia and sex differences in heritability",
+      "authors": "Mol Psychiatry",
+      "year": 2019,
+      "journal": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28439101/",
+      "doi": "10.1038/mp.2017.77",
+      "pmid": "28439101",
+      "usage": {
+        "total": 1,
+        "disorder": [
+          "ptsd"
+        ]
+      }
+    },
+    {
+      "id": "enigma-bipolar-cortical-2018",
+      "type": "meta-analysis",
+      "title": "Cortical abnormalities in bipolar disorder: an MRI analysis of 6503 individuals from the ENIGMA Bipolar Disorder Working Group",
+      "authors": "Hibar DP et al., ENIGMA Bipolar Disorder Working Group",
+      "year": 2018,
+      "journal": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28461699/",
+      "doi": "10.1038/mp.2017.73",
+      "pmid": "28461699",
+      "usage": {
+        "total": 3,
+        "disorder": [
+          "bipolar-1",
+          "bipolar-2"
+        ],
+        "registry": [
+          "drugs:lithium"
+        ]
+      }
+    },
+    {
+      "id": "enigma-asd-2018",
+      "type": "meta-analysis",
+      "title": "Cortical and subcortical brain morphometry differences between patients with autism spectrum disorder and healthy individuals across the lifespan: results from the ENIGMA ASD Working Group",
+      "authors": "ENIGMA ASD Working Group",
+      "year": 2018,
+      "journal": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29145754/",
+      "doi": "10.1176/appi.ajp.2017.17010100",
+      "pmid": "29145754",
+      "usage": {
+        "total": 12,
+        "disorder": [
+          "asd"
+        ],
+        "circuit": [
+          "cerebello_thalamo_cortical"
+        ],
+        "sensory": [
+          "integrative-cerebellar-learning",
+          "sensory-balance",
+          "sensory-facial-expressions",
+          "sensory-sight"
+        ],
+        "structure": [
+          "arteries",
+          "brainstem",
+          "cerebellum",
+          "cortex",
+          "diencephalon",
+          "white-matter-tracts"
+        ]
+      }
+    },
+    {
+      "id": "enigma-cortical-2018",
+      "type": "meta-analysis",
+      "title": "Cortical brain abnormalities in 4474 individuals with schizophrenia and 5098 control subjects via the ENIGMA consortium",
+      "authors": "van Erp TGM et al., ENIGMA Schizophrenia Working Group",
+      "year": 2018,
+      "journal": null,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6177304/",
+      "doi": null,
+      "pmid": "29960671",
+      "usage": {
+        "total": 1,
+        "disorder": [
+          "schizophrenia"
+        ]
+      }
+    },
+    {
+      "id": "logue-ptsd-2018",
+      "type": "meta-analysis",
+      "title": "Smaller hippocampal volume in posttraumatic stress disorder: a multisite ENIGMA-PGC study",
+      "authors": "Logue MW et al., ENIGMA PTSD Working Group",
+      "year": 2018,
+      "journal": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29217296/",
+      "doi": "10.1016/j.biopsych.2017.09.006",
+      "pmid": "29217296",
+      "usage": {
+        "total": 15,
+        "disorder": [
+          "ptsd"
+        ],
+        "circuit": [
+          "fear_extinction_circuit",
+          "papez_circuit"
+        ],
+        "sensory": [
+          "integrative-executive-motor-reward",
+          "sensory-facial-expressions",
+          "sensory-hearing",
+          "sensory-sight",
+          "sensory-smell",
+          "sensory-touch"
+        ],
+        "structure": [
+          "arteries",
+          "brainstem",
+          "cortex",
+          "deep-grey",
+          "diencephalon",
+          "white-matter-tracts"
+        ]
+      }
+    },
+    {
+      "id": "enigma-dti-2018",
+      "type": "meta-analysis",
+      "title": "Widespread white matter microstructural differences in schizophrenia across 4322 individuals: results from the ENIGMA Schizophrenia DTI Working Group",
+      "authors": "Kelly S et al., ENIGMA Schizophrenia DTI Working Group",
+      "year": 2018,
+      "journal": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29038599/",
+      "doi": null,
+      "pmid": "29038599",
+      "usage": {
+        "total": 3,
+        "disorder": [
+          "schizophrenia"
+        ],
+        "sensory": [
+          "neuron-fire-rule"
+        ],
+        "structure": [
+          "white-matter-tracts"
+        ]
+      }
+    },
+    {
+      "id": "enigma-mdd-cortical-2017",
+      "type": "meta-analysis",
+      "title": "Cortical abnormalities in adults and adolescents with major depression based on brain scans from 20 cohorts worldwide in the ENIGMA Major Depressive Disorder Working Group",
+      "authors": "Schmaal L et al., ENIGMA MDD Working Group",
+      "year": 2017,
+      "journal": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27137745/",
+      "doi": "10.1038/mp.2016.60",
+      "pmid": "27137745",
+      "usage": {
+        "total": 10,
+        "disorder": [
+          "mdd"
+        ],
+        "circuit": [
+          "central_executive_network",
+          "default_mode_network",
+          "frontolimbic_circuit"
+        ],
+        "sensory": [
+          "integrative-executive-motor-reward",
+          "sensory-smell"
+        ],
+        "structure": [
+          "arteries",
+          "cortex",
+          "cranial-nerves",
+          "white-matter-tracts"
+        ]
+      }
+    },
+    {
+      "id": "gad-gwas-2017",
+      "type": "gwas",
+      "title": "Genome-wide association study of generalized anxiety symptoms in the Hispanic Community Health Study/Study of Latinos",
+      "authors": "Am J Med Genet B Neuropsychiatr Genet",
+      "year": 2017,
+      "journal": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27159506/",
+      "doi": "10.1002/ajmg.b.32448",
+      "pmid": "27159506",
+      "usage": {
+        "total": 1,
+        "disorder": [
+          "gad"
+        ]
+      }
+    },
+    {
+      "id": "hoogman-adhd-sub-2017",
+      "type": "meta-analysis",
+      "title": "Subcortical brain volume differences in participants with attention deficit hyperactivity disorder in children and adults: a cross-sectional mega-analysis",
+      "authors": "Hoogman M et al., ENIGMA ADHD Working Group",
+      "year": 2017,
+      "journal": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28219628/",
+      "doi": "10.1016/S2215-0366(17)30049-4",
+      "pmid": "28219628",
+      "usage": {
+        "total": 7,
+        "disorder": [
+          "adhd",
+          "asd"
+        ],
+        "circuit": [
+          "central_executive_network"
+        ],
+        "structure": [
+          "arteries",
+          "cerebellum",
+          "deep-grey",
+          "white-matter-tracts"
+        ]
+      }
+    },
+    {
+      "id": "trrip-2017",
+      "type": "review",
+      "title": "Treatment-Resistant Schizophrenia: Treatment Response and Resistance in Psychosis (TRRIP) Working Group Consensus Guidelines on Diagnosis and Terminology",
+      "authors": "Howes OD et al., TRRIP Working Group",
+      "year": 2017,
+      "journal": null,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6231547/",
+      "doi": "10.1176/appi.ajp.2016.16050503",
+      "pmid": "27919182",
+      "usage": {
+        "total": 3,
+        "disorder": [
+          "schizophrenia"
+        ],
+        "registry": [
+          "drugs:clozapine",
+          "treatments:tx-clozapine-trs"
+        ]
+      }
+    },
+    {
+      "id": "sekar-2016-c4",
+      "type": "primary",
+      "title": "Schizophrenia risk from complex variation of complement component 4",
+      "authors": "Sekar A et al.",
+      "year": 2016,
+      "journal": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26814963/",
+      "doi": null,
+      "pmid": "26814963",
+      "usage": {
+        "total": 2,
+        "disorder": [
+          "schizophrenia"
+        ],
+        "registry": [
+          "genes:C4A"
+        ]
+      }
+    },
+    {
+      "id": "enigma-mdd-subcort-2016",
+      "type": "meta-analysis",
+      "title": "Subcortical brain alterations in major depressive disorder: findings from the ENIGMA Major Depressive Disorder working group",
+      "authors": "Schmaal L et al., ENIGMA MDD Working Group",
+      "year": 2016,
+      "journal": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26122586/",
+      "doi": "10.1038/mp.2015.69",
+      "pmid": "26122586",
+      "usage": {
+        "total": 8,
+        "disorder": [
+          "mdd"
+        ],
+        "circuit": [
+          "hpa_axis",
+          "papez_circuit"
+        ],
+        "sensory": [
+          "sensory-smell"
+        ],
+        "structure": [
+          "cortex",
+          "deep-grey",
+          "ventricular-system",
+          "white-matter-tracts"
+        ]
+      }
+    },
+    {
+      "id": "enigma-subcort-2016",
+      "type": "meta-analysis",
+      "title": "Subcortical brain volume abnormalities in 2028 individuals with schizophrenia and 2540 healthy controls via the ENIGMA consortium",
+      "authors": "van Erp TGM et al., ENIGMA Schizophrenia Working Group",
+      "year": 2016,
+      "journal": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26033243/",
+      "doi": null,
+      "pmid": "26033243",
+      "usage": {
+        "total": 5,
+        "disorder": [
+          "bipolar-1",
+          "bipolar-2",
+          "schizophrenia"
+        ],
+        "structure": [
+          "diencephalon",
+          "ventricular-system"
+        ]
+      }
+    },
+    {
+      "id": "ocd-exome-2016",
+      "type": "primary",
+      "title": "Whole-exome sequencing in obsessive-compulsive disorder identifies rare mutations in immunological and neurodevelopmental pathways",
+      "authors": null,
+      "year": 2016,
+      "journal": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27023170/",
+      "doi": "10.1038/tp.2016.30",
+      "pmid": "27023170",
+      "usage": {
+        "total": 2,
+        "disorder": [
+          "ocd"
+        ],
+        "registry": [
+          "genes:BTBD3"
+        ]
+      }
+    },
+    {
+      "id": "cbt-ocd-meta-2015",
+      "type": "meta-analysis",
+      "title": "Efficacy of cognitive-behavioral therapy for obsessive-compulsive disorder: a review of the meta-analyses on exposure with response prevention and cognitive therapy",
+      "authors": null,
+      "year": 2015,
+      "journal": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25937054/",
+      "doi": "10.1016/j.psychres.2015.02.004",
+      "pmid": "25937054",
+      "usage": {
+        "total": 2,
+        "disorder": [
+          "ocd"
+        ],
+        "registry": [
+          "treatments:tx-erp-ocd"
+        ]
+      }
+    },
+    {
+      "id": "ocd-morph-endophenotype-2015",
+      "type": "primary",
+      "title": "Subcortical and cortical morphological anomalies as an endophenotype in obsessive-compulsive disorder",
+      "authors": null,
+      "year": 2015,
+      "journal": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24514568/",
+      "doi": "10.1038/mp.2014.3",
+      "pmid": "24514568",
+      "usage": {
+        "total": 2,
+        "disorder": [
+          "ocd"
+        ],
+        "circuit": [
+          "cstc_loop"
+        ]
+      }
+    },
+    {
+      "id": "sad-neuroimaging-2014",
+      "type": "meta-analysis",
+      "title": "Neuroimaging in social anxiety disorder: a meta-analytic review resulting in a new neurofunctional model",
+      "authors": "Neurosci Biobehav Rev",
+      "year": 2014,
+      "journal": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25124509/",
+      "doi": "10.1016/j.neubiorev.2014.08.003",
+      "pmid": "25124509",
+      "usage": {
+        "total": 16,
+        "disorder": [
+          "gad",
+          "panic",
+          "sad"
+        ],
+        "circuit": [
+          "fear_extinction_circuit",
+          "frontolimbic_circuit",
+          "salience_network"
+        ],
+        "sensory": [
+          "sensory-facial-expressions",
+          "sensory-sight"
+        ],
+        "structure": [
+          "brainstem",
+          "cerebellum",
+          "cortex",
+          "cranial-nerves",
+          "deep-grey",
+          "diencephalon",
+          "white-matter-tracts"
+        ],
+        "registry": [
+          "treatments:tx-ssri-sad"
+        ]
+      }
+    },
+    {
+      "id": "nice-cg178",
+      "type": "guideline",
+      "title": "Psychosis and schizophrenia in adults: prevention and management (CG178)",
+      "authors": "National Institute for Health and Care Excellence",
+      "year": 2014,
+      "journal": null,
+      "url": "https://www.nice.org.uk/guidance/cg178",
+      "doi": null,
+      "pmid": null,
+      "usage": {
+        "total": 23,
+        "disorder": [
+          "schizophrenia"
+        ],
+        "sensory": [
+          "integrative-cerebellar-learning",
+          "integrative-executive-motor-reward",
+          "sensory-facial-expressions"
+        ],
+        "structure": [
+          "cortex",
+          "cranial-nerves",
+          "white-matter-tracts"
+        ],
+        "registry": [
+          "drugs:aripiprazole",
+          "drugs:clozapine",
+          "drugs:haloperidol",
+          "drugs:olanzapine",
+          "drugs:quetiapine",
+          "drugs:risperidone",
+          "treatments:tx-aripiprazole",
+          "treatments:tx-cbtp",
+          "treatments:tx-clozapine-trs",
+          "treatments:tx-csc",
+          "treatments:tx-ect-catatonia",
+          "treatments:tx-family",
+          "treatments:tx-lai",
+          "treatments:tx-olanzapine",
+          "treatments:tx-quetiapine",
+          "treatments:tx-risperidone"
+        ]
+      }
+    },
+    {
+      "id": "ocd-gwas-2013",
+      "type": "gwas",
+      "title": "Genome-wide association study of obsessive-compulsive disorder",
+      "authors": "Stewart E et al., OCD Consortium",
+      "year": 2013,
+      "journal": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22889921/",
+      "doi": "10.1038/mp.2012.85",
+      "pmid": "22889921",
+      "usage": {
+        "total": 4,
+        "disorder": [
+          "ocd"
+        ],
+        "registry": [
+          "genes:BTBD3",
+          "genes:DLGAP1",
+          "genes:SLC1A1"
+        ]
+      }
+    },
+    {
+      "id": "wfsbp-longterm-2012",
+      "type": "guideline",
+      "title": "WFSBP guidelines for biological treatment of schizophrenia, part 2: update 2012 on the long-term treatment of schizophrenia and management of antipsychotic-induced side effects",
+      "authors": "Hasan A et al.",
+      "year": 2013,
+      "journal": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23216388/",
+      "doi": null,
+      "pmid": "23216388",
+      "usage": {
+        "total": 8,
+        "sensory": [
+          "integrative-executive-motor-reward",
+          "sensory-facial-expressions"
+        ],
+        "structure": [
+          "arteries",
+          "brainstem",
+          "cranial-nerves",
+          "deep-grey",
+          "diencephalon"
+        ],
+        "registry": [
+          "drugs:haloperidol"
+        ]
+      }
+    },
+    {
+      "id": "nord-farde-2011",
+      "type": "review",
+      "title": "Antipsychotic occupancy of dopamine receptors in schizophrenia",
+      "authors": "Nord M, Farde L",
+      "year": 2011,
+      "journal": null,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6493889/",
+      "doi": "10.1111/j.1755-5949.2010.00222.x",
+      "pmid": "21143431",
+      "usage": {
+        "total": 14,
+        "disorder": [
+          "schizophrenia"
+        ],
+        "circuit": [
+          "direct_indirect_basal_ganglia",
+          "mesolimbic_pathway",
+          "nigrostriatal_pathway"
+        ],
+        "structure": [
+          "brainstem",
+          "deep-grey"
+        ],
+        "registry": [
+          "drugs:aripiprazole",
+          "drugs:clozapine",
+          "drugs:haloperidol",
+          "drugs:olanzapine",
+          "drugs:quetiapine",
+          "drugs:risperidone",
+          "receptors:DRD2",
+          "treatments:tx-risperidone"
+        ]
+      }
+    },
+    {
+      "id": "duus-neuroanatomy",
+      "type": "anatomy-textbook",
+      "title": "The Central Nervous System: Structure and Function, 4th edition",
+      "authors": "Brodal P",
+      "year": 2010,
+      "journal": null,
+      "url": "https://oup.com",
+      "doi": null,
+      "pmid": null,
+      "usage": {
+        "total": 32,
+        "circuit": [
+          "central_executive_network",
+          "cerebello_thalamo_cortical",
+          "cholinergic_memory_arousal",
+          "cstc_loop",
+          "direct_indirect_basal_ganglia",
+          "habenula_aversion_pathway",
+          "nigrostriatal_pathway",
+          "papez_circuit",
+          "sleep_circadian_pathway",
+          "tuberoinfundibular_pathway"
+        ],
+        "sensory": [
+          "integrative-cerebellar-learning",
+          "integrative-executive-motor-reward",
+          "neuron-fire-rule",
+          "sensory-balance",
+          "sensory-facial-expressions",
+          "sensory-hearing",
+          "sensory-proprioception",
+          "sensory-sight",
+          "sensory-smell",
+          "sensory-taste",
+          "sensory-touch"
+        ],
+        "structure": [
+          "arteries",
+          "brainstem",
+          "cerebellum",
+          "cortex",
+          "cranial-nerves",
+          "deep-grey",
+          "diencephalon",
+          "meninges-dura",
+          "veins-sinuses",
+          "ventricular-system",
+          "white-matter-tracts"
+        ]
+      }
+    },
+    {
+      "id": "howes-kapur-2009",
+      "type": "review",
+      "title": "The dopamine hypothesis of schizophrenia: version III — the final common pathway",
+      "authors": "Howes OD, Kapur S",
+      "year": 2009,
+      "journal": null,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2669582/",
+      "doi": "10.1093/schbul/sbp006",
+      "pmid": "19325164",
+      "usage": {
+        "total": 15,
+        "disorder": [
+          "schizophrenia"
+        ],
+        "circuit": [
+          "mesocortical_pathway",
+          "mesolimbic_pathway"
+        ],
+        "sensory": [
+          "integrative-executive-motor-reward",
+          "sensory-hearing"
+        ],
+        "structure": [
+          "arteries",
+          "brainstem",
+          "cortex",
+          "deep-grey",
+          "diencephalon",
+          "white-matter-tracts"
+        ],
+        "registry": [
+          "receptors:GRIN2A",
+          "treatments:tx-aripiprazole",
+          "treatments:tx-olanzapine",
+          "treatments:tx-risperidone"
+        ]
+      }
+    },
+    {
+      "id": "nice-cg31",
+      "type": "guideline",
+      "title": "Obsessive-compulsive disorder and body dysmorphic disorder: treatment and management (CG31)",
+      "authors": "National Institute for Health and Care Excellence",
+      "year": 2005,
+      "journal": null,
+      "url": "https://www.nice.org.uk/guidance/cg31",
+      "doi": null,
+      "pmid": null,
+      "usage": {
+        "total": 6,
+        "disorder": [
+          "ocd"
+        ],
+        "structure": [
+          "deep-grey"
+        ],
+        "registry": [
+          "drugs:sertraline",
+          "treatments:tx-clomipramine-ocd",
+          "treatments:tx-erp-ocd",
+          "treatments:tx-ssri-ocd"
+        ]
+      }
+    },
+    {
+      "id": "paxinos-human-brain-atlas",
+      "type": "anatomy-textbook",
+      "title": "The Human Nervous System, 3rd edition",
+      "authors": "Paxinos G, Mai JK",
+      "year": 2004,
+      "journal": null,
+      "url": "https://www.elsevier.com/books/the-human-nervous-system/paxinos/978-0-12-547626-6",
+      "doi": null,
+      "pmid": null,
+      "usage": {
+        "total": 14,
+        "circuit": [
+          "cholinergic_memory_arousal",
+          "direct_indirect_basal_ganglia",
+          "habenula_aversion_pathway",
+          "nigrostriatal_pathway",
+          "noradrenergic_lc_pathway",
+          "serotonergic_raphe_pathway",
+          "sleep_circadian_pathway",
+          "tuberoinfundibular_pathway"
+        ],
+        "structure": [
+          "brainstem",
+          "cerebellum",
+          "cortex",
+          "deep-grey",
+          "diencephalon",
+          "white-matter-tracts"
+        ]
+      }
+    },
+    {
+      "id": "openstax-a-p",
+      "type": "anatomy-textbook",
+      "title": "Anatomy and Physiology, 2nd edition (OpenStax)",
+      "authors": "OpenStax",
+      "year": null,
+      "journal": null,
+      "url": "https://openstax.org/details/books/anatomy-and-physiology",
+      "doi": null,
+      "pmid": null,
+      "usage": {
+        "total": 20,
+        "sensory": [
+          "integrative-cerebellar-learning",
+          "neuron-fire-rule",
+          "sensory-balance",
+          "sensory-hearing",
+          "sensory-proprioception",
+          "sensory-sight",
+          "sensory-smell",
+          "sensory-taste",
+          "sensory-touch"
+        ],
+        "structure": [
+          "arteries",
+          "brainstem",
+          "cerebellum",
+          "cortex",
+          "cranial-nerves",
+          "deep-grey",
+          "diencephalon",
+          "meninges-dura",
+          "veins-sinuses",
+          "ventricular-system",
+          "white-matter-tracts"
+        ]
+      }
+    },
+    {
+      "id": "nice-ng87",
+      "type": "guideline",
+      "title": "Attention deficit hyperactivity disorder: diagnosis and management (NG87)",
+      "authors": "National Institute for Health and Care Excellence",
+      "year": null,
+      "journal": null,
+      "url": "https://www.nice.org.uk/guidance/ng87",
+      "doi": null,
+      "pmid": null,
+      "usage": {
+        "total": 13,
+        "disorder": [
+          "adhd"
+        ],
+        "circuit": [
+          "noradrenergic_lc_pathway"
+        ],
+        "registry": [
+          "drugs:atomoxetine",
+          "drugs:guanfacine",
+          "drugs:lisdexamfetamine",
+          "drugs:methylphenidate",
+          "receptors:SLC6A3",
+          "treatments:tx-atomoxetine",
+          "treatments:tx-cbt-adhd",
+          "treatments:tx-guanfacine",
+          "treatments:tx-lisdexamfetamine",
+          "treatments:tx-methylphenidate",
+          "treatments:tx-parenting-adhd"
+        ]
+      }
+    },
+    {
+      "id": "nice-cg128",
+      "type": "guideline",
+      "title": "Autism spectrum disorder in under 19s: support and management (CG128)",
+      "authors": "National Institute for Health and Care Excellence",
+      "year": null,
+      "journal": null,
+      "url": "https://www.nice.org.uk/guidance/cg128",
+      "doi": null,
+      "pmid": null,
+      "usage": {
+        "total": 8,
+        "disorder": [
+          "asd"
+        ],
+        "structure": [
+          "diencephalon"
+        ],
+        "registry": [
+          "drugs:melatonin",
+          "treatments:tx-cbt-asd",
+          "treatments:tx-med-asd",
+          "treatments:tx-rip-asd",
+          "treatments:tx-sleep-asd",
+          "treatments:tx-support-asd"
+        ]
+      }
+    },
+    {
+      "id": "pgc2-2014",
+      "type": "genomics",
+      "title": "Biological insights from 108 schizophrenia-associated genetic loci",
+      "authors": "Schizophrenia Working Group of the Psychiatric Genomics Consortium (Ripke S, Neale BM, Corvin A, et al.)",
+      "year": null,
+      "journal": null,
+      "url": "https://doi.org/10.1038/nature13595",
+      "doi": null,
+      "pmid": null,
+      "usage": {
+        "total": 1,
+        "disorder": [
+          "schizophrenia"
+        ]
+      }
+    },
+    {
+      "id": "dsm5tr-overview",
+      "type": "classification",
+      "title": "Diagnostic and Statistical Manual of Mental Disorders, Fifth Edition, Text Revision (DSM-5-TR) — official overview",
+      "authors": "American Psychiatric Association",
+      "year": null,
+      "journal": null,
+      "url": "https://www.psychiatry.org/psychiatrists/practice/dsm",
+      "doi": null,
+      "pmid": null,
+      "usage": {
+        "total": 11,
+        "disorder": [
+          "adhd",
+          "asd",
+          "bipolar-1",
+          "bipolar-2",
+          "gad",
+          "mdd",
+          "ocd",
+          "panic",
+          "ptsd",
+          "sad",
+          "schizophrenia"
+        ]
+      }
+    },
+    {
+      "id": "enigma-adhd-group",
+      "type": "database",
+      "title": "ENIGMA ADHD Working Group: case-control brain maps and medication analyses",
+      "authors": "ENIGMA consortium",
+      "year": null,
+      "journal": null,
+      "url": "https://enigma.ini.usc.edu/ongoing/enigma-adhd-working-group/",
+      "doi": null,
+      "pmid": null,
+      "usage": {
+        "total": 1,
+        "structure": [
+          "deep-grey"
+        ]
+      }
+    },
+    {
+      "id": "enigma-asd-group",
+      "type": "database",
+      "title": "ENIGMA ASD Working Group: lifespan brain morphometry maps",
+      "authors": "ENIGMA consortium",
+      "year": null,
+      "journal": null,
+      "url": "https://enigma.ini.usc.edu/ongoing/enigma-asd-working-group/",
+      "doi": null,
+      "pmid": null,
+      "usage": {
+        "total": 1,
+        "disorder": [
+          "asd"
+        ]
+      }
+    },
+    {
+      "id": "enigma-consortium",
+      "type": "database",
+      "title": "ENIGMA consortium (incl. 22q11.2 Deletion Syndrome Working Group)",
+      "authors": "ENIGMA consortium",
+      "year": null,
+      "journal": null,
+      "url": "https://enigma.ini.usc.edu/",
+      "doi": null,
+      "pmid": null,
+      "usage": {
+        "total": 1,
+        "registry": [
+          "genes:DEL22Q11"
+        ]
+      }
+    },
+    {
+      "id": "enigma-toolbox",
+      "type": "database",
+      "title": "ENIGMA Toolbox: case-control brain maps and Allen Human Brain Atlas expression tools",
+      "authors": "ENIGMA consortium / MICA-MNI",
+      "year": null,
+      "journal": null,
+      "url": "https://enigma-toolbox.readthedocs.io/",
+      "doi": null,
+      "pmid": null,
+      "usage": {
+        "total": 1,
+        "disorder": [
+          "adhd"
+        ]
+      }
+    },
+    {
+      "id": "nice-cg113",
+      "type": "guideline",
+      "title": "Generalised anxiety disorder and panic disorder in adults: management (CG113)",
+      "authors": "National Institute for Health and Care Excellence",
+      "year": null,
+      "journal": null,
+      "url": "https://www.nice.org.uk/guidance/cg113",
+      "doi": null,
+      "pmid": null,
+      "usage": {
+        "total": 8,
+        "disorder": [
+          "gad",
+          "panic"
+        ],
+        "registry": [
+          "treatments:tx-benzo-panic",
+          "treatments:tx-cbt-gad",
+          "treatments:tx-cbt-panic",
+          "treatments:tx-snri-gad",
+          "treatments:tx-ssri-gad",
+          "treatments:tx-ssri-panic"
+        ]
+      }
+    },
+    {
+      "id": "howes-2015",
+      "type": "review",
+      "title": "Glutamate and dopamine in schizophrenia: an update for the 21st century",
+      "authors": "Howes O, McCutcheon R, Stone J",
+      "year": null,
+      "journal": null,
+      "url": "https://doi.org/10.1177/0269881114563634",
+      "doi": null,
+      "pmid": null,
+      "usage": {
+        "total": 4,
+        "disorder": [
+          "schizophrenia"
+        ],
+        "circuit": [
+          "mesocortical_pathway",
+          "mesolimbic_pathway",
+          "salience_network"
+        ]
+      }
+    },
+    {
+      "id": "gnomad-browser",
+      "type": "database",
+      "title": "gnomAD browser v4 — gene loss-of-function constraint (pLI, observed/expected LoF)",
+      "authors": "Broad Institute / gnomAD Consortium",
+      "year": null,
+      "journal": null,
+      "url": "https://gnomad.broadinstitute.org/",
+      "doi": null,
+      "pmid": null,
+      "usage": {
+        "total": 15,
+        "registry": [
+          "genes:AKAP11",
+          "genes:BDNF",
+          "genes:BTBD3",
+          "genes:C4A",
+          "genes:CHD8",
+          "genes:DLGAP1",
+          "genes:GRIA1",
+          "genes:GRIA3",
+          "genes:GRIN2A",
+          "genes:GSK3B",
+          "genes:PARK2",
+          "genes:SETD1A",
+          "genes:SLC1A1",
+          "genes:SLC5A12",
+          "genes:SLC6A4"
+        ]
+      }
+    },
+    {
+      "id": "icd11-browser",
+      "type": "classification",
+      "title": "ICD-11 for Mortality and Morbidity Statistics — official browser",
+      "authors": "World Health Organization",
+      "year": null,
+      "journal": null,
+      "url": "https://icd.who.int/browse11/l-m/en",
+      "doi": null,
+      "pmid": null,
+      "usage": {
+        "total": 11,
+        "disorder": [
+          "adhd",
+          "asd",
+          "bipolar-1",
+          "bipolar-2",
+          "gad",
+          "mdd",
+          "ocd",
+          "panic",
+          "ptsd",
+          "sad",
+          "schizophrenia"
+        ]
+      }
+    },
+    {
+      "id": "ips-cpg",
+      "type": "guideline",
+      "title": "Indian Psychiatric Society Clinical Practice Guidelines — full archive",
+      "authors": "Indian Psychiatric Society",
+      "year": null,
+      "journal": null,
+      "url": "https://indianpsychiatricsociety.org/ips-guidelines/",
+      "doi": null,
+      "pmid": null,
+      "usage": {
+        "total": 26,
+        "disorder": [
+          "bipolar-1",
+          "bipolar-2",
+          "mdd",
+          "schizophrenia"
+        ],
+        "registry": [
+          "drugs:aripiprazole",
+          "drugs:clozapine",
+          "drugs:haloperidol",
+          "drugs:olanzapine",
+          "drugs:quetiapine",
+          "drugs:risperidone",
+          "treatments:tx-aripiprazole",
+          "treatments:tx-clozapine-trs",
+          "treatments:tx-crt",
+          "treatments:tx-ect-depression",
+          "treatments:tx-family-bipolar",
+          "treatments:tx-haloperidol",
+          "treatments:tx-lithium-bipolar",
+          "treatments:tx-lithium-bipolar2",
+          "treatments:tx-olanzapine",
+          "treatments:tx-psychoeducation-bipolar",
+          "treatments:tx-psychoeducation-bipolar2",
+          "treatments:tx-quetiapine",
+          "treatments:tx-risperidone",
+          "treatments:tx-snri",
+          "treatments:tx-ssri",
+          "treatments:tx-valproate-bipolar"
+        ]
+      }
+    },
+    {
+      "id": "iuphar",
+      "type": "database",
+      "title": "IUPHAR/BPS Guide to Pharmacology: curated receptor, signalling and distribution data",
+      "authors": "International Union of Basic and Clinical Pharmacology / British Pharmacological Society",
+      "year": null,
+      "journal": null,
+      "url": "https://www.guidetopharmacology.org/",
+      "doi": null,
+      "pmid": null,
+      "usage": {
+        "total": 96,
+        "disorder": [
+          "adhd",
+          "asd",
+          "bipolar-1",
+          "bipolar-2",
+          "gad",
+          "mdd",
+          "ocd",
+          "panic",
+          "ptsd",
+          "sad"
+        ],
+        "circuit": [
+          "cholinergic_memory_arousal",
+          "habenula_aversion_pathway",
+          "noradrenergic_lc_pathway",
+          "serotonergic_raphe_pathway",
+          "sleep_circadian_pathway",
+          "tuberoinfundibular_pathway"
+        ],
+        "sensory": [
+          "integrative-executive-motor-reward",
+          "neuron-fire-rule",
+          "sensory-taste",
+          "sensory-touch"
+        ],
+        "structure": [
+          "brainstem",
+          "deep-grey",
+          "diencephalon",
+          "white-matter-tracts"
+        ],
+        "registry": [
+          "drugs:amitriptyline",
+          "drugs:atenolol",
+          "drugs:atomoxetine",
+          "drugs:bupropion",
+          "drugs:buspirone",
+          "drugs:carbamazepine",
+          "drugs:clomipramine",
+          "drugs:diazepam",
+          "drugs:duloxetine",
+          "drugs:escitalopram",
+          "drugs:esketamine",
+          "drugs:fluoxetine",
+          "drugs:fluvoxamine",
+          "drugs:guanfacine",
+          "drugs:hydroxyzine",
+          "drugs:lamotrigine",
+          "drugs:lisdexamfetamine",
+          "drugs:lithium",
+          "drugs:lurasidone",
+          "drugs:melatonin",
+          "drugs:methylphenidate",
+          "drugs:mirtazapine",
+          "drugs:paroxetine",
+          "drugs:prazosin",
+          "drugs:pregabalin",
+          "drugs:propranolol",
+          "drugs:sertraline",
+          "drugs:valproate",
+          "drugs:venlafaxine",
+          "genes:GRIA1",
+          "genes:PARK2",
+          "genes:SLC6A4",
+          "receptors:ADRA1A",
+          "receptors:ADRA2A",
+          "receptors:ADRB1",
+          "receptors:CHRM1",
+          "receptors:CHRM2",
+          "receptors:CHRM3",
+          "receptors:CHRM4",
+          "receptors:DRD2",
+          "receptors:DRD4",
+          "receptors:GRIA1",
+          "receptors:GRIN2A",
+          "receptors:GRIN2B",
+          "receptors:HRH1",
+          "receptors:HTR1A",
+          "receptors:HTR2A",
+          "receptors:HTR2C",
+          "receptors:HTR3A",
+          "receptors:NTRK2",
+          "receptors:SLC6A3",
+          "receptors:SLC6A4",
+          "receptors:TAAR1",
+          "treatments:tx-atomoxetine",
+          "treatments:tx-bupropion",
+          "treatments:tx-clomipramine-ocd",
+          "treatments:tx-esketamine",
+          "treatments:tx-guanfacine",
+          "treatments:tx-lisdexamfetamine",
+          "treatments:tx-lurasidone-bipolar",
+          "treatments:tx-lurasidone-bipolar2",
+          "treatments:tx-methylphenidate",
+          "treatments:tx-mirtazapine",
+          "treatments:tx-prazosin-ptsd",
+          "treatments:tx-sleep-asd",
+          "treatments:tx-snri",
+          "treatments:tx-ssri",
+          "treatments:tx-ssri-escitalopram",
+          "treatments:tx-ssri-ocd",
+          "treatments:tx-ssri-sertraline",
+          "treatments:tx-tca",
+          "treatments:tx-valproate-bipolar"
+        ]
+      }
+    },
+    {
+      "id": "braininfo-neurolog",
+      "type": "database",
+      "title": "NeuroNames / BrainInfo — standard neuroanatomical nomenclature",
+      "authors": "University of Washington, Department of Biological Structure",
+      "year": null,
+      "journal": null,
+      "url": "https://braininfo.rprc.washington.edu/",
+      "doi": null,
+      "pmid": null,
+      "usage": {
+        "total": 11,
+        "structure": [
+          "arteries",
+          "brainstem",
+          "cerebellum",
+          "cortex",
+          "cranial-nerves",
+          "deep-grey",
+          "diencephalon",
+          "meninges-dura",
+          "veins-sinuses",
+          "ventricular-system",
+          "white-matter-tracts"
+        ]
+      }
+    },
+    {
+      "id": "nih-neuroanatomy",
+      "type": "database",
+      "title": "NIH Neuroanatomy Video Lab: Brain Dissections",
+      "authors": "National Institute of Neurological Disorders and Stroke",
+      "year": null,
+      "journal": null,
+      "url": "https://www.ninds.nih.gov/",
+      "doi": null,
+      "pmid": null,
+      "usage": {
+        "total": 6,
+        "structure": [
+          "brainstem",
+          "cerebellum",
+          "cortex",
+          "deep-grey",
+          "ventricular-system",
+          "white-matter-tracts"
+        ]
+      }
+    },
+    {
+      "id": "pdsp",
+      "type": "database",
+      "title": "PDSP Ki database: public-domain receptor binding affinities",
+      "authors": "NIMH Psychoactive Drug Screening Program, University of North Carolina",
+      "year": null,
+      "journal": null,
+      "url": "https://pdspdb.unc.edu/databases/kidb.php",
+      "doi": null,
+      "pmid": null,
+      "usage": {
+        "total": 14,
+        "clinical": [
+          "drug:aripiprazole",
+          "drug:bupropion",
+          "drug:buspirone",
+          "drug:clonazepam",
+          "drug:clozapine",
+          "drug:escitalopram",
+          "drug:esketamine",
+          "drug:methylphenidate",
+          "drug:mirtazapine",
+          "drug:olanzapine",
+          "drug:quetiapine",
+          "drug:risperidone",
+          "drug:sertraline",
+          "drug:venlafaxine"
+        ]
+      }
+    },
+    {
+      "id": "schema-browser",
+      "type": "database",
+      "title": "SCHEMA: Schizophrenia exome meta-analysis browser (rare coding variants in ten genes)",
+      "authors": "Broad Institute / SCHEMA consortium",
+      "year": null,
+      "journal": null,
+      "url": "https://schema.broadinstitute.org",
+      "doi": null,
+      "pmid": null,
+      "usage": {
+        "total": 4,
+        "disorder": [
+          "schizophrenia"
+        ],
+        "registry": [
+          "genes:GRIA3",
+          "genes:GRIN2A",
+          "genes:SETD1A"
+        ]
+      }
+    },
+    {
+      "id": "nice-cg159",
+      "type": "guideline",
+      "title": "Social anxiety disorder: recognition, assessment and treatment (CG159)",
+      "authors": "National Institute for Health and Care Excellence",
+      "year": null,
+      "journal": null,
+      "url": "https://www.nice.org.uk/guidance/cg159",
+      "doi": null,
+      "pmid": null,
+      "usage": {
+        "total": 8,
+        "disorder": [
+          "gad",
+          "sad"
+        ],
+        "registry": [
+          "drugs:propranolol",
+          "receptors:ADRB1",
+          "treatments:tx-benzo-sad",
+          "treatments:tx-cbt-sad",
+          "treatments:tx-propranolol-sad",
+          "treatments:tx-ssri-sad"
+        ]
+      }
+    },
+    {
+      "id": "wfsbp-guidelines",
+      "type": "guideline",
+      "title": "WFSBP treatment guidelines and consensus papers",
+      "authors": "World Federation of Societies of Biological Psychiatry",
+      "year": null,
+      "journal": null,
+      "url": "https://www.wfsbp.org/educational-activities/treatment-guidelines-and-consensus-papers",
+      "doi": null,
+      "pmid": null,
+      "usage": {
+        "total": 2,
+        "structure": [
+          "deep-grey",
+          "diencephalon"
+        ]
+      }
+    },
+    {
+      "id": "z-anatomy",
+      "type": "database",
+      "title": "Z-Anatomy / BodyParts3D (DBCLS) — 3D segmented brain atlas (CC BY-SA 4.0)",
+      "authors": "Database Center for Life Science (DBCLS)",
+      "year": null,
+      "journal": null,
+      "url": "https://z-anatomy.org/",
+      "doi": null,
+      "pmid": null,
+      "usage": {
+        "total": 1,
+        "structure": [
+          "brainstem"
+        ]
+      }
+    }
+  ],
+  "disorders": [
+    {
+      "id": "adhd",
+      "name": "Attention deficit hyperactivity disorder",
+      "block": "Neurodevelopmental disorders",
+      "claims": 35,
+      "refs": 56,
+      "sourceIds": [
+        "icd11-browser",
+        "dsm5tr-overview",
+        "nice-ng87",
+        "hoogman-adhd-sub-2017",
+        "hoogman-adhd-cort-2019",
+        "enigma-cross-disorder-2020",
+        "enigma-toolbox",
+        "iuphar",
+        "adhd-stimulant-genetics-2026"
+      ],
+      "evidence": {
+        "established": 5,
+        "strong": 27,
+        "moderate": 3
+      },
+      "quizItems": 16,
+      "quizSourced": 16,
+      "treatments": 6,
+      "guidelines": 0,
+      "effectSizes": 5
+    },
+    {
+      "id": "asd",
+      "name": "Autism spectrum disorder",
+      "block": "Neurodevelopmental disorders",
+      "claims": 34,
+      "refs": 55,
+      "sourceIds": [
+        "icd11-browser",
+        "dsm5tr-overview",
+        "nice-cg128",
+        "enigma-asd-2018",
+        "enigma-asd-group",
+        "asd-sex-2025",
+        "asd-cort-meta-2024",
+        "hoogman-adhd-sub-2017",
+        "asd-rare-2022",
+        "enigma-cross-disorder-2020",
+        "iuphar"
+      ],
+      "evidence": {
+        "established": 3,
+        "strong": 25,
+        "moderate": 6
+      },
+      "quizItems": 16,
+      "quizSourced": 16,
+      "treatments": 5,
+      "guidelines": 0,
+      "effectSizes": 5
+    },
+    {
+      "id": "bipolar-1",
+      "name": "Bipolar type I disorder",
+      "block": "Mood (affective) disorders",
+      "claims": 33,
+      "refs": 52,
+      "sourceIds": [
+        "icd11-browser",
+        "dsm5tr-overview",
+        "canmat-bipolar-2018-summary",
+        "enigma-bipolar-cortical-2018",
+        "bipolar-exome-akap11-2022",
+        "enigma-bipolar-longitudinal-2022",
+        "ips-cpg",
+        "canmat-bipolar-recommendations-2021",
+        "enigma-subcort-mega-2023",
+        "enigma-subcort-2016",
+        "enigma-bipolar-meds-2026",
+        "lithium-volumes-2025",
+        "iuphar",
+        "schema-paper",
+        "bipolar-de-novo-2021",
+        "misiak-2021-inflammation",
+        "lefaucheur-2020-rtms"
+      ],
+      "evidence": {
+        "established": 7,
+        "strong": 19,
+        "moderate": 6,
+        "emerging": 1
+      },
+      "quizItems": 16,
+      "quizSourced": 16,
+      "treatments": 11,
+      "guidelines": 0,
+      "effectSizes": 3
+    },
+    {
+      "id": "bipolar-2",
+      "name": "Bipolar type II disorder",
+      "block": "Mood (affective) disorders",
+      "claims": 28,
+      "refs": 46,
+      "sourceIds": [
+        "icd11-browser",
+        "dsm5tr-overview",
+        "canmat-bipolar-2018-summary",
+        "canmat-bipolar-recommendations-2021",
+        "ips-cpg",
+        "bipolar-exome-akap11-2022",
+        "enigma-bipolar-cortical-2018",
+        "enigma-bipolar-longitudinal-2022",
+        "enigma-subcort-mega-2023",
+        "enigma-subcort-2016",
+        "iuphar",
+        "pgc3-2022",
+        "enigma-bipolar-meds-2026",
+        "misiak-2021-inflammation"
+      ],
+      "evidence": {
+        "established": 6,
+        "strong": 17,
+        "moderate": 4,
+        "emerging": 1
+      },
+      "quizItems": 16,
+      "quizSourced": 16,
+      "treatments": 7,
+      "guidelines": 0,
+      "effectSizes": 2
+    },
+    {
+      "id": "gad",
+      "name": "Generalized anxiety disorder",
+      "block": "Anxiety or fear-related disorders",
+      "claims": 28,
+      "refs": 44,
+      "sourceIds": [
+        "icd11-browser",
+        "dsm5tr-overview",
+        "wfsbp-anxiety-2023",
+        "nice-cg113",
+        "enigma-cross-disorder-2020",
+        "sad-neuroimaging-2014",
+        "iuphar",
+        "gad-gwas-2017",
+        "nice-cg159"
+      ],
+      "evidence": {
+        "established": 6,
+        "strong": 11,
+        "moderate": 7,
+        "emerging": 4
+      },
+      "quizItems": 16,
+      "quizSourced": 16,
+      "treatments": 7,
+      "guidelines": 0,
+      "effectSizes": 0
+    },
+    {
+      "id": "mdd",
+      "name": "Major depressive disorder",
+      "block": "Mood (affective) disorders",
+      "claims": 39,
+      "refs": 61,
+      "sourceIds": [
+        "icd11-browser",
+        "dsm5tr-overview",
+        "canmat-depression-2023",
+        "enigma-mdd-subcort-2016",
+        "enigma-mdd-cortical-2017",
+        "enigma-mdd-dti-2020",
+        "nice-ng222",
+        "ips-cpg",
+        "pgc-depression-2019",
+        "iuphar",
+        "ketamine-dep-2026",
+        "misiak-2021-inflammation",
+        "enigma-mdd-aging-2021",
+        "recover-vns-2026",
+        "lefaucheur-2020-rtms"
+      ],
+      "evidence": {
+        "established": 8,
+        "strong": 20,
+        "moderate": 10,
+        "emerging": 1
+      },
+      "quizItems": 16,
+      "quizSourced": 16,
+      "treatments": 12,
+      "guidelines": 0,
+      "effectSizes": 6
+    },
+    {
+      "id": "ocd",
+      "name": "Obsessive-compulsive disorder",
+      "block": "Obsessive-compulsive or related disorders",
+      "claims": 30,
+      "refs": 47,
+      "sourceIds": [
+        "icd11-browser",
+        "dsm5tr-overview",
+        "wfsbp-ocd-2023",
+        "ocd-neurocircuit-taxonomy-2021",
+        "cbt-ocd-meta-2015",
+        "nice-cg31",
+        "ocd-microstructure-2026",
+        "ocd-morph-endophenotype-2015",
+        "ocd-asymmetry-2020",
+        "iuphar",
+        "ocd-gwas-2013",
+        "ocd-exome-2016",
+        "misiak-2021-inflammation",
+        "ocd-neuroablation-dbs-2019",
+        "lefaucheur-2020-rtms"
+      ],
+      "evidence": {
+        "established": 7,
+        "strong": 10,
+        "moderate": 11,
+        "emerging": 2
+      },
+      "quizItems": 16,
+      "quizSourced": 16,
+      "treatments": 6,
+      "guidelines": 0,
+      "effectSizes": 1
+    },
+    {
+      "id": "panic",
+      "name": "Panic disorder",
+      "block": "Anxiety or fear-related disorders",
+      "claims": 28,
+      "refs": 44,
+      "sourceIds": [
+        "icd11-browser",
+        "dsm5tr-overview",
+        "wfsbp-anxiety-2023",
+        "nice-cg113",
+        "panic-pgs-2024",
+        "sad-neuroimaging-2014",
+        "iuphar"
+      ],
+      "evidence": {
+        "established": 4,
+        "strong": 16,
+        "moderate": 5,
+        "emerging": 3
+      },
+      "quizItems": 16,
+      "quizSourced": 16,
+      "treatments": 4,
+      "guidelines": 0,
+      "effectSizes": 0
+    },
+    {
+      "id": "ptsd",
+      "name": "Post-traumatic stress disorder",
+      "block": "Disorders specifically associated with stress",
+      "claims": 31,
+      "refs": 49,
+      "sourceIds": [
+        "icd11-browser",
+        "sadt-icd11-2022",
+        "dsm5tr-overview",
+        "vadod-ptsd-2023",
+        "logue-ptsd-2018",
+        "ptsd-psych-nma-2023",
+        "iuphar",
+        "ptsd-drug-nma-2023",
+        "duncan-ptsd-gwas-2019",
+        "nievergelt-ptsd-gwas-2019"
+      ],
+      "evidence": {
+        "established": 5,
+        "strong": 17,
+        "moderate": 8,
+        "emerging": 1
+      },
+      "quizItems": 16,
+      "quizSourced": 16,
+      "treatments": 6,
+      "guidelines": 0,
+      "effectSizes": 2
+    },
+    {
+      "id": "sad",
+      "name": "Social anxiety disorder",
+      "block": "Anxiety or fear-related disorders",
+      "claims": 29,
+      "refs": 45,
+      "sourceIds": [
+        "icd11-browser",
+        "dsm5tr-overview",
+        "wfsbp-anxiety-2023",
+        "sad-neuroimaging-2014",
+        "nice-cg159",
+        "iuphar"
+      ],
+      "evidence": {
+        "established": 3,
+        "strong": 23,
+        "moderate": 2,
+        "emerging": 1
+      },
+      "quizItems": 16,
+      "quizSourced": 16,
+      "treatments": 4,
+      "guidelines": 0,
+      "effectSizes": 0
+    },
+    {
+      "id": "schizophrenia",
+      "name": "Schizophrenia",
+      "block": "Schizophrenia and other primary psychotic disorders (ICD-11)",
+      "claims": 35,
+      "refs": 51,
+      "sourceIds": [
+        "icd11-browser",
+        "dsm5tr-overview",
+        "ips-cpg",
+        "nice-cg178",
+        "enigma-cortical-2018",
+        "enigma-subcort-2016",
+        "enigma-dti-2018",
+        "howes-kapur-2009",
+        "howes-2015",
+        "schema-paper",
+        "fda-cobenfy-2024",
+        "sekar-2016-c4",
+        "pgc3-2022",
+        "schema-browser",
+        "pgc2-2014",
+        "misiak-2021-inflammation",
+        "trrip-2017",
+        "lefaucheur-2020-rtms",
+        "fregni-2021-tdcs",
+        "nord-farde-2011",
+        "otsuka-diamond-2023",
+        "achtyes-2023-taar1"
+      ],
+      "evidence": {
+        "established": 10,
+        "strong": 15,
+        "moderate": 9,
+        "emerging": 1
+      },
+      "quizItems": 16,
+      "quizSourced": 16,
+      "treatments": 16,
+      "guidelines": 0,
+      "effectSizes": 0
+    }
+  ],
+  "circuits": [
+    {
+      "id": "cstc_loop",
+      "name": "Cortico-Striatal-Thalamic-Cortical (CSTC) Loop",
+      "categoryLabel": "Dopamine & Motor Loops",
+      "tierCode": "CIRC-CSTC-01",
+      "hops": 5,
+      "claims": 0,
+      "refs": 1,
+      "sourceIds": [
+        "ocd-neurocircuit-taxonomy-2021",
+        "ocd-neuroablation-dbs-2019",
+        "ocd-morph-endophenotype-2015",
+        "duus-neuroanatomy"
+      ],
+      "evidence": {}
+    },
+    {
+      "id": "direct_indirect_basal_ganglia",
+      "name": "Direct (Go) & Indirect (No-Go) Basal Ganglia Pathways",
+      "categoryLabel": "Dopamine & Motor Loops",
+      "tierCode": "CIRC-BG-02",
+      "hops": 4,
+      "claims": 0,
+      "refs": 1,
+      "sourceIds": [
+        "duus-neuroanatomy",
+        "gray-anatomy-42",
+        "paxinos-human-brain-atlas",
+        "nord-farde-2011"
+      ],
+      "evidence": {}
+    },
+    {
+      "id": "mesolimbic_pathway",
+      "name": "Mesolimbic Reward & Incentive Salience Pathway",
+      "categoryLabel": "Dopamine & Motor Loops",
+      "tierCode": "CIRC-MESO-02",
+      "hops": 4,
+      "claims": 0,
+      "refs": 1,
+      "sourceIds": [
+        "howes-kapur-2009",
+        "howes-2015",
+        "enigma-subcort-mega-2023",
+        "nord-farde-2011"
+      ],
+      "evidence": {}
+    },
+    {
+      "id": "mesocortical_pathway",
+      "name": "Mesocortical Cognitive & Affective Pathway",
+      "categoryLabel": "Dopamine & Motor Loops",
+      "tierCode": "CIRC-MESO-03",
+      "hops": 3,
+      "claims": 0,
+      "refs": 1,
+      "sourceIds": [
+        "howes-kapur-2009",
+        "howes-2015",
+        "pgc3-2022",
+        "enigma-cross-disorder-2020"
+      ],
+      "evidence": {}
+    },
+    {
+      "id": "nigrostriatal_pathway",
+      "name": "Nigrostriatal Dopamine Pathway",
+      "categoryLabel": "Dopamine & Motor Loops",
+      "tierCode": "CIRC-DA-NS",
+      "hops": 4,
+      "claims": 0,
+      "refs": 1,
+      "sourceIds": [
+        "duus-neuroanatomy",
+        "gray-anatomy-42",
+        "paxinos-human-brain-atlas",
+        "nord-farde-2011"
+      ],
+      "evidence": {}
+    },
+    {
+      "id": "tuberoinfundibular_pathway",
+      "name": "Tuberoinfundibular Dopamine Pathway",
+      "categoryLabel": "Monoamines, ACh & Arousal",
+      "tierCode": "CIRC-DA-TI",
+      "hops": 3,
+      "claims": 0,
+      "refs": 1,
+      "sourceIds": [
+        "duus-neuroanatomy",
+        "paxinos-human-brain-atlas",
+        "iuphar"
+      ],
+      "evidence": {}
+    },
+    {
+      "id": "serotonergic_raphe_pathway",
+      "name": "Serotonergic (5-HT) Ascending Raphe Projections",
+      "categoryLabel": "Monoamines, ACh & Arousal",
+      "tierCode": "CIRC-5HT-01",
+      "hops": 5,
+      "claims": 0,
+      "refs": 1,
+      "sourceIds": [
+        "iuphar",
+        "paxinos-human-brain-atlas",
+        "hansen-2022",
+        "wfsbp-anxiety-2023"
+      ],
+      "evidence": {}
+    },
+    {
+      "id": "noradrenergic_lc_pathway",
+      "name": "Noradrenergic (NE) Locus Coeruleus Projections",
+      "categoryLabel": "Monoamines, ACh & Arousal",
+      "tierCode": "CIRC-NE-01",
+      "hops": 4,
+      "claims": 0,
+      "refs": 1,
+      "sourceIds": [
+        "iuphar",
+        "paxinos-human-brain-atlas",
+        "wfsbp-anxiety-2023",
+        "nice-ng87"
+      ],
+      "evidence": {}
+    },
+    {
+      "id": "cholinergic_memory_arousal",
+      "name": "Cholinergic (ACh) Basal Forebrain & Septohippocampal Pathways",
+      "categoryLabel": "Monoamines, ACh & Arousal",
+      "tierCode": "CIRC-ACH-01",
+      "hops": 4,
+      "claims": 0,
+      "refs": 1,
+      "sourceIds": [
+        "iuphar",
+        "paxinos-human-brain-atlas",
+        "duus-neuroanatomy"
+      ],
+      "evidence": {}
+    },
+    {
+      "id": "sleep_circadian_pathway",
+      "name": "Circadian & Sleep–Wake Flip-Flop Circuit",
+      "categoryLabel": "Monoamines, ACh & Arousal",
+      "tierCode": "CIRC-CIRC-01",
+      "hops": 5,
+      "claims": 0,
+      "refs": 1,
+      "sourceIds": [
+        "paxinos-human-brain-atlas",
+        "duus-neuroanatomy",
+        "iuphar"
+      ],
+      "evidence": {}
+    },
+    {
+      "id": "papez_circuit",
+      "name": "Papez Limbic Memory & Emotion Circuit",
+      "categoryLabel": "Limbic, Memory & Stress",
+      "tierCode": "CIRC-PAPZ-01",
+      "hops": 5,
+      "claims": 0,
+      "refs": 1,
+      "sourceIds": [
+        "duus-neuroanatomy",
+        "gray-anatomy-42",
+        "logue-ptsd-2018",
+        "enigma-mdd-subcort-2016"
+      ],
+      "evidence": {}
+    },
+    {
+      "id": "frontolimbic_circuit",
+      "name": "Fronto-Limbic Emotion Regulation Circuit",
+      "categoryLabel": "Limbic, Memory & Stress",
+      "tierCode": "CIRC-FLIM-05",
+      "hops": 4,
+      "claims": 0,
+      "refs": 1,
+      "sourceIds": [
+        "enigma-mdd-cortical-2017",
+        "enigma-mdd-dti-2020",
+        "sad-neuroimaging-2014",
+        "wfsbp-anxiety-2023"
+      ],
+      "evidence": {}
+    },
+    {
+      "id": "fear_extinction_circuit",
+      "name": "Fear Conditioning, Extinction & BNST Anxiety Circuit",
+      "categoryLabel": "Limbic, Memory & Stress",
+      "tierCode": "CIRC-FEAR-01",
+      "hops": 4,
+      "claims": 0,
+      "refs": 1,
+      "sourceIds": [
+        "logue-ptsd-2018",
+        "vadod-ptsd-2023",
+        "wfsbp-ocd-2023",
+        "sad-neuroimaging-2014"
+      ],
+      "evidence": {}
+    },
+    {
+      "id": "hpa_axis",
+      "name": "Hypothalamic-Pituitary-Adrenal (HPA) Axis",
+      "categoryLabel": "Limbic, Memory & Stress",
+      "tierCode": "CIRC-HPA-07",
+      "hops": 5,
+      "claims": 0,
+      "refs": 1,
+      "sourceIds": [
+        "misiak-2021-inflammation",
+        "enigma-mdd-aging-2021",
+        "enigma-mdd-subcort-2016",
+        "canmat-depression-2023"
+      ],
+      "evidence": {}
+    },
+    {
+      "id": "habenula_aversion_pathway",
+      "name": "Lateral Habenula (LHb) Aversion & Anti-Reward Pathway",
+      "categoryLabel": "Limbic, Memory & Stress",
+      "tierCode": "CIRC-LHB-01",
+      "hops": 4,
+      "claims": 0,
+      "refs": 1,
+      "sourceIds": [
+        "paxinos-human-brain-atlas",
+        "duus-neuroanatomy",
+        "iuphar",
+        "canmat-depression-2023"
+      ],
+      "evidence": {}
+    },
+    {
+      "id": "default_mode_network",
+      "name": "Default Mode Network (DMN)",
+      "categoryLabel": "Large-Scale Networks & Loops",
+      "tierCode": "CIRC-DMN-04",
+      "hops": 4,
+      "claims": 0,
+      "refs": 1,
+      "sourceIds": [
+        "enigma-mdd-cortical-2017",
+        "enigma-mdd-dti-2020",
+        "pgc-depression-2019",
+        "enigma-cross-disorder-2020"
+      ],
+      "evidence": {}
+    },
+    {
+      "id": "salience_network",
+      "name": "Salience Network (SN)",
+      "categoryLabel": "Large-Scale Networks & Loops",
+      "tierCode": "CIRC-SALI-06",
+      "hops": 4,
+      "claims": 0,
+      "refs": 1,
+      "sourceIds": [
+        "enigma-cross-disorder-2020",
+        "sad-neuroimaging-2014",
+        "wfsbp-anxiety-2023",
+        "howes-2015"
+      ],
+      "evidence": {}
+    },
+    {
+      "id": "central_executive_network",
+      "name": "Central Executive Network (CEN / Frontoparietal)",
+      "categoryLabel": "Large-Scale Networks & Loops",
+      "tierCode": "CIRC-CEN-01",
+      "hops": 3,
+      "claims": 0,
+      "refs": 1,
+      "sourceIds": [
+        "hoogman-adhd-cort-2019",
+        "hoogman-adhd-sub-2017",
+        "enigma-mdd-cortical-2017",
+        "duus-neuroanatomy"
+      ],
+      "evidence": {}
+    },
+    {
+      "id": "cerebello_thalamo_cortical",
+      "name": "Cerebello-Thalamo-Cortical Loop (Cognitive Dysmetria)",
+      "categoryLabel": "Large-Scale Networks & Loops",
+      "tierCode": "CIRC-CTC-01",
+      "hops": 4,
+      "claims": 0,
+      "refs": 1,
+      "sourceIds": [
+        "enigma-cross-disorder-2020",
+        "enigma-asd-2018",
+        "duus-neuroanatomy",
+        "gray-anatomy-42"
+      ],
+      "evidence": {}
+    }
+  ],
+  "sensory": [
+    {
+      "id": "neuron-fire-rule",
+      "name": "The Neuron — How Every Pathway Signal Starts",
+      "stations": 4,
+      "claims": 4,
+      "refs": 4,
+      "sourceIds": [
+        "openstax-a-p",
+        "duus-neuroanatomy",
+        "ppt-high-tech-brain",
+        "iuphar",
+        "enigma-mdd-dti-2020",
+        "enigma-dti-2018"
+      ],
+      "evidence": {
+        "strong": 2,
+        "established": 2
+      }
+    },
+    {
+      "id": "sensory-sight",
+      "name": "Sight — Retina to Visual Cortex (Visual Processing System)",
+      "stations": 9,
+      "claims": 9,
+      "refs": 9,
+      "sourceIds": [
+        "openstax-a-p",
+        "gray-anatomy-42",
+        "ppt-high-tech-brain",
+        "duus-neuroanatomy",
+        "enigma-cross-disorder-2020",
+        "enigma-asd-2018",
+        "sad-neuroimaging-2014",
+        "logue-ptsd-2018",
+        "hoogman-adhd-cort-2019"
+      ],
+      "evidence": {
+        "moderate": 4,
+        "anatomy-textbook": 4,
+        "strong": 1
+      }
+    },
+    {
+      "id": "sensory-smell",
+      "name": "Smell — The Only Sense That Skips the Thalamus",
+      "stations": 5,
+      "claims": 5,
+      "refs": 5,
+      "sourceIds": [
+        "gray-anatomy-42",
+        "openstax-a-p",
+        "enigma-mdd-cortical-2017",
+        "duus-neuroanatomy",
+        "logue-ptsd-2018",
+        "ocd-neurocircuit-taxonomy-2021",
+        "enigma-mdd-subcort-2016"
+      ],
+      "evidence": {
+        "moderate": 2,
+        "anatomy-textbook": 1,
+        "strong": 2
+      }
+    },
+    {
+      "id": "sensory-taste",
+      "name": "Taste — Tongue to Insula",
+      "stations": 5,
+      "claims": 5,
+      "refs": 5,
+      "sourceIds": [
+        "openstax-a-p",
+        "gray-anatomy-42",
+        "duus-neuroanatomy",
+        "recover-vns-2026",
+        "enigma-cross-disorder-2020",
+        "ocd-neurocircuit-taxonomy-2021",
+        "iuphar"
+      ],
+      "evidence": {
+        "moderate": 2,
+        "anatomy-textbook": 1,
+        "strong": 2
+      }
+    },
+    {
+      "id": "sensory-touch",
+      "name": "Touch, Pain & Temperature — Skin to Somatosensory Cortex",
+      "stations": 6,
+      "claims": 6,
+      "refs": 6,
+      "sourceIds": [
+        "openstax-a-p",
+        "gray-anatomy-42",
+        "ppt-high-tech-brain",
+        "duus-neuroanatomy",
+        "enigma-cross-disorder-2020",
+        "logue-ptsd-2018",
+        "ocd-asymmetry-2020",
+        "canmat-depression-2023",
+        "iuphar"
+      ],
+      "evidence": {
+        "moderate": 2,
+        "anatomy-textbook": 2,
+        "strong": 2
+      }
+    },
+    {
+      "id": "sensory-hearing",
+      "name": "Hearing — Cochlea to Wernicke's Area",
+      "stations": 6,
+      "claims": 6,
+      "refs": 6,
+      "sourceIds": [
+        "openstax-a-p",
+        "gray-anatomy-42",
+        "ppt-high-tech-brain",
+        "duus-neuroanatomy",
+        "logue-ptsd-2018",
+        "howes-kapur-2009",
+        "enigma-cross-disorder-2020",
+        "pgc3-2022"
+      ],
+      "evidence": {
+        "moderate": 2,
+        "anatomy-textbook": 1,
+        "strong": 3
+      }
+    },
+    {
+      "id": "sensory-balance",
+      "name": "Balance & Acceleration — Vestibular System (the inner gyroscope)",
+      "stations": 5,
+      "claims": 5,
+      "refs": 5,
+      "sourceIds": [
+        "openstax-a-p",
+        "gray-anatomy-42",
+        "ppt-high-tech-brain",
+        "duus-neuroanatomy",
+        "hoogman-adhd-cort-2019",
+        "enigma-cross-disorder-2020",
+        "enigma-asd-2018"
+      ],
+      "evidence": {
+        "moderate": 4,
+        "anatomy-textbook": 1
+      }
+    },
+    {
+      "id": "sensory-proprioception",
+      "name": "Joint Position (Proprioception) — Knowing Where Your Limbs Are",
+      "stations": 5,
+      "claims": 5,
+      "refs": 5,
+      "sourceIds": [
+        "openstax-a-p",
+        "gray-anatomy-42",
+        "duus-neuroanatomy",
+        "ocd-asymmetry-2020",
+        "canmat-depression-2023"
+      ],
+      "evidence": {
+        "moderate": 1,
+        "anatomy-textbook": 2,
+        "strong": 2
+      }
+    },
+    {
+      "id": "sensory-facial-expressions",
+      "name": "Facial Expressions — Produced and Read Automatically",
+      "stations": 6,
+      "claims": 6,
+      "refs": 6,
+      "sourceIds": [
+        "duus-neuroanatomy",
+        "gray-anatomy-42",
+        "wfsbp-longterm-2012",
+        "nice-cg178",
+        "canmat-depression-2023",
+        "enigma-asd-2018",
+        "sad-neuroimaging-2014",
+        "enigma-cross-disorder-2020",
+        "logue-ptsd-2018",
+        "ocd-neurocircuit-taxonomy-2021"
+      ],
+      "evidence": {
+        "established": 1,
+        "moderate": 4,
+        "strong": 1
+      }
+    },
+    {
+      "id": "integrative-executive-motor-reward",
+      "name": "Executive Control of Behaviour — Prefrontal Brakes, Reward and Motor Output",
+      "stations": 5,
+      "claims": 5,
+      "refs": 5,
+      "sourceIds": [
+        "lefaucheur-2020-rtms",
+        "canmat-depression-2023",
+        "hoogman-adhd-cort-2019",
+        "ocd-neurocircuit-taxonomy-2021",
+        "logue-ptsd-2018",
+        "enigma-mdd-cortical-2017",
+        "enigma-cross-disorder-2020",
+        "duus-neuroanatomy",
+        "howes-kapur-2009",
+        "iuphar",
+        "nice-cg178",
+        "wfsbp-longterm-2012"
+      ],
+      "evidence": {
+        "strong": 4,
+        "moderate": 1
+      }
+    },
+    {
+      "id": "integrative-cerebellar-learning",
+      "name": "Cerebellar Learning — Habits, Skills and Error Correction",
+      "stations": 4,
+      "claims": 4,
+      "refs": 4,
+      "sourceIds": [
+        "duus-neuroanatomy",
+        "gray-anatomy-42",
+        "openstax-a-p",
+        "enigma-asd-2018",
+        "enigma-cross-disorder-2020",
+        "nice-cg178"
+      ],
+      "evidence": {
+        "moderate": 3,
+        "strong": 1
+      }
+    }
+  ],
+  "structures": [
+    {
+      "id": "arteries",
+      "label": "Arteries (circle of Willis)",
+      "entries": 24,
+      "claims": 96,
+      "refs": 96,
+      "sourceIds": [
+        "gray-anatomy-42",
+        "openstax-a-p",
+        "braininfo-neurolog",
+        "duus-neuroanatomy",
+        "enigma-mdd-dti-2020",
+        "canmat-depression-2023",
+        "enigma-cross-disorder-2020",
+        "pgc3-2022",
+        "enigma-mdd-cortical-2017",
+        "panic-pgs-2024",
+        "enigma-asd-2018",
+        "wfsbp-longterm-2012",
+        "ocd-neurocircuit-taxonomy-2021",
+        "hoogman-adhd-sub-2017",
+        "logue-ptsd-2018",
+        "hoogman-adhd-cort-2019",
+        "howes-kapur-2009"
+      ],
+      "evidence": {
+        "anatomy-textbook": 24,
+        "strong": 25,
+        "moderate": 27,
+        "established": 19,
+        "hypothesis": 1
+      }
+    },
+    {
+      "id": "brainstem",
+      "label": "Brainstem",
+      "entries": 19,
+      "claims": 92,
+      "refs": 92,
+      "sourceIds": [
+        "gray-anatomy-42",
+        "openstax-a-p",
+        "braininfo-neurolog",
+        "nih-neuroanatomy",
+        "duus-neuroanatomy",
+        "paxinos-human-brain-atlas",
+        "howes-kapur-2009",
+        "pgc3-2022",
+        "iuphar",
+        "logue-ptsd-2018",
+        "canmat-depression-2023",
+        "panic-pgs-2024",
+        "hoogman-adhd-cort-2019",
+        "enigma-cross-disorder-2020",
+        "enigma-asd-2018",
+        "z-anatomy",
+        "nord-farde-2011",
+        "sad-neuroimaging-2014",
+        "wfsbp-longterm-2012"
+      ],
+      "evidence": {
+        "anatomy-textbook": 24,
+        "strong": 27,
+        "established": 19,
+        "moderate": 14,
+        "hypothesis": 4,
+        "schematic": 4
+      }
+    },
+    {
+      "id": "cerebellum",
+      "label": "Cerebellum",
+      "entries": 22,
+      "claims": 93,
+      "refs": 93,
+      "sourceIds": [
+        "gray-anatomy-42",
+        "openstax-a-p",
+        "braininfo-neurolog",
+        "nih-neuroanatomy",
+        "duus-neuroanatomy",
+        "paxinos-human-brain-atlas",
+        "enigma-asd-2018",
+        "hoogman-adhd-sub-2017",
+        "enigma-cross-disorder-2020",
+        "sad-neuroimaging-2014"
+      ],
+      "evidence": {
+        "anatomy-textbook": 24,
+        "strong": 9,
+        "moderate": 37,
+        "established": 3,
+        "hypothesis": 20
+      }
+    },
+    {
+      "id": "cortex",
+      "label": "Cortex – gyri, sulci & lobes",
+      "entries": 52,
+      "claims": 220,
+      "refs": 220,
+      "sourceIds": [
+        "gray-anatomy-42",
+        "openstax-a-p",
+        "braininfo-neurolog",
+        "nih-neuroanatomy",
+        "paxinos-human-brain-atlas",
+        "duus-neuroanatomy",
+        "pgc-depression-2019",
+        "enigma-mdd-cortical-2017",
+        "pgc3-2022",
+        "enigma-cross-disorder-2020",
+        "lefaucheur-2020-rtms",
+        "canmat-depression-2023",
+        "hoogman-adhd-cort-2019",
+        "nice-cg178",
+        "logue-ptsd-2018",
+        "ocd-asymmetry-2020",
+        "howes-kapur-2009",
+        "ocd-neurocircuit-taxonomy-2021",
+        "enigma-asd-2018",
+        "sad-neuroimaging-2014",
+        "enigma-mdd-subcort-2016"
+      ],
+      "evidence": {
+        "anatomy-textbook": 58,
+        "strong": 57,
+        "established": 44,
+        "moderate": 52,
+        "hypothesis": 9
+      }
+    },
+    {
+      "id": "cranial-nerves",
+      "label": "Cranial nerves (I–XII)",
+      "entries": 12,
+      "claims": 51,
+      "refs": 51,
+      "sourceIds": [
+        "gray-anatomy-42",
+        "openstax-a-p",
+        "braininfo-neurolog",
+        "duus-neuroanatomy",
+        "pgc3-2022",
+        "enigma-mdd-cortical-2017",
+        "canmat-depression-2023",
+        "nice-ng222",
+        "wfsbp-longterm-2012",
+        "sad-neuroimaging-2014",
+        "panic-pgs-2024",
+        "nice-cg178",
+        "recover-vns-2026"
+      ],
+      "evidence": {
+        "anatomy-textbook": 15,
+        "strong": 13,
+        "moderate": 11,
+        "established": 11,
+        "hypothesis": 1
+      }
+    },
+    {
+      "id": "deep-grey",
+      "label": "Deep grey / basal ganglia",
+      "entries": 10,
+      "claims": 75,
+      "refs": 75,
+      "sourceIds": [
+        "gray-anatomy-42",
+        "openstax-a-p",
+        "braininfo-neurolog",
+        "nih-neuroanatomy",
+        "paxinos-human-brain-atlas",
+        "duus-neuroanatomy",
+        "iuphar",
+        "pgc-depression-2019",
+        "ocd-neurocircuit-taxonomy-2021",
+        "nice-cg31",
+        "hoogman-adhd-sub-2017",
+        "hoogman-adhd-cort-2019",
+        "howes-kapur-2009",
+        "nord-farde-2011",
+        "enigma-adhd-group",
+        "wfsbp-longterm-2012",
+        "wfsbp-guidelines",
+        "ocd-neuroablation-dbs-2019",
+        "canmat-depression-2023",
+        "enigma-mdd-subcort-2016",
+        "pgc3-2022",
+        "sad-neuroimaging-2014",
+        "logue-ptsd-2018",
+        "enigma-cross-disorder-2020",
+        "nice-ng222",
+        "ketamine-dep-2026"
+      ],
+      "evidence": {
+        "anatomy-textbook": 20,
+        "moderate": 21,
+        "strong": 21,
+        "established": 9,
+        "emerging": 3,
+        "hypothesis": 1
+      }
+    },
+    {
+      "id": "diencephalon",
+      "label": "Diencephalon (thalamus, hypothalamus)",
+      "entries": 20,
+      "claims": 100,
+      "refs": 100,
+      "sourceIds": [
+        "gray-anatomy-42",
+        "openstax-a-p",
+        "braininfo-neurolog",
+        "paxinos-human-brain-atlas",
+        "duus-neuroanatomy",
+        "enigma-subcort-2016",
+        "enigma-cross-disorder-2020",
+        "pgc3-2022",
+        "logue-ptsd-2018",
+        "canmat-depression-2023",
+        "howes-kapur-2009",
+        "enigma-asd-2018",
+        "iuphar",
+        "ocd-neurocircuit-taxonomy-2021",
+        "wfsbp-guidelines",
+        "nice-ng222",
+        "nice-cg128",
+        "wfsbp-longterm-2012",
+        "sad-neuroimaging-2014"
+      ],
+      "evidence": {
+        "anatomy-textbook": 32,
+        "strong": 24,
+        "moderate": 22,
+        "hypothesis": 4,
+        "established": 16,
+        "emerging": 2
+      }
+    },
+    {
+      "id": "meninges-dura",
+      "label": "Meninges & dura (falx, tentorium)",
+      "entries": 2,
+      "claims": 10,
+      "refs": 10,
+      "sourceIds": [
+        "gray-anatomy-42",
+        "openstax-a-p",
+        "braininfo-neurolog",
+        "duus-neuroanatomy"
+      ],
+      "evidence": {
+        "anatomy-textbook": 4,
+        "strong": 2,
+        "moderate": 2,
+        "established": 2
+      }
+    },
+    {
+      "id": "veins-sinuses",
+      "label": "Dural venous sinuses & veins",
+      "entries": 12,
+      "claims": 48,
+      "refs": 48,
+      "sourceIds": [
+        "gray-anatomy-42",
+        "openstax-a-p",
+        "braininfo-neurolog",
+        "duus-neuroanatomy",
+        "canmat-depression-2023"
+      ],
+      "evidence": {
+        "anatomy-textbook": 12,
+        "strong": 10,
+        "moderate": 15,
+        "established": 4,
+        "hypothesis": 7
+      }
+    },
+    {
+      "id": "ventricular-system",
+      "label": "Ventricular system",
+      "entries": 6,
+      "claims": 28,
+      "refs": 28,
+      "sourceIds": [
+        "gray-anatomy-42",
+        "openstax-a-p",
+        "braininfo-neurolog",
+        "nih-neuroanatomy",
+        "duus-neuroanatomy",
+        "enigma-subcort-2016",
+        "enigma-mdd-subcort-2016",
+        "enigma-cross-disorder-2020",
+        "canmat-depression-2023"
+      ],
+      "evidence": {
+        "anatomy-textbook": 10,
+        "strong": 6,
+        "established": 5,
+        "moderate": 7
+      }
+    },
+    {
+      "id": "white-matter-tracts",
+      "label": "White-matter tracts (pathways)",
+      "entries": 30,
+      "claims": 121,
+      "refs": 121,
+      "sourceIds": [
+        "gray-anatomy-42",
+        "openstax-a-p",
+        "braininfo-neurolog",
+        "nih-neuroanatomy",
+        "duus-neuroanatomy",
+        "paxinos-human-brain-atlas",
+        "enigma-cross-disorder-2020",
+        "enigma-asd-2018",
+        "hoogman-adhd-sub-2017",
+        "logue-ptsd-2018",
+        "enigma-mdd-subcort-2016",
+        "canmat-depression-2023",
+        "sad-neuroimaging-2014",
+        "panic-pgs-2024",
+        "ketamine-dep-2026",
+        "ocd-neuroablation-dbs-2019",
+        "howes-kapur-2009",
+        "pgc3-2022",
+        "enigma-mdd-dti-2020",
+        "hoogman-adhd-cort-2019",
+        "nice-cg178",
+        "iuphar",
+        "ocd-neurocircuit-taxonomy-2021",
+        "ocd-asymmetry-2020",
+        "enigma-mdd-cortical-2017",
+        "nice-ng222",
+        "enigma-dti-2018"
+      ],
+      "evidence": {
+        "anatomy-textbook": 31,
+        "strong": 24,
+        "moderate": 40,
+        "established": 15,
+        "hypothesis": 11
+      }
+    }
+  ],
+  "clinical": {
+    "transmitters": [
+      {
+        "id": "serotonin",
+        "name": "Serotonin (5-HT)",
+        "claims": 0,
+        "refs": 0,
+        "sourceIds": []
+      },
+      {
+        "id": "dopamine",
+        "name": "Dopamine (DA)",
+        "claims": 0,
+        "refs": 0,
+        "sourceIds": []
+      },
+      {
+        "id": "norepinephrine",
+        "name": "Norepinephrine (NE)",
+        "claims": 0,
+        "refs": 0,
+        "sourceIds": []
+      },
+      {
+        "id": "gaba",
+        "name": "GABA (Gamma-Aminobutyric Acid)",
+        "claims": 0,
+        "refs": 0,
+        "sourceIds": []
+      },
+      {
+        "id": "glutamate",
+        "name": "Glutamate (Glu)",
+        "claims": 0,
+        "refs": 0,
+        "sourceIds": []
+      },
+      {
+        "id": "acetylcholine",
+        "name": "Acetylcholine (ACh)",
+        "claims": 0,
+        "refs": 0,
+        "sourceIds": []
+      }
+    ],
+    "syndromes": [
+      {
+        "id": "mdd",
+        "name": "Major Depressive Disorder",
+        "claims": 0,
+        "refs": 0,
+        "sourceIds": []
+      },
+      {
+        "id": "bipolar1",
+        "name": "Bipolar I Disorder, Manic Episode",
+        "claims": 0,
+        "refs": 0,
+        "sourceIds": []
+      },
+      {
+        "id": "schizophrenia",
+        "name": "Schizophrenia",
+        "claims": 0,
+        "refs": 0,
+        "sourceIds": []
+      },
+      {
+        "id": "gad",
+        "name": "Generalized Anxiety Disorder",
+        "claims": 0,
+        "refs": 0,
+        "sourceIds": []
+      },
+      {
+        "id": "panic_disorder",
+        "name": "Panic Disorder",
+        "claims": 0,
+        "refs": 0,
+        "sourceIds": []
+      },
+      {
+        "id": "ocd",
+        "name": "Obsessive-Compulsive Disorder",
+        "claims": 0,
+        "refs": 0,
+        "sourceIds": []
+      },
+      {
+        "id": "ptsd",
+        "name": "Post-Traumatic Stress Disorder",
+        "claims": 0,
+        "refs": 0,
+        "sourceIds": []
+      },
+      {
+        "id": "adhd",
+        "name": "Attention-Deficit/Hyperactivity Disorder",
+        "claims": 0,
+        "refs": 0,
+        "sourceIds": []
+      },
+      {
+        "id": "bpd",
+        "name": "Borderline Personality Disorder",
+        "claims": 0,
+        "refs": 0,
+        "sourceIds": []
+      },
+      {
+        "id": "trd",
+        "name": "Treatment-Resistant Depression (TRD)",
+        "claims": 0,
+        "refs": 0,
+        "sourceIds": []
+      },
+      {
+        "id": "insomnia",
+        "name": "Insomnia Disorder",
+        "claims": 0,
+        "refs": 0,
+        "sourceIds": []
+      },
+      {
+        "id": "aud",
+        "name": "Alcohol Use Disorder",
+        "claims": 0,
+        "refs": 0,
+        "sourceIds": []
+      },
+      {
+        "id": "social_anxiety",
+        "name": "Social Anxiety Disorder",
+        "claims": 0,
+        "refs": 0,
+        "sourceIds": []
+      },
+      {
+        "id": "pdd",
+        "name": "Persistent Depressive Disorder",
+        "claims": 0,
+        "refs": 0,
+        "sourceIds": []
+      },
+      {
+        "id": "parkinsonism",
+        "name": "Drug-Induced Parkinsonism / EPS",
+        "claims": 0,
+        "refs": 0,
+        "sourceIds": []
+      }
+    ],
+    "drugs": [
+      {
+        "id": "sertraline",
+        "name": "Sertraline",
+        "claims": 0,
+        "refs": 3,
+        "sourceIds": [
+          "pdsp"
+        ]
+      },
+      {
+        "id": "escitalopram",
+        "name": "Escitalopram",
+        "claims": 0,
+        "refs": 3,
+        "sourceIds": [
+          "pdsp"
+        ]
+      },
+      {
+        "id": "venlafaxine",
+        "name": "Venlafaxine",
+        "claims": 0,
+        "refs": 3,
+        "sourceIds": [
+          "pdsp"
+        ]
+      },
+      {
+        "id": "bupropion",
+        "name": "Bupropion",
+        "claims": 0,
+        "refs": 3,
+        "sourceIds": [
+          "pdsp"
+        ]
+      },
+      {
+        "id": "mirtazapine",
+        "name": "Mirtazapine",
+        "claims": 0,
+        "refs": 5,
+        "sourceIds": [
+          "pdsp"
+        ]
+      },
+      {
+        "id": "aripiprazole",
+        "name": "Aripiprazole",
+        "claims": 0,
+        "refs": 5,
+        "sourceIds": [
+          "pdsp"
+        ]
+      },
+      {
+        "id": "quetiapine",
+        "name": "Quetiapine",
+        "claims": 0,
+        "refs": 5,
+        "sourceIds": [
+          "pdsp"
+        ]
+      },
+      {
+        "id": "olanzapine",
+        "name": "Olanzapine",
+        "claims": 0,
+        "refs": 5,
+        "sourceIds": [
+          "pdsp"
+        ]
+      },
+      {
+        "id": "risperidone",
+        "name": "Risperidone",
+        "claims": 0,
+        "refs": 5,
+        "sourceIds": [
+          "pdsp"
+        ]
+      },
+      {
+        "id": "clozapine",
+        "name": "Clozapine",
+        "claims": 0,
+        "refs": 6,
+        "sourceIds": [
+          "pdsp"
+        ]
+      },
+      {
+        "id": "lithium",
+        "name": "Lithium Carbonate",
+        "claims": 0,
+        "refs": 0,
+        "sourceIds": []
+      },
+      {
+        "id": "lamotrigine",
+        "name": "Lamotrigine",
+        "claims": 0,
+        "refs": 0,
+        "sourceIds": []
+      },
+      {
+        "id": "divalproex",
+        "name": "Divalproex / Valproic Acid",
+        "claims": 0,
+        "refs": 0,
+        "sourceIds": []
+      },
+      {
+        "id": "clonazepam",
+        "name": "Clonazepam",
+        "claims": 0,
+        "refs": 1,
+        "sourceIds": [
+          "pdsp"
+        ]
+      },
+      {
+        "id": "buspirone",
+        "name": "Buspirone",
+        "claims": 0,
+        "refs": 3,
+        "sourceIds": [
+          "pdsp"
+        ]
+      },
+      {
+        "id": "methylphenidate",
+        "name": "Methylphenidate",
+        "claims": 0,
+        "refs": 2,
+        "sourceIds": [
+          "pdsp"
+        ]
+      },
+      {
+        "id": "esketamine",
+        "name": "Esketamine / Ketamine",
+        "claims": 0,
+        "refs": 2,
+        "sourceIds": [
+          "pdsp"
+        ]
+      },
+      {
+        "id": "clomipramine",
+        "name": "Clomipramine",
+        "claims": 0,
+        "refs": 0,
+        "sourceIds": []
+      },
+      {
+        "id": "fluoxetine",
+        "name": "Fluoxetine",
+        "claims": 0,
+        "refs": 0,
+        "sourceIds": []
+      },
+      {
+        "id": "duloxetine",
+        "name": "Duloxetine",
+        "claims": 0,
+        "refs": 0,
+        "sourceIds": []
+      },
+      {
+        "id": "trazodone",
+        "name": "Trazodone",
+        "claims": 0,
+        "refs": 0,
+        "sourceIds": []
+      },
+      {
+        "id": "haloperidol",
+        "name": "Haloperidol",
+        "claims": 0,
+        "refs": 0,
+        "sourceIds": []
+      },
+      {
+        "id": "lorazepam",
+        "name": "Lorazepam",
+        "claims": 0,
+        "refs": 0,
+        "sourceIds": []
+      },
+      {
+        "id": "guanfacine",
+        "name": "Guanfacine",
+        "claims": 0,
+        "refs": 0,
+        "sourceIds": []
+      }
+    ]
+  },
+  "registries": {
+    "genes": [
+      {
+        "id": "C4A",
+        "name": "Complement component 4A",
+        "claims": 1,
+        "refs": 3,
+        "sourceIds": [
+          "sekar-2016-c4",
+          "gnomad-browser",
+          "karczewski-2020-constraint"
+        ]
+      },
+      {
+        "id": "GRIN2A",
+        "name": "Glutamate ionotropic receptor NMDA type subunit 2A",
+        "claims": 1,
+        "refs": 3,
+        "sourceIds": [
+          "schema-browser",
+          "schema-paper",
+          "gnomad-browser",
+          "karczewski-2020-constraint"
+        ]
+      },
+      {
+        "id": "GRIA3",
+        "name": "Glutamate ionotropic receptor AMPA type subunit 3",
+        "claims": 1,
+        "refs": 3,
+        "sourceIds": [
+          "schema-browser",
+          "schema-paper",
+          "gnomad-browser",
+          "karczewski-2020-constraint"
+        ]
+      },
+      {
+        "id": "SETD1A",
+        "name": "SET domain containing 1A (histone methyltransferase)",
+        "claims": 1,
+        "refs": 3,
+        "sourceIds": [
+          "schema-browser",
+          "schema-paper",
+          "gnomad-browser",
+          "karczewski-2020-constraint"
+        ]
+      },
+      {
+        "id": "DEL22Q11",
+        "name": "22q11.2 deletion (DiGeorge/velocardiofacial region)",
+        "claims": 1,
+        "refs": 1,
+        "sourceIds": [
+          "enigma-consortium"
+        ]
+      },
+      {
+        "id": "AKAP11",
+        "name": "A kinase anchor protein 11",
+        "claims": 1,
+        "refs": 4,
+        "sourceIds": [
+          "bipolar-exome-akap11-2022",
+          "gnomad-browser",
+          "karczewski-2020-constraint"
+        ]
+      },
+      {
+        "id": "GSK3B",
+        "name": "Glycogen synthase kinase 3 beta",
+        "claims": 1,
+        "refs": 3,
+        "sourceIds": [
+          "bipolar-exome-akap11-2022",
+          "canmat-bipolar-2018-summary",
+          "gnomad-browser",
+          "karczewski-2020-constraint"
+        ]
+      },
+      {
+        "id": "CHD8",
+        "name": "Chromodomain helicase DNA binding protein 8",
+        "claims": 1,
+        "refs": 3,
+        "sourceIds": [
+          "bipolar-exome-akap11-2022",
+          "gnomad-browser",
+          "karczewski-2020-constraint"
+        ]
+      },
+      {
+        "id": "BDNF",
+        "name": "Brain-derived neurotrophic factor",
+        "claims": 1,
+        "refs": 3,
+        "sourceIds": [
+          "pgc-depression-2019",
+          "gnomad-browser",
+          "karczewski-2020-constraint"
+        ]
+      },
+      {
+        "id": "SLC6A4",
+        "name": "Serotonin transporter gene (SERT)",
+        "claims": 1,
+        "refs": 3,
+        "sourceIds": [
+          "iuphar",
+          "canmat-depression-2023",
+          "gnomad-browser",
+          "karczewski-2020-constraint"
+        ]
+      },
+      {
+        "id": "GRIA1",
+        "name": "Glutamate ionotropic receptor AMPA type subunit 1",
+        "claims": 1,
+        "refs": 3,
+        "sourceIds": [
+          "ketamine-dep-2026",
+          "iuphar",
+          "gnomad-browser",
+          "karczewski-2020-constraint"
+        ]
+      },
+      {
+        "id": "DLGAP1",
+        "name": "Discs large associated protein 1",
+        "claims": 1,
+        "refs": 3,
+        "sourceIds": [
+          "ocd-gwas-2013",
+          "ocd-neurocircuit-taxonomy-2021",
+          "gnomad-browser",
+          "karczewski-2020-constraint"
+        ]
+      },
+      {
+        "id": "SLC1A1",
+        "name": "Solute carrier family 1 member 1 (EAAT3)",
+        "claims": 1,
+        "refs": 3,
+        "sourceIds": [
+          "ocd-gwas-2013",
+          "ocd-neurocircuit-taxonomy-2021",
+          "gnomad-browser",
+          "karczewski-2020-constraint"
+        ]
+      },
+      {
+        "id": "BTBD3",
+        "name": "BTB domain containing 3",
+        "claims": 1,
+        "refs": 3,
+        "sourceIds": [
+          "ocd-gwas-2013",
+          "ocd-exome-2016",
+          "gnomad-browser",
+          "karczewski-2020-constraint"
+        ]
+      },
+      {
+        "id": "PARK2",
+        "name": "Parkinson's disease (PARK2) associated protein",
+        "claims": 1,
+        "refs": 3,
+        "sourceIds": [
+          "duncan-ptsd-gwas-2019",
+          "iuphar",
+          "gnomad-browser",
+          "karczewski-2020-constraint"
+        ]
+      },
+      {
+        "id": "SLC5A12",
+        "name": "Solute carrier family 5 member 12",
+        "claims": 1,
+        "refs": 3,
+        "sourceIds": [
+          "adhd-stimulant-genetics-2026",
+          "gnomad-browser",
+          "karczewski-2020-constraint"
+        ]
+      }
+    ],
+    "receptors": [
+      {
+        "id": "DRD2",
+        "name": "Dopamine D2 receptor",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "iuphar",
+          "nord-farde-2011"
+        ]
+      },
+      {
+        "id": "HTR2A",
+        "name": "Serotonin 5-HT2A receptor",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "iuphar",
+          "hansen-2022"
+        ]
+      },
+      {
+        "id": "CHRM1",
+        "name": "Muscarinic M1 receptor",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "iuphar",
+          "fda-cobenfy-2024"
+        ]
+      },
+      {
+        "id": "CHRM4",
+        "name": "Muscarinic M4 receptor",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "iuphar",
+          "fda-cobenfy-2024"
+        ]
+      },
+      {
+        "id": "GRIN2A",
+        "name": "NMDA receptor subunit epsilon-1 (GluN2A)",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "iuphar",
+          "howes-kapur-2009"
+        ]
+      },
+      {
+        "id": "HTR1A",
+        "name": "Serotonin 5-HT1A receptor",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "iuphar"
+        ]
+      },
+      {
+        "id": "SLC6A4",
+        "name": "Serotonin transporter (SERT)",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "iuphar",
+          "canmat-depression-2023"
+        ]
+      },
+      {
+        "id": "HTR2C",
+        "name": "Serotonin 5-HT2C receptor",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "iuphar"
+        ]
+      },
+      {
+        "id": "HRH1",
+        "name": "Histamine H1 receptor",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "iuphar"
+        ]
+      },
+      {
+        "id": "ADRA2A",
+        "name": "Noradrenergic alpha-2A receptor",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "iuphar"
+        ]
+      },
+      {
+        "id": "ADRA1A",
+        "name": "Noradrenergic alpha-1A receptor",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "iuphar"
+        ]
+      },
+      {
+        "id": "GRIA1",
+        "name": "AMPA receptor subunit GluA1 (GRIA1)",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "iuphar",
+          "ketamine-dep-2026"
+        ]
+      },
+      {
+        "id": "NTRK2",
+        "name": "Neurotrophic receptor tyrosine kinase 2 (TrkB)",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "iuphar",
+          "pgc-depression-2019"
+        ]
+      },
+      {
+        "id": "CHRM2",
+        "name": "Muscarinic M2 receptor",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "iuphar"
+        ]
+      },
+      {
+        "id": "TAAR1",
+        "name": "Trace amine-associated receptor 1",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "iuphar",
+          "achtyes-2023-taar1",
+          "otsuka-diamond-2023"
+        ]
+      },
+      {
+        "id": "HTR3A",
+        "name": "Serotonin 5-HT3 receptor",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "iuphar",
+          "wfsbp-anxiety-2023"
+        ]
+      },
+      {
+        "id": "ADRB1",
+        "name": "Adrenergic beta-1 receptor",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "iuphar",
+          "nice-cg159"
+        ]
+      },
+      {
+        "id": "CHRM3",
+        "name": "Muscarinic M3 receptor",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "iuphar"
+        ]
+      },
+      {
+        "id": "DRD4",
+        "name": "Dopamine D4 receptor",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "iuphar",
+          "hoogman-adhd-cort-2019"
+        ]
+      },
+      {
+        "id": "SLC6A3",
+        "name": "Dopamine transporter (DAT)",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "iuphar",
+          "adhd-stimulant-genetics-2026",
+          "nice-ng87"
+        ]
+      },
+      {
+        "id": "GRIN2B",
+        "name": "NMDA receptor subunit epsilon-2 (GluN2B)",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "iuphar",
+          "ptsd-psych-nma-2023"
+        ]
+      }
+    ],
+    "treatments": [
+      {
+        "id": "tx-risperidone",
+        "name": "tx-risperidone",
+        "claims": 4,
+        "refs": 4,
+        "sourceIds": [
+          "ips-cpg",
+          "nord-farde-2011",
+          "howes-kapur-2009",
+          "nice-cg178",
+          "ips-cpg-2025"
+        ]
+      },
+      {
+        "id": "tx-olanzapine",
+        "name": "tx-olanzapine",
+        "claims": 3,
+        "refs": 3,
+        "sourceIds": [
+          "ips-cpg",
+          "howes-kapur-2009",
+          "nice-cg178",
+          "ips-cpg-2025"
+        ]
+      },
+      {
+        "id": "tx-aripiprazole",
+        "name": "tx-aripiprazole",
+        "claims": 3,
+        "refs": 3,
+        "sourceIds": [
+          "ips-cpg",
+          "howes-kapur-2009",
+          "nice-cg178",
+          "ips-cpg-2025"
+        ]
+      },
+      {
+        "id": "tx-quetiapine",
+        "name": "tx-quetiapine",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "ips-cpg",
+          "nice-cg178",
+          "ips-cpg-2025"
+        ]
+      },
+      {
+        "id": "tx-haloperidol",
+        "name": "tx-haloperidol",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "ips-cpg",
+          "ips-cpg-2025"
+        ]
+      },
+      {
+        "id": "tx-clozapine-trs",
+        "name": "tx-clozapine-trs",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "ips-cpg",
+          "trrip-2017",
+          "nice-cg178",
+          "ips-cpg-2025"
+        ]
+      },
+      {
+        "id": "tx-xanomeline",
+        "name": "tx-xanomeline",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "fda-cobenfy-2024"
+        ]
+      },
+      {
+        "id": "tx-lai",
+        "name": "tx-lai",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "nice-cg178"
+        ]
+      },
+      {
+        "id": "tx-ect-catatonia",
+        "name": "tx-ect-catatonia",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "nice-cg178"
+        ]
+      },
+      {
+        "id": "tx-rtms-avh",
+        "name": "tx-rtms-avh",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "lefaucheur-2020-rtms"
+        ]
+      },
+      {
+        "id": "tx-rtms-neg",
+        "name": "tx-rtms-neg",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "lefaucheur-2020-rtms"
+        ]
+      },
+      {
+        "id": "tx-tdcs",
+        "name": "tx-tdcs",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "fregni-2021-tdcs"
+        ]
+      },
+      {
+        "id": "tx-cbtp",
+        "name": "tx-cbtp",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "nice-cg178"
+        ]
+      },
+      {
+        "id": "tx-family",
+        "name": "tx-family",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "nice-cg178"
+        ]
+      },
+      {
+        "id": "tx-crt",
+        "name": "tx-crt",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "ips-cpg",
+          "ips-cpg-2025"
+        ]
+      },
+      {
+        "id": "tx-csc",
+        "name": "tx-csc",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "nice-cg178"
+        ]
+      },
+      {
+        "id": "tx-ssri",
+        "name": "tx-ssri",
+        "claims": 3,
+        "refs": 3,
+        "sourceIds": [
+          "iuphar",
+          "canmat-depression-2023",
+          "ips-cpg",
+          "ips-cpg-2025"
+        ]
+      },
+      {
+        "id": "tx-ssri-sertraline",
+        "name": "tx-ssri-sertraline",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "iuphar",
+          "canmat-depression-2023"
+        ]
+      },
+      {
+        "id": "tx-ssri-escitalopram",
+        "name": "tx-ssri-escitalopram",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "iuphar",
+          "canmat-depression-2023"
+        ]
+      },
+      {
+        "id": "tx-snri",
+        "name": "tx-snri",
+        "claims": 3,
+        "refs": 3,
+        "sourceIds": [
+          "iuphar",
+          "canmat-depression-2023",
+          "ips-cpg",
+          "ips-cpg-2025"
+        ]
+      },
+      {
+        "id": "tx-mirtazapine",
+        "name": "tx-mirtazapine",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "iuphar",
+          "canmat-depression-2023"
+        ]
+      },
+      {
+        "id": "tx-bupropion",
+        "name": "tx-bupropion",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "iuphar",
+          "canmat-depression-2023"
+        ]
+      },
+      {
+        "id": "tx-tca",
+        "name": "tx-tca",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "iuphar",
+          "canmat-depression-2023"
+        ]
+      },
+      {
+        "id": "tx-esketamine",
+        "name": "tx-esketamine",
+        "claims": 3,
+        "refs": 3,
+        "sourceIds": [
+          "ketamine-dep-2026",
+          "iuphar",
+          "canmat-depression-2023"
+        ]
+      },
+      {
+        "id": "tx-ect-depression",
+        "name": "tx-ect-depression",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "canmat-depression-2023",
+          "ips-cpg"
+        ]
+      },
+      {
+        "id": "tx-rtms-depression",
+        "name": "tx-rtms-depression",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "lefaucheur-2020-rtms",
+          "canmat-depression-2023"
+        ]
+      },
+      {
+        "id": "tx-vns-depression",
+        "name": "tx-vns-depression",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "recover-vns-2026"
+        ]
+      },
+      {
+        "id": "tx-psych-depression",
+        "name": "tx-psych-depression",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "canmat-depression-2023",
+          "nice-ng222"
+        ]
+      },
+      {
+        "id": "tx-lithium-bipolar",
+        "name": "tx-lithium-bipolar",
+        "claims": 3,
+        "refs": 3,
+        "sourceIds": [
+          "canmat-bipolar-2018-summary",
+          "bipolar-exome-akap11-2022",
+          "canmat-bipolar-recommendations-2021",
+          "ips-cpg",
+          "ips-cpg-2025"
+        ]
+      },
+      {
+        "id": "tx-lithium-bipolar2",
+        "name": "tx-lithium-bipolar2",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "canmat-bipolar-2018-summary",
+          "ips-cpg",
+          "ips-cpg-2025"
+        ]
+      },
+      {
+        "id": "tx-valproate-bipolar",
+        "name": "tx-valproate-bipolar",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "canmat-bipolar-2018-summary",
+          "iuphar",
+          "ips-cpg",
+          "ips-cpg-2025"
+        ]
+      },
+      {
+        "id": "tx-quetiapine-bipolar",
+        "name": "tx-quetiapine-bipolar",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "canmat-bipolar-2018-summary"
+        ]
+      },
+      {
+        "id": "tx-quetiapine-bipolar2",
+        "name": "tx-quetiapine-bipolar2",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "canmat-bipolar-2018-summary"
+        ]
+      },
+      {
+        "id": "tx-aripiprazole-bipolar",
+        "name": "tx-aripiprazole-bipolar",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "canmat-bipolar-2018-summary"
+        ]
+      },
+      {
+        "id": "tx-lamotrigine-bipolar",
+        "name": "tx-lamotrigine-bipolar",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "canmat-bipolar-2018-summary"
+        ]
+      },
+      {
+        "id": "tx-lamotrigine-bipolar2",
+        "name": "tx-lamotrigine-bipolar2",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "canmat-bipolar-2018-summary"
+        ]
+      },
+      {
+        "id": "tx-lurasidone-bipolar",
+        "name": "tx-lurasidone-bipolar",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "canmat-bipolar-2018-summary",
+          "iuphar"
+        ]
+      },
+      {
+        "id": "tx-lurasidone-bipolar2",
+        "name": "tx-lurasidone-bipolar2",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "canmat-bipolar-2018-summary",
+          "iuphar"
+        ]
+      },
+      {
+        "id": "tx-ect-bipolar",
+        "name": "tx-ect-bipolar",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "canmat-bipolar-2018-summary"
+        ]
+      },
+      {
+        "id": "tx-rtms-bipolar",
+        "name": "tx-rtms-bipolar",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "lefaucheur-2020-rtms",
+          "canmat-bipolar-2018-summary"
+        ]
+      },
+      {
+        "id": "tx-psychoeducation-bipolar",
+        "name": "tx-psychoeducation-bipolar",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "canmat-bipolar-2018-summary",
+          "ips-cpg",
+          "ips-cpg-2025"
+        ]
+      },
+      {
+        "id": "tx-cbt-bipolar",
+        "name": "tx-cbt-bipolar",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "canmat-bipolar-2018-summary"
+        ]
+      },
+      {
+        "id": "tx-family-bipolar",
+        "name": "tx-family-bipolar",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "canmat-bipolar-2018-summary",
+          "ips-cpg",
+          "ips-cpg-2025"
+        ]
+      },
+      {
+        "id": "tx-erp-ocd",
+        "name": "tx-erp-ocd",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "cbt-ocd-meta-2015",
+          "wfsbp-ocd-2023",
+          "nice-cg31",
+          "ips-cpg-2025"
+        ]
+      },
+      {
+        "id": "tx-ssri-ocd",
+        "name": "tx-ssri-ocd",
+        "claims": 3,
+        "refs": 3,
+        "sourceIds": [
+          "wfsbp-ocd-2023",
+          "iuphar",
+          "ocd-neurocircuit-taxonomy-2021",
+          "nice-cg31",
+          "ips-cpg-2025"
+        ]
+      },
+      {
+        "id": "tx-clomipramine-ocd",
+        "name": "tx-clomipramine-ocd",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "wfsbp-ocd-2023",
+          "iuphar",
+          "nice-cg31",
+          "ips-cpg-2025"
+        ]
+      },
+      {
+        "id": "tx-risperidone-ocd",
+        "name": "tx-risperidone-ocd",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "wfsbp-ocd-2023",
+          "ips-cpg-2025"
+        ]
+      },
+      {
+        "id": "tx-rtms-ocd",
+        "name": "tx-rtms-ocd",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "ocd-neurocircuit-taxonomy-2021",
+          "lefaucheur-2020-rtms"
+        ]
+      },
+      {
+        "id": "tx-psychoeducation-bipolar2",
+        "name": "tx-psychoeducation-bipolar2",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "canmat-bipolar-2018-summary",
+          "ips-cpg",
+          "ips-cpg-2025"
+        ]
+      },
+      {
+        "id": "tx-cbt-bipolar2",
+        "name": "tx-cbt-bipolar2",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "canmat-bipolar-2018-summary"
+        ]
+      },
+      {
+        "id": "tx-ect-bipolar2",
+        "name": "tx-ect-bipolar2",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "canmat-bipolar-2018-summary"
+        ]
+      },
+      {
+        "id": "tx-dbs-ocd",
+        "name": "tx-dbs-ocd",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "ocd-neuroablation-dbs-2019",
+          "ocd-neurocircuit-taxonomy-2021"
+        ]
+      },
+      {
+        "id": "tx-ssri-gad",
+        "name": "tx-ssri-gad",
+        "claims": 3,
+        "refs": 3,
+        "sourceIds": [
+          "wfsbp-anxiety-2023",
+          "nice-cg113"
+        ]
+      },
+      {
+        "id": "tx-snri-gad",
+        "name": "tx-snri-gad",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "wfsbp-anxiety-2023",
+          "nice-cg113"
+        ]
+      },
+      {
+        "id": "tx-buspirone-gad",
+        "name": "tx-buspirone-gad",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "wfsbp-anxiety-2023"
+        ]
+      },
+      {
+        "id": "tx-pregabalin-gad",
+        "name": "tx-pregabalin-gad",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "wfsbp-anxiety-2023"
+        ]
+      },
+      {
+        "id": "tx-hydroxyzine-gad",
+        "name": "tx-hydroxyzine-gad",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "wfsbp-anxiety-2023"
+        ]
+      },
+      {
+        "id": "tx-cbt-gad",
+        "name": "tx-cbt-gad",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "wfsbp-anxiety-2023",
+          "nice-cg113"
+        ]
+      },
+      {
+        "id": "tx-benzo-gad",
+        "name": "tx-benzo-gad",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "wfsbp-anxiety-2023"
+        ]
+      },
+      {
+        "id": "tx-ssri-panic",
+        "name": "tx-ssri-panic",
+        "claims": 3,
+        "refs": 3,
+        "sourceIds": [
+          "wfsbp-anxiety-2023",
+          "nice-cg113"
+        ]
+      },
+      {
+        "id": "tx-buspirone-panic",
+        "name": "tx-buspirone-panic",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "wfsbp-anxiety-2023"
+        ]
+      },
+      {
+        "id": "tx-benzo-panic",
+        "name": "tx-benzo-panic",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "wfsbp-anxiety-2023",
+          "nice-cg113"
+        ]
+      },
+      {
+        "id": "tx-cbt-panic",
+        "name": "tx-cbt-panic",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "wfsbp-anxiety-2023",
+          "nice-cg113"
+        ]
+      },
+      {
+        "id": "tx-ssri-sad",
+        "name": "tx-ssri-sad",
+        "claims": 3,
+        "refs": 3,
+        "sourceIds": [
+          "wfsbp-anxiety-2023",
+          "nice-cg159",
+          "sad-neuroimaging-2014"
+        ]
+      },
+      {
+        "id": "tx-propranolol-sad",
+        "name": "tx-propranolol-sad",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "nice-cg159",
+          "wfsbp-anxiety-2023"
+        ]
+      },
+      {
+        "id": "tx-benzo-sad",
+        "name": "tx-benzo-sad",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "nice-cg159",
+          "wfsbp-anxiety-2023"
+        ]
+      },
+      {
+        "id": "tx-cbt-sad",
+        "name": "tx-cbt-sad",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "wfsbp-anxiety-2023",
+          "nice-cg159"
+        ]
+      },
+      {
+        "id": "tx-cpt",
+        "name": "tx-cpt",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "ptsd-psych-nma-2023",
+          "vadod-ptsd-2023"
+        ]
+      },
+      {
+        "id": "tx-pe",
+        "name": "tx-pe",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "ptsd-psych-nma-2023",
+          "vadod-ptsd-2023"
+        ]
+      },
+      {
+        "id": "tx-emdr",
+        "name": "tx-emdr",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "ptsd-psych-nma-2023",
+          "vadod-ptsd-2023"
+        ]
+      },
+      {
+        "id": "tx-ssri-ptsd",
+        "name": "tx-ssri-ptsd",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "vadod-ptsd-2023",
+          "ptsd-drug-nma-2023"
+        ]
+      },
+      {
+        "id": "tx-prazosin-ptsd",
+        "name": "tx-prazosin-ptsd",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "vadod-ptsd-2023",
+          "iuphar"
+        ]
+      },
+      {
+        "id": "tx-benzo-ptsd",
+        "name": "tx-benzo-ptsd",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "vadod-ptsd-2023"
+        ]
+      },
+      {
+        "id": "tx-methylphenidate",
+        "name": "tx-methylphenidate",
+        "claims": 3,
+        "refs": 3,
+        "sourceIds": [
+          "nice-ng87",
+          "iuphar",
+          "hoogman-adhd-cort-2019"
+        ]
+      },
+      {
+        "id": "tx-lisdexamfetamine",
+        "name": "tx-lisdexamfetamine",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "nice-ng87",
+          "iuphar"
+        ]
+      },
+      {
+        "id": "tx-atomoxetine",
+        "name": "tx-atomoxetine",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "nice-ng87",
+          "iuphar"
+        ]
+      },
+      {
+        "id": "tx-guanfacine",
+        "name": "tx-guanfacine",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "nice-ng87",
+          "iuphar"
+        ]
+      },
+      {
+        "id": "tx-parenting-adhd",
+        "name": "tx-parenting-adhd",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "nice-ng87"
+        ]
+      },
+      {
+        "id": "tx-cbt-adhd",
+        "name": "tx-cbt-adhd",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "nice-ng87"
+        ]
+      },
+      {
+        "id": "tx-rip-asd",
+        "name": "tx-rip-asd",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "nice-cg128"
+        ]
+      },
+      {
+        "id": "tx-cbt-asd",
+        "name": "tx-cbt-asd",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "nice-cg128"
+        ]
+      },
+      {
+        "id": "tx-med-asd",
+        "name": "tx-med-asd",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "nice-cg128"
+        ]
+      },
+      {
+        "id": "tx-sleep-asd",
+        "name": "tx-sleep-asd",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "nice-cg128",
+          "iuphar"
+        ]
+      },
+      {
+        "id": "tx-support-asd",
+        "name": "tx-support-asd",
+        "claims": 2,
+        "refs": 2,
+        "sourceIds": [
+          "nice-cg128"
+        ]
+      }
+    ],
+    "drugs": [
+      {
+        "id": "risperidone",
+        "name": "Risperidone",
+        "claims": 7,
+        "refs": 7,
+        "sourceIds": [
+          "ips-cpg",
+          "nord-farde-2011",
+          "nice-cg178"
+        ]
+      },
+      {
+        "id": "olanzapine",
+        "name": "Olanzapine",
+        "claims": 6,
+        "refs": 6,
+        "sourceIds": [
+          "ips-cpg",
+          "nord-farde-2011",
+          "nice-cg178"
+        ]
+      },
+      {
+        "id": "aripiprazole",
+        "name": "Aripiprazole",
+        "claims": 4,
+        "refs": 4,
+        "sourceIds": [
+          "ips-cpg",
+          "nord-farde-2011",
+          "nice-cg178"
+        ]
+      },
+      {
+        "id": "quetiapine",
+        "name": "Quetiapine",
+        "claims": 5,
+        "refs": 5,
+        "sourceIds": [
+          "ips-cpg",
+          "nord-farde-2011",
+          "nice-cg178"
+        ]
+      },
+      {
+        "id": "clozapine",
+        "name": "Clozapine",
+        "claims": 6,
+        "refs": 6,
+        "sourceIds": [
+          "ips-cpg",
+          "trrip-2017",
+          "nord-farde-2011",
+          "nice-cg178"
+        ]
+      },
+      {
+        "id": "haloperidol",
+        "name": "Haloperidol",
+        "claims": 4,
+        "refs": 4,
+        "sourceIds": [
+          "ips-cpg",
+          "wfsbp-longterm-2012",
+          "nord-farde-2011",
+          "nice-cg178"
+        ]
+      },
+      {
+        "id": "xanomeline-trospium",
+        "name": "Xanomeline-trospium",
+        "claims": 4,
+        "refs": 4,
+        "sourceIds": [
+          "fda-cobenfy-2024"
+        ]
+      },
+      {
+        "id": "fluoxetine",
+        "name": "Fluoxetine",
+        "claims": 6,
+        "refs": 6,
+        "sourceIds": [
+          "iuphar",
+          "canmat-depression-2023"
+        ]
+      },
+      {
+        "id": "sertraline",
+        "name": "Sertraline",
+        "claims": 4,
+        "refs": 4,
+        "sourceIds": [
+          "iuphar",
+          "canmat-depression-2023",
+          "nice-cg31",
+          "wfsbp-ocd-2023"
+        ]
+      },
+      {
+        "id": "escitalopram",
+        "name": "Escitalopram",
+        "claims": 4,
+        "refs": 4,
+        "sourceIds": [
+          "iuphar",
+          "canmat-depression-2023"
+        ]
+      },
+      {
+        "id": "fluvoxamine",
+        "name": "Fluvoxamine",
+        "claims": 4,
+        "refs": 4,
+        "sourceIds": [
+          "iuphar",
+          "wfsbp-ocd-2023"
+        ]
+      },
+      {
+        "id": "clomipramine",
+        "name": "Clomipramine",
+        "claims": 7,
+        "refs": 7,
+        "sourceIds": [
+          "iuphar",
+          "wfsbp-ocd-2023"
+        ]
+      },
+      {
+        "id": "amitriptyline",
+        "name": "Amitriptyline",
+        "claims": 6,
+        "refs": 6,
+        "sourceIds": [
+          "iuphar",
+          "canmat-depression-2023"
+        ]
+      },
+      {
+        "id": "venlafaxine",
+        "name": "Venlafaxine",
+        "claims": 5,
+        "refs": 5,
+        "sourceIds": [
+          "iuphar",
+          "canmat-depression-2023"
+        ]
+      },
+      {
+        "id": "duloxetine",
+        "name": "Duloxetine",
+        "claims": 4,
+        "refs": 4,
+        "sourceIds": [
+          "iuphar",
+          "canmat-depression-2023"
+        ]
+      },
+      {
+        "id": "mirtazapine",
+        "name": "Mirtazapine",
+        "claims": 6,
+        "refs": 6,
+        "sourceIds": [
+          "iuphar",
+          "canmat-depression-2023"
+        ]
+      },
+      {
+        "id": "bupropion",
+        "name": "Bupropion",
+        "claims": 4,
+        "refs": 4,
+        "sourceIds": [
+          "iuphar",
+          "canmat-depression-2023"
+        ]
+      },
+      {
+        "id": "esketamine",
+        "name": "Esketamine (intranasal)",
+        "claims": 5,
+        "refs": 5,
+        "sourceIds": [
+          "iuphar",
+          "ketamine-dep-2026"
+        ]
+      },
+      {
+        "id": "lithium",
+        "name": "Lithium",
+        "claims": 4,
+        "refs": 4,
+        "sourceIds": [
+          "canmat-bipolar-2018-summary",
+          "lithium-volumes-2025",
+          "bipolar-exome-akap11-2022",
+          "enigma-bipolar-cortical-2018",
+          "iuphar",
+          "canmat-bipolar-recommendations-2021"
+        ]
+      },
+      {
+        "id": "valproate",
+        "name": "Sodium valproate / divalproex",
+        "claims": 4,
+        "refs": 4,
+        "sourceIds": [
+          "canmat-bipolar-2018-summary",
+          "lithium-volumes-2025",
+          "iuphar"
+        ]
+      },
+      {
+        "id": "lamotrigine",
+        "name": "Lamotrigine",
+        "claims": 4,
+        "refs": 4,
+        "sourceIds": [
+          "canmat-bipolar-2018-summary",
+          "iuphar"
+        ]
+      },
+      {
+        "id": "carbamazepine",
+        "name": "Carbamazepine",
+        "claims": 4,
+        "refs": 4,
+        "sourceIds": [
+          "canmat-bipolar-2018-summary",
+          "iuphar"
+        ]
+      },
+      {
+        "id": "lurasidone",
+        "name": "Lurasidone",
+        "claims": 5,
+        "refs": 5,
+        "sourceIds": [
+          "canmat-bipolar-2018-summary",
+          "iuphar"
+        ]
+      },
+      {
+        "id": "buspirone",
+        "name": "Buspirone",
+        "claims": 4,
+        "refs": 4,
+        "sourceIds": [
+          "iuphar",
+          "wfsbp-anxiety-2023"
+        ]
+      },
+      {
+        "id": "pregabalin",
+        "name": "Pregabalin",
+        "claims": 4,
+        "refs": 4,
+        "sourceIds": [
+          "iuphar",
+          "wfsbp-anxiety-2023"
+        ]
+      },
+      {
+        "id": "hydroxyzine",
+        "name": "Hydroxyzine",
+        "claims": 4,
+        "refs": 4,
+        "sourceIds": [
+          "iuphar",
+          "wfsbp-anxiety-2023"
+        ]
+      },
+      {
+        "id": "propranolol",
+        "name": "Propranolol",
+        "claims": 4,
+        "refs": 4,
+        "sourceIds": [
+          "iuphar",
+          "nice-cg159"
+        ]
+      },
+      {
+        "id": "atenolol",
+        "name": "Atenolol",
+        "claims": 4,
+        "refs": 4,
+        "sourceIds": [
+          "iuphar",
+          "wfsbp-anxiety-2023"
+        ]
+      },
+      {
+        "id": "diazepam",
+        "name": "Diazepam",
+        "claims": 4,
+        "refs": 4,
+        "sourceIds": [
+          "iuphar",
+          "wfsbp-anxiety-2023",
+          "vadod-ptsd-2023"
+        ]
+      },
+      {
+        "id": "paroxetine",
+        "name": "Paroxetine",
+        "claims": 4,
+        "refs": 4,
+        "sourceIds": [
+          "iuphar",
+          "ptsd-drug-nma-2023",
+          "vadod-ptsd-2023",
+          "canmat-depression-2023"
+        ]
+      },
+      {
+        "id": "prazosin",
+        "name": "Prazosin",
+        "claims": 4,
+        "refs": 4,
+        "sourceIds": [
+          "iuphar",
+          "vadod-ptsd-2023"
+        ]
+      },
+      {
+        "id": "methylphenidate",
+        "name": "Methylphenidate",
+        "claims": 4,
+        "refs": 4,
+        "sourceIds": [
+          "iuphar",
+          "nice-ng87",
+          "adhd-stimulant-genetics-2026"
+        ]
+      },
+      {
+        "id": "atomoxetine",
+        "name": "Atomoxetine",
+        "claims": 4,
+        "refs": 4,
+        "sourceIds": [
+          "iuphar",
+          "nice-ng87"
+        ]
+      },
+      {
+        "id": "lisdexamfetamine",
+        "name": "Lisdexamfetamine",
+        "claims": 4,
+        "refs": 4,
+        "sourceIds": [
+          "iuphar",
+          "nice-ng87"
+        ]
+      },
+      {
+        "id": "guanfacine",
+        "name": "Guanfacine",
+        "claims": 4,
+        "refs": 4,
+        "sourceIds": [
+          "iuphar",
+          "nice-ng87"
+        ]
+      },
+      {
+        "id": "melatonin",
+        "name": "Melatonin",
+        "claims": 4,
+        "refs": 4,
+        "sourceIds": [
+          "iuphar",
+          "nice-cg128"
+        ]
+      }
+    ]
+  },
+  "audit": {
+    "unresolvedCount": 0,
+    "orphanCount": 0,
+    "orphanIds": []
+  }
+}

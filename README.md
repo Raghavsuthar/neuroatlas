@@ -31,7 +31,7 @@ Interactive 3D Brain, Neurocircuitry, Clinical Psychopharmacology, and Disorder 
   - **DNB Exam-Revision Flashcard Mode** auto-generated from disorder quiz items, drug receptor/pearls, and circuits, with **High-Yield Starred Only** filter and `localStorage`-persisted Known/Review progress.
   - **Printable One-Page Summary** (`⎙`) for disorders, drugs, and syndromes.
 - **P6 — Trust, Accessibility & Build Validation**
-  - Persistent educational disclaimer footer, About/Licences modal, ARIA live announcements, focus rings, 44px mobile touch targets, 375px responsive support, software-WebGL protection, and strict content validation wired into `npm run build`.
+  - Persistent educational disclaimer footer, About/Licences modal, ARIA live announcements, focus rings, 44px mobile touch targets, 375px responsive support, software-WebGL protection, strict content validation, and the **Evidence Hub** audit (below) wired into `npm run build`.
 
 ## Architecture & Runtime Data Flow
 
@@ -44,10 +44,11 @@ Interactive 3D Brain, Neurocircuitry, Clinical Psychopharmacology, and Disorder 
   - `/src/revision.js` — DNB flashcards & print summary sheet.
   - `/src/resident-lab.js` — Resident Lab (clinical cases, Pathways Guide, comparison tables, pinpoint drills); guide 3D buttons route into the in-brain walkthrough.
   - `/src/sensory-pathways.js` — Unified in-brain walkthrough engine for the 19 psychiatric circuits and 11 sensory/integrative pathways (sticky pins, anchored card, recall check, progress persistence, circuit pearls).
+  - `/src/evidence.js` — Evidence Hub dock tab: searchable source registry, coverage tables, and audit/level legend generated from `/data/content/generated/evidence-index.json`.
 - **Runtime Data (`/public/data/`):**
   - `/public/data/brain-atlas/` — `models/brain.glb`, `models/manifest.json`, `circuits3d.json`, `functions.json`, `function-systems.json`, `procedural-fallback.json`.
   - `/public/data/clinical/` — `circuits.json`, `transmitters.json`, `syndromes.json`, `drugs.json`, `space-map.json`.
-  - `/public/data/content/` — Runtime mirror of `/content/` (`index.json`, `markers.json`, `disorders/*.json`, `registries/*.json`).
+  - `/public/data/content/` — Runtime mirror of `/content/` (`index.json`, `markers.json`, `disorders/*.json`, `registries/*.json`, `structures/systems/*.json`, `generated/evidence-index.json`).
   - `/public/vendor/draco/` — Local Draco WASM/JS decoder files.
 
 ## Adding a New Disorder & Validating Content
@@ -58,8 +59,9 @@ Interactive 3D Brain, Neurocircuitry, Clinical Psychopharmacology, and Disorder 
 4. Run strict content validation:
    ```bash
    npm run lint:content
+   npm run lint:evidence   # cite-only audit: every sourceId/Ki/guideline ref resolves, no orphan sources
    ```
-   `npm run build` automatically executes `npm run lint:content` before `vite build`.
+   `npm run build` automatically executes `npm run lint:content` and `npm run lint:evidence` before `vite build`. Use `npm run audit:evidence` (or `node scripts/audit-evidence.mjs --json`) to regenerate `evidence-audit.json` + `content/generated/evidence-index.json` (mirrored to `public/data/content/generated/`) after any citation change.
 
 ## Brain Structure Medical Knowledge Layer (new)
 
@@ -100,6 +102,22 @@ A single learning loop stays **inside the 3D brain**: arrive at a structure, rea
 - **No dead ends:** jumping to a station's structure opens its full medical entry with a **Back to walkthrough / Next station** banner; for circuits, the walkthrough's **Full clinical sheet** keeps the walkthrough pins/card alive with a return banner. Dock circuit buttons launch the walkthrough (the clinical sheet's **Whole-circuit overlay** remains available for the static tubes view).
 - **Precision & disclosure:** `exact` mesh label exists · `proxy` nearest segmented neighbour · `schematic` marker/no mesh (VTA, raphe, locus coeruleus, retina, cochlea, adrenal cortex…) — disclosed, never fabricated as segmented geometry. The clinical sheet still carries the source model's omitted-nuclei note.
 - **Controls:** Prev / Next, ▶ auto-walk, Show whole pathway/circuit, Recall check, Full clinical sheet (circuits), or click a station's area chip to open its full structure entry. The Pathways Guide's **3D View / Show on 3D Brain** buttons launch the same in-brain walkthrough.
+
+## Evidence Hub & Cite-Only Audit — 93 Sources, 2,048 Citations, 0 Unresolved
+
+Every factual claim in NeuroAtlas is auditable from inside the app. The **Evidence (93)** dock tab (`/src/evidence.js`) reads the generated `content/generated/evidence-index.json` (mirrored to `public/data/content/generated/evidence-index.json`) produced by `scripts/audit-evidence.mjs`:
+
+- **Sources view:** all 93 registered sources, searchable by author/title/journal/DOI/PMID and filterable by publication type (guideline, meta-analysis, GWAS, database, anatomy textbook…). Each card shows DOI (`https://doi.org/…`), PubMed and publisher links, a **Copy citation** button, and usage chips showing exactly which disorders, circuits, sensory pathways, structure systems, clinical items and registry entries cite it — chips deep-link into the relevant sheet/walkthrough.
+- **Coverage view:** per-disorder claims/citations/source counts, quiz sourcing (176/176), treatment counts and evidence-level mix; per-circuit and per-sensory-pathway citation counts; per-structure-system coverage (209 entries, 934 claims); and pharmacology summary (51/51 Ki rows cite PDSP).
+- **Audit & levels view:** live audit status tiles (unresolved citations, uncited sources), the evidence-level legend (`established` 283 · `strong` 677 · `moderate` 434 · `emerging` 25 · `hypothesis` 58 · `anatomy-textbook` 266 · `schematic` 4 · `unsourced` 0), claims by content area, and the cite-only rules below.
+- **Deep links:** `#ev=<sourceId>` opens the Evidence tab on that source card; entity jumps use `evidence:<sourceId>` / `evidence-hub` keys.
+
+**Cite-only contract (enforced by `node scripts/audit-evidence.mjs --strict`, wired into `npm run build` as `lint:evidence`):**
+
+- Every claim carries an `evidence` level and `sourceIds` that resolve in `content/registries/sources.json`; any `*SourceId(s)` key is audited (including `guidelineSourceIds`, gene `constraint.sourceIds`, and drug `kiSourceId`).
+- **No orphan sources:** all 93 registered sources are cited by at least one claim. Recent gap closures: PDSP cited on all 51 clinical Ki rows (values now render on drug sheets, mapped onto registry receptor profiles via `space-map.json` `drugTargets`); the 19 psychiatric circuits now each carry topical `sourceIds` rendered as a Sources section on the circuit clinical sheet; the 2025 IPS CPG update (`ips-cpg-2025`) is cited alongside IPS guidelines on schizophrenia/bipolar/MDD/OCD treatment indications; gene gnomAD constraint metrics cite both the gnomAD browser and Karczewski et al. 2020; ENIGMA-ASD and brain-age (`enigma-mdd-aging-2021`: brain-PAD +1.08 years, Cohen's d 0.14) findings are attributed in the ASD/MDD sheets; anatomy claims cite NeuroNames (`braininfo-neurolog`) and NIH Neuroanatomy dissection resources.
+- **Honest precision:** the four brainstem schematic-marker disclosures (VTA, dorsal/medial raphe, locus coeruleus) are labelled `evidence: "schematic"` (styled `.ev-schematic`) instead of `unsourced`, matching their `precision: "schematic"` placement — approximate teaching markers are disclosed, never drawn as segmented geometry.
+- **Reproducible outputs:** `evidence-audit.json` (full audit) and `content/generated/evidence-index.json` (site-facing index) are regenerated on every audit run.
 
 ## Licences & Attribution
 

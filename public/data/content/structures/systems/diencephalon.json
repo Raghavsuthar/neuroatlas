@@ -10,9 +10,26 @@
       "category": "diencephalon",
       "side": "both",
       "precision": "exact",
-      "atlasLabels": ["Anterior nuclei of thalamus", "Mediodorsal nucleus", "Ventral anterior nucleus", "Ventral laterodorsal nucleus", "Ventral lateroventral nucleus", "Lateral geniculate body", "Medial geniculate body", "Pulvinar", "Intralaminar and lateral posterior nuclei"],
-      "synonyms": ["dorsal thalamus", "thalamus dorsalis"],
-      "ta2": ["Central nervous system", "Brain", "Diencephalon"],
+      "atlasLabels": [
+        "Anterior nuclei of thalamus",
+        "Mediodorsal nucleus",
+        "Ventral anterior nucleus",
+        "Ventral laterodorsal nucleus",
+        "Ventral lateroventral nucleus",
+        "Lateral geniculate body",
+        "Medial geniculate body",
+        "Pulvinar",
+        "Intralaminar and lateral posterior nuclei"
+      ],
+      "synonyms": [
+        "dorsal thalamus",
+        "thalamus dorsalis"
+      ],
+      "ta2": [
+        "Central nervous system",
+        "Brain",
+        "Diencephalon"
+      ],
       "anatomy": {
         "summary": "Large paired ovoid grey matter mass forming most of the diencephalon, lateral to the third ventricle; the principal sensory and association relay to the cerebral cortex. The atlas resolves its nuclei rather than a single thalamus mesh.",
         "details": [
@@ -20,7 +37,11 @@
             "id": "tha-anat-1",
             "text": "The two thalami form the lateral walls of the third ventricle, connected across the midline by the massa intermedia (interthalamic adhesion); each thalamus has anterior, medial, lateral and inferior surfaces with distinct nuclear groups.",
             "evidence": "anatomy-textbook",
-            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "sourceIds": [
+              "gray-anatomy-42",
+              "openstax-a-p",
+              "braininfo-neurolog"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "anatomy"
           },
@@ -28,7 +49,11 @@
             "id": "tha-anat-2",
             "text": "Major nuclei resolved in the atlas: anterior nuclei, mediodorsal nucleus, ventral anterior nucleus, ventral laterodorsal nucleus, ventral lateroventral nucleus, lateral geniculate body, medial geniculate body, pulvinar, intralaminar and lateral posterior nuclei.",
             "evidence": "anatomy-textbook",
-            "sourceIds": ["paxinos-human-brain-atlas", "duus-neuroanatomy"],
+            "sourceIds": [
+              "paxinos-human-brain-atlas",
+              "duus-neuroanatomy",
+              "braininfo-neurolog"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "anatomy"
           },
@@ -36,7 +61,11 @@
             "id": "tha-anat-3",
             "text": "Each nucleus has reciprocal connections with a specific cortical area and is modulated by brainstem reticular, cholinergic and monoamine inputs.",
             "evidence": "anatomy-textbook",
-            "sourceIds": ["duus-neuroanatomy", "paxinos-human-brain-atlas"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "paxinos-human-brain-atlas",
+              "braininfo-neurolog"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "histology"
           }
@@ -49,7 +78,10 @@
             "id": "tha-phys-1",
             "text": "All sensory modalities except olfaction relay through the thalamus to cortex (vision via LGN, hearing via MGN, touch/pain via ventral posterior nucleus); thalamic reticular nucleus gates attention by inhibiting relay nuclei.",
             "evidence": "strong",
-            "sourceIds": ["duus-neuroanatomy", "paxinos-human-brain-atlas"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "paxinos-human-brain-atlas"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "physiology"
           },
@@ -57,7 +89,10 @@
             "id": "tha-phys-2",
             "text": "Intralaminar nuclei and brainstem reticular activating input regulate cortical arousal and the sleep–wake cycle; thalamic spindles and delta waves characterize NREM sleep.",
             "evidence": "strong",
-            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "openstax-a-p"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "physiology"
           },
@@ -65,7 +100,10 @@
             "id": "tha-phys-3",
             "text": "The mediodorsal nucleus links prefrontal cortex with limbic structures (amygdala, hypothalamus) for executive and emotional processing.",
             "evidence": "moderate",
-            "sourceIds": ["duus-neuroanatomy", "paxinos-human-brain-atlas"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "paxinos-human-brain-atlas"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "physiology"
           }
@@ -78,7 +116,11 @@
             "id": "tha-psych-1",
             "text": "Mediodorsal nucleus–prefrontal cortex dysconnectivity is associated with schizophrenia cognitive and negative symptoms; thalamic volume reductions are reported in schizophrenia and mood disorders.",
             "evidence": "moderate",
-            "sourceIds": ["enigma-subcort-2016", "enigma-cross-disorder-2020", "pgc3-2022"],
+            "sourceIds": [
+              "enigma-subcort-2016",
+              "enigma-cross-disorder-2020",
+              "pgc3-2022"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "psychiatry"
           },
@@ -86,7 +128,10 @@
             "id": "tha-psych-2",
             "text": "Thalamic relay and gating abnormalities are hypothesized to contribute to sensory flooding and attention deficits in schizophrenia and PTSD.",
             "evidence": "hypothesis",
-            "sourceIds": ["logue-ptsd-2018", "enigma-cross-disorder-2020"],
+            "sourceIds": [
+              "logue-ptsd-2018",
+              "enigma-cross-disorder-2020"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "psychiatry"
           }
@@ -99,7 +144,10 @@
             "id": "tha-clin-1",
             "text": "Thalamic infarction produces contralateral hemisensory loss, sometimes with hemi-body pain (thalamic pain syndrome, Dejerine-Roussy), aphasia (dominant posterior thalamus) and memory disturbance.",
             "evidence": "established",
-            "sourceIds": ["gray-anatomy-42", "duus-neuroanatomy"],
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "lesion"
           },
@@ -107,15 +155,34 @@
             "id": "tha-clin-2",
             "text": "Bilateral medial thalamic or mammillothalamic tract damage causes Wernicke–Korsakoff amnesia (confabulation, anterograde amnesia), classically from thiamine deficiency in alcohol use disorder.",
             "evidence": "established",
-            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "clinical"
           }
         ]
       },
-      "relatedStructures": ["mediodorsal-nucleus", "anterior-nuclei-thalamus", "ventral-anterior-nucleus", "pulvinar", "lateral-geniculate-body", "medial-geniculate-body", "hypothalamus", "mamillary-body"],
-      "disorderLinks": ["schizophrenia", "mdd", "ptsd"],
-      "circuitLinks": ["cstc_loop", "default_mode_network"],
+      "relatedStructures": [
+        "mediodorsal-nucleus",
+        "anterior-nuclei-thalamus",
+        "ventral-anterior-nucleus",
+        "pulvinar",
+        "lateral-geniculate-body",
+        "medial-geniculate-body",
+        "hypothalamus",
+        "mamillary-body"
+      ],
+      "disorderLinks": [
+        "schizophrenia",
+        "mdd",
+        "ptsd"
+      ],
+      "circuitLinks": [
+        "cstc_loop",
+        "default_mode_network"
+      ],
       "lastReviewed": "2026-12-19"
     },
     {
@@ -125,9 +192,19 @@
       "category": "diencephalon",
       "side": "both",
       "precision": "exact",
-      "atlasLabels": ["Mediodorsal nucleus"],
-      "synonyms": ["MD", "nucleus medialis dorsalis"],
-      "ta2": ["Central nervous system", "Brain", "Diencephalon", "Thalamus"],
+      "atlasLabels": [
+        "Mediodorsal nucleus"
+      ],
+      "synonyms": [
+        "MD",
+        "nucleus medialis dorsalis"
+      ],
+      "ta2": [
+        "Central nervous system",
+        "Brain",
+        "Diencephalon",
+        "Thalamus"
+      ],
       "anatomy": {
         "summary": "Large medial thalamic nucleus, the principal limbic and prefrontal-association relay of the thalamus.",
         "details": [
@@ -135,7 +212,11 @@
             "id": "md-anat-1",
             "text": "Located in the medial thalamus adjacent to the third ventricle; divided into magnocellular, parvocellular and densocellular subregions with distinct cortical and limbic connections.",
             "evidence": "anatomy-textbook",
-            "sourceIds": ["gray-anatomy-42", "paxinos-human-brain-atlas"],
+            "sourceIds": [
+              "gray-anatomy-42",
+              "paxinos-human-brain-atlas",
+              "braininfo-neurolog"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "anatomy"
           },
@@ -143,7 +224,11 @@
             "id": "md-anat-2",
             "text": "Receives amygdala, hypothalamus and olfactory input and projects predominantly to the prefrontal cortex (especially dorsolateral and orbitofrontal cortex).",
             "evidence": "anatomy-textbook",
-            "sourceIds": ["duus-neuroanatomy", "paxinos-human-brain-atlas"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "paxinos-human-brain-atlas",
+              "braininfo-neurolog"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "histology"
           }
@@ -156,7 +241,10 @@
             "id": "md-phys-1",
             "text": "MD–prefrontal cortex loops underlie working memory, cognitive flexibility and the emotional colouring of decisions; MD lesions produce frontal-like cognitive impairment.",
             "evidence": "moderate",
-            "sourceIds": ["duus-neuroanatomy", "paxinos-human-brain-atlas"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "paxinos-human-brain-atlas"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "physiology"
           }
@@ -169,7 +257,10 @@
             "id": "md-psych-1",
             "text": "Reduced MD volume and MD–prefrontal dysconnectivity are reported in schizophrenia and are associated with negative symptoms and executive dysfunction.",
             "evidence": "moderate",
-            "sourceIds": ["enigma-subcort-2016", "pgc3-2022"],
+            "sourceIds": [
+              "enigma-subcort-2016",
+              "pgc3-2022"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "psychiatry"
           }
@@ -182,15 +273,28 @@
             "id": "md-clin-1",
             "text": "Mediodorsal thalamic infarction produces abulia, impaired judgement, working memory deficits and sometimes Korsakoff-like amnesia when bilateral.",
             "evidence": "moderate",
-            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "lesion"
           }
         ]
       },
-      "relatedStructures": ["thalamus", "prefrontal-cortex", "amygdala", "hypothalamus"],
-      "disorderLinks": ["schizophrenia", "mdd"],
-      "circuitLinks": ["cstc_loop"],
+      "relatedStructures": [
+        "thalamus",
+        "prefrontal-cortex",
+        "amygdala",
+        "hypothalamus"
+      ],
+      "disorderLinks": [
+        "schizophrenia",
+        "mdd"
+      ],
+      "circuitLinks": [
+        "cstc_loop"
+      ],
       "lastReviewed": "2026-12-19"
     },
     {
@@ -200,9 +304,19 @@
       "category": "diencephalon",
       "side": "both",
       "precision": "exact",
-      "atlasLabels": ["Anterior nuclei of thalamus"],
-      "synonyms": ["AN", "nuclei anteriores thalami"],
-      "ta2": ["Central nervous system", "Brain", "Diencephalon", "Thalamus"],
+      "atlasLabels": [
+        "Anterior nuclei of thalamus"
+      ],
+      "synonyms": [
+        "AN",
+        "nuclei anteriores thalami"
+      ],
+      "ta2": [
+        "Central nervous system",
+        "Brain",
+        "Diencephalon",
+        "Thalamus"
+      ],
       "anatomy": {
         "summary": "Anterior thalamic nuclei forming part of the Papez memory circuit, relaying hippocampal formation output to cingulate cortex.",
         "details": [
@@ -210,7 +324,11 @@
             "id": "ant-anat-1",
             "text": "Located in the anterior thalamus; receive the mammillothalamic tract from the mamillary bodies and project to the cingulate gyrus (especially anterior and posterior cingulate).",
             "evidence": "anatomy-textbook",
-            "sourceIds": ["gray-anatomy-42", "paxinos-human-brain-atlas"],
+            "sourceIds": [
+              "gray-anatomy-42",
+              "paxinos-human-brain-atlas",
+              "braininfo-neurolog"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "anatomy"
           },
@@ -218,7 +336,11 @@
             "id": "ant-anat-2",
             "text": "Key node of the Papez circuit: hippocampus → fornix → mamillary bodies → mammillothalamic tract → anterior thalamic nuclei → cingulate cortex → back to hippocampus via entorhinal cortex.",
             "evidence": "anatomy-textbook",
-            "sourceIds": ["duus-neuroanatomy", "paxinos-human-brain-atlas"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "paxinos-human-brain-atlas",
+              "braininfo-neurolog"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "histology"
           }
@@ -231,7 +353,10 @@
             "id": "ant-phys-1",
             "text": "Anterior thalamic neurons fire according to head direction, supporting spatial orientation; the nucleus relays hippocampal episodic memory traces to cingulate cortex for consolidation.",
             "evidence": "moderate",
-            "sourceIds": ["duus-neuroanatomy", "paxinos-human-brain-atlas"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "paxinos-human-brain-atlas"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "physiology"
           }
@@ -244,7 +369,10 @@
             "id": "ant-psych-1",
             "text": "Anterior thalamic nucleus DBS is approved for refractory epilepsy and investigated for memory disorders; anterior thalamic involvement in Papez circuit dysfunction is relevant to amnesic presentations in psychiatry.",
             "evidence": "moderate",
-            "sourceIds": ["duus-neuroanatomy", "canmat-depression-2023"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "canmat-depression-2023"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "clinical"
           }
@@ -257,15 +385,26 @@
             "id": "ant-clin-1",
             "text": "Damage to the anterior thalamic nuclei or mammillothalamic tract (e.g., Wernicke–Korsakoff, thalamic stroke) produces profound anterograde amnesia and disorientation.",
             "evidence": "established",
-            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "lesion"
           }
         ]
       },
-      "relatedStructures": ["thalamus", "mamillary-body", "hippocampus", "cingulate-gyrus-anterior", "fornix"],
+      "relatedStructures": [
+        "thalamus",
+        "mamillary-body",
+        "hippocampus",
+        "cingulate-gyrus-anterior",
+        "fornix"
+      ],
       "disorderLinks": [],
-      "circuitLinks": ["default_mode_network"],
+      "circuitLinks": [
+        "default_mode_network"
+      ],
       "lastReviewed": "2026-12-19"
     },
     {
@@ -275,9 +414,19 @@
       "category": "diencephalon",
       "side": "both",
       "precision": "exact",
-      "atlasLabels": ["Lateral geniculate body"],
-      "synonyms": ["LGN", "corpus geniculatum laterale"],
-      "ta2": ["Central nervous system", "Brain", "Diencephalon", "Thalamus"],
+      "atlasLabels": [
+        "Lateral geniculate body"
+      ],
+      "synonyms": [
+        "LGN",
+        "corpus geniculatum laterale"
+      ],
+      "ta2": [
+        "Central nervous system",
+        "Brain",
+        "Diencephalon",
+        "Thalamus"
+      ],
       "anatomy": {
         "summary": "Thalamic visual relay nucleus on the pulvinar's lateral edge; receives the optic tract and projects via the optic radiation to primary visual cortex.",
         "details": [
@@ -285,7 +434,11 @@
             "id": "lgn-anat-1",
             "text": "Six-layered laminated nucleus dorsolateral to the pulvinar; magnocellular layers (1–2) process motion, parvocellular layers (3–6) process colour and fine detail; koniocellular layers add blue–yellow and other channels.",
             "evidence": "anatomy-textbook",
-            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "sourceIds": [
+              "gray-anatomy-42",
+              "openstax-a-p",
+              "braininfo-neurolog"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "anatomy"
           },
@@ -293,7 +446,11 @@
             "id": "lgn-anat-2",
             "text": "Receives retinal ganglion cell input via the optic tract and strong layer-specific feedback from primary visual cortex (V1) and brainstem.",
             "evidence": "anatomy-textbook",
-            "sourceIds": ["duus-neuroanatomy", "paxinos-human-brain-atlas"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "paxinos-human-brain-atlas",
+              "braininfo-neurolog"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "histology"
           }
@@ -306,7 +463,10 @@
             "id": "lgn-phys-1",
             "text": "LGN relays retinal input to V1 (areas 17/18) via the geniculocalcarine (optic) radiation; cortical feedback and brainstem input modulate gain according to attention and arousal.",
             "evidence": "strong",
-            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "openstax-a-p"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "physiology"
           }
@@ -319,7 +479,9 @@
             "id": "lgn-psych-1",
             "text": "LGN and pulvinar visual relay dysfunction is hypothesized in schizophrenia visual hallucinations and in migraine aura (cortical spreading depression reaching visual pathways).",
             "evidence": "hypothesis",
-            "sourceIds": ["pgc3-2022"],
+            "sourceIds": [
+              "pgc3-2022"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "psychiatry"
           }
@@ -332,13 +494,21 @@
             "id": "lgn-clin-1",
             "text": "Posterior cerebral artery infarction involving the LGN or optic radiation produces a congruent homonymous hemianopia with macular sparing when V1 is spared.",
             "evidence": "established",
-            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "lesion"
           }
         ]
       },
-      "relatedStructures": ["pulvinar", "medial-geniculate-body", "optic-tract", "optic-radiation"],
+      "relatedStructures": [
+        "pulvinar",
+        "medial-geniculate-body",
+        "optic-tract",
+        "optic-radiation"
+      ],
       "disorderLinks": [],
       "circuitLinks": [],
       "lastReviewed": "2026-12-19"
@@ -350,9 +520,19 @@
       "category": "diencephalon",
       "side": "both",
       "precision": "exact",
-      "atlasLabels": ["Medial geniculate body"],
-      "synonyms": ["MGB", "corpus geniculatum mediale"],
-      "ta2": ["Central nervous system", "Brain", "Diencephalon", "Thalamus"],
+      "atlasLabels": [
+        "Medial geniculate body"
+      ],
+      "synonyms": [
+        "MGB",
+        "corpus geniculatum mediale"
+      ],
+      "ta2": [
+        "Central nervous system",
+        "Brain",
+        "Diencephalon",
+        "Thalamus"
+      ],
       "anatomy": {
         "summary": "Thalamic auditory relay nucleus inferior to the pulvinar; receives the lateral lemniscus and projects via the acoustic radiation to the primary auditory cortex.",
         "details": [
@@ -360,7 +540,11 @@
             "id": "mgb-anat-1",
             "text": "Located on the medial aspect of the pulvinar; divided into ventral (tonotopic), dorsal and medial divisions with distinct cortical and collicular connections.",
             "evidence": "anatomy-textbook",
-            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "sourceIds": [
+              "gray-anatomy-42",
+              "openstax-a-p",
+              "braininfo-neurolog"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "anatomy"
           },
@@ -368,7 +552,11 @@
             "id": "mgb-anat-2",
             "text": "Receives auditory input from the inferior colliculus via the lateral lemniscus and projects to the auditory cortex (Heschl's gyrus) via the acoustic radiation.",
             "evidence": "anatomy-textbook",
-            "sourceIds": ["duus-neuroanatomy", "paxinos-human-brain-atlas"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "paxinos-human-brain-atlas",
+              "braininfo-neurolog"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "histology"
           }
@@ -381,7 +569,10 @@
             "id": "mgb-phys-1",
             "text": "Ventral MGB provides tonotopic auditory input to primary auditory cortex; dorsal/medial divisions relay to auditory association and frontal areas for sound discrimination and attention.",
             "evidence": "strong",
-            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "openstax-a-p"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "physiology"
           }
@@ -394,7 +585,10 @@
             "id": "mgb-psych-1",
             "text": "Abnormal auditory thalamocortical gating (e.g., reduced P50 sensory gating) is reported in schizophrenia and may contribute to auditory verbal hallucinations.",
             "evidence": "moderate",
-            "sourceIds": ["enigma-cross-disorder-2020", "howes-kapur-2009"],
+            "sourceIds": [
+              "enigma-cross-disorder-2020",
+              "howes-kapur-2009"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "psychiatry"
           }
@@ -407,14 +601,25 @@
             "id": "mgb-clin-1",
             "text": "Bilateral medial geniculate infarction causes cortical deafness (pure word deafness); unilateral lesions often produce minimal hearing loss because of bilateral auditory projections.",
             "evidence": "moderate",
-            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "lesion"
           }
         ]
       },
-      "relatedStructures": ["pulvinar", "lateral-geniculate-body", "inferior-colliculus", "acoustic-radiation", "transverse-temporal-gyri"],
-      "disorderLinks": ["schizophrenia"],
+      "relatedStructures": [
+        "pulvinar",
+        "lateral-geniculate-body",
+        "inferior-colliculus",
+        "acoustic-radiation",
+        "transverse-temporal-gyri"
+      ],
+      "disorderLinks": [
+        "schizophrenia"
+      ],
       "circuitLinks": [],
       "lastReviewed": "2026-12-19"
     },
@@ -425,9 +630,18 @@
       "category": "diencephalon",
       "side": "both",
       "precision": "exact",
-      "atlasLabels": ["Pulvinar"],
-      "synonyms": ["pulvinar nucleus"],
-      "ta2": ["Central nervous system", "Brain", "Diencephalon", "Thalamus"],
+      "atlasLabels": [
+        "Pulvinar"
+      ],
+      "synonyms": [
+        "pulvinar nucleus"
+      ],
+      "ta2": [
+        "Central nervous system",
+        "Brain",
+        "Diencephalon",
+        "Thalamus"
+      ],
       "anatomy": {
         "summary": "Largest and most posterior thalamic nucleus; a higher-order visual and multimodal association relay linking occipital, parietal and temporal cortex.",
         "details": [
@@ -435,7 +649,11 @@
             "id": "pul-anat-1",
             "text": "The posterior extension of the thalamus, lateral to the pineal and superior colliculus; divided into anterior, lateral, inferior and medial nuclei with cortex-specific projections.",
             "evidence": "anatomy-textbook",
-            "sourceIds": ["gray-anatomy-42", "paxinos-human-brain-atlas"],
+            "sourceIds": [
+              "gray-anatomy-42",
+              "paxinos-human-brain-atlas",
+              "braininfo-neurolog"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "anatomy"
           },
@@ -443,7 +661,11 @@
             "id": "pul-anat-2",
             "text": "Receives superior colliculus and cortical input and projects to parietal, temporal and occipital association cortex; rich interconnectivity supports visual attention and awareness.",
             "evidence": "anatomy-textbook",
-            "sourceIds": ["duus-neuroanatomy", "paxinos-human-brain-atlas"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "paxinos-human-brain-atlas",
+              "braininfo-neurolog"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "histology"
           }
@@ -456,7 +678,10 @@
             "id": "pul-phys-1",
             "text": "Pulvinar neurons synchronize activity across visual cortex according to spatial attention; lesions impair visual search and attentional selection.",
             "evidence": "moderate",
-            "sourceIds": ["duus-neuroanatomy", "paxinos-human-brain-atlas"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "paxinos-human-brain-atlas"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "physiology"
           }
@@ -469,7 +694,10 @@
             "id": "pul-psych-1",
             "text": "Pulvinar volume and pulvinar–cortical connectivity differences are reported in autism spectrum disorder and schizophrenia, consistent with aberrant salience and attention.",
             "evidence": "moderate",
-            "sourceIds": ["enigma-asd-2018", "enigma-cross-disorder-2020"],
+            "sourceIds": [
+              "enigma-asd-2018",
+              "enigma-cross-disorder-2020"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "psychiatry"
           }
@@ -482,14 +710,25 @@
             "id": "pul-clin-1",
             "text": "Pulvinar infarction produces contralateral visual inattention/neglect and impaired shifting of visual attention, often with parietal involvement.",
             "evidence": "moderate",
-            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "lesion"
           }
         ]
       },
-      "relatedStructures": ["thalamus", "lateral-geniculate-body", "medial-geniculate-body", "superior-colliculus"],
-      "disorderLinks": ["asd", "schizophrenia"],
+      "relatedStructures": [
+        "thalamus",
+        "lateral-geniculate-body",
+        "medial-geniculate-body",
+        "superior-colliculus"
+      ],
+      "disorderLinks": [
+        "asd",
+        "schizophrenia"
+      ],
       "circuitLinks": [],
       "lastReviewed": "2026-12-19"
     },
@@ -500,9 +739,19 @@
       "category": "diencephalon",
       "side": "both",
       "precision": "exact",
-      "atlasLabels": ["Ventral anterior nucleus"],
-      "synonyms": ["VA", "nucleus ventralis anterior"],
-      "ta2": ["Central nervous system", "Brain", "Diencephalon", "Thalamus"],
+      "atlasLabels": [
+        "Ventral anterior nucleus"
+      ],
+      "synonyms": [
+        "VA",
+        "nucleus ventralis anterior"
+      ],
+      "ta2": [
+        "Central nervous system",
+        "Brain",
+        "Diencephalon",
+        "Thalamus"
+      ],
       "anatomy": {
         "summary": "Motor thalamic nucleus receiving basal ganglia output (GPi/SNr) and projecting to premotor and prefrontal cortex.",
         "details": [
@@ -510,7 +759,11 @@
             "id": "va-anat-1",
             "text": "Anterior part of the ventral nuclear group; receives GABAergic input from globus pallidus internus and substantia nigra pars reticulata.",
             "evidence": "anatomy-textbook",
-            "sourceIds": ["gray-anatomy-42", "paxinos-human-brain-atlas"],
+            "sourceIds": [
+              "gray-anatomy-42",
+              "paxinos-human-brain-atlas",
+              "braininfo-neurolog"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "anatomy"
           },
@@ -518,7 +771,11 @@
             "id": "va-anat-2",
             "text": "Projects to premotor cortex, supplementary motor area and prefrontal cortex, closing cortico-basal ganglia-thalamo-cortical loops.",
             "evidence": "anatomy-textbook",
-            "sourceIds": ["duus-neuroanatomy", "paxinos-human-brain-atlas"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "paxinos-human-brain-atlas",
+              "braininfo-neurolog"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "histology"
           }
@@ -531,7 +788,10 @@
             "id": "va-phys-1",
             "text": "VA relays basal ganglia output to frontal motor areas; part of the CSTC loop whose dysfunction produces parkinsonism (underactivity) or chorea/hemiballismus (overactivity).",
             "evidence": "strong",
-            "sourceIds": ["duus-neuroanatomy", "iuphar"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "iuphar"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "physiology"
           }
@@ -544,7 +804,10 @@
             "id": "va-psych-1",
             "text": "VA–frontal circuit dysfunction contributes to executive slowing in Parkinson's disease and to CSTC abnormalities in OCD and schizophrenia.",
             "evidence": "moderate",
-            "sourceIds": ["enigma-cross-disorder-2020", "ocd-neurocircuit-taxonomy-2021"],
+            "sourceIds": [
+              "enigma-cross-disorder-2020",
+              "ocd-neurocircuit-taxonomy-2021"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "psychiatry"
           }
@@ -557,15 +820,29 @@
             "id": "va-clin-1",
             "text": "Ventral anterior/ventral lateral thalamotomy was historically used for tremor and parkinsonian rigidity; DBS of STN/GPi has largely replaced ablative surgery.",
             "evidence": "moderate",
-            "sourceIds": ["duus-neuroanatomy", "wfsbp-guidelines"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "wfsbp-guidelines"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "clinical"
           }
         ]
       },
-      "relatedStructures": ["thalamus", "globus-pallidus-internal", "substantia-nigra", "subthalamic-nucleus", "precentral-gyrus"],
-      "disorderLinks": ["schizophrenia", "ocd"],
-      "circuitLinks": ["cstc_loop"],
+      "relatedStructures": [
+        "thalamus",
+        "globus-pallidus-internal",
+        "substantia-nigra",
+        "subthalamic-nucleus",
+        "precentral-gyrus"
+      ],
+      "disorderLinks": [
+        "schizophrenia",
+        "ocd"
+      ],
+      "circuitLinks": [
+        "cstc_loop"
+      ],
       "lastReviewed": "2026-12-19"
     },
     {
@@ -575,9 +852,19 @@
       "category": "diencephalon",
       "side": "both",
       "precision": "exact",
-      "atlasLabels": ["Ventral laterodorsal nucleus"],
-      "synonyms": ["VLD", "nucleus ventralis lateralis dorsalis"],
-      "ta2": ["Central nervous system", "Brain", "Diencephalon", "Thalamus"],
+      "atlasLabels": [
+        "Ventral laterodorsal nucleus"
+      ],
+      "synonyms": [
+        "VLD",
+        "nucleus ventralis lateralis dorsalis"
+      ],
+      "ta2": [
+        "Central nervous system",
+        "Brain",
+        "Diencephalon",
+        "Thalamus"
+      ],
       "anatomy": {
         "summary": "Motor thalamic nucleus relaying basal ganglia and cerebellar output to motor cortex.",
         "details": [
@@ -585,7 +872,11 @@
             "id": "vld-anat-1",
             "text": "Part of the ventral lateral complex; receives basal ganglia (GPi/SNr) and cerebellar (dentate via thalamus) input and projects to primary motor and premotor cortex.",
             "evidence": "anatomy-textbook",
-            "sourceIds": ["gray-anatomy-42", "paxinos-human-brain-atlas"],
+            "sourceIds": [
+              "gray-anatomy-42",
+              "paxinos-human-brain-atlas",
+              "braininfo-neurolog"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "anatomy"
           }
@@ -598,7 +889,10 @@
             "id": "vld-phys-1",
             "text": "VLD participates in motor CSTC and cerebello-thalamo-cortical loops; its dysfunction contributes to parkinsonian bradykinesia and cerebellar ataxia symptoms.",
             "evidence": "strong",
-            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "physiology"
           }
@@ -611,7 +905,9 @@
             "id": "vld-psych-1",
             "text": "Indirectly implicated via CSTC loop abnormalities in schizophrenia and OCD motor features.",
             "evidence": "hypothesis",
-            "sourceIds": ["enigma-cross-disorder-2020"],
+            "sourceIds": [
+              "enigma-cross-disorder-2020"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "psychiatry"
           }
@@ -624,15 +920,25 @@
             "id": "vld-clin-1",
             "text": "Ventral lateral/anterior thalamic lesions produce contralateral hemiparesis and apraxia; thalamic deep brain stimulation lesions are used for essential tremor.",
             "evidence": "moderate",
-            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "lesion"
           }
         ]
       },
-      "relatedStructures": ["thalamus", "globus-pallidus-internal", "dentatorubrothalamic-tract", "precentral-gyrus"],
+      "relatedStructures": [
+        "thalamus",
+        "globus-pallidus-internal",
+        "dentatorubrothalamic-tract",
+        "precentral-gyrus"
+      ],
       "disorderLinks": [],
-      "circuitLinks": ["cstc_loop"],
+      "circuitLinks": [
+        "cstc_loop"
+      ],
       "lastReviewed": "2026-12-19"
     },
     {
@@ -642,9 +948,19 @@
       "category": "diencephalon",
       "side": "both",
       "precision": "exact",
-      "atlasLabels": ["Ventral lateroventral nucleus"],
-      "synonyms": ["VLV", "nucleus ventralis lateralis ventralis"],
-      "ta2": ["Central nervous system", "Brain", "Diencephalon", "Thalamus"],
+      "atlasLabels": [
+        "Ventral lateroventral nucleus"
+      ],
+      "synonyms": [
+        "VLV",
+        "nucleus ventralis lateralis ventralis"
+      ],
+      "ta2": [
+        "Central nervous system",
+        "Brain",
+        "Diencephalon",
+        "Thalamus"
+      ],
       "anatomy": {
         "summary": "Motor thalamic nucleus closely related to VLD, relaying basal ganglia output to motor and premotor cortex.",
         "details": [
@@ -652,7 +968,11 @@
             "id": "vlv-anat-1",
             "text": "Ventral nuclear group component adjacent to VLD; receives GPi/SNr input and projects to motor cortex.",
             "evidence": "anatomy-textbook",
-            "sourceIds": ["gray-anatomy-42", "paxinos-human-brain-atlas"],
+            "sourceIds": [
+              "gray-anatomy-42",
+              "paxinos-human-brain-atlas",
+              "braininfo-neurolog"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "anatomy"
           }
@@ -665,7 +985,10 @@
             "id": "vlv-phys-1",
             "text": "VLV relays basal ganglia output to motor/premotor cortex; imbalance in its excitatory/inhibitory drive contributes to hypo- and hyperkinetic movement disorders.",
             "evidence": "strong",
-            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "physiology"
           }
@@ -678,7 +1001,9 @@
             "id": "vlv-psych-1",
             "text": "CSTC dysfunction involving VLV is part of the motor-executive circuit affected in Huntington's disease and Parkinson's disease neuropsychiatry.",
             "evidence": "hypothesis",
-            "sourceIds": ["enigma-cross-disorder-2020"],
+            "sourceIds": [
+              "enigma-cross-disorder-2020"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "psychiatry"
           }
@@ -691,15 +1016,24 @@
             "id": "vlv-clin-1",
             "text": "Ventral thalamic (VLV/VLD) infarction causes contralateral hemiparesis and movement initiation difficulty.",
             "evidence": "moderate",
-            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "lesion"
           }
         ]
       },
-      "relatedStructures": ["thalamus", "globus-pallidus-internal", "ventral-laterodorsal-nucleus"],
+      "relatedStructures": [
+        "thalamus",
+        "globus-pallidus-internal",
+        "ventral-laterodorsal-nucleus"
+      ],
       "disorderLinks": [],
-      "circuitLinks": ["cstc_loop"],
+      "circuitLinks": [
+        "cstc_loop"
+      ],
       "lastReviewed": "2026-12-19"
     },
     {
@@ -709,9 +1043,19 @@
       "category": "diencephalon",
       "side": "both",
       "precision": "exact",
-      "atlasLabels": ["Intralaminar and lateral posterior nuclei"],
-      "synonyms": ["ILP", "centromedian/parafascicular complex"],
-      "ta2": ["Central nervous system", "Brain", "Diencephalon", "Thalamus"],
+      "atlasLabels": [
+        "Intralaminar and lateral posterior nuclei"
+      ],
+      "synonyms": [
+        "ILP",
+        "centromedian/parafascicular complex"
+      ],
+      "ta2": [
+        "Central nervous system",
+        "Brain",
+        "Diencephalon",
+        "Thalamus"
+      ],
       "anatomy": {
         "summary": "Thalamic intralaminar nuclei (centromedian, parafascicular) and lateral posterior nucleus; diffuse arousal and pain/attention projections to cortex and striatum.",
         "details": [
@@ -719,7 +1063,11 @@
             "id": "ilp-anat-1",
             "text": "Intralaminar nuclei lie in the internal medullary lamina of the thalamus; centromedian-parafascicular complex projects diffusely to cortex and striatum.",
             "evidence": "anatomy-textbook",
-            "sourceIds": ["gray-anatomy-42", "paxinos-human-brain-atlas"],
+            "sourceIds": [
+              "gray-anatomy-42",
+              "paxinos-human-brain-atlas",
+              "braininfo-neurolog"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "anatomy"
           },
@@ -727,7 +1075,11 @@
             "id": "ilp-anat-2",
             "text": "Lateral posterior nucleus connects with parietal association cortex for spatial attention; intralaminar nuclei receive brainstem reticular and pain input.",
             "evidence": "anatomy-textbook",
-            "sourceIds": ["duus-neuroanatomy", "paxinos-human-brain-atlas"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "paxinos-human-brain-atlas",
+              "braininfo-neurolog"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "histology"
           }
@@ -740,7 +1092,10 @@
             "id": "ilp-phys-1",
             "text": "Centromedian–parafascicular neurons broadcast arousal and nociceptive signals to frontal/parietal cortex and to the striatum, influencing attention and habit learning.",
             "evidence": "moderate",
-            "sourceIds": ["duus-neuroanatomy", "paxinos-human-brain-atlas"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "paxinos-human-brain-atlas"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "physiology"
           }
@@ -753,7 +1108,10 @@
             "id": "ilp-psych-1",
             "text": "Intralaminar thalamic dysfunction is linked to reduced arousal and attention in depression and to disorders of consciousness; central lateral nucleus DBS is investigated for arousal restoration.",
             "evidence": "emerging",
-            "sourceIds": ["canmat-depression-2023", "enigma-cross-disorder-2020"],
+            "sourceIds": [
+              "canmat-depression-2023",
+              "enigma-cross-disorder-2020"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "psychiatry"
           }
@@ -766,14 +1124,23 @@
             "id": "ilp-clin-1",
             "text": "Bilateral paramedian/intralaminar thalamic infarction causes akinetic mutism, hypersomnia or coma due to loss of ascending arousal drive.",
             "evidence": "established",
-            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "lesion"
           }
         ]
       },
-      "relatedStructures": ["thalamus", "brainstem-reticular-formation", "anterior-cingulate"],
-      "disorderLinks": ["mdd"],
+      "relatedStructures": [
+        "thalamus",
+        "brainstem-reticular-formation",
+        "anterior-cingulate"
+      ],
+      "disorderLinks": [
+        "mdd"
+      ],
       "circuitLinks": [],
       "lastReviewed": "2026-12-19"
     },
@@ -784,9 +1151,21 @@
       "category": "diencephalon",
       "side": "midline",
       "precision": "exact",
-      "atlasLabels": ["Preoptic hypothalamus", "Tuberal hypothalamus", "Anterior hypothalamus", "Lateral hypothalamus", "Posterior hypothalamus"],
-      "synonyms": ["hypothalamic nuclei"],
-      "ta2": ["Central nervous system", "Brain", "Diencephalon"],
+      "atlasLabels": [
+        "Preoptic hypothalamus",
+        "Tuberal hypothalamus",
+        "Anterior hypothalamus",
+        "Lateral hypothalamus",
+        "Posterior hypothalamus"
+      ],
+      "synonyms": [
+        "hypothalamic nuclei"
+      ],
+      "ta2": [
+        "Central nervous system",
+        "Brain",
+        "Diencephalon"
+      ],
       "anatomy": {
         "summary": "Small diencephalic structure below the thalamus, bounding the third ventricle; master regulator of autonomic, endocrine, motivational and homeostatic functions.",
         "details": [
@@ -794,7 +1173,11 @@
             "id": "hyp-anat-1",
             "text": "Lies below the thalamus and above the pituitary, forming the floor and lower lateral walls of the third ventricle; atlas resolves preoptic, tuberal, anterior, lateral and posterior hypothalamic areas.",
             "evidence": "anatomy-textbook",
-            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "sourceIds": [
+              "gray-anatomy-42",
+              "openstax-a-p",
+              "braininfo-neurolog"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "anatomy"
           },
@@ -802,7 +1185,11 @@
             "id": "hyp-anat-2",
             "text": "Contains nuclei for feeding (lateral hypothalamus hunger, ventromedial satiety), temperature (preoptic area), thirst/osmoregulation (supraoptic), circadian rhythm (suprachiasmatic), and autonomic control (paraventricular).",
             "evidence": "anatomy-textbook",
-            "sourceIds": ["paxinos-human-brain-atlas", "duus-neuroanatomy"],
+            "sourceIds": [
+              "paxinos-human-brain-atlas",
+              "duus-neuroanatomy",
+              "braininfo-neurolog"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "histology"
           },
@@ -810,7 +1197,11 @@
             "id": "hyp-anat-3",
             "text": "Controls the anterior pituitary via hypothalamic releasing hormones in the hypophyseal portal system and the posterior pituitary via magnocellular neurons (oxytocin, vasopressin).",
             "evidence": "anatomy-textbook",
-            "sourceIds": ["openstax-a-p", "gray-anatomy-42"],
+            "sourceIds": [
+              "openstax-a-p",
+              "gray-anatomy-42",
+              "braininfo-neurolog"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "anatomy"
           }
@@ -823,7 +1214,10 @@
             "id": "hyp-phys-1",
             "text": "Hypothalamic nuclei maintain homeostasis via autonomic output (sympathetic/parasympathetic balance) and endocrine output (CRH–ACTH–cortisol stress axis; TRH–TSH–thyroid; GnRH–gonadotropins; GHRH–growth hormone).",
             "evidence": "strong",
-            "sourceIds": ["openstax-a-p", "gray-anatomy-42"],
+            "sourceIds": [
+              "openstax-a-p",
+              "gray-anatomy-42"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "physiology"
           },
@@ -831,7 +1225,10 @@
             "id": "hyp-phys-2",
             "text": "The suprachiasmatic nucleus is the central circadian pacemaker entrained by retinal light input; the preoptic area regulates temperature; lateral hypothalamus drives feeding and reward seeking.",
             "evidence": "strong",
-            "sourceIds": ["openstax-a-p", "duus-neuroanatomy"],
+            "sourceIds": [
+              "openstax-a-p",
+              "duus-neuroanatomy"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "physiology"
           }
@@ -844,7 +1241,10 @@
             "id": "hyp-psych-1",
             "text": "HPA-axis hyperactivity with elevated cortisol is found in melancholic depression and PTSD; CRH from the paraventricular nucleus drives ACTH and cortisol, linking stress to mood and anxiety symptoms.",
             "evidence": "strong",
-            "sourceIds": ["canmat-depression-2023", "logue-ptsd-2018"],
+            "sourceIds": [
+              "canmat-depression-2023",
+              "logue-ptsd-2018"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "psychiatry"
           },
@@ -852,7 +1252,10 @@
             "id": "hyp-psych-2",
             "text": "Hypothalamic control of sleep, appetite and libido explains the vegetative symptom cluster of depression (insomnia/hypersomnia, appetite/weight change, low libido).",
             "evidence": "strong",
-            "sourceIds": ["canmat-depression-2023", "nice-ng222"],
+            "sourceIds": [
+              "canmat-depression-2023",
+              "nice-ng222"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "psychiatry"
           }
@@ -865,7 +1268,10 @@
             "id": "hyp-clin-1",
             "text": "Hypothalamic or pituitary stalk damage causes central diabetes insipidus (vasopressin deficiency), temperature dysregulation, appetite and sleep–wake disturbance.",
             "evidence": "established",
-            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "lesion"
           },
@@ -873,15 +1279,30 @@
             "id": "hyp-clin-2",
             "text": "Lateral hypothalamic stimulation produces feeding; lesions cause aphagia and weight loss — classic demonstrations of hypothalamic motivational control.",
             "evidence": "established",
-            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "openstax-a-p"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "lesion"
           }
         ]
       },
-      "relatedStructures": ["adenohypophysis", "neurohypophysis", "mamillary-body", "thalamus", "pineal-gland", "optic-chiasm"],
-      "disorderLinks": ["mdd", "ptsd"],
-      "circuitLinks": ["frontolimbic_circuit"],
+      "relatedStructures": [
+        "adenohypophysis",
+        "neurohypophysis",
+        "mamillary-body",
+        "thalamus",
+        "pineal-gland",
+        "optic-chiasm"
+      ],
+      "disorderLinks": [
+        "mdd",
+        "ptsd"
+      ],
+      "circuitLinks": [
+        "frontolimbic_circuit"
+      ],
       "lastReviewed": "2026-12-19"
     },
     {
@@ -891,9 +1312,19 @@
       "category": "diencephalon",
       "side": "midline",
       "precision": "exact",
-      "atlasLabels": ["Preoptic hypothalamus"],
-      "synonyms": ["preoptic area", "POA"],
-      "ta2": ["Central nervous system", "Brain", "Diencephalon", "Hypothalamus"],
+      "atlasLabels": [
+        "Preoptic hypothalamus"
+      ],
+      "synonyms": [
+        "preoptic area",
+        "POA"
+      ],
+      "ta2": [
+        "Central nervous system",
+        "Brain",
+        "Diencephalon",
+        "Hypothalamus"
+      ],
       "anatomy": {
         "summary": "Anterior hypothalamic region around the anterior commissure; thermoregulation and sexual behaviour centre.",
         "details": [
@@ -901,7 +1332,11 @@
             "id": "poa-anat-1",
             "text": "Located in the anterior hypothalamus around the anterior commissure and optic chiasm; contains the median preoptic nucleus and sexually dimorphic nucleus.",
             "evidence": "anatomy-textbook",
-            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "sourceIds": [
+              "gray-anatomy-42",
+              "openstax-a-p",
+              "braininfo-neurolog"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "anatomy"
           }
@@ -914,7 +1349,10 @@
             "id": "poa-phys-1",
             "text": "Preoptic area neurons sense blood temperature and trigger sweating/vasodilation or shivering/vasoconstriction; prostaglandin E2 here raises the fever set-point during infection.",
             "evidence": "strong",
-            "sourceIds": ["openstax-a-p", "duus-neuroanatomy"],
+            "sourceIds": [
+              "openstax-a-p",
+              "duus-neuroanatomy"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "physiology"
           }
@@ -927,7 +1365,10 @@
             "id": "poa-psych-1",
             "text": "Preoptic area warm-sensitive neurons promote NREM sleep; sleep-onset and temperature dysregulation are core features of depression and PTSD.",
             "evidence": "moderate",
-            "sourceIds": ["canmat-depression-2023", "logue-ptsd-2018"],
+            "sourceIds": [
+              "canmat-depression-2023",
+              "logue-ptsd-2018"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "psychiatry"
           }
@@ -940,14 +1381,23 @@
             "id": "poa-clin-1",
             "text": "Preoptic area lesions cause poikilothermia (inability to regulate body temperature) and abolish febrile responses.",
             "evidence": "established",
-            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "lesion"
           }
         ]
       },
-      "relatedStructures": ["hypothalamus", "anterior-hypothalamus", "suprachiasmatic-nucleus"],
-      "disorderLinks": ["mdd"],
+      "relatedStructures": [
+        "hypothalamus",
+        "anterior-hypothalamus",
+        "suprachiasmatic-nucleus"
+      ],
+      "disorderLinks": [
+        "mdd"
+      ],
       "circuitLinks": [],
       "lastReviewed": "2026-12-19"
     },
@@ -958,9 +1408,19 @@
       "category": "diencephalon",
       "side": "midline",
       "precision": "exact",
-      "atlasLabels": ["Tuberal hypothalamus"],
-      "synonyms": ["tuberal region", "ventromedial and arcuate nuclei area"],
-      "ta2": ["Central nervous system", "Brain", "Diencephalon", "Hypothalamus"],
+      "atlasLabels": [
+        "Tuberal hypothalamus"
+      ],
+      "synonyms": [
+        "tuberal region",
+        "ventromedial and arcuate nuclei area"
+      ],
+      "ta2": [
+        "Central nervous system",
+        "Brain",
+        "Diencephalon",
+        "Hypothalamus"
+      ],
       "anatomy": {
         "summary": "Middle hypothalamic region around the tuber cinereum; feeding, satiety and pituitary regulation (arcuate, ventromedial, dorsomedial nuclei).",
         "details": [
@@ -968,7 +1428,11 @@
             "id": "tub-anat-1",
             "text": "Lies below the third ventricle floor around the tuber cinereum and infundibulum; contains arcuate (feeding, leptin/insulin sensing), ventromedial (satiety) and dorsomedial nuclei.",
             "evidence": "anatomy-textbook",
-            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "sourceIds": [
+              "gray-anatomy-42",
+              "openstax-a-p",
+              "braininfo-neurolog"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "anatomy"
           },
@@ -976,7 +1440,11 @@
             "id": "tub-anat-2",
             "text": "Arcuate nucleus neurons project to the median eminence to release releasing/inhibiting hormones into the hypophyseal portal circulation controlling the anterior pituitary.",
             "evidence": "anatomy-textbook",
-            "sourceIds": ["paxinos-human-brain-atlas", "duus-neuroanatomy"],
+            "sourceIds": [
+              "paxinos-human-brain-atlas",
+              "duus-neuroanatomy",
+              "braininfo-neurolog"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "histology"
           }
@@ -989,7 +1457,10 @@
             "id": "tub-phys-1",
             "text": "Arcuate NPY/AgRP neurons stimulate hunger; POMC/CART neurons suppress it; leptin and insulin inhibit NPY/AgRP and stimulate POMC, integrating peripheral energy status with behaviour.",
             "evidence": "strong",
-            "sourceIds": ["openstax-a-p", "duus-neuroanatomy"],
+            "sourceIds": [
+              "openstax-a-p",
+              "duus-neuroanatomy"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "physiology"
           }
@@ -1002,7 +1473,10 @@
             "id": "tub-psych-1",
             "text": "Tuberal hypothalamic feeding circuits explain appetite increase (atypical depression) or decrease (melancholic depression); reward feeding also involves nucleus accumbens and lateral hypothalamus.",
             "evidence": "strong",
-            "sourceIds": ["canmat-depression-2023", "nice-ng222"],
+            "sourceIds": [
+              "canmat-depression-2023",
+              "nice-ng222"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "psychiatry"
           }
@@ -1015,14 +1489,23 @@
             "id": "tub-clin-1",
             "text": "Ventromedial hypothalamic lesions cause hyperphagia and severe obesity; pituitary stalk compression causes hyperprolactinaemia and hypopituitarism.",
             "evidence": "established",
-            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "lesion"
           }
         ]
       },
-      "relatedStructures": ["hypothalamus", "lateral-hypothalamus", "adenohypophysis"],
-      "disorderLinks": ["mdd"],
+      "relatedStructures": [
+        "hypothalamus",
+        "lateral-hypothalamus",
+        "adenohypophysis"
+      ],
+      "disorderLinks": [
+        "mdd"
+      ],
       "circuitLinks": [],
       "lastReviewed": "2026-12-19"
     },
@@ -1033,9 +1516,18 @@
       "category": "diencephalon",
       "side": "midline",
       "precision": "exact",
-      "atlasLabels": ["Anterior hypothalamus"],
-      "synonyms": ["anterior hypothalamic area"],
-      "ta2": ["Central nervous system", "Brain", "Diencephalon", "Hypothalamus"],
+      "atlasLabels": [
+        "Anterior hypothalamus"
+      ],
+      "synonyms": [
+        "anterior hypothalamic area"
+      ],
+      "ta2": [
+        "Central nervous system",
+        "Brain",
+        "Diencephalon",
+        "Hypothalamus"
+      ],
       "anatomy": {
         "summary": "Anterior hypothalamic region; parasympathetic predominance, cooling and sleep promotion.",
         "details": [
@@ -1043,7 +1535,11 @@
             "id": "ah-anat-1",
             "text": "Lies anterior to the paraventricular nucleus around the supraoptic area; rich in parasympathetic outflow neurons.",
             "evidence": "anatomy-textbook",
-            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "sourceIds": [
+              "gray-anatomy-42",
+              "openstax-a-p",
+              "braininfo-neurolog"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "anatomy"
           }
@@ -1056,7 +1552,10 @@
             "id": "ah-phys-1",
             "text": "Anterior hypothalamus promotes heat dissipation and parasympathetic activity; lesions produce hyperthermia.",
             "evidence": "strong",
-            "sourceIds": ["openstax-a-p", "duus-neuroanatomy"],
+            "sourceIds": [
+              "openstax-a-p",
+              "duus-neuroanatomy"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "physiology"
           }
@@ -1069,7 +1568,9 @@
             "id": "ah-psych-1",
             "text": "Anterior hypothalamic sleep-promoting and thermoregulatory roles are relevant to insomnia and temperature dysregulation in depression.",
             "evidence": "moderate",
-            "sourceIds": ["canmat-depression-2023"],
+            "sourceIds": [
+              "canmat-depression-2023"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "psychiatry"
           }
@@ -1082,14 +1583,23 @@
             "id": "ah-clin-1",
             "text": "Anterior hypothalamic damage produces hyperthermia (loss of heat-dissipation mechanisms) and can impair NREM sleep.",
             "evidence": "moderate",
-            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "lesion"
           }
         ]
       },
-      "relatedStructures": ["hypothalamus", "preoptic-hypothalamus", "posterior-hypothalamus"],
-      "disorderLinks": ["mdd"],
+      "relatedStructures": [
+        "hypothalamus",
+        "preoptic-hypothalamus",
+        "posterior-hypothalamus"
+      ],
+      "disorderLinks": [
+        "mdd"
+      ],
       "circuitLinks": [],
       "lastReviewed": "2026-12-19"
     },
@@ -1100,9 +1610,19 @@
       "category": "diencephalon",
       "side": "midline",
       "precision": "exact",
-      "atlasLabels": ["Lateral hypothalamus"],
-      "synonyms": ["lateral hypothalamic area", "LHA"],
-      "ta2": ["Central nervous system", "Brain", "Diencephalon", "Hypothalamus"],
+      "atlasLabels": [
+        "Lateral hypothalamus"
+      ],
+      "synonyms": [
+        "lateral hypothalamic area",
+        "LHA"
+      ],
+      "ta2": [
+        "Central nervous system",
+        "Brain",
+        "Diencephalon",
+        "Hypothalamus"
+      ],
       "anatomy": {
         "summary": "Lateral hypothalamic zone containing orexin/hypocretin neurons; feeding, arousal and reward centre.",
         "details": [
@@ -1110,7 +1630,11 @@
             "id": "lha-anat-1",
             "text": "Lateral zone of the hypothalamus containing melanin-concentrating hormone (MCH) and orexin/hypocretin neurons; linked to the reward system via projections to VTA (schematic marker) and nucleus accumbens.",
             "evidence": "anatomy-textbook",
-            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "sourceIds": [
+              "gray-anatomy-42",
+              "openstax-a-p",
+              "braininfo-neurolog"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "anatomy"
           }
@@ -1123,7 +1647,10 @@
             "id": "lha-phys-1",
             "text": "Lateral hypothalamus orexin/hypocretin neurons promote wakefulness, arousal and reward-seeking; their loss causes narcolepsy type 1 with cataplexy.",
             "evidence": "strong",
-            "sourceIds": ["openstax-a-p", "duus-neuroanatomy"],
+            "sourceIds": [
+              "openstax-a-p",
+              "duus-neuroanatomy"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "physiology"
           },
@@ -1131,7 +1658,10 @@
             "id": "lha-phys-2",
             "text": "Lateral hypothalamic stimulation drives feeding (hunger centre); lesions cause aphagia; it integrates homeostatic need with VTA dopamine reward signals.",
             "evidence": "strong",
-            "sourceIds": ["duus-neuroanatomy", "paxinos-human-brain-atlas"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "paxinos-human-brain-atlas"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "physiology"
           }
@@ -1144,7 +1674,10 @@
             "id": "lha-psych-1",
             "text": "Lateral hypothalamic orexin neurons modulate stress-induced arousal and drug-seeking; orexin receptor antagonists are used for insomnia and investigated for addiction.",
             "evidence": "moderate",
-            "sourceIds": ["iuphar", "duus-neuroanatomy"],
+            "sourceIds": [
+              "iuphar",
+              "duus-neuroanatomy"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "psychiatry"
           }
@@ -1157,13 +1690,22 @@
             "id": "lha-clin-1",
             "text": "Autoimmune loss of lateral hypothalamic orexin neurons causes narcolepsy type 1 (excessive daytime sleepiness, cataplexy, sleep paralysis).",
             "evidence": "established",
-            "sourceIds": ["openstax-a-p", "duus-neuroanatomy"],
+            "sourceIds": [
+              "openstax-a-p",
+              "duus-neuroanatomy"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "clinical"
           }
         ]
       },
-      "relatedStructures": ["hypothalamus", "tuberal-hypothalamus", "posterior-hypothalamus", "marker-vta", "nucleus-accumbens"],
+      "relatedStructures": [
+        "hypothalamus",
+        "tuberal-hypothalamus",
+        "posterior-hypothalamus",
+        "marker-vta",
+        "nucleus-accumbens"
+      ],
       "disorderLinks": [],
       "circuitLinks": [],
       "lastReviewed": "2026-12-19"
@@ -1175,9 +1717,19 @@
       "category": "diencephalon",
       "side": "midline",
       "precision": "exact",
-      "atlasLabels": ["Posterior hypothalamus"],
-      "synonyms": ["posterior hypothalamic area", "mammillary region"],
-      "ta2": ["Central nervous system", "Brain", "Diencephalon", "Hypothalamus"],
+      "atlasLabels": [
+        "Posterior hypothalamus"
+      ],
+      "synonyms": [
+        "posterior hypothalamic area",
+        "mammillary region"
+      ],
+      "ta2": [
+        "Central nervous system",
+        "Brain",
+        "Diencephalon",
+        "Hypothalamus"
+      ],
       "anatomy": {
         "summary": "Posterior hypothalamic region containing the mamillary bodies and sympathetic arousal neurons.",
         "details": [
@@ -1185,7 +1737,11 @@
             "id": "phyp-anat-1",
             "text": "Lies posterior to the tuber cinereum, around the mamillary bodies; contains sympathetic (warming) neurons and the posterior hypothalamic nucleus.",
             "evidence": "anatomy-textbook",
-            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "sourceIds": [
+              "gray-anatomy-42",
+              "openstax-a-p",
+              "braininfo-neurolog"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "anatomy"
           }
@@ -1198,7 +1754,10 @@
             "id": "phyp-phys-1",
             "text": "Posterior hypothalamus promotes heat conservation and sympathetic activation; lesions cause hypothermia. Mamillary bodies relay hippocampal memory to anterior thalamic nuclei.",
             "evidence": "strong",
-            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "openstax-a-p"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "physiology"
           }
@@ -1211,7 +1770,10 @@
             "id": "phyp-psych-1",
             "text": "Mamillary body atrophy is seen in Wernicke–Korsakoff syndrome (thiamine deficiency, classically alcohol use disorder) and is associated with severe anterograde amnesia and confabulation.",
             "evidence": "established",
-            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "psychiatry"
           }
@@ -1224,15 +1786,25 @@
             "id": "phyp-clin-1",
             "text": "Wernicke encephalopathy (ocular abnormalities, ataxia, confusion) and Korsakoff syndrome (anterograde amnesia, confabulation) result from thiamine deficiency with mamillary and medial thalamic damage; treat with urgent parenteral thiamine.",
             "evidence": "established",
-            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "lesion"
           }
         ]
       },
-      "relatedStructures": ["hypothalamus", "mamillary-body", "anterior-nuclei-thalamus", "anterior-hypothalamus"],
+      "relatedStructures": [
+        "hypothalamus",
+        "mamillary-body",
+        "anterior-nuclei-thalamus",
+        "anterior-hypothalamus"
+      ],
       "disorderLinks": [],
-      "circuitLinks": ["default_mode_network"],
+      "circuitLinks": [
+        "default_mode_network"
+      ],
       "lastReviewed": "2026-12-19"
     },
     {
@@ -1242,9 +1814,19 @@
       "category": "diencephalon",
       "side": "both",
       "precision": "exact",
-      "atlasLabels": ["Mamillary body"],
-      "synonyms": ["corpora mamillaria", "nuclei mamillares"],
-      "ta2": ["Central nervous system", "Brain", "Diencephalon", "Hypothalamus"],
+      "atlasLabels": [
+        "Mamillary body"
+      ],
+      "synonyms": [
+        "corpora mamillaria",
+        "nuclei mamillares"
+      ],
+      "ta2": [
+        "Central nervous system",
+        "Brain",
+        "Diencephalon",
+        "Hypothalamus"
+      ],
       "anatomy": {
         "summary": "Paired rounded hypothalamic nuclei at the floor of the third ventricle; relay of the Papez memory circuit between fornix and anterior thalamus.",
         "details": [
@@ -1252,7 +1834,11 @@
             "id": "mam-anat-1",
             "text": "Paired nuclei below the hypothalamus posteriorly; receive the fornix and send the mammillothalamic tract to the anterior thalamic nuclei.",
             "evidence": "anatomy-textbook",
-            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "sourceIds": [
+              "gray-anatomy-42",
+              "openstax-a-p",
+              "braininfo-neurolog"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "anatomy"
           }
@@ -1265,7 +1851,10 @@
             "id": "mam-phys-1",
             "text": "Mamillary bodies integrate spatial and episodic information from the hippocampus and relay it via the anterior thalamus to cingulate cortex for consolidation.",
             "evidence": "strong",
-            "sourceIds": ["duus-neuroanatomy", "paxinos-human-brain-atlas"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "paxinos-human-brain-atlas"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "physiology"
           }
@@ -1278,7 +1867,10 @@
             "id": "mam-psych-1",
             "text": "Mamillary body volume loss is characteristic of Wernicke–Korsakoff syndrome and correlates with amnesia severity; also reduced in Alzheimer's disease.",
             "evidence": "strong",
-            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "psychiatry"
           }
@@ -1291,15 +1883,25 @@
             "id": "mam-clin-1",
             "text": "Mamillary body and mammillothalamic tract injury produce dense anterograde amnesia; Wernicke–Korsakoff requires immediate thiamine before glucose.",
             "evidence": "established",
-            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "clinical"
           }
         ]
       },
-      "relatedStructures": ["hippocampus", "fornix", "anterior-nuclei-thalamus", "cingulate-gyrus-anterior"],
+      "relatedStructures": [
+        "hippocampus",
+        "fornix",
+        "anterior-nuclei-thalamus",
+        "cingulate-gyrus-anterior"
+      ],
       "disorderLinks": [],
-      "circuitLinks": ["default_mode_network"],
+      "circuitLinks": [
+        "default_mode_network"
+      ],
       "lastReviewed": "2026-12-19"
     },
     {
@@ -1309,9 +1911,18 @@
       "category": "diencephalon",
       "side": "midline",
       "precision": "exact",
-      "atlasLabels": ["Pineal gland"],
-      "synonyms": ["epiphysis cerebri"],
-      "ta2": ["Central nervous system", "Brain", "Diencephalon", "Epithalamus"],
+      "atlasLabels": [
+        "Pineal gland"
+      ],
+      "synonyms": [
+        "epiphysis cerebri"
+      ],
+      "ta2": [
+        "Central nervous system",
+        "Brain",
+        "Diencephalon",
+        "Epithalamus"
+      ],
       "anatomy": {
         "summary": "Small midline endocrine gland in the epithalamus, posterior to the third ventricle; secretes melatonin.",
         "details": [
@@ -1319,7 +1930,11 @@
             "id": "pine-anat-1",
             "text": "Lies in the epithalamus between the superior colliculi, posterior to the third ventricle and above the quadrigeminal plate; not part of the blood–brain barrier (circumventricular).",
             "evidence": "anatomy-textbook",
-            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "sourceIds": [
+              "gray-anatomy-42",
+              "openstax-a-p",
+              "braininfo-neurolog"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "anatomy"
           }
@@ -1332,7 +1947,10 @@
             "id": "pine-phys-1",
             "text": "Suprachiasmatic nucleus signals via a polysynaptic pathway to the paraventricular nucleus, superior cervical ganglion and pineal; norepinephrine at night triggers melatonin synthesis from serotonin.",
             "evidence": "strong",
-            "sourceIds": ["openstax-a-p", "duus-neuroanatomy"],
+            "sourceIds": [
+              "openstax-a-p",
+              "duus-neuroanatomy"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "physiology"
           }
@@ -1345,7 +1963,10 @@
             "id": "pine-psych-1",
             "text": "Pineal melatonin secretion entrains circadian rhythm; melatonin agonists/agonist-like agents are used for insomnia and circadian rhythm disorders, including in depression and autism-related sleep disturbance.",
             "evidence": "moderate",
-            "sourceIds": ["canmat-depression-2023", "nice-cg128"],
+            "sourceIds": [
+              "canmat-depression-2023",
+              "nice-cg128"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "psychiatry"
           }
@@ -1358,14 +1979,23 @@
             "id": "pine-clin-1",
             "text": "Pineal region tumours compress the tectum causing upward gaze palsy (Parinaud syndrome) and obstruct the cerebral aqueduct causing hydrocephalus.",
             "evidence": "established",
-            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "lesion"
           }
         ]
       },
-      "relatedStructures": ["thalamus", "superior-colliculus", "cerebral-aqueduct"],
-      "disorderLinks": ["asd"],
+      "relatedStructures": [
+        "thalamus",
+        "superior-colliculus",
+        "cerebral-aqueduct"
+      ],
+      "disorderLinks": [
+        "asd"
+      ],
       "circuitLinks": [],
       "lastReviewed": "2026-12-19"
     },
@@ -1376,9 +2006,18 @@
       "category": "diencephalon",
       "side": "midline",
       "precision": "exact",
-      "atlasLabels": ["Adenohypophysis"],
-      "synonyms": ["anterior pituitary"],
-      "ta2": ["Central nervous system", "Brain", "Diencephalon", "Pituitary"],
+      "atlasLabels": [
+        "Adenohypophysis"
+      ],
+      "synonyms": [
+        "anterior pituitary"
+      ],
+      "ta2": [
+        "Central nervous system",
+        "Brain",
+        "Diencephalon",
+        "Pituitary"
+      ],
       "anatomy": {
         "summary": "Anterior lobe of the pituitary gland; endocrine target organ controlled by hypothalamic releasing hormones via the hypophyseal portal system.",
         "details": [
@@ -1386,7 +2025,11 @@
             "id": "adp-anat-1",
             "text": "Glandular anterior pituitary under the hypothalamus; receives hypothalamic releasing/inhibiting hormones through the hypophyseal portal veins.",
             "evidence": "anatomy-textbook",
-            "sourceIds": ["openstax-a-p", "gray-anatomy-42"],
+            "sourceIds": [
+              "openstax-a-p",
+              "gray-anatomy-42",
+              "braininfo-neurolog"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "anatomy"
           }
@@ -1399,7 +2042,10 @@
             "id": "adp-phys-1",
             "text": "Corticotropes release ACTH (stress/cortisol), thyrotropes TSH, gonadotropes LH/FSH, somatotropes GH, lactotropes prolactin; all under hypothalamic control.",
             "evidence": "strong",
-            "sourceIds": ["openstax-a-p", "gray-anatomy-42"],
+            "sourceIds": [
+              "openstax-a-p",
+              "gray-anatomy-42"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "physiology"
           }
@@ -1412,7 +2058,10 @@
             "id": "adp-psych-1",
             "text": "Antipsychotic D2 blockade removes tonic prolactin inhibition causing hyperprolactinaemia (sexual dysfunction, galactorrhea, osteoporosis); HPA-axis ACTH/cortisol dysregulation occurs in depression.",
             "evidence": "strong",
-            "sourceIds": ["wfsbp-longterm-2012", "canmat-depression-2023"],
+            "sourceIds": [
+              "wfsbp-longterm-2012",
+              "canmat-depression-2023"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "psychiatry"
           }
@@ -1425,14 +2074,23 @@
             "id": "adp-clin-1",
             "text": "Pituitary adenomas may cause hormone hypersecretion (prolactinoma, Cushing's disease, acromegaly) or hypopituitarism, and bitemporal hemianopia from optic chiasm compression.",
             "evidence": "established",
-            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "lesion"
           }
         ]
       },
-      "relatedStructures": ["neurohypophysis", "hypothalamus", "optic-chiasm"],
-      "disorderLinks": ["mdd"],
+      "relatedStructures": [
+        "neurohypophysis",
+        "hypothalamus",
+        "optic-chiasm"
+      ],
+      "disorderLinks": [
+        "mdd"
+      ],
       "circuitLinks": [],
       "lastReviewed": "2026-12-19"
     },
@@ -1443,9 +2101,18 @@
       "category": "diencephalon",
       "side": "midline",
       "precision": "exact",
-      "atlasLabels": ["Neurohypophysis"],
-      "synonyms": ["posterior pituitary"],
-      "ta2": ["Central nervous system", "Brain", "Diencephalon", "Pituitary"],
+      "atlasLabels": [
+        "Neurohypophysis"
+      ],
+      "synonyms": [
+        "posterior pituitary"
+      ],
+      "ta2": [
+        "Central nervous system",
+        "Brain",
+        "Diencephalon",
+        "Pituitary"
+      ],
       "anatomy": {
         "summary": "Posterior pituitary — neural extension of the hypothalamus storing and releasing oxytocin and vasopressin made in supraoptic and paraventricular nuclei.",
         "details": [
@@ -1453,7 +2120,11 @@
             "id": "ndp-anat-1",
             "text": "Neural posterior pituitary contains axon terminals of magnocellular supraoptic and paraventricular neurons; releases oxytocin and vasopressin (ADH) into blood.",
             "evidence": "anatomy-textbook",
-            "sourceIds": ["openstax-a-p", "gray-anatomy-42"],
+            "sourceIds": [
+              "openstax-a-p",
+              "gray-anatomy-42",
+              "braininfo-neurolog"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "anatomy"
           }
@@ -1466,7 +2137,10 @@
             "id": "ndp-phys-1",
             "text": "Vasopressin acts on V2 renal receptors for water reabsorption (concentrated urine) and V1 vascular receptors for vasoconstriction; oxytocin drives labour contractions, milk ejection and social bonding/attachment.",
             "evidence": "strong",
-            "sourceIds": ["openstax-a-p", "gray-anatomy-42"],
+            "sourceIds": [
+              "openstax-a-p",
+              "gray-anatomy-42"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "physiology"
           }
@@ -1479,7 +2153,10 @@
             "id": "ndp-psych-1",
             "text": "Oxytocin and vasopressin influence social recognition, attachment and trust; intranasal oxytocin is investigational for autism-related social deficits and social anxiety.",
             "evidence": "emerging",
-            "sourceIds": ["nice-cg128", "sad-neuroimaging-2014"],
+            "sourceIds": [
+              "nice-cg128",
+              "sad-neuroimaging-2014"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "psychiatry"
           }
@@ -1492,14 +2169,23 @@
             "id": "ndp-clin-1",
             "text": "Neurohypophyseal vasopressin deficiency causes central diabetes insipidus; inappropriate ADH secretion (SIADH) causes hyponatraemia, seen in some psychiatric medication and psychosis states.",
             "evidence": "established",
-            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "openstax-a-p"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "lesion"
           }
         ]
       },
-      "relatedStructures": ["adenohypophysis", "hypothalamus"],
-      "disorderLinks": ["asd", "sad"],
+      "relatedStructures": [
+        "adenohypophysis",
+        "hypothalamus"
+      ],
+      "disorderLinks": [
+        "asd",
+        "sad"
+      ],
       "circuitLinks": [],
       "lastReviewed": "2026-12-19"
     }

@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
     "lint:content": "node scripts/validate-disorders.mjs --strict",
-    "build": "npm run lint:content && vite build",
+    "lint:evidence": "node scripts/audit-evidence.mjs --strict",
+    "audit:evidence": "node scripts/audit-evidence.mjs",
+    "build": "npm run lint:content && npm run lint:evidence && vite build",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit"

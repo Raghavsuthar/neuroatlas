@@ -10,9 +10,18 @@
       "category": "veins_sinuses",
       "side": "midline",
       "precision": "exact",
-      "atlasLabels": ["Superior sagittal sinus"],
-      "synonyms": ["sinus sagittalis superior"],
-      "ta2": ["Central nervous system", "Brain", "Veins", "Meninges"],
+      "atlasLabels": [
+        "Superior sagittal sinus"
+      ],
+      "synonyms": [
+        "sinus sagittalis superior"
+      ],
+      "ta2": [
+        "Central nervous system",
+        "Brain",
+        "Veins",
+        "Meninges"
+      ],
       "anatomy": {
         "summary": "Main midline venous channel draining the hemispheres toward the confluence of sinuses; located in the attached margin of the falx cerebri.",
         "details": [
@@ -20,7 +29,11 @@
             "id": "sss-anat-1",
             "text": "The superior sagittal sinus runs in the attached margin of the falx cerebri from the crista galli to the confluence of sinuses, draining the superior hemispheres and receiving superior cerebral veins and arachnoid granulations.",
             "evidence": "anatomy-textbook",
-            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "sourceIds": [
+              "gray-anatomy-42",
+              "openstax-a-p",
+              "braininfo-neurolog"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "anatomy"
           }
@@ -33,7 +46,10 @@
             "id": "sss-phys-1",
             "text": "The superior sagittal sinus collects venous blood from the cerebral hemispheres and drains toward the confluence of sinuses and internal jugular vein; arachnoid granulations project into it for CSF reabsorption.",
             "evidence": "strong",
-            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "openstax-a-p"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "physiology"
           }
@@ -46,7 +62,10 @@
             "id": "sss-psych-1",
             "text": "Superior sagittal sinus thrombosis can cause headache, seizures, cognitive and behavioural changes — relevant to the differential of acute neuropsychiatric presentations.",
             "evidence": "moderate",
-            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "psychiatry"
           }
@@ -59,13 +78,21 @@
             "id": "sss-clin-1",
             "text": "Superior sagittal sinus thrombosis causes headache, papilloedema, seizures and focal neurological deficits; it is associated with pregnancy, OCP use, dehydration and thrombophilia.",
             "evidence": "established",
-            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "lesion"
           }
         ]
       },
-      "relatedStructures": ["falx-cerebri", "confluence-of-sinuses", "arachnoid-granulations", "internal-jugular-vein"],
+      "relatedStructures": [
+        "falx-cerebri",
+        "confluence-of-sinuses",
+        "arachnoid-granulations",
+        "internal-jugular-vein"
+      ],
       "disorderLinks": [],
       "circuitLinks": [],
       "lastReviewed": "2026-12-19"
@@ -77,9 +104,18 @@
       "category": "veins_sinuses",
       "side": "midline",
       "precision": "exact",
-      "atlasLabels": ["Inferior sagittal sinus"],
-      "synonyms": ["sinus sagittalis inferior"],
-      "ta2": ["Central nervous system", "Brain", "Veins", "Meninges"],
+      "atlasLabels": [
+        "Inferior sagittal sinus"
+      ],
+      "synonyms": [
+        "sinus sagittalis inferior"
+      ],
+      "ta2": [
+        "Central nervous system",
+        "Brain",
+        "Veins",
+        "Meninges"
+      ],
       "anatomy": {
         "summary": "Dural venous drainage channel in the free margin of the falx cerebri, draining deep cerebral veins into the straight sinus.",
         "details": [
@@ -87,7 +123,11 @@
             "id": "iss-anat-1",
             "text": "The inferior sagittal sinus runs in the free margin of the falx cerebri and drains deep cerebral veins into the straight sinus.",
             "evidence": "anatomy-textbook",
-            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "sourceIds": [
+              "gray-anatomy-42",
+              "openstax-a-p",
+              "braininfo-neurolog"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "anatomy"
           }
@@ -100,7 +140,10 @@
             "id": "iss-phys-1",
             "text": "The inferior sagittal sinus drains the deep medial cerebral veins into the straight sinus (with the great cerebral vein of Galen).",
             "evidence": "strong",
-            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "openstax-a-p"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "physiology"
           }
@@ -113,7 +156,9 @@
             "id": "iss-psych-1",
             "text": "No isolated psychiatric syndrome; part of dural venous drainage.",
             "evidence": "hypothesis",
-            "sourceIds": ["duus-neuroanatomy"],
+            "sourceIds": [
+              "duus-neuroanatomy"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "psychiatry"
           }
@@ -126,13 +171,20 @@
             "id": "iss-clin-1",
             "text": "Inferior sagittal/straight sinus thrombosis causes venous infarction, raised intracranial pressure and reduced consciousness.",
             "evidence": "moderate",
-            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "lesion"
           }
         ]
       },
-      "relatedStructures": ["falx-cerebri", "straight-sinus", "great-cerebral-vein"],
+      "relatedStructures": [
+        "falx-cerebri",
+        "straight-sinus",
+        "great-cerebral-vein"
+      ],
       "disorderLinks": [],
       "circuitLinks": [],
       "lastReviewed": "2026-12-19"
@@ -144,9 +196,19 @@
       "category": "veins_sinuses",
       "side": "midline",
       "precision": "exact",
-      "atlasLabels": ["Straight sinus"],
-      "synonyms": ["sinus rectus", "tentorial sinus"],
-      "ta2": ["Central nervous system", "Brain", "Veins", "Meninges"],
+      "atlasLabels": [
+        "Straight sinus"
+      ],
+      "synonyms": [
+        "sinus rectus",
+        "tentorial sinus"
+      ],
+      "ta2": [
+        "Central nervous system",
+        "Brain",
+        "Veins",
+        "Meninges"
+      ],
       "anatomy": {
         "summary": "Major dural sinus carrying venous blood toward the confluence of sinuses; formed by the great cerebral vein and inferior sagittal sinus at the junction of falx and tentorium.",
         "details": [
@@ -154,7 +216,11 @@
             "id": "strs-anat-1",
             "text": "The straight sinus runs at the junction of the falx cerebri and tentorium cerebelli, formed by the great cerebral vein (of Galen) and inferior sagittal sinus, draining into the confluence of sinuses.",
             "evidence": "anatomy-textbook",
-            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "sourceIds": [
+              "gray-anatomy-42",
+              "openstax-a-p",
+              "braininfo-neurolog"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "anatomy"
           }
@@ -167,7 +233,10 @@
             "id": "strs-phys-1",
             "text": "The straight sinus carries deep cerebral venous blood from the great cerebral vein and inferior sagittal sinus to the confluence of sinuses.",
             "evidence": "strong",
-            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "openstax-a-p"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "physiology"
           }
@@ -180,7 +249,9 @@
             "id": "strs-psych-1",
             "text": "No isolated psychiatric syndrome; part of dural venous drainage.",
             "evidence": "hypothesis",
-            "sourceIds": ["duus-neuroanatomy"],
+            "sourceIds": [
+              "duus-neuroanatomy"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "psychiatry"
           }
@@ -193,13 +264,22 @@
             "id": "strs-clin-1",
             "text": "Straight sinus thrombosis causes raised intracranial pressure, decreased consciousness and deep venous infarction.",
             "evidence": "moderate",
-            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "lesion"
           }
         ]
       },
-      "relatedStructures": ["inferior-sagittal-sinus", "great-cerebral-vein", "tentorium-cerebelli", "falx-cerebri", "confluence-of-sinuses"],
+      "relatedStructures": [
+        "inferior-sagittal-sinus",
+        "great-cerebral-vein",
+        "tentorium-cerebelli",
+        "falx-cerebri",
+        "confluence-of-sinuses"
+      ],
       "disorderLinks": [],
       "circuitLinks": [],
       "lastReviewed": "2026-12-19"
@@ -211,9 +291,18 @@
       "category": "veins_sinuses",
       "side": "both",
       "precision": "exact",
-      "atlasLabels": ["Transverse sinus"],
-      "synonyms": ["sinus transversus"],
-      "ta2": ["Central nervous system", "Brain", "Veins", "Meninges"],
+      "atlasLabels": [
+        "Transverse sinus"
+      ],
+      "synonyms": [
+        "sinus transversus"
+      ],
+      "ta2": [
+        "Central nervous system",
+        "Brain",
+        "Veins",
+        "Meninges"
+      ],
       "anatomy": {
         "summary": "Major dural sinus draining toward the sigmoid sinus and jugular vein; runs in the attached margin of the tentorium cerebelli.",
         "details": [
@@ -221,7 +310,11 @@
             "id": "ts-anat-1",
             "text": "The transverse sinuses run laterally in the attached margin of the tentorium cerebelli from the confluence of sinuses to the sigmoid sinuses, draining into the internal jugular veins.",
             "evidence": "anatomy-textbook",
-            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "sourceIds": [
+              "gray-anatomy-42",
+              "openstax-a-p",
+              "braininfo-neurolog"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "anatomy"
           }
@@ -234,7 +327,10 @@
             "id": "ts-phys-1",
             "text": "Transverse sinuses carry blood from the confluence of sinuses to the sigmoid sinuses and thence to the internal jugular veins.",
             "evidence": "strong",
-            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "openstax-a-p"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "physiology"
           }
@@ -247,7 +343,10 @@
             "id": "ts-psych-1",
             "text": "Transverse sinus thrombosis is a form of cerebral venous sinus thrombosis presenting with headache, seizures and cognitive change.",
             "evidence": "moderate",
-            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "psychiatry"
           }
@@ -260,13 +359,21 @@
             "id": "ts-clin-1",
             "text": "Transverse/sigmoid sinus thrombosis causes pulsatile tinnitus, headache, papilloedema and sometimes focal deficits or seizures.",
             "evidence": "established",
-            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "lesion"
           }
         ]
       },
-      "relatedStructures": ["confluence-of-sinuses", "sigmoid-sinus", "tentorium-cerebelli", "internal-jugular-vein"],
+      "relatedStructures": [
+        "confluence-of-sinuses",
+        "sigmoid-sinus",
+        "tentorium-cerebelli",
+        "internal-jugular-vein"
+      ],
       "disorderLinks": [],
       "circuitLinks": [],
       "lastReviewed": "2026-12-19"
@@ -278,9 +385,18 @@
       "category": "veins_sinuses",
       "side": "both",
       "precision": "exact",
-      "atlasLabels": ["Sigmoid sinus"],
-      "synonyms": ["sinus sigmoideus"],
-      "ta2": ["Central nervous system", "Brain", "Veins", "Meninges"],
+      "atlasLabels": [
+        "Sigmoid sinus"
+      ],
+      "synonyms": [
+        "sinus sigmoideus"
+      ],
+      "ta2": [
+        "Central nervous system",
+        "Brain",
+        "Veins",
+        "Meninges"
+      ],
       "anatomy": {
         "summary": "Continuation of the transverse sinus through the jugular foramen into the internal jugular vein.",
         "details": [
@@ -288,7 +404,11 @@
             "id": "sigs-anat-1",
             "text": "The sigmoid sinus continues from the transverse sinus, curves through the jugular foramen and becomes the internal jugular vein.",
             "evidence": "anatomy-textbook",
-            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "sourceIds": [
+              "gray-anatomy-42",
+              "openstax-a-p",
+              "braininfo-neurolog"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "anatomy"
           }
@@ -301,7 +421,10 @@
             "id": "sigs-phys-1",
             "text": "The sigmoid sinus drains transverse sinus blood into the internal jugular vein via the jugular foramen.",
             "evidence": "strong",
-            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "openstax-a-p"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "physiology"
           }
@@ -314,7 +437,10 @@
             "id": "sigs-psych-1",
             "text": "Sigmoid sinus diverticulum/dehiscence causes pulsatile tinnitus, which can be associated with anxiety and sleep disturbance.",
             "evidence": "moderate",
-            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "psychiatry"
           }
@@ -327,13 +453,20 @@
             "id": "sigs-clin-1",
             "text": "Sigmoid sinus thrombosis or jugular foramen lesions can cause lower cranial nerve palsies (V–XII) and venous congestion.",
             "evidence": "moderate",
-            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "lesion"
           }
         ]
       },
-      "relatedStructures": ["transverse-sinus", "internal-jugular-vein", "jugular-foramen"],
+      "relatedStructures": [
+        "transverse-sinus",
+        "internal-jugular-vein",
+        "jugular-foramen"
+      ],
       "disorderLinks": [],
       "circuitLinks": [],
       "lastReviewed": "2026-12-19"
@@ -345,9 +478,18 @@
       "category": "veins_sinuses",
       "side": "both",
       "precision": "exact",
-      "atlasLabels": ["Superior petrosal sinus"],
-      "synonyms": ["sinus petrosus superior"],
-      "ta2": ["Central nervous system", "Brain", "Veins", "Meninges"],
+      "atlasLabels": [
+        "Superior petrosal sinus"
+      ],
+      "synonyms": [
+        "sinus petrosus superior"
+      ],
+      "ta2": [
+        "Central nervous system",
+        "Brain",
+        "Veins",
+        "Meninges"
+      ],
       "anatomy": {
         "summary": "Dural venous drainage channel along the petrous temporal bone, connecting cavernous to transverse/sigmoid sinuses.",
         "details": [
@@ -355,7 +497,11 @@
             "id": "sps-anat-1",
             "text": "The superior petrosal sinus runs along the attached margin of the tentorium on the petrous temporal bone, connecting the cavernous sinus to the transverse/sigmoid sinus.",
             "evidence": "anatomy-textbook",
-            "sourceIds": ["gray-anatomy-42", "duus-neuroanatomy"],
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy",
+              "braininfo-neurolog"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "anatomy"
           }
@@ -368,7 +514,10 @@
             "id": "sps-phys-1",
             "text": "The superior petrosal sinus drains cavernous sinus blood posteriorly into the transverse/sigmoid sinus.",
             "evidence": "strong",
-            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "openstax-a-p"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "physiology"
           }
@@ -381,7 +530,9 @@
             "id": "sps-psych-1",
             "text": "No isolated psychiatric syndrome; part of dural venous drainage.",
             "evidence": "hypothesis",
-            "sourceIds": ["duus-neuroanatomy"],
+            "sourceIds": [
+              "duus-neuroanatomy"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "psychiatry"
           }
@@ -394,13 +545,20 @@
             "id": "sps-clin-1",
             "text": "Inferior petrosal sinus sampling is used to localize ACTH secretion in Cushing's disease; superior petrosal sinus thrombosis is rare.",
             "evidence": "moderate",
-            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "lesion"
           }
         ]
       },
-      "relatedStructures": ["cavernous-sinus", "transverse-sinus", "tentorium-cerebelli"],
+      "relatedStructures": [
+        "cavernous-sinus",
+        "transverse-sinus",
+        "tentorium-cerebelli"
+      ],
       "disorderLinks": [],
       "circuitLinks": [],
       "lastReviewed": "2026-12-19"
@@ -412,9 +570,18 @@
       "category": "veins_sinuses",
       "side": "both",
       "precision": "exact",
-      "atlasLabels": ["Inferior petrosal sinus"],
-      "synonyms": ["sinus petrosus inferior"],
-      "ta2": ["Central nervous system", "Brain", "Veins", "Meninges"],
+      "atlasLabels": [
+        "Inferior petrosal sinus"
+      ],
+      "synonyms": [
+        "sinus petrosus inferior"
+      ],
+      "ta2": [
+        "Central nervous system",
+        "Brain",
+        "Veins",
+        "Meninges"
+      ],
       "anatomy": {
         "summary": "Dural venous drainage channel in the petro-occipital fissure; cavernous sinus to internal jugular vein/bulb.",
         "details": [
@@ -422,7 +589,11 @@
             "id": "ips-anat-1",
             "text": "The inferior petrosal sinus runs in the petro-occipital fissure from the cavernous sinus to the internal jugular vein/bulb.",
             "evidence": "anatomy-textbook",
-            "sourceIds": ["gray-anatomy-42", "duus-neuroanatomy"],
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy",
+              "braininfo-neurolog"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "anatomy"
           }
@@ -435,7 +606,10 @@
             "id": "ips-phys-1",
             "text": "The inferior petrosal sinus drains cavernous sinus blood toward the jugular bulb and is sampled for ACTH in Cushing's disease workup.",
             "evidence": "strong",
-            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "openstax-a-p"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "physiology"
           }
@@ -448,7 +622,10 @@
             "id": "ips-psych-1",
             "text": "Inferior petrosal sinus sampling helps diagnose Cushing's disease, which can present with depression, mania or psychosis from hypercortisolism.",
             "evidence": "moderate",
-            "sourceIds": ["canmat-depression-2023", "duus-neuroanatomy"],
+            "sourceIds": [
+              "canmat-depression-2023",
+              "duus-neuroanatomy"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "psychiatry"
           }
@@ -461,13 +638,20 @@
             "id": "ips-clin-1",
             "text": "Inferior petrosal sinus sampling distinguishes pituitary from ectopic ACTH in Cushing's syndrome; thrombosis is rare.",
             "evidence": "established",
-            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "lesion"
           }
         ]
       },
-      "relatedStructures": ["cavernous-sinus", "internal-jugular-vein", "pituitary-gland"],
+      "relatedStructures": [
+        "cavernous-sinus",
+        "internal-jugular-vein",
+        "pituitary-gland"
+      ],
       "disorderLinks": [],
       "circuitLinks": [],
       "lastReviewed": "2026-12-19"
@@ -479,9 +663,18 @@
       "category": "veins_sinuses",
       "side": "midline",
       "precision": "exact",
-      "atlasLabels": ["Occipital sinus"],
-      "synonyms": ["sinus occipitalis"],
-      "ta2": ["Central nervous system", "Brain", "Veins", "Meninges"],
+      "atlasLabels": [
+        "Occipital sinus"
+      ],
+      "synonyms": [
+        "sinus occipitalis"
+      ],
+      "ta2": [
+        "Central nervous system",
+        "Brain",
+        "Veins",
+        "Meninges"
+      ],
       "anatomy": {
         "summary": "Small dural sinus in the attached margin of the falx cerebri/tentorium near the foramen magnum; variable.",
         "details": [
@@ -489,7 +682,11 @@
             "id": "os-anat-1",
             "text": "The occipital sinus is a small, often variable sinus in the margin of the falx cerebri near the foramen magnum, communicating with the confluence of sinuses and vertebral veins.",
             "evidence": "anatomy-textbook",
-            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "sourceIds": [
+              "gray-anatomy-42",
+              "openstax-a-p",
+              "braininfo-neurolog"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "anatomy"
           }
@@ -502,7 +699,10 @@
             "id": "os-phys-1",
             "text": "The occipital sinus drains posterior fossa venous blood and communicates with the vertebral venous plexus.",
             "evidence": "moderate",
-            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "openstax-a-p"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "physiology"
           }
@@ -515,7 +715,9 @@
             "id": "os-psych-1",
             "text": "No isolated psychiatric syndrome; small posterior fossa sinus.",
             "evidence": "hypothesis",
-            "sourceIds": ["duus-neuroanatomy"],
+            "sourceIds": [
+              "duus-neuroanatomy"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "psychiatry"
           }
@@ -528,13 +730,20 @@
             "id": "os-clin-1",
             "text": "The occipital sinus is usually insignificant but may be prominent in idiopathic intracranial hypertension.",
             "evidence": "moderate",
-            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "lesion"
           }
         ]
       },
-      "relatedStructures": ["confluence-of-sinuses", "falx-cerebri", "foramen-magnum"],
+      "relatedStructures": [
+        "confluence-of-sinuses",
+        "falx-cerebri",
+        "foramen-magnum"
+      ],
       "disorderLinks": [],
       "circuitLinks": [],
       "lastReviewed": "2026-12-19"
@@ -546,9 +755,19 @@
       "category": "veins_sinuses",
       "side": "both",
       "precision": "exact",
-      "atlasLabels": ["Cavernous sinus"],
-      "synonyms": ["sinus cavernosus"],
-      "ta2": ["Central nervous system", "Brain", "Veins", "Meninges", "Head"],
+      "atlasLabels": [
+        "Cavernous sinus"
+      ],
+      "synonyms": [
+        "sinus cavernosus"
+      ],
+      "ta2": [
+        "Central nervous system",
+        "Brain",
+        "Veins",
+        "Meninges",
+        "Head"
+      ],
       "anatomy": {
         "summary": "Venous sinus flanking the pituitary; cranial nerves III, IV, V1, V2 and VI pass through it.",
         "details": [
@@ -556,7 +775,11 @@
             "id": "cs-anat-1",
             "text": "The cavernous sinus is a dural venous sinus on either side of the sella turcica/pituitary; cranial nerves III, IV, V1 (ophthalmic), V2 (maxillary) and VI traverse it, with the internal carotid artery and sympathetic plexus.",
             "evidence": "anatomy-textbook",
-            "sourceIds": ["gray-anatomy-42", "openstax-a-p"],
+            "sourceIds": [
+              "gray-anatomy-42",
+              "openstax-a-p",
+              "braininfo-neurolog"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "anatomy"
           }
@@ -569,7 +792,10 @@
             "id": "cs-phys-1",
             "text": "The cavernous sinus drains orbital and facial veins via the superior and inferior ophthalmic veins into the petrosal sinuses.",
             "evidence": "strong",
-            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "openstax-a-p"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "physiology"
           }
@@ -582,7 +808,10 @@
             "id": "cs-psych-1",
             "text": "Cavernous sinus syndrome causes multiple cranial nerve palsies (III, IV, V1, V2, VI) with proptosis and ptosis — relevant to neuro-ophthalmological differential.",
             "evidence": "moderate",
-            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "psychiatry"
           }
@@ -595,13 +824,25 @@
             "id": "cs-clin-1",
             "text": "Cavernous sinus thrombosis (often from facial/dental infection via the facial vein) causes ophthalmoplegia, proptosis, chemosis and corneal reflex loss; it can spread intracranially.",
             "evidence": "established",
-            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "lesion"
           }
         ]
       },
-      "relatedStructures": ["pituitary-gland", "internal-carotid-artery", "oculomotor-nerve", "trochlear-nerve", "trigeminal-nerve", "abducens-nerve", "superior-petrosal-sinus", "inferior-petrosal-sinus"],
+      "relatedStructures": [
+        "pituitary-gland",
+        "internal-carotid-artery",
+        "oculomotor-nerve",
+        "trochlear-nerve",
+        "trigeminal-nerve",
+        "abducens-nerve",
+        "superior-petrosal-sinus",
+        "inferior-petrosal-sinus"
+      ],
       "disorderLinks": [],
       "circuitLinks": [],
       "lastReviewed": "2026-12-19"
@@ -613,9 +854,18 @@
       "category": "veins_sinuses",
       "side": "midline",
       "precision": "exact",
-      "atlasLabels": ["Basilar venous plexus"],
-      "synonyms": ["plexus venosus basilaris"],
-      "ta2": ["Central nervous system", "Brain", "Veins", "Meninges"],
+      "atlasLabels": [
+        "Basilar venous plexus"
+      ],
+      "synonyms": [
+        "plexus venosus basilaris"
+      ],
+      "ta2": [
+        "Central nervous system",
+        "Brain",
+        "Veins",
+        "Meninges"
+      ],
       "anatomy": {
         "summary": "Venous plexus on the clivus in front of the brainstem; connects cavernous sinuses and inferior petrosal sinuses to the vertebral veins.",
         "details": [
@@ -623,7 +873,11 @@
             "id": "bvp-anat-1",
             "text": "The basilar venous plexus lies on the clivus in front of the brainstem and interconnects the cavernous sinuses, inferior petrosal sinuses and vertebral veins.",
             "evidence": "anatomy-textbook",
-            "sourceIds": ["gray-anatomy-42", "duus-neuroanatomy"],
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy",
+              "braininfo-neurolog"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "anatomy"
           }
@@ -636,7 +890,10 @@
             "id": "bvp-phys-1",
             "text": "The basilar venous plexus drains the clivus region and connects anterior and posterior venous systems.",
             "evidence": "moderate",
-            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "openstax-a-p"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "physiology"
           }
@@ -649,7 +906,9 @@
             "id": "bvp-psych-1",
             "text": "No isolated psychiatric syndrome; small venous plexus.",
             "evidence": "hypothesis",
-            "sourceIds": ["duus-neuroanatomy"],
+            "sourceIds": [
+              "duus-neuroanatomy"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "psychiatry"
           }
@@ -662,13 +921,21 @@
             "id": "bvp-clin-1",
             "text": "The basilar plexus is usually insignificant but can be involved in clival tumours and vascular anomalies.",
             "evidence": "moderate",
-            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "lesion"
           }
         ]
       },
-      "relatedStructures": ["cavernous-sinus", "inferior-petrosal-sinus", "basilar-artery", "clivus"],
+      "relatedStructures": [
+        "cavernous-sinus",
+        "inferior-petrosal-sinus",
+        "basilar-artery",
+        "clivus"
+      ],
       "disorderLinks": [],
       "circuitLinks": [],
       "lastReviewed": "2026-12-19"
@@ -680,9 +947,18 @@
       "category": "veins_sinuses",
       "side": "midline",
       "precision": "exact",
-      "atlasLabels": ["Anterior intercavernous sinus"],
-      "synonyms": ["sinus intercavernosus anterior"],
-      "ta2": ["Central nervous system", "Brain", "Veins", "Meninges"],
+      "atlasLabels": [
+        "Anterior intercavernous sinus"
+      ],
+      "synonyms": [
+        "sinus intercavernosus anterior"
+      ],
+      "ta2": [
+        "Central nervous system",
+        "Brain",
+        "Veins",
+        "Meninges"
+      ],
       "anatomy": {
         "summary": "Connects the two cavernous sinuses anterior to the pituitary.",
         "details": [
@@ -690,7 +966,11 @@
             "id": "ais-anat-1",
             "text": "The anterior intercavernous sinus connects the right and left cavernous sinuses anterior to the pituitary gland.",
             "evidence": "anatomy-textbook",
-            "sourceIds": ["gray-anatomy-42", "duus-neuroanatomy"],
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy",
+              "braininfo-neurolog"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "anatomy"
           }
@@ -703,7 +983,10 @@
             "id": "ais-phys-1",
             "text": "The anterior intercavernous sinus provides collateral drainage between the cavernous sinuses.",
             "evidence": "strong",
-            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "openstax-a-p"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "physiology"
           }
@@ -716,7 +999,9 @@
             "id": "ais-psych-1",
             "text": "No isolated psychiatric syndrome; small intercavernous connection.",
             "evidence": "hypothesis",
-            "sourceIds": ["duus-neuroanatomy"],
+            "sourceIds": [
+              "duus-neuroanatomy"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "psychiatry"
           }
@@ -729,13 +1014,19 @@
             "id": "ais-clin-1",
             "text": "Intercavernous sinus connections can allow cavernous sinus thrombosis to spread between sides.",
             "evidence": "moderate",
-            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "lesion"
           }
         ]
       },
-      "relatedStructures": ["cavernous-sinus", "pituitary-gland"],
+      "relatedStructures": [
+        "cavernous-sinus",
+        "pituitary-gland"
+      ],
       "disorderLinks": [],
       "circuitLinks": [],
       "lastReviewed": "2026-12-19"
@@ -747,9 +1038,18 @@
       "category": "veins_sinuses",
       "side": "midline",
       "precision": "exact",
-      "atlasLabels": ["Posterior intercavernous sinus"],
-      "synonyms": ["sinus intercavernosus posterior"],
-      "ta2": ["Central nervous system", "Brain", "Veins", "Meninges"],
+      "atlasLabels": [
+        "Posterior intercavernous sinus"
+      ],
+      "synonyms": [
+        "sinus intercavernosus posterior"
+      ],
+      "ta2": [
+        "Central nervous system",
+        "Brain",
+        "Veins",
+        "Meninges"
+      ],
       "anatomy": {
         "summary": "Connects the two cavernous sinuses posterior to the pituitary.",
         "details": [
@@ -757,7 +1057,11 @@
             "id": "pis-anat-1",
             "text": "The posterior intercavernous sinus connects the right and left cavernous sinuses posterior to the pituitary gland.",
             "evidence": "anatomy-textbook",
-            "sourceIds": ["gray-anatomy-42", "duus-neuroanatomy"],
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy",
+              "braininfo-neurolog"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "anatomy"
           }
@@ -770,7 +1074,10 @@
             "id": "pis-phys-1",
             "text": "The posterior intercavernous sinus provides collateral drainage between the cavernous sinuses behind the pituitary.",
             "evidence": "strong",
-            "sourceIds": ["duus-neuroanatomy", "openstax-a-p"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "openstax-a-p"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "physiology"
           }
@@ -783,7 +1090,9 @@
             "id": "pis-psych-1",
             "text": "No isolated psychiatric syndrome; small intercavernous connection.",
             "evidence": "hypothesis",
-            "sourceIds": ["duus-neuroanatomy"],
+            "sourceIds": [
+              "duus-neuroanatomy"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "psychiatry"
           }
@@ -796,13 +1105,19 @@
             "id": "pis-clin-1",
             "text": "Posterior intercavernous sinus connections can allow cavernous sinus thrombosis to spread between sides.",
             "evidence": "moderate",
-            "sourceIds": ["duus-neuroanatomy", "gray-anatomy-42"],
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
             "lastReviewed": "2026-12-19",
             "domain": "lesion"
           }
         ]
       },
-      "relatedStructures": ["cavernous-sinus", "pituitary-gland"],
+      "relatedStructures": [
+        "cavernous-sinus",
+        "pituitary-gland"
+      ],
       "disorderLinks": [],
       "circuitLinks": [],
       "lastReviewed": "2026-12-19"

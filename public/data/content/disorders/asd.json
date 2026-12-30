@@ -27,7 +27,8 @@
       "text": "The largest lifespan morphometry study, covering 1571 autistic and 1651 control individuals aged 2 to 64 from 49 sites, found smaller pallidum, putamen, amygdala and nucleus accumbens, with increased cortical thickness in frontal cortex and decreased thickness in temporal cortex, and the largest cortical differences around adolescence.",
       "evidence": "strong",
       "sourceIds": [
-        "enigma-asd-2018"
+        "enigma-asd-2018",
+        "enigma-asd-group"
       ],
       "lastReviewed": "2026-09-29"
     },

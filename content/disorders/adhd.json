@@ -37,7 +37,8 @@
       "text": "The cross-disorder ENIGMA analysis found that the brain structural pattern in this disorder is largely independent of those in the other five major disorders studied, which makes it one of the more neurodevelopmentally specific findings in psychiatry rather than a nonspecific marker of illness.",
       "evidence": "strong",
       "sourceIds": [
-        "enigma-cross-disorder-2020"
+        "enigma-cross-disorder-2020",
+        "enigma-toolbox"
       ],
       "lastReviewed": "2026-09-29"
     }

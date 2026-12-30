@@ -21,6 +21,7 @@ import { createRevisionTools } from './revision.js';
 import { createResidentLab } from './resident-lab.js';
 import { renderStructureMedicalHtml } from './structure-medical.js';
 import { createSensoryPathwayExplorer } from './sensory-pathways.js';
+import { createEvidenceHub } from './evidence.js';
 
 let viewer;
 let circuitEngine;
@@ -30,6 +31,7 @@ let revisionTools;
 let residentLab;
 let pathwayCatFilter = 'all';
 let sensoryExplorer;
+let evidenceHub;
 
 // Last inspected structure, used to re-render the medical-knowledge panel
 // when the Resident / Quick Rev depth toggle changes.
@@ -320,6 +322,10 @@ async function jumpToEntityKey(rawKey) {
   } else if (prefix === 'circuits') {
     await openCircuitSheet(id, { pushHash: true });
     switchDockTab('pathways');
+  } else if (prefix === 'evidence' || prefix === 'evidence-hub') {
+    await switchDockTab('evidence');
+    if (prefix === 'evidence') await evidenceHub?.openSource(id);
+    if (appState.dockCollapsed) toggleDockCollapse(false);
   } else if (['transmitters', 'syndromes', 'drugs'].includes(prefix)) {
     await clinicalLayer.ensureLoaded();
     clinicalLayer.renderDetail(prefix, id, { pushHash: true });
@@ -538,6 +544,8 @@ async function switchDockTab(tabId) {
     const listEl = document.getElementById('disorders-strip');
     const q = document.getElementById('search-disorders')?.value || '';
     if (listEl) await disorderEngine.renderDisorderPicker(listEl, q);
+  } else if (tabId === 'evidence') {
+    await evidenceHub?.ensureAndRender();
   }
 }
 
@@ -667,6 +675,11 @@ async function applyCurrentHash() {
       pushHash: false,
     });
     switchDockTab('disorders');
+    if (parsed.cam) viewer.restoreCamera(parsed.cam);
+  } else if (parsed.kind === 'evidence') {
+    await switchDockTab('evidence');
+    if (parsed.sourceId) await evidenceHub?.openSource(parsed.sourceId);
+    if (appState.dockCollapsed) toggleDockCollapse(false);
     if (parsed.cam) viewer.restoreCamera(parsed.cam);
   }
 }
@@ -828,6 +841,24 @@ async function init() {
     circuitEngine,
     onOpenCircuitSheet: (circuitId) => openCircuitSheet(circuitId, { pushHash: true }),
     onChange: () => renderPathwaysDock(),
+  });
+  evidenceHub = createEvidenceHub({
+    onOpenDisorder: async (disorderId) => {
+      await disorderEngine.openDisorder(disorderId, { tab: 'evidence', pushHash: true });
+      await switchDockTab('disorders');
+    },
+    onOpenCircuit: async (circuitId) => {
+      await openCircuitSheet(circuitId, { pushHash: true });
+      await switchDockTab('pathways');
+    },
+    onOpenSensory: async (pathwayId) => {
+      await sensoryExplorer.ensureLoaded();
+      const opened = await sensoryExplorer.openPathway(pathwayId);
+      if (opened) {
+        await switchDockTab('pathways');
+        if (appState.dockCollapsed) toggleDockCollapse(false);
+      }
+    },
   });
 
   // Initial panel state

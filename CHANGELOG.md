@@ -1,5 +1,21 @@
 # Changelog
 
+## Unreleased — Evidence audit & Evidence Hub (93 sources, 2,048 citations, 0 unresolved)
+
+### Added
+- **Evidence audit pipeline (`scripts/audit-evidence.mjs`, `npm run audit:evidence` / `lint:evidence --strict`)**: walks disorders, circuits, sensory pathways, structure systems, clinical data (transmitters/syndromes/drugs) and registries (genes/receptors/treatments/drug registry), collecting every `*SourceId(s)` reference; fails on unresolved refs or atlas-label problems; writes `evidence-audit.json` + `content/generated/evidence-index.json` (mirrored to `public/data/content/generated/`) and is wired into `npm run build`.
+- **Evidence Hub dock tab (`src/evidence.js`, `index.html` #panel-evidence)**: summary tiles (93/93 cited, 2,048 citations → 1,747 claims, 0 unresolved/uncited, 54 DOI · 58 PubMed), searchable/filterable source cards with DOI/PubMed/publisher links, Copy citation, and per-source usage chips that deep-link to disorders (Evidence tab), circuit sheets and sensory walkthroughs; Coverage view (per-disorder/circuit/pathway/system tables, 176/176 quiz sourced, 51/51 Ki cited) and Audit & levels view (audit tiles, evidence-level legend incl. `schematic`, claims by area, cite-only rules). Deep links: `#ev=<sourceId>` and `evidence:<id>` entity keys (`src/state.js` hash codec + app router).
+
+### Changed (citation-gap closures from the audit)
+- **Drugs:** PDSP (`kiSourceId: "pdsp"`) added to all 51 clinical Ki rows in `public/data/clinical/drugs.json`; `src/clinical.js` now renders those Ki values on registry receptor profiles (mapped via `space-map.json` drugTargets) with a PDSP Sources link, and on fallback clinical targets — haloperidol correctly stays "Ki: Not available (cite-only)" (no Ki row in the data).
+- **Circuits:** topical `sourceIds` added to all 19 circuits in `public/data/clinical/circuits.json` (73 citations), rendered as a Sources section on the circuit clinical sheet.
+- **Guidelines/consortia/registries:** `ips-cpg-2025` co-cited on 19 treatment indications; gene `constraint.sourceIds` now [`gnomad-browser`, `karczewski-2020-constraint`] on 15 genes (rendered by `src/disorder.js`); ASD cites `enigma-asd-group`, ADHD overview cites `enigma-toolbox`, MDD gains a brain-age biomarker (`mdd-bm-brainage`, ENIGMA mega-analysis, brain-PAD +1.08 y, d=0.14) citing `enigma-mdd-aging-2021`; all 254 anatomy-textbook structure claims cite `braininfo-neurolog`, 167 also cite `nih-neuroanatomy` (all mirrored to `public/data/content/`).
+- **Schematic disclosures:** 4 brainstem marker-placement claims reclassified `unsourced → schematic` with `.ev-schematic` styling; inline SVG favicon added (no more favicon 404).
+
+### Verification
+- `node scripts/audit-evidence.mjs --strict`: 93/93 sources cited, 0 unresolved, 0 orphans; `node scripts/validate-disorders.mjs --strict`: 0 errors/0 warnings; `node --check` clean on edited JS; CSS braces balanced.
+- Headless-Edge CDP runtime checks (0 runtime errors): Evidence tab sources/search/type filters/empty state, Coverage + Audit views, deep link `#ev=pdsp`, usage-chip navigation to disorder Evidence tab / circuit sheet / sensory walkthrough, MDD brain-age biomarker, gene constraint citations, and drug Ki rendering (sertraline/clonazepam show PDSP-cited Ki; haloperidol stays cite-only).
+
 ## Unreleased — Learn inside the 3D brain: unified walkthrough, recall, progress, note pins
 
 ### Added

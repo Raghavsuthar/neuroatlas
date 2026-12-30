@@ -520,6 +520,7 @@ export function createClinicalLayer({
           <div class="section-label">Linked Psychotropics</div>
           ${renderCrossChips(item.linkedDrugs, 'drugs')}
         </div>
+        ${(item.sourceIds || []).length ? `<div class="inspector-section">${resolveSourcesHtml(item.sourceIds)}</div>` : ''}
         ${noteHtml}
       `;
 
@@ -654,19 +655,36 @@ export function createClinicalLayer({
       title.textContent = item.genericName || reg?.generic || item.id;
 
       // Cite-only receptor profile: NEVER show Ki values without a kiSourceId!
+      // Clinical Ki rows are PDSP-cited via kiSourceId and mapped onto registry
+      // receptor profiles through space-map drugTargets when both exist.
+      const kiByReceptor = new Map();
+      for (const rt of item.receptorTargets || []) {
+        if (rt.kiNm === undefined || rt.kiNm === null || !rt.kiSourceId) continue;
+        const mapped = (data.spaceMap.drugTargets || {})[rt.target];
+        for (const recId of mapped?.receptors || []) {
+          if (!kiByReceptor.has(recId)) {
+            kiByReceptor.set(recId, { kiNm: rt.kiNm, sourceId: rt.kiSourceId, target: rt.target });
+          }
+        }
+      }
       let receptorProfileHtml = '';
       if (reg?.receptorProfile?.length) {
         receptorProfileHtml = reg.receptorProfile
           .map((rp) => {
             const rec = data.regReceptors.get(rp.receptorId);
-            const kiDisplay =
-              rp.kiNm !== undefined && rp.kiNm !== null && rp.kiSourceId
-                ? `Ki: ${escHtml(rp.kiNm)} nM`
+            const ownKi = rp.kiNm !== undefined && rp.kiNm !== null && rp.kiSourceId;
+            const mappedKi = !ownKi ? kiByReceptor.get(rp.receptorId) : null;
+            const kiSourceIds = ownKi ? [rp.kiSourceId] : mappedKi ? [mappedKi.sourceId] : [];
+            const kiDisplay = ownKi
+              ? `Ki: ${escHtml(rp.kiNm)} nM`
+              : mappedKi
+                ? `Ki: ${escHtml(mappedKi.kiNm)} nM`
                 : 'Ki: Not available (cite-only)';
             const relLabel = rp.relevance ? ` · Role: ${rp.relevance}` : '';
             return `
               <div class="claim-block">
                 <div class="claim-title">${escHtml(rec?.name || rp.receptorId)} <span class="metric-key">· ${escHtml(rp.action)}${escHtml(relLabel)} · ${kiDisplay}</span></div>
+                ${resolveSourcesHtml(kiSourceIds)}
                 <p class="inspector-prose">${escHtml(rp.effect?.text || '')}</p>
                 <div class="badge-row">${evBadge(rp.effect?.evidence)}</div>
                 ${resolveSourcesHtml(rp.effect?.sourceIds || [])}
@@ -683,11 +701,15 @@ export function createClinicalLayer({
           .map((rt) => {
             const mapped = (data.spaceMap.drugTargets || {})[rt.target];
             const recId = mapped?.receptors?.[0] || null;
-            const kiText = rt.kiSourceId && rt.kiNm !== undefined ? `Ki: ${escHtml(rt.kiNm)} nM` : `Affinity: ${escHtml(rt.affinityRating || 'Not available')} · Ki: Not available (unsourced)`;
+            const hasKi = rt.kiSourceId && rt.kiNm !== undefined && rt.kiNm !== null;
+            const kiText = hasKi
+              ? `Ki: ${escHtml(rt.kiNm)} nM`
+              : `Affinity: ${escHtml(rt.affinityRating || 'Not available')} · Ki: Not available (unsourced)`;
             return `
               <div class="claim-block">
                 <div class="claim-title">${escHtml(rt.target)} <span class="metric-key">· ${escHtml(rt.action)}</span></div>
                 <p class="metric-key">${kiText}</p>
+                ${hasKi ? resolveSourcesHtml([rt.kiSourceId]) : ''}
                 <p class="inspector-prose" style="margin-top:4px">${escHtml(rt.clinicalRelevance || '')}</p>
                 ${recId ? `<div class="chip-bar"><button type="button" class="link-chip" data-synapse-rec="${escHtml(recId)}" data-synapse-drug="${escHtml(item.genericName)}">Synaptic Zoom</button></div>` : ''}
               </div>

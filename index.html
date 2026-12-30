@@ -14,6 +14,7 @@
       content="Interactive 437-structure 3D Brain, Neurocircuitry, Disorder, and Clinical Psychopharmacology Atlas built for psychiatry residents (DNB/MD) and clinicians."
     />
     <meta property="og:type" content="website" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%230f766e'/%3E%3Ctext x='16' y='21' font-size='15' font-family='sans-serif' font-weight='700' fill='white' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -169,6 +170,7 @@
             <button type="button" class="dock-tab" role="tab" aria-selected="false" data-tab="syndromes">Syndromes</button>
             <button type="button" class="dock-tab" role="tab" aria-selected="false" data-tab="drugs">Pharmacology (39)</button>
             <button type="button" class="dock-tab" role="tab" aria-selected="false" data-tab="disorders">Disorders (11)</button>
+            <button type="button" class="dock-tab" role="tab" aria-selected="false" data-tab="evidence" title="Evidence &amp; sources audit: every cited source, coverage by disorder, and evidence levels">Evidence (93)</button>
             <button type="button" class="dock-tab" role="tab" aria-selected="false" data-tab="study">Resident Study</button>
             <button type="button" class="dock-tab" role="tab" aria-selected="false" data-tab="view">View &amp; Model</button>
           </div>
@@ -243,6 +245,21 @@
             <input type="search" id="search-disorders" class="dock-search" placeholder="Filter disorders or ICD-11 block…" aria-label="Filter disorders" />
             <div id="disorders-strip" class="dock-strip" style="flex:1"></div>
           </div>
+        </div>
+
+        <!-- Evidence Hub Panel (cite-only audit, sources, coverage by disorder/circuit/structure) -->
+        <div id="panel-evidence" class="dock-panel" role="tabpanel" aria-label="Evidence and sources">
+          <div class="dock-filter-row ev-toolbar">
+            <input type="search" id="search-evidence" class="dock-search" placeholder="Search sources by author, title, journal, DOI, PMID…" aria-label="Search evidence sources" />
+            <div id="evidence-type-chips" class="ev-chip-row" role="group" aria-label="Filter sources by publication type"></div>
+            <div class="ev-views" role="group" aria-label="Evidence views">
+              <button type="button" class="mini-btn active" data-ev-view="sources" aria-pressed="true">Sources</button>
+              <button type="button" class="mini-btn" data-ev-view="coverage" aria-pressed="false">Coverage</button>
+              <button type="button" class="mini-btn" data-ev-view="audit" aria-pressed="false">Audit &amp; levels</button>
+            </div>
+          </div>
+          <div id="evidence-summary" class="ev-summary" aria-live="polite"></div>
+          <div id="evidence-body" class="ev-body"></div>
         </div>
 
         <!-- Resident Study Hub Panel -->
