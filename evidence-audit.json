@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T18:35:38.986Z",
+  "generatedAt": "2026-12-30T19:21:38.085Z",
   "strict": true,
   "summary": {
     "sources": 93,
@@ -10,8 +10,8 @@
     "withUrl": 93,
     "withYear": 71,
     "recentSources": 42,
-    "claims": 1747,
-    "citations": 2048,
+    "claims": 1855,
+    "citations": 2156,
     "uniqueSourcesCited": 93,
     "unresolved": 0,
     "disorders": 11,
@@ -23,8 +23,8 @@
     "sensoryPathways": 11,
     "sensoryStations": 60,
     "structureSystems": 11,
-    "structureEntries": 209,
-    "structureClaims": 934,
+    "structureEntries": 236,
+    "structureClaims": 1042,
     "transmitters": 6,
     "syndromes": 15,
     "drugs": 24,
@@ -59,7 +59,7 @@
     },
     {
       "level": "anatomy-textbook",
-      "count": 266
+      "count": 374
     },
     {
       "level": "schematic",
@@ -81,7 +81,7 @@
       "anatomy-textbook": 12
     },
     "structure": {
-      "anatomy-textbook": 254,
+      "anatomy-textbook": 362,
       "strong": 218,
       "moderate": 248,
       "established": 147,
@@ -148,7 +148,7 @@
     }
   ],
   "references": {
-    "total": 2048,
+    "total": 2156,
     "uniqueResolved": 93,
     "unresolvedCount": 0,
     "unresolved": [],
@@ -1262,9 +1262,9 @@
       "id": "arteries",
       "label": "Arteries (circle of Willis)",
       "lastReviewed": "2026-12-19",
-      "entries": 24,
-      "claims": 96,
-      "refs": 96,
+      "entries": 25,
+      "claims": 100,
+      "refs": 100,
       "sourceIds": [
         "gray-anatomy-42",
         "openstax-a-p",
@@ -1285,7 +1285,7 @@
         "howes-kapur-2009"
       ],
       "evidence": {
-        "anatomy-textbook": 24,
+        "anatomy-textbook": 28,
         "strong": 25,
         "moderate": 27,
         "established": 19,
@@ -1298,9 +1298,9 @@
       "id": "brainstem",
       "label": "Brainstem",
       "lastReviewed": "2026-12-19",
-      "entries": 19,
-      "claims": 92,
-      "refs": 92,
+      "entries": 20,
+      "claims": 96,
+      "refs": 96,
       "sourceIds": [
         "gray-anatomy-42",
         "openstax-a-p",
@@ -1323,7 +1323,7 @@
         "wfsbp-longterm-2012"
       ],
       "evidence": {
-        "anatomy-textbook": 24,
+        "anatomy-textbook": 28,
         "strong": 27,
         "established": 19,
         "moderate": 14,
@@ -1337,9 +1337,9 @@
       "id": "cerebellum",
       "label": "Cerebellum",
       "lastReviewed": "2026-12-19",
-      "entries": 22,
-      "claims": 93,
-      "refs": 93,
+      "entries": 23,
+      "claims": 97,
+      "refs": 97,
       "sourceIds": [
         "gray-anatomy-42",
         "openstax-a-p",
@@ -1353,7 +1353,7 @@
         "sad-neuroimaging-2014"
       ],
       "evidence": {
-        "anatomy-textbook": 24,
+        "anatomy-textbook": 28,
         "strong": 9,
         "moderate": 37,
         "established": 3,
@@ -1366,9 +1366,9 @@
       "id": "cortex",
       "label": "Cortex – gyri, sulci & lobes",
       "lastReviewed": "2026-12-19",
-      "entries": 52,
-      "claims": 220,
-      "refs": 220,
+      "entries": 64,
+      "claims": 268,
+      "refs": 268,
       "sourceIds": [
         "gray-anatomy-42",
         "openstax-a-p",
@@ -1393,7 +1393,7 @@
         "enigma-mdd-subcort-2016"
       ],
       "evidence": {
-        "anatomy-textbook": 58,
+        "anatomy-textbook": 106,
         "strong": 57,
         "established": 44,
         "moderate": 52,
@@ -1406,9 +1406,9 @@
       "id": "cranial-nerves",
       "label": "Cranial nerves (I–XII)",
       "lastReviewed": "2026-12-19",
-      "entries": 12,
-      "claims": 51,
-      "refs": 51,
+      "entries": 23,
+      "claims": 95,
+      "refs": 95,
       "sourceIds": [
         "gray-anatomy-42",
         "openstax-a-p",
@@ -1425,7 +1425,7 @@
         "recover-vns-2026"
       ],
       "evidence": {
-        "anatomy-textbook": 15,
+        "anatomy-textbook": 59,
         "strong": 13,
         "moderate": 11,
         "established": 11,
@@ -1484,9 +1484,9 @@
       "id": "diencephalon",
       "label": "Diencephalon (thalamus, hypothalamus)",
       "lastReviewed": "2026-12-19",
-      "entries": 20,
-      "claims": 100,
-      "refs": 100,
+      "entries": 21,
+      "claims": 104,
+      "refs": 104,
       "sourceIds": [
         "gray-anatomy-42",
         "openstax-a-p",
@@ -1509,7 +1509,7 @@
         "sad-neuroimaging-2014"
       ],
       "evidence": {
-        "anatomy-textbook": 32,
+        "anatomy-textbook": 36,
         "strong": 24,
         "moderate": 22,
         "hypothesis": 4,

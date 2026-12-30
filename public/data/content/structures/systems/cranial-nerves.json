@@ -1189,6 +1189,1084 @@
       "disorderLinks": [],
       "circuitLinks": [],
       "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "ophthalmic-nerve",
+      "label": "Ophthalmic nerve",
+      "system": "cranial-nerves",
+      "category": "cranial_nerves",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": [
+        "Ophthalmic nerve"
+      ],
+      "synonyms": [
+        "V1",
+        "nervus ophthalmicus"
+      ],
+      "ta2": [
+        "Bonus collection",
+        "Cranial nerves",
+        "Head",
+        "Main divisions",
+        "Nerves",
+        "Nervous system",
+        "Peripheral nervous system",
+        "Regions of human body",
+        "Scene Collection",
+        "Trigeminal nerve (V)"
+      ],
+      "anatomy": {
+        "summary": "Purely sensory upper division of CN V supplying forehead, upper eyelid, cornea, and nasal dorsum.",
+        "details": [
+          {
+            "id": "cn5-v1-anat",
+            "text": "V1 exits the trigeminal ganglion, courses in the lateral wall of the cavernous sinus, and enters the orbit through the superior orbital fissure via frontal, lacrimal, and nasociliary branches.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "openstax-a-p",
+              "braininfo-neurolog"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Carries corneal, conjunctival, forehead, and dural general somatic sensation (afferent limb of corneal reflex).",
+        "details": [
+          {
+            "id": "cn5-v1-phys",
+            "text": "Primary afferents terminate in the spinal trigeminal nucleus (pain/temperature) and principal sensory nucleus (fine touch), triggering bilateral blinking via CN VII on corneal touch.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "No direct psychiatric role; consider shingles (herpes zoster ophthalmicus) or cavernous sinus pathology in painful eye presentations.",
+        "details": [
+          {
+            "id": "cn5-v1-psych",
+            "text": "Painful V1 neuropathies (trigeminal neuralgia, cluster headache, postherpetic neuralgia) frequently drive anxiety, insomnia, and reactive depressive symptoms.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "openstax-a-p"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Loss abolishes the ipsilateral corneal reflex afferent limb; Hutchinson sign predicts ocular zoster.",
+        "details": [
+          {
+            "id": "cn5-v1-clin",
+            "text": "Nasociliary involvement produces vesicles at the nasal tip (Hutchinson sign) indicating high risk of corneal ulceration; cavernous sinus lesions cause V1 numbness plus ophthalmoplegia.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": [
+        "trigeminal-nerve",
+        "sensory-root-trigeminal"
+      ],
+      "disorderLinks": [],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-30"
+    },
+    {
+      "id": "maxillary-nerve",
+      "label": "Maxillary nerve",
+      "system": "cranial-nerves",
+      "category": "cranial_nerves",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": [
+        "Maxillary nerve"
+      ],
+      "synonyms": [
+        "V2",
+        "nervus maxillaris"
+      ],
+      "ta2": [
+        "Bonus collection",
+        "Cranial nerves",
+        "Head",
+        "Main divisions",
+        "Nerves",
+        "Nervous system",
+        "Peripheral nervous system",
+        "Regions of human body",
+        "Scene Collection",
+        "Trigeminal nerve (V)"
+      ],
+      "anatomy": {
+        "summary": "Purely sensory middle division of CN V passing through foramen rotundum to the midface and upper teeth.",
+        "details": [
+          {
+            "id": "cn5-v2-anat",
+            "text": "V2 runs along the inferior lateral wall of the cavernous sinus, exits the skull via foramen rotundum into the pterygopalatine fossa, and continues as the infraorbital nerve.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "openstax-a-p",
+              "braininfo-neurolog"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Conveys sensation from the cheek, lower eyelid, nasal mucosa, upper lip, upper teeth, palate, and mid-cranial dura.",
+        "details": [
+          {
+            "id": "cn5-v2-phys",
+            "text": "General somatic sensory fibers relay to the trigeminal ganglion and then the pontine principal and medullary spinal trigeminal nuclei.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Commonly affected in classic trigeminal neuralgia, which causes paroxysmal pain often misattributed to dental or somatic causes.",
+        "details": [
+          {
+            "id": "cn5-v2-psych",
+            "text": "Chronic V2 facial pain syndromes carry significant mood and sleep burden; carbamazepine and oxcarbazepine serve as first-line medical therapy.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "openstax-a-p"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Orbital floor blowout fracture compresses the infraorbital branch (cheek/upper-lip numbness).",
+        "details": [
+          {
+            "id": "cn5-v2-clin",
+            "text": "Injury in the pterygopalatine fossa or infraorbital canal causes ipsilateral cheek, upper-gum, and upper-lip sensory loss without motor weakness.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": [
+        "trigeminal-nerve",
+        "meningeal-branch-maxillary"
+      ],
+      "disorderLinks": [],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-30"
+    },
+    {
+      "id": "meningeal-branch-maxillary",
+      "label": "Meningeal branch of maxillary nerve",
+      "system": "cranial-nerves",
+      "category": "cranial_nerves",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": [
+        "Meningeal branch of maxillary nerve"
+      ],
+      "synonyms": [
+        "nervus meningeus medius"
+      ],
+      "ta2": [
+        "Bonus collection",
+        "Cranial nerves",
+        "Head",
+        "Main divisions",
+        "Nerves",
+        "Nervous system",
+        "Peripheral nervous system",
+        "Regions of human body",
+        "Scene Collection",
+        "Trigeminal nerve (V)"
+      ],
+      "anatomy": {
+        "summary": "Small dural sensory twig arising from V2 just before it exits foramen rotundum.",
+        "details": [
+          {
+            "id": "cn5-v2-men-anat",
+            "text": "The meningeal branch leaves the maxillary nerve inside the middle cranial fossa and accompanies the middle meningeal artery branches.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "braininfo-neurolog"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Transmits nociceptive sensation from dura mater of the middle cranial fossa.",
+        "details": [
+          {
+            "id": "cn5-v2-men-phys",
+            "text": "Dural trigeminal afferents converge in the trigeminocervical complex, mediating referred head pain.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Part of the trigeminovascular pain system relevant to migraine and secondary headache evaluation.",
+        "details": [
+          {
+            "id": "cn5-v2-men-psych",
+            "text": "Headache disorders linked to trigeminal dural activation are highly comorbid with mood and anxiety disorders.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "openstax-a-p"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Irritation from epidural hematoma or dural tension produces localized temporal headache.",
+        "details": [
+          {
+            "id": "cn5-v2-men-clin",
+            "text": "Space-occupying lesions in the middle cranial fossa stimulate these dural afferents early, before focal parenchymal signs appear.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": [
+        "maxillary-nerve",
+        "trigeminal-nerve"
+      ],
+      "disorderLinks": [],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-30"
+    },
+    {
+      "id": "anterior-division-mandibular",
+      "label": "Anterior division of mandibular nerve",
+      "system": "cranial-nerves",
+      "category": "cranial_nerves",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": [
+        "Anterior division of mandibular nerve"
+      ],
+      "synonyms": [
+        "V3 anterior trunk"
+      ],
+      "ta2": [
+        "Bonus collection",
+        "Cranial nerves",
+        "Head",
+        "Main divisions",
+        "Nerves",
+        "Nervous system",
+        "Peripheral nervous system",
+        "Regions of human body",
+        "Scene Collection",
+        "Trigeminal nerve (V)"
+      ],
+      "anatomy": {
+        "summary": "Predominantly motor branch of V3 supplying muscles of mastication plus one sensory branch (buccal nerve).",
+        "details": [
+          {
+            "id": "cn5-v3-ant-anat",
+            "text": "After the V3 trunk exits foramen ovale, the smaller anterior division gives off deep temporal, masseteric, lateral pterygoid, and sensory buccal branches.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "braininfo-neurolog"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Drives jaw elevation/protrusion (chewing) and relays cheek skin and mucosa touch via the buccal nerve.",
+        "details": [
+          {
+            "id": "cn5-v3-ant-phys",
+            "text": "Branchial efferent axons originate in the pontine trigeminal motor nucleus to innervate first-pharyngeal-arch chewing muscles.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Bruxism and temporomandibular myofascial pain can accompany SSRIs, stimulants, or high anxiety states.",
+        "details": [
+          {
+            "id": "cn5-v3-ant-psych",
+            "text": "Medication-induced jaw clenching acts through masticatory muscles driven by this motor division.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "openstax-a-p"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Mnemonic: Anterior = mostly Motor (+ Buccal sensory); unilateral lesion deviates the open jaw toward the weak side.",
+        "details": [
+          {
+            "id": "cn5-v3-ant-clin",
+            "text": "Unopposed action of the intact contralateral lateral pterygoid pushes the mandible toward the side of the lesion during mouth opening.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": [
+        "trigeminal-nerve",
+        "buccal-nerve",
+        "motor-root-trigeminal"
+      ],
+      "disorderLinks": [],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-30"
+    },
+    {
+      "id": "posterior-division-mandibular",
+      "label": "Posterior division of mandibular nerve",
+      "system": "cranial-nerves",
+      "category": "cranial_nerves",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": [
+        "Posterior division of mandibular nerve"
+      ],
+      "synonyms": [
+        "V3 posterior trunk"
+      ],
+      "ta2": [
+        "Bonus collection",
+        "Cranial nerves",
+        "Head",
+        "Main divisions",
+        "Nerves",
+        "Nervous system",
+        "Peripheral nervous system",
+        "Regions of human body",
+        "Scene Collection",
+        "Trigeminal nerve (V)"
+      ],
+      "anatomy": {
+        "summary": "Predominantly sensory branch of V3 dividing into auriculotemporal, lingual, and inferior alveolar nerves.",
+        "details": [
+          {
+            "id": "cn5-v3-post-anat",
+            "text": "The larger posterior trunk descends from foramen ovale and splits into three main sensory branches (plus the small mylohyoid motor twig from the inferior alveolar nerve).",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "braininfo-neurolog"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Provides somatic sensation to lower jaw, lower teeth, anterior two-thirds of tongue, and temple/external ear.",
+        "details": [
+          {
+            "id": "cn5-v3-post-phys",
+            "text": "General sensory fibers transmit touch, pain, and temperature to the trigeminal ganglion and brainstem nuclei; the auriculotemporal nerve also carries hitchhiking parotid secretomotor fibers.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "No direct psychiatric role; burning mouth or atypical facial pain can involve V3 sensory pathways.",
+        "details": [
+          {
+            "id": "cn5-v3-post-psych",
+            "text": "Evaluate persistent lower-jaw dysesthesia structurally (e.g., numb chin syndrome) before assuming a functional somatic cause.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "openstax-a-p"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Mnemonic: Posterior = mostly Sensory (ALI: Auriculotemporal, Lingual, Inferior alveolar); mylohyoid is the lone motor exception.",
+        "details": [
+          {
+            "id": "cn5-v3-post-clin",
+            "text": "Lesions cause ipsilateral sensory loss across the chin, lower lip, lower teeth, and anterior tongue body.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": [
+        "trigeminal-nerve",
+        "lingual-nerve",
+        "inferior-alveolar-nerve"
+      ],
+      "disorderLinks": [],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-30"
+    },
+    {
+      "id": "buccal-nerve",
+      "label": "Buccal nerve",
+      "system": "cranial-nerves",
+      "category": "cranial_nerves",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": [
+        "Buccal nerve"
+      ],
+      "synonyms": [
+        "long buccal nerve"
+      ],
+      "ta2": [
+        "Bonus collection",
+        "Cranial nerves",
+        "Head",
+        "Main divisions",
+        "Nerves",
+        "Nervous system",
+        "Peripheral nervous system",
+        "Regions of human body",
+        "Scene Collection",
+        "Trigeminal nerve (V)"
+      ],
+      "anatomy": {
+        "summary": "The only sensory branch of V3 anterior division, supplying the cheek skin and inner buccal mucosa.",
+        "details": [
+          {
+            "id": "cn5-buccal-anat",
+            "text": "Passes between the two heads of the lateral pterygoid to supply sensation over the buccinator muscle (do not confuse with the facial nerve buccal motor branch).",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "braininfo-neurolog"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Conveys general somatic sensation from the oral vestibule, cheek skin, and mandibular buccal gingiva.",
+        "details": [
+          {
+            "id": "cn5-buccal-phys",
+            "text": "Does not innervate the buccinator muscle (CN VII moves it); carries tactile and pain feedback during chewing to protect the cheek from biting.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Peripheral sensory nerve with no direct psychiatric circuit involvement.",
+        "details": [
+          {
+            "id": "cn5-buccal-psych",
+            "text": "Cheek-biting sensations during stress or tardive oral dyskinesia rely on buccal afferent feedback.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "openstax-a-p"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Classic exam trap: CN V buccal nerve = sensory cheek; CN VII buccal branch = motor buccinator (blowing/smiling).",
+        "details": [
+          {
+            "id": "cn5-buccal-clin",
+            "text": "Isolated injury produces a small patch of numbness on the cheek mucosa and lower molar gingiva without facial droop.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": [
+        "anterior-division-mandibular",
+        "trigeminal-nerve"
+      ],
+      "disorderLinks": [],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-30"
+    },
+    {
+      "id": "inferior-alveolar-nerve",
+      "label": "Inferior alveolar nerve",
+      "system": "cranial-nerves",
+      "category": "cranial_nerves",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": [
+        "Inferior alveolar nerve"
+      ],
+      "synonyms": [
+        "IAN"
+      ],
+      "ta2": [
+        "Bonus collection",
+        "Cranial nerves",
+        "Head",
+        "Main divisions",
+        "Nerves",
+        "Nervous system",
+        "Peripheral nervous system",
+        "Regions of human body",
+        "Scene Collection",
+        "Trigeminal nerve (V)"
+      ],
+      "anatomy": {
+        "summary": "Mixed branch of V3 posterior division entering the mandibular canal to supply lower teeth and chin.",
+        "details": [
+          {
+            "id": "cn5-ian-anat",
+            "text": "Gives off the motor nerve to mylohyoid before entering the mandibular foramen; travels inside the jaw and exits the mental foramen as the mental nerve.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "braininfo-neurolog"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Sensation to all mandibular teeth, lower gingiva, and chin/lower lip; motor to mylohyoid and anterior digastric.",
+        "details": [
+          {
+            "id": "cn5-ian-phys",
+            "text": "Carries pulpal nociceptors of the lower dentition and tactile mechanoreceptors of the periodontal ligament for bite-force control.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "No direct psychiatric role; important red flag when numbness occurs without dental trauma.",
+        "details": [
+          {
+            "id": "cn5-ian-psych",
+            "text": "Unexplained chin/lip numbness (\"numb chin syndrome\") requires prompt exclusion of malignancy or neuropathy rather than somatization.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "openstax-a-p"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Target of the dental inferior alveolar nerve block; vulnerable in mandibular fracture and wisdom-tooth extraction.",
+        "details": [
+          {
+            "id": "cn5-ian-clin",
+            "text": "Damage inside the mandibular canal numbs the ipsilateral lower teeth, lower lip, and chin while sparing tongue sensation.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": [
+        "posterior-division-mandibular",
+        "mental-nerve",
+        "trigeminal-nerve"
+      ],
+      "disorderLinks": [],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-30"
+    },
+    {
+      "id": "lingual-nerve",
+      "label": "Lingual nerve",
+      "system": "cranial-nerves",
+      "category": "cranial_nerves",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": [
+        "Lingual nerve"
+      ],
+      "synonyms": [
+        "nervus lingualis"
+      ],
+      "ta2": [
+        "Bonus collection",
+        "Cranial nerves",
+        "Head",
+        "Main divisions",
+        "Nerves",
+        "Nervous system",
+        "Peripheral nervous system",
+        "Regions of human body",
+        "Scene Collection",
+        "Trigeminal nerve (V)"
+      ],
+      "anatomy": {
+        "summary": "Sensory branch of V3 posterior division carrying general sensation from the anterior two-thirds of the tongue.",
+        "details": [
+          {
+            "id": "cn5-ling-anat",
+            "text": "Joined in the infratemporal fossa by the chorda tympani (CN VII), which hitchhikes to supply anterior-tongue taste and submandibular/sublingual parasympathetics.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "braininfo-neurolog"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Conveys touch, temperature, and pain (V3) alongside piggybacking taste (VII) from the anterior tongue.",
+        "details": [
+          {
+            "id": "cn5-ling-phys",
+            "text": "Distal to the chorda tympani junction, a single lingual nerve lesion disrupts both general sensation and taste anteriorly.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Disturbed taste or oral dysesthesia is a common medication side effect (e.g., lithium metallic taste, SSRIs, dry mouth).",
+        "details": [
+          {
+            "id": "cn5-ling-psych",
+            "text": "Peripheral taste perception carried with the lingual nerve interacts with insular gustatory cortex; psychotropics can alter taste or salivation.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "openstax-a-p"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "At risk during lower third-molar surgery or submandibular gland excision; loops under the submandibular duct.",
+        "details": [
+          {
+            "id": "cn5-ling-clin",
+            "text": "Transection distal to chorda tympani causes loss of pain, touch, and taste on the ipsilateral anterior two-thirds of the tongue without tongue weakness (CN XII intact).",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": [
+        "posterior-division-mandibular",
+        "trigeminal-nerve"
+      ],
+      "disorderLinks": [],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-30"
+    },
+    {
+      "id": "mental-nerve",
+      "label": "Mental nerve",
+      "system": "cranial-nerves",
+      "category": "cranial_nerves",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": [
+        "Mental nerve"
+      ],
+      "synonyms": [
+        "nervus mentalis"
+      ],
+      "ta2": [
+        "Bonus collection",
+        "Cranial nerves",
+        "Head",
+        "Main divisions",
+        "Nerves",
+        "Nervous system",
+        "Peripheral nervous system",
+        "Regions of human body",
+        "Scene Collection",
+        "Trigeminal nerve (V)"
+      ],
+      "anatomy": {
+        "summary": "Terminal cutaneous branch of the inferior alveolar nerve emerging through the mental foramen.",
+        "details": [
+          {
+            "id": "cn5-ment-anat",
+            "text": "Exits the mandible below the second premolar to fan out across the chin, lower lip skin/mucosa, and anterior labial gingiva.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "braininfo-neurolog"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Purely sensory nerve for touch, pain, and temperature over the chin and lower lip.",
+        "details": [
+          {
+            "id": "cn5-ment-phys",
+            "text": "Afferents travel proximally through the inferior alveolar nerve to the trigeminal ganglion and brainstem sensory complex.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "No direct psychiatric role; key anatomic landmark for organic lower-lip numbness.",
+        "details": [
+          {
+            "id": "cn5-ment-psych",
+            "text": "Isolated unilateral chin numbness warrants neurological and oncological workup.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "openstax-a-p"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Site of \"numb chin syndrome\" — a red-flag sign for metastatic breast/hematologic malignancy or mandible pathology.",
+        "details": [
+          {
+            "id": "cn5-ment-clin",
+            "text": "Compression at the mental foramen causes painless unilateral numbness of the chin and lower lip with normal lower-lip movement (CN VII spared).",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": [
+        "inferior-alveolar-nerve",
+        "trigeminal-nerve"
+      ],
+      "disorderLinks": [],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-30"
+    },
+    {
+      "id": "motor-root-trigeminal",
+      "label": "Motor root of trigeminal nerve",
+      "system": "cranial-nerves",
+      "category": "cranial_nerves",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": [
+        "Motor root of trigeminal nerve"
+      ],
+      "synonyms": [
+        "portio minor"
+      ],
+      "ta2": [
+        "Bonus collection",
+        "Cranial nerves",
+        "Head",
+        "Main divisions",
+        "Nervous system",
+        "Peripheral nervous system",
+        "Regions of human body",
+        "Scene Collection",
+        "Trigeminal nerve (V)"
+      ],
+      "anatomy": {
+        "summary": "Smaller root (portio minor) emerging medial to the sensory root at the lateral pons; bypasses the ganglion.",
+        "details": [
+          {
+            "id": "cn5-mot-anat",
+            "text": "Passes underneath the trigeminal ganglion without synapsing and joins exclusively with the mandibular division (V3) at foramen ovale.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "braininfo-neurolog"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Drives muscles of mastication plus mylohyoid, anterior digastric, tensor tympani, and tensor veli palatini.",
+        "details": [
+          {
+            "id": "cn5-mot-phys",
+            "text": "Mnemonic for the 4 non-chewing extras: M-A-T-T (Mylohyoid, Anterior digastric, Tensor tympani, Tensor veli palatini).",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "No direct psychiatric role; jaw tremor/clenching may occur with EPS or anxiety.",
+        "details": [
+          {
+            "id": "cn5-mot-psych",
+            "text": "Lower motor neuron chewing weakness must be differentiated from catatonic immobility or drug-induced dystonia.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "openstax-a-p"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Damage produces ipsilateral temporalis/masseter wasting and jaw deviation toward the lesion side.",
+        "details": [
+          {
+            "id": "cn5-mot-clin",
+            "text": "Preserved V1/V2 sensation with isolated unilateral mastication weakness localizes selectively to the motor root or motor nucleus.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": [
+        "trigeminal-nerve",
+        "sensory-root-trigeminal",
+        "anterior-division-mandibular",
+        "pons"
+      ],
+      "disorderLinks": [],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-30"
+    },
+    {
+      "id": "sensory-root-trigeminal",
+      "label": "Sensory root of trigeminal nerve",
+      "system": "cranial-nerves",
+      "category": "cranial_nerves",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": [
+        "Sensory root of trigeminal nerve"
+      ],
+      "synonyms": [
+        "portio major"
+      ],
+      "ta2": [
+        "Bonus collection",
+        "Cranial nerves",
+        "Head",
+        "Main divisions",
+        "Nervous system",
+        "Peripheral nervous system",
+        "Regions of human body",
+        "Scene Collection",
+        "Sensory root of trigeminal nerve",
+        "Trigeminal nerve (V)"
+      ],
+      "anatomy": {
+        "summary": "Large root (portio major) carrying all facial sensation from the trigeminal ganglion into the mid-lateral pons.",
+        "details": [
+          {
+            "id": "cn5-sens-anat",
+            "text": "Central processes of pseudounipolar ganglion cells traverse the prepontine cistern and enter the lateral pons to split into ascending (touch) and descending (pain/temperature) tracts.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "braininfo-neurolog"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Separates fine touch/proprioception (principal/mesencephalic nuclei) from pain/temperature (spinal trigeminal nucleus).",
+        "details": [
+          {
+            "id": "cn5-sens-phys",
+            "text": "Because pain and touch fibers segregate immediately after entering the pons, brainstem strokes can cause dissociated facial sensory loss.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Neurovascular compression at the sensory root entry zone causes trigeminal neuralgia (high depression/anxiety comorbidity).",
+        "details": [
+          {
+            "id": "cn5-sens-psych",
+            "text": "Superior cerebellar artery compression at the root entry zone causes electric-shock facial pain responsive to sodium-channel blockers.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "openstax-a-p"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Root entry zone lesion causes ipsilateral hemifacial loss of all modalities and absent corneal reflex.",
+        "details": [
+          {
+            "id": "cn5-sens-clin",
+            "text": "Cerebellopontine angle tumors (e.g., vestibular schwannoma) compress the sensory root, causing early reduced corneal reflex.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": [
+        "trigeminal-nerve",
+        "motor-root-trigeminal",
+        "ophthalmic-nerve",
+        "maxillary-nerve",
+        "pons"
+      ],
+      "disorderLinks": [],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-30"
     }
   ]
 }

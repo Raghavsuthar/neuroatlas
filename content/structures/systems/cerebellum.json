@@ -2118,6 +2118,106 @@
       "disorderLinks": [],
       "circuitLinks": [],
       "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "tonsil-cerebellum",
+      "label": "Tonsil of cerebellum",
+      "system": "cerebellum",
+      "category": "cerebellum",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": [
+        "Tonsil of cerebellum"
+      ],
+      "synonyms": [
+        "cerebellar tonsil",
+        "tonsilla cerebelli"
+      ],
+      "ta2": [
+        "Bonus collection",
+        "Brain",
+        "Central nervous system",
+        "Cerebellum",
+        "Head",
+        "Main divisions",
+        "Nervous system",
+        "Regions of human body",
+        "Scene Collection"
+      ],
+      "anatomy": {
+        "summary": "Rounded medial lobule on the inferior surface of each cerebellar hemisphere, sitting directly above the foramen magnum.",
+        "details": [
+          {
+            "id": "cereb-tonsil-anat",
+            "text": "Lies immediately adjacent to the dorsal medulla and fourth ventricle outlet (foramen of Magendie); forms the most inferior part of the posterior fossa parenchyma.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "paxinos-human-brain-atlas",
+              "braininfo-neurolog"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Part of the cerebrocerebellar hemisphere contributing to limb coordination, fine motor timing, and oculomotor modulation.",
+        "details": [
+          {
+            "id": "cereb-tonsil-phys",
+            "text": "Integrates pontine cortical input and outputs via deep cerebellar nuclei to refine movement smoothness and posture.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Red flag in neuropsychiatry: severe headache or worsening ataxia before lumbar puncture mandates imaging to rule out tonsillar herniation.",
+        "details": [
+          {
+            "id": "cereb-tonsil-psych",
+            "text": "Never perform a lumbar puncture with suspected mass effect or papilledema because pressure drop can trigger fatal tonsillar herniation.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "openstax-a-p"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Tonsillar herniation (\"coning\") crushes medullary respiratory/cardiac centers; descent >5 mm below foramen magnum defines Chiari I.",
+        "details": [
+          {
+            "id": "cereb-tonsil-clin",
+            "text": "Raised intracranial pressure forces the tonsils downward through the foramen magnum, causing Cushing triad (hypertension, bradycardia, irregular respiration) and sudden arrest.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": [
+        "cerebellar-vermis",
+        "biventral-lobule",
+        "medulla-oblongata",
+        "inferior-cerebellar-peduncle"
+      ],
+      "disorderLinks": [],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-30"
     }
   ]
 }

@@ -253,15 +253,24 @@ async function showHoverCard(anat, x, y) {
   const badge = (lv) => (lv ? `<span class="badge ev-${escHtml(lv)}">${escHtml(lv)}</span>` : '');
   const sec = (title, claim) => (claim ? `<div class="hover-card-sec"><span>${escHtml(title)}</span><p>${escHtml(claim.text)}</p><div class="badge-row">${badge(claim.evidence)}${claim.lastReviewed ? `<span class="metric-key">Reviewed ${escHtml(claim.lastReviewed)}</span>` : ''}</div></div>` : '');
   const sideLabel = data.side ? data.side.charAt(0).toUpperCase() + data.side.slice(1) : '';
+  const statParts = [];
+  if (data.claimCount) statParts.push(`${data.claimCount} claims`);
+  if (data.disorderCount) statParts.push(`${data.disorderCount} disorder${data.disorderCount === 1 ? '' : 's'}`);
+  if (data.receptorCount) statParts.push(`${data.receptorCount} receptor${data.receptorCount === 1 ? '' : 's'}`);
+  if (data.drugCount) statParts.push(`${data.drugCount} drug${data.drugCount === 1 ? '' : 's'}`);
+  if (data.caseCount) statParts.push(`${data.caseCount} case${data.caseCount === 1 ? '' : 's'}`);
   el.innerHTML = `
     <div class="hover-card-title">${escHtml(data.label)}${data.precision ? ` <span class="badge prec-${escHtml(data.precision)}">${escHtml(data.precision)}</span>` : ''}${data.markerId ? ` <span class="badge prec-schematic">marker ${escHtml(data.markerId)}</span>` : ''}</div>
     <div class="hover-card-meta">${escHtml([data.systemLabel, sideLabel, data.region].filter(Boolean).join(' · '))}</div>
+    ${statParts.length ? `<div class="hover-card-stats">${statParts.map((p) => `<span>${escHtml(p)}</span>`).join('')}</div>` : ''}
     ${data.functionText ? `<div class="hover-card-sec"><span>Function</span><p>${escHtml(data.functionText)}</p></div>` : ''}
+    ${data.mnemonic ? `<div class="hover-card-mnemonic"><strong>Mnemonic:</strong> ${escHtml(data.mnemonic)}</div>` : ''}
+    ${data.topEffect ? `<div class="hover-card-eff"><strong>Key finding:</strong> ${escHtml(data.topEffect)}</div>` : ''}
     ${sec('Anatomy', data.anatomy)}
     ${sec('Physiology', data.physiology)}
     ${sec('Psychiatry', data.psychiatry)}
     ${data.inputs.length || data.outputs.length ? `<div class="hover-card-sec"><span>Connections</span><p class="hover-card-conn">${data.inputs.length ? `<strong>← In:</strong> ${escHtml(data.inputs.join(', '))}` : ''}${data.outputs.length ? `<br><strong>Out →</strong> ${escHtml(data.outputs.join(', '))}` : ''}</p></div>` : ''}
-    <div class="hover-card-foot">Click the structure for the full cited entry (anatomy · physiology · connections in 3D).${data.sourceLinks.length ? ` Sources: ${data.sourceLinks.map((s) => (s.url ? `<a href="${escHtml(s.url)}" target="_blank" rel="noopener noreferrer">${escHtml(s.title)}</a>` : escHtml(s.title))).join(' · ')}` : ''}</div>
+    <div class="hover-card-foot">Click for full evidence dossier (disorders · receptors/Ki · drugs · circuits · cases · 3D links).${data.sourceLinks.length ? ` Sources: ${data.sourceLinks.map((s) => (s.url ? `<a href="${escHtml(s.url)}" target="_blank" rel="noopener noreferrer">${escHtml(s.title)}</a>` : escHtml(s.title))).join(' · ')}` : ''}</div>
   `;
   positionHoverCard(x, y);
   el.classList.add('visible');
@@ -315,30 +324,6 @@ async function renderStructureInspector(anat, mesh) {
   const summaryText = anat.summary ? anat.summary : 'No summary — minor structure';
   const isIso = viewer.isIsolated();
 
-  // Reverse bi-directional lookup: which psychiatric circuits include this structure?
-  const linkedCircuits = circuitEngine.getCircuitsForStructureLabel(anat.label);
-  const circuitsHtml = linkedCircuits.length
-    ? `<div class="chip-bar">${linkedCircuits
-        .map(
-          (c) =>
-            `<button type="button" class="link-chip primary-chip" data-open-circuit="${escHtml(c.id)}">${escHtml(c.name)}</button>`,
-        )
-        .join('')}</div>`
-    : '<p class="inspector-prose">Not directly mapped to one of the 19 highlighted 3D psychiatric pathways.</p>';
-
-  // Reverse receptor expression lookup from cited receptors.json
-  const expressedReceptors = clinicalLayer.getReceptorsForStructureLabel(anat.label);
-  const receptorsHtml = expressedReceptors.length
-    ? `<div class="chip-bar">${expressedReceptors
-        .map(
-          (r) =>
-            `<button type="button" class="link-chip" data-struct-synapse="${escHtml(r.id)}" title="${escHtml(r.name)}">${escHtml(
-              r.id,
-            )} · ${escHtml(r.name)}</button>`,
-        )
-        .join('')}</div>`
-    : '<p class="inspector-prose">No principal receptor-density entries mapped specifically to this mesh label.</p>';
-
   const noteHtml = renderResidentNoteBoxHtml(starKey, anat.label);
 
   body.innerHTML = `
@@ -351,11 +336,13 @@ async function renderStructureInspector(anat, mesh) {
         <button type="button" class="link-chip" id="btn-focus-cam-struct">Focus Camera</button>
       </div>
     </div>
+    <div id="inspector-recall-slot"></div>
     <div class="inspector-section">
       <div class="section-label">Plain-Language Function</div>
       <p class="inspector-prose">${escHtml(summaryText)}</p>
     </div>
     <div id="inspector-connections-slot"></div>
+    <div id="inspector-medical" class="inspector-medical-host"><p class="inspector-prose metric-key">Loading cited evidence dossier…</p></div>
     <div class="inspector-section">
       <div class="section-label">TA2 Anatomical Classification</div>
       <div class="metric-row">
@@ -376,46 +363,13 @@ async function renderStructureInspector(anat, mesh) {
         <span class="metric-val">${escHtml(anat.source || 'Z-Anatomy / BodyParts3D (CC BY-SA 4.0)')}</span>
       </div>
     </div>
-    <div class="inspector-section">
-      <div class="section-label">Cited Receptors Expressed Here (Click for Synaptic Zoom)</div>
-      ${receptorsHtml}
-    </div>
-    <div class="inspector-section">
-      <div class="section-label">Psychiatric Circuits Involving This Structure</div>
-      ${circuitsHtml}
-    </div>
     ${noteHtml}
-    <div id="inspector-medical" class="inspector-section"></div>
   `;
 
   bindResidentNoteInputs(body);
 
   body.querySelector('[data-walk-return]')?.addEventListener('click', () => sensoryExplorer?.resumeActive());
   body.querySelector('[data-walk-next]')?.addEventListener('click', () => sensoryExplorer?.nextStation());
-
-  // Whole-medical-knowledge panel: Resident depth only, cited anatomy/physiology/psychiatry/clinical.
-  const medicalEl = document.getElementById('inspector-medical');
-  if (medicalEl) {
-    const isResident = appState.depth === 'resident';
-    medicalEl.style.display = isResident ? '' : 'none';
-    if (isResident) {
-      const medicalHtml = await renderStructureMedicalHtml(anat.label, anat.summary);
-      if (medicalHtml) {
-        medicalEl.innerHTML = medicalHtml;
-        // Promote the connections section to just under Plain-Language Function
-        // so pathways/connections are visible immediately for every structure.
-        const connEl = medicalEl.querySelector('.connections-section');
-        const slot = document.getElementById('inspector-connections-slot');
-        if (connEl && slot) slot.replaceWith(connEl);
-        else if (slot) slot.remove();
-      } else {
-        medicalEl.style.display = 'none';
-        document.getElementById('inspector-connections-slot')?.remove();
-      }
-    } else {
-      document.getElementById('inspector-connections-slot')?.remove();
-    }
-  }
 
   // Sync structure <select>
   const selectEl = document.getElementById('select-structure');
@@ -428,6 +382,41 @@ async function renderStructureInspector(anat, mesh) {
 
   document.getElementById('btn-focus-cam-struct')?.addEventListener('click', () => {
     viewer.focusOnMesh(mesh);
+  });
+
+  // Unified evidence dossier: shown in BOTH Quick Revision (concise memory hooks)
+  // and Resident (full cited claims, effect sizes, Ki values, genetics & sources).
+  const medicalEl = document.getElementById('inspector-medical');
+  if (medicalEl) {
+    const medicalHtml = await renderStructureMedicalHtml(anat.label, anat.summary);
+    // Guard against stale async writes if the user clicked another structure quickly.
+    if (lastInspectedAnat?.id !== anat.id) return;
+    if (medicalHtml) {
+      medicalEl.innerHTML = medicalHtml;
+      const recallEl = medicalEl.querySelector('.recall-card');
+      const recallSlot = document.getElementById('inspector-recall-slot');
+      if (recallEl && recallSlot) recallSlot.replaceWith(recallEl);
+      else if (recallSlot) recallSlot.remove();
+
+      const connEl = medicalEl.querySelector('.connections-section');
+      const slot = document.getElementById('inspector-connections-slot');
+      if (connEl && slot) slot.replaceWith(connEl);
+      else if (slot) slot.remove();
+    } else {
+      medicalEl.remove();
+      document.getElementById('inspector-recall-slot')?.remove();
+      document.getElementById('inspector-connections-slot')?.remove();
+    }
+  }
+
+  // Smooth jump pills inside the Recall card
+  body.querySelectorAll('[data-scroll-sec]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = body.querySelector(`#${CSS.escape(btn.dataset.scrollSec)}`);
+      if (!target) return;
+      if (target.tagName === 'DETAILS') target.open = true;
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
   });
 
   body.querySelectorAll('[data-struct-synapse]').forEach((btn) => {
@@ -444,6 +433,67 @@ async function renderStructureInspector(anat, mesh) {
       await clinicalLayer.ensureLoaded();
       clinicalLayer.renderDetail('circuits', cid, { pushHash: true });
       switchDockTab('pathways');
+    });
+  });
+
+  body.querySelectorAll('[data-walk-circuit]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      await sensoryExplorer?.ensureLoaded();
+      await sensoryExplorer?.openCircuit(btn.dataset.walkCircuit);
+      switchDockTab('pathways');
+    });
+  });
+
+  body.querySelectorAll('[data-walk-sensory]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      await sensoryExplorer?.ensureLoaded();
+      await sensoryExplorer?.openPathway(btn.dataset.walkSensory);
+      switchDockTab('pathways');
+    });
+  });
+
+  body.querySelectorAll('[data-open-disorder]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      await disorderEngine.openDisorder(btn.dataset.openDisorder, { tab: 'overview', pushHash: true });
+      switchDockTab('disorders');
+    });
+  });
+
+  body.querySelectorAll('[data-open-drug]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      await clinicalLayer.ensureLoaded();
+      clinicalLayer.renderDetail('drugs', btn.dataset.openDrug, { pushHash: true });
+      switchDockTab('drugs');
+    });
+  });
+
+  body.querySelectorAll('[data-open-syndrome]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      await clinicalLayer.ensureLoaded();
+      clinicalLayer.renderDetail('syndromes', btn.dataset.openSyndrome, { pushHash: true });
+      switchDockTab('syndromes');
+    });
+  });
+
+  body.querySelectorAll('[data-open-transmitter]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      await clinicalLayer.ensureLoaded();
+      clinicalLayer.renderDetail('transmitters', btn.dataset.openTransmitter, { pushHash: true });
+      switchDockTab('transmitters');
+    });
+  });
+
+  body.querySelectorAll('[data-open-case]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      residentLab?.openResidentLab('cases', { caseId: btn.dataset.openCase });
+    });
+  });
+
+  body.querySelectorAll('[data-ev-open-source]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      await switchDockTab('evidence');
+      if (appState.dockCollapsed) toggleDockCollapse(false);
+      await evidenceHub?.openSource(btn.dataset.evOpenSource);
     });
   });
 

@@ -5338,6 +5338,1249 @@
       ],
       "circuitLinks": [],
       "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "cingulate-gyrus-posteroventral",
+      "label": "Cingulate gyrus (Posteroventral part)",
+      "system": "cortex",
+      "category": "cortex",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": [
+        "Cingulate gyrus (Posteroventral part)"
+      ],
+      "synonyms": [
+        "retrosplenial/isthmus cingulate",
+        "ventral PCC"
+      ],
+      "ta2": [
+        "Bonus collection",
+        "Brain",
+        "Central nervous system",
+        "Cerebrum",
+        "Fornicate gyrus",
+        "Head",
+        "Left cerebral hemisphere",
+        "Limbic gyrus",
+        "Limbic lobe",
+        "Main divisions",
+        "Neo-cortex",
+        "Nervous system",
+        "Regions of human body",
+        "Scene Collection",
+        "Telencephalon"
+      ],
+      "anatomy": {
+        "summary": "Ventral posterior cingulate/retrosplenial transition hugging the splenium of the corpus callosum.",
+        "details": [
+          {
+            "id": "cg-pv-anat",
+            "text": "Wraps around the posterior corpus callosum splenium, linking the posterior cingulate cortex with the parahippocampal gyrus via the cingulum bundle.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "paxinos-human-brain-atlas",
+              "braininfo-neurolog"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Core Default Mode Network (DMN) hub integrating episodic memory, self-referential thought, and spatial navigation.",
+        "details": [
+          {
+            "id": "cg-pv-phys",
+            "text": "Bridges hippocampal memory traces and parietal visuospatial frames for autobiographical recall and scene orientation.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Shows altered DMN connectivity in MDD (rumination), schizophrenia, and earliest metabolic decline in Alzheimer disease.",
+        "details": [
+          {
+            "id": "cg-pv-psych",
+            "text": "Posterior cingulate/retrosplenial hypometabolism on FDG-PET is one of the earliest imaging signatures of Alzheimer disease.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "openstax-a-p"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Injury produces topographical disorientation (getting lost in familiar places) and episodic memory impairment.",
+        "details": [
+          {
+            "id": "cg-pv-clin",
+            "text": "Retrosplenial/posteroventral cingulate lesions disconnect hippocampus from parietal landmarks, sparing basic object naming.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": [
+        "cingulate-gyrus-posterior",
+        "cingulate-posterodorsal",
+        "corpus-callosum",
+        "precuneus"
+      ],
+      "disorderLinks": [
+        "mdd"
+      ],
+      "circuitLinks": [
+        "default_mode_network"
+      ],
+      "lastReviewed": "2026-12-30"
+    },
+    {
+      "id": "cingulate-sulcus-marginal",
+      "label": "Cingulate sulcus (Marginal part)",
+      "system": "cortex",
+      "category": "cortex",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": [
+        "Cingulate sulcus (Marginal part)"
+      ],
+      "synonyms": [
+        "pars marginalis",
+        "marginal ramus of cingulate sulcus"
+      ],
+      "ta2": [
+        "Bonus collection",
+        "Brain",
+        "Central nervous system",
+        "Cerebrum",
+        "Head",
+        "Interlobular sulci",
+        "Left cerebral hemisphere",
+        "Limbic lobe",
+        "Main divisions",
+        "Neo-cortex",
+        "Nervous system",
+        "Regions of human body",
+        "Scene Collection",
+        "Telencephalon"
+      ],
+      "anatomy": {
+        "summary": "Upturned posterior limb of the cingulate sulcus separating the paracentral lobule from the precuneus.",
+        "details": [
+          {
+            "id": "cs-marg-anat",
+            "text": "Turns sharply upward onto the dorsomedial rim; on axial MRI, the paired pars marginalis forms the classic \"bracket sign\" directly behind the central sulcus.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "braininfo-neurolog"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Key anatomical boundary between sensorimotor leg/foot representation (anterior) and parietal association precuneus (posterior).",
+        "details": [
+          {
+            "id": "cs-marg-phys",
+            "text": "Demarcates primary motor/somatosensory medial wall from posteromedial visuospatial and self-referential cortex.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Standard MRI landmark used in neuroimaging pipelines to localize paracentral and precuneus nodes.",
+        "details": [
+          {
+            "id": "cs-marg-psych",
+            "text": "Provides a reliable sulcal boundary when quantifying cortical thickness in default-mode and sensorimotor studies.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "openstax-a-p"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Radiology pearl (\"bracket sign\"): follow the medial paired brackets on axial MRI to pinpoint the central sulcus just anterior to them.",
+        "details": [
+          {
+            "id": "cs-marg-clin",
+            "text": "Locating the pars marginalis helps surgeons and neuroradiologists rapidly distinguish precentral (motor) from postcentral (sensory) cortex.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "imaging"
+          }
+        ]
+      },
+      "relatedStructures": [
+        "paracentral-gyrus-sulcus",
+        "precuneus",
+        "cingulate-posterodorsal"
+      ],
+      "disorderLinks": [],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-30"
+    },
+    {
+      "id": "lat-fis-ant-horizont",
+      "label": "Lat Fis-ant-Horizont",
+      "system": "cortex",
+      "category": "cortex",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": [
+        "Lat Fis-ant-Horizont"
+      ],
+      "synonyms": [
+        "anterior horizontal ramus of lateral sulcus"
+      ],
+      "ta2": [
+        "Bonus collection",
+        "Brain",
+        "Central nervous system",
+        "Cerebrum",
+        "Frontal lobe",
+        "Head",
+        "Left cerebral hemisphere",
+        "Main divisions",
+        "Neo-cortex",
+        "Nervous system",
+        "Regions of human body",
+        "Scene Collection",
+        "Telencephalon"
+      ],
+      "anatomy": {
+        "summary": "Anterior horizontal branch of the Sylvian fissure separating pars orbitalis (below) from pars triangularis (above).",
+        "details": [
+          {
+            "id": "lf-ah-anat",
+            "text": "Projects anteriorly into the inferior frontal gyrus from the stem of the lateral (Sylvian) sulcus, forming the lower limb of the triangular notch around Broca area.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "braininfo-neurolog"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Sulcal landmark framing inferior frontal semantic/executive language cortex (pars orbitalis and pars triangularis).",
+        "details": [
+          {
+            "id": "lf-ah-phys",
+            "text": "Banks of the ramus house frontal opercular neurons involved in lexical selection and cognitive control over speech.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Frames ventral inferior frontal territories studied in speech production, impulsivity, and semantic retrieval.",
+        "details": [
+          {
+            "id": "lf-ah-psych",
+            "text": "Left inferior frontal sulcal geometry guides localization of Broca area (BA 45/47) in neurosurgical and fMRI mapping.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "openstax-a-p"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Part of the classic \"M\" or \"U/V\" sign of the inferior frontal gyrus used to spot Broca area on sagittal MRI.",
+        "details": [
+          {
+            "id": "lf-ah-clin",
+            "text": "Together with the anterior ascending ramus, it borders the triangular part of the inferior frontal gyrus (BA 45).",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "imaging"
+          }
+        ]
+      },
+      "relatedStructures": [
+        "lateral-sulcus-sylvian",
+        "inferior-frontal-gyrus-triangular",
+        "orbital-part-inferior-frontal-gyrus"
+      ],
+      "disorderLinks": [],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-30"
+    },
+    {
+      "id": "lat-fis-ant-vertical",
+      "label": "Lat Fis-ant-Vertical",
+      "system": "cortex",
+      "category": "cortex",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": [
+        "Lat Fis-ant-Vertical"
+      ],
+      "synonyms": [
+        "anterior ascending ramus of lateral sulcus"
+      ],
+      "ta2": [
+        "Bonus collection",
+        "Brain",
+        "Central nervous system",
+        "Cerebrum",
+        "Frontal lobe",
+        "Head",
+        "Left cerebral hemisphere",
+        "Main divisions",
+        "Neo-cortex",
+        "Nervous system",
+        "Regions of human body",
+        "Scene Collection",
+        "Telencephalon"
+      ],
+      "anatomy": {
+        "summary": "Anterior vertical/ascending branch of the Sylvian fissure separating pars triangularis (BA 45) from pars opercularis (BA 44).",
+        "details": [
+          {
+            "id": "lf-av-anat",
+            "text": "Rises almost vertically into the inferior frontal gyrus immediately anterior to the precentral sulcus, splitting the two core Broca subdivisions.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "braininfo-neurolog"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Landmark dividing syntactic/semantic processing (pars triangularis) from motor speech planning (pars opercularis).",
+        "details": [
+          {
+            "id": "lf-av-phys",
+            "text": "Cortical walls around this ascending cleft belong to the dominant-hemisphere expressive language network.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Frames right-hemisphere inhibitory-control cortex (IFG) implicated in ADHD and left-hemisphere speech production.",
+        "details": [
+          {
+            "id": "lf-av-psych",
+            "text": "Separates key subregions targeted by structural and functional imaging studies of response inhibition and verbal fluency.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "openstax-a-p"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Surgically separates BA 45 (anterior) from BA 44 (posterior) to help preserve expressive speech (Broca area).",
+        "details": [
+          {
+            "id": "lf-av-clin",
+            "text": "On sagittal MRI, trace forward from the central sulcus → precentral sulcus → pars opercularis → anterior vertical ramus → pars triangularis.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "imaging"
+          }
+        ]
+      },
+      "relatedStructures": [
+        "lateral-sulcus-sylvian",
+        "inferior-frontal-gyrus-triangular",
+        "inferior-frontal-gyrus-opercular"
+      ],
+      "disorderLinks": [],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-30"
+    },
+    {
+      "id": "lat-fis-post",
+      "label": "Lat Fis-post",
+      "system": "cortex",
+      "category": "cortex",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": [
+        "Lat Fis-post"
+      ],
+      "synonyms": [
+        "posterior ramus of lateral (Sylvian) sulcus"
+      ],
+      "ta2": [
+        "Bonus collection",
+        "Brain",
+        "Central nervous system",
+        "Cerebrum",
+        "Head",
+        "Interlobular sulci",
+        "Left cerebral hemisphere",
+        "Main divisions",
+        "Neo-cortex",
+        "Nervous system",
+        "Regions of human body",
+        "Scene Collection",
+        "Telencephalon"
+      ],
+      "anatomy": {
+        "summary": "Long main posterior limb of the Sylvian fissure separating the temporal lobe below from frontal and parietal lobes above.",
+        "details": [
+          {
+            "id": "lf-post-anat",
+            "text": "Runs posteriorly and slightly upward from the Sylvian stem, burying the insula and ending upturned inside the supramarginal gyrus; carries the MCA M2–M3 trunks.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "braininfo-neurolog"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Major fissure framing auditory cortex (inferior wall), insula (deep floor), and somatosensory/language opercula (superior wall).",
+        "details": [
+          {
+            "id": "lf-post-phys",
+            "text": "Right posterior ramus is typically shorter and steeper; left posterior ramus is longer and flatter (reflecting leftward planum temporale asymmetry).",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Loss of normal left-longer-than-right Sylvian asymmetry has been noted as a subtle neurodevelopmental correlate in schizophrenia.",
+        "details": [
+          {
+            "id": "lf-post-psych",
+            "text": "Perisylvian asymmetry mirrors language lateralization; altered asymmetry is reported at group level (not diagnostic individually) in schizophrenia and dyslexia.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "openstax-a-p"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Surgical corridor to the insula and circle of Willis; shelters MCA branches (rupture/occlusion produces classic perisylvian syndromes).",
+        "details": [
+          {
+            "id": "lf-post-clin",
+            "text": "Widened Sylvian fissure signals frontotemporal/generalized cortical atrophy; blood filling the fissure on CT indicates subarachnoid hemorrhage.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "imaging"
+          }
+        ]
+      },
+      "relatedStructures": [
+        "lateral-sulcus-sylvian",
+        "insula",
+        "superior-temporal-gyrus",
+        "supramarginal-gyrus"
+      ],
+      "disorderLinks": [],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-30"
+    },
+    {
+      "id": "lateral-occipital-gyrus",
+      "label": "Lateral occipital gyrus (Middle occipital gyrus)",
+      "system": "cortex",
+      "category": "cortex",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": [
+        "Lateral occipital gyrus (Middle occipital gyrus)"
+      ],
+      "synonyms": [
+        "middle occipital gyrus",
+        "LOC"
+      ],
+      "ta2": [
+        "Bonus collection",
+        "Brain",
+        "Central nervous system",
+        "Cerebrum",
+        "Head",
+        "Left cerebral hemisphere",
+        "Main divisions",
+        "Neo-cortex",
+        "Nervous system",
+        "Occipital lobe",
+        "Regions of human body",
+        "Scene Collection",
+        "Telencephalon"
+      ],
+      "anatomy": {
+        "summary": "Largest lateral gyrus of the occipital lobe, between superior and inferior occipital sulci (visual association cortex, BA 18/19).",
+        "details": [
+          {
+            "id": "mog-anat",
+            "text": "Forms the broad lateral convexity of the occipital lobe immediately anterior to the occipital pole and posterior to the angular/temporal junction.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "paxinos-human-brain-atlas",
+              "braininfo-neurolog"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Lateral occipital complex (LOC) performs high-level object-shape recognition and feeds both ventral and dorsal visual streams.",
+        "details": [
+          {
+            "id": "mog-phys",
+            "text": "Responds preferentially to intact objects over scrambled features, supporting category-general form perception.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Part of extrastriate visual cortex involved in visual gating, perceptual organization, and visual hallucinations when dysregulated.",
+        "details": [
+          {
+            "id": "mog-psych",
+            "text": "Extrastriate visual network hyperexcitability or deafferentation contributes to formed visual hallucinations (e.g., Lewy body disease, Charles Bonnet syndrome).",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "openstax-a-p"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Bilateral lateral occipital damage causes visual object agnosia (sees shapes clearly but cannot recognize what they are).",
+        "details": [
+          {
+            "id": "mog-clin",
+            "text": "Preserves visual acuity and primary visual fields (V1 intact) while impairing perceptual grouping and object recognition.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": [
+        "superior-occipital-gyri",
+        "inferior-occipital-gyrus-sulcus",
+        "occipital-pole"
+      ],
+      "disorderLinks": [],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-30"
+    },
+    {
+      "id": "orbital-gyri-frontomarginal",
+      "label": "Orbital gyri (Frontomarginal gyrus and sulcus)",
+      "system": "cortex",
+      "category": "cortex",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": [
+        "Orbital gyri (Frontomarginal gyrus and sulcus)"
+      ],
+      "synonyms": [
+        "frontomarginal gyrus",
+        "frontomarginal sulcus"
+      ],
+      "ta2": [
+        "Bonus collection",
+        "Brain",
+        "Central nervous system",
+        "Cerebrum",
+        "Frontal lobe",
+        "Head",
+        "Left cerebral hemisphere",
+        "Main divisions",
+        "Neo-cortex",
+        "Nervous system",
+        "Regions of human body",
+        "Scene Collection",
+        "Telencephalon"
+      ],
+      "anatomy": {
+        "summary": "Anterior rim of the orbital frontal lobe curving around the frontal pole (rostral BA 10/11).",
+        "details": [
+          {
+            "id": "ofg-fm-anat",
+            "text": "Runs transversely just above the supraorbital margin, marking the boundary between the lateral/polar prefrontal cortex and the ventral orbital surface.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "braininfo-neurolog"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Supports value-based decision-making, future-outcome evaluation, and cognitive flexibility (frontopolar/OFC interface).",
+        "details": [
+          {
+            "id": "ofg-fm-phys",
+            "text": "Integrates emotional salience with abstract long-term goals and reward prediction.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Part of the orbitofrontal-polar reward/control network implicated in OCD, MDD, and impulse-control disorders.",
+        "details": [
+          {
+            "id": "ofg-fm-psych",
+            "text": "Sits adjacent to prefrontal targets used in neuroimaging studies of affective decision-making and reward reversal.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "openstax-a-p"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Ventral frontal pole injury impairs judgment, planning, and socially appropriate inhibition while sparing primary motor/sensory exams.",
+        "details": [
+          {
+            "id": "ofg-fm-clin",
+            "text": "Commonly bruised in coup-contrecoup traumatic brain injury over the orbital roof, leading to apathy or disinhibition.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": [
+        "orbital-gyri",
+        "orbital-sulci",
+        "middle-frontal-gyrus"
+      ],
+      "disorderLinks": [
+        "ocd",
+        "mdd"
+      ],
+      "circuitLinks": [
+        "cstc_loop"
+      ],
+      "lastReviewed": "2026-12-30"
+    },
+    {
+      "id": "postcentral-sulcus",
+      "label": "Postcentral sulcus",
+      "system": "cortex",
+      "category": "cortex",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": [
+        "Postcentral sulcus"
+      ],
+      "synonyms": [
+        "sulcus postcentralis"
+      ],
+      "ta2": [
+        "Bonus collection",
+        "Brain",
+        "Central nervous system",
+        "Cerebrum",
+        "Head",
+        "Left cerebral hemisphere",
+        "Main divisions",
+        "Neo-cortex",
+        "Nervous system",
+        "Parietal lobe",
+        "Regions of human body",
+        "Scene Collection",
+        "Telencephalon"
+      ],
+      "anatomy": {
+        "summary": "Sulcus immediately behind the postcentral gyrus, separating primary somatosensory cortex (S1) from superior/inferior parietal lobules.",
+        "details": [
+          {
+            "id": "postcs-anat",
+            "text": "Runs roughly parallel and posterior to the central sulcus; the intraparietal sulcus typically branches posteriorly from its midpoint.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "braininfo-neurolog"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Boundaries mark the transition from primary touch/proprioception (BA 3,1,2) to multimodal parietal association cortex (BA 5,7,40).",
+        "details": [
+          {
+            "id": "postcs-phys",
+            "text": "Posterior banks begin integrating tactile input with visual and spatial coordinates for grasping and body schema.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Anatomical landmark separating primary somatosensory cortex from parietal attentional and body-awareness networks.",
+        "details": [
+          {
+            "id": "postcs-psych",
+            "text": "Used in MRI morphometry to differentiate primary sensory vs association parietal thickness.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "openstax-a-p"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Posterior lesions beyond the postcentral sulcus produce cortical sensory loss (astereognosis, agraphesthesia) and apraxia/neglect.",
+        "details": [
+          {
+            "id": "postcs-clin",
+            "text": "Unlike S1 injury (which blunts raw touch), posterior parietal injury disrupts complex spatial and tactile interpretation.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": [
+        "postcentral-gyrus",
+        "supramarginal-gyrus"
+      ],
+      "disorderLinks": [],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-30"
+    },
+    {
+      "id": "precentral-sulcus-superior",
+      "label": "Precentral sulcus (Superior part)",
+      "system": "cortex",
+      "category": "cortex",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": [
+        "Precentral sulcus (Superior part)"
+      ],
+      "synonyms": [
+        "superior precentral sulcus"
+      ],
+      "ta2": [
+        "Bonus collection",
+        "Brain",
+        "Central nervous system",
+        "Cerebrum",
+        "Frontal lobe",
+        "Head",
+        "Left cerebral hemisphere",
+        "Main divisions",
+        "Neo-cortex",
+        "Nervous system",
+        "Regions of human body",
+        "Scene Collection",
+        "Telencephalon"
+      ],
+      "anatomy": {
+        "summary": "Upper segment of the precentral sulcus separating superior/middle frontal gyri (anterior) from the precentral motor gyrus (posterior).",
+        "details": [
+          {
+            "id": "precs-sup-anat",
+            "text": "Runs parallel and anterior to the central sulcus; meets the superior frontal sulcus at a classic \"T-junction\" pointing straight at the motor hand knob.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "braininfo-neurolog"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Landmark housing the frontal eye field (FEF, BA 8) near its intersection with the superior frontal sulcus.",
+        "details": [
+          {
+            "id": "precs-sup-phys",
+            "text": "FEF drives voluntary contralateral saccadic eye movements and top-down spatial attention.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Major MRI/fMRI landmark for positioning DLPFC rTMS coils (typically ~5–6 cm anterior to the adjacent motor hotspot / Beam F3).",
+        "details": [
+          {
+            "id": "precs-sup-psych",
+            "text": "Separates primary motor strip from dorsolateral prefrontal/premotor regions targeted in depression rTMS protocols.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "openstax-a-p"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "MRI pearl: the superior frontal sulcus meets the superior precentral sulcus in an inverted \"T\" directly ahead of the hand-knob motor cortex.",
+        "details": [
+          {
+            "id": "precs-sup-clin",
+            "text": "Damage to the frontal eye field causes transient conjugate eye deviation toward the side of the lesion (\"eyes look toward the hemisphere stroke\").",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "imaging"
+          }
+        ]
+      },
+      "relatedStructures": [
+        "precentral-gyrus",
+        "superior-frontal-gyrus",
+        "superior-frontal-sulcus",
+        "precentral-sulcus-inferior"
+      ],
+      "disorderLinks": [],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-30"
+    },
+    {
+      "id": "precentral-sulcus-inferior",
+      "label": "Precentral sulcus (inferior part)",
+      "system": "cortex",
+      "category": "cortex",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": [
+        "Precentral sulcus (inferior part)"
+      ],
+      "synonyms": [
+        "inferior precentral sulcus"
+      ],
+      "ta2": [
+        "Bonus collection",
+        "Brain",
+        "Central nervous system",
+        "Cerebrum",
+        "Frontal lobe",
+        "Head",
+        "Left cerebral hemisphere",
+        "Main divisions",
+        "Neo-cortex",
+        "Nervous system",
+        "Regions of human body",
+        "Scene Collection",
+        "Telencephalon"
+      ],
+      "anatomy": {
+        "summary": "Lower segment of the precentral sulcus framing the anterior edge of ventral precentral gyrus (face/hand motor cortex).",
+        "details": [
+          {
+            "id": "precs-inf-anat",
+            "text": "Meets the inferior frontal sulcus posteriorly, separating pars opercularis (Broca area) in front from lower primary motor cortex behind.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "braininfo-neurolog"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Marks the boundary between premotor speech/action planning (anterior) and primary motor face/larynx execution (posterior).",
+        "details": [
+          {
+            "id": "precs-inf-phys",
+            "text": "Cortical banks participate in mirror-neuron/praxis and articulatory motor planning.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Boundary landmark dividing language-planning cortex (Broca) from ventral premotor/motor cortex.",
+        "details": [
+          {
+            "id": "precs-inf-psych",
+            "text": "Used in neuroimaging studies of motor speech, gestural praxis, and inferior frontal inhibition.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "openstax-a-p"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Key surgical landmark protecting left pars opercularis (expressive speech) and face motor cortex during perisylvian resections.",
+        "details": [
+          {
+            "id": "precs-inf-clin",
+            "text": "Tracing inferior frontal sulcus backward to its junction with the inferior precentral sulcus reliably flags the posterior border of Broca area.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "imaging"
+          }
+        ]
+      },
+      "relatedStructures": [
+        "precentral-gyrus",
+        "inferior-frontal-gyrus-opercular",
+        "inferior-frontal-sulcus",
+        "precentral-sulcus-superior"
+      ],
+      "disorderLinks": [],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-30"
+    },
+    {
+      "id": "superior-temporal-sulcus",
+      "label": "Superior temporal sulcus",
+      "system": "cortex",
+      "category": "cortex",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": [
+        "Superior temporal sulcus"
+      ],
+      "synonyms": [
+        "STS"
+      ],
+      "ta2": [
+        "Bonus collection",
+        "Brain",
+        "Central nervous system",
+        "Cerebrum",
+        "Head",
+        "Left cerebral hemisphere",
+        "Main divisions",
+        "Neo-cortex",
+        "Nervous system",
+        "Regions of human body",
+        "Scene Collection",
+        "Telencephalon",
+        "Temporal lobe"
+      ],
+      "anatomy": {
+        "summary": "Deep, prominent sulcus separating the superior and middle temporal gyri along the lateral temporal lobe.",
+        "details": [
+          {
+            "id": "sts-anat",
+            "text": "Runs parallel below the Sylvian fissure from the temporal pole back to the angular gyrus, carrying high-level social and multisensory association cortex inside its deep banks.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "paxinos-human-brain-atlas",
+              "braininfo-neurolog"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Social-brain hub integrating gaze direction, biological motion, facial expression, lip-reading, and voice prosody.",
+        "details": [
+          {
+            "id": "sts-phys",
+            "text": "Combines auditory speech cues with visual facial cues (McGurk effect) and encodes dynamic social intent.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Consistently linked in fMRI research to social-perception differences in ASD and impaired theory of mind/prosody in schizophrenia.",
+        "details": [
+          {
+            "id": "sts-psych",
+            "text": "Atypical STS activation during eye-gaze and biological-motion tasks is a replicated group-level finding in autism spectrum disorder.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "openstax-a-p"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Lesions impair audiovisual speech integration, gaze-cue reading, and recognition of dynamic facial expressions.",
+        "details": [
+          {
+            "id": "sts-clin",
+            "text": "Posterior STS damage contributes to receptive language and social-pragmatic communication deficits.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": [
+        "superior-temporal-gyrus",
+        "middle-temporal-gyrus",
+        "angular-gyrus"
+      ],
+      "disorderLinks": [
+        "asd",
+        "schizophrenia"
+      ],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-30"
+    },
+    {
+      "id": "temporal-plane",
+      "label": "Temporal plane",
+      "system": "cortex",
+      "category": "cortex",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": [
+        "Temporal plane"
+      ],
+      "synonyms": [
+        "planum temporale",
+        "PT"
+      ],
+      "ta2": [
+        "Bonus collection",
+        "Brain",
+        "Central nervous system",
+        "Cerebrum",
+        "Head",
+        "Left cerebral hemisphere",
+        "Main divisions",
+        "Neo-cortex",
+        "Nervous system",
+        "Regions of human body",
+        "Scene Collection",
+        "Superior temporal gyrus",
+        "Telencephalon",
+        "Temporal lobe"
+      ],
+      "anatomy": {
+        "summary": "Triangular auditory association surface on the upper face of the superior temporal gyrus, directly behind Heschl gyrus.",
+        "details": [
+          {
+            "id": "pt-anat",
+            "text": "Hidden inside the posterior Sylvian fissure; forms a core part of Wernicke receptive language region and is normally markedly larger on the left in most adults.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "paxinos-human-brain-atlas",
+              "braininfo-neurolog"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Spectrotemporal auditory analysis hub converting incoming sounds into phonemic speech representations and spatial sound streams.",
+        "details": [
+          {
+            "id": "pt-phys",
+            "text": "Sits just posterior to primary auditory cortex (Heschl gyrus, BA 41/42) and feeds the dorsal auditory-motor speech pathway (arcuate fasciculus).",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Reduced leftward planum temporale asymmetry is a classic neurobiological finding in schizophrenia (and auditory hallucinations / dyslexia).",
+        "details": [
+          {
+            "id": "pt-psych",
+            "text": "Group-level structural MRI studies show smaller left planum temporale and attenuated asymmetry in schizophrenia; not specific enough for individual diagnosis.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "openstax-a-p"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Dominant-hemisphere damage produces Wernicke (fluent, comprehension-impaired) aphasia.",
+        "details": [
+          {
+            "id": "pt-clin",
+            "text": "Patients speak fluently with paraphasias and poor comprehension, often unaware of their deficit (contrast with frustrated non-fluent Broca aphasia).",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": [
+        "superior-temporal-gyrus",
+        "transverse-temporal-gyri",
+        "arcuate-fasciculus",
+        "lat-fis-post"
+      ],
+      "disorderLinks": [
+        "schizophrenia"
+      ],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-30"
     }
   ]
 }

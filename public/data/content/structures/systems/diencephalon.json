@@ -2188,6 +2188,106 @@
       ],
       "circuitLinks": [],
       "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "optic-chiasm",
+      "label": "Optic chiasm",
+      "system": "diencephalon",
+      "category": "diencephalon",
+      "side": "midline",
+      "precision": "exact",
+      "atlasLabels": [
+        "Optic chiasm"
+      ],
+      "synonyms": [
+        "chiasma opticum"
+      ],
+      "ta2": [
+        "Bonus collection",
+        "Brain",
+        "Central nervous system",
+        "Cerebrum",
+        "Diencephalon",
+        "Head",
+        "Main divisions",
+        "Nervous system",
+        "Regions of human body",
+        "Scene Collection"
+      ],
+      "anatomy": {
+        "summary": "X-shaped midline crossing of nasal retinal axons lying directly above the pituitary gland (sella turcica).",
+        "details": [
+          {
+            "id": "optic-chiasm-anat",
+            "text": "Located in the floor of the third ventricle anterior to the infundibulum, sitting immediately superior to the diaphragma sellae and between the two internal carotid arteries.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "openstax-a-p",
+              "paxinos-human-brain-atlas"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Nasal fibers (temporal visual fields) decussate; temporal fibers (nasal visual fields) stay ipsilateral.",
+        "details": [
+          {
+            "id": "optic-chiasm-phys",
+            "text": "Reorganizes eye-based signals into hemifield-based optic tracts so the left hemisphere processes the right visual field and vice versa.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Pituitary adenomas compressing the chiasm can present with hyperprolactinemia, hormonal mood shifts, or apathy alongside field cuts.",
+        "details": [
+          {
+            "id": "optic-chiasm-psych",
+            "text": "Antipsychotic-induced hyperprolactinemia mimics prolactinoma; persistent headache or visual-field loss mandates sellar MRI to protect the chiasm.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "openstax-a-p"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Classic board pearl: chiasmal compression causes bitemporal hemianopia (pituitary adenoma hits inferior fibers first → superior defect).",
+        "details": [
+          {
+            "id": "optic-chiasm-clin",
+            "text": "Pituitary adenomas push upward (superior bitemporal quadrantanopia progressing to hemianopia); craniopharyngiomas push downward (inferior defect first).",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": [
+        "optic-tract",
+        "lateral-geniculate-body",
+        "adenohypophysis",
+        "hypothalamus"
+      ],
+      "disorderLinks": [],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-30"
     }
   ]
 }

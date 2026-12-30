@@ -415,6 +415,10 @@ export function createResidentLab({ viewer, circuitEngine, clinicalLayer, disord
 
   async function openResidentLab(tab = 'cases', opts = {}) {
     activeTab = tab;
+    if (opts.caseId) {
+      activeCaseId = opts.caseId;
+      caseFilterDiff = 'all';
+    }
     if (opts.compareDrugId) {
       if (!compareIds.includes(opts.compareDrugId)) {
         compareIds = [opts.compareDrugId, compareIds[0], compareIds[1]].filter(Boolean).slice(0, 3);

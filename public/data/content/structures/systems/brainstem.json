@@ -2024,6 +2024,106 @@
       "disorderLinks": [],
       "circuitLinks": [],
       "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "pyramid-medulla",
+      "label": "Pyramid of medulla oblongata",
+      "system": "brainstem",
+      "category": "brainstem",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": [
+        "Pyramid of medulla oblongata"
+      ],
+      "synonyms": [
+        "medullary pyramid",
+        "pyramis medullae oblongatae"
+      ],
+      "ta2": [
+        "Bonus collection",
+        "Brain",
+        "Brainstem",
+        "Central nervous system",
+        "Head",
+        "Main divisions",
+        "Medulla oblongata",
+        "Nervous system",
+        "Regions of human body",
+        "Scene Collection"
+      ],
+      "anatomy": {
+        "summary": "Paired anterior ridges of the medulla housing descending corticospinal (pyramidal) motor axons.",
+        "details": [
+          {
+            "id": "med-pyr-anat",
+            "text": "Flank the anterior median fissure of the ventral medulla; roughly 85–90% of fibers cross at the caudal pyramidal decussation to form the lateral corticospinal tract.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy",
+              "paxinos-human-brain-atlas"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Final brainstem conduit of voluntary skilled movement from primary motor cortex to spinal motor neurons.",
+        "details": [
+          {
+            "id": "med-pyr-phys",
+            "text": "Conveys rapid, fractionated limb-control commands via glutamatergic Betz-cell and layer-V pyramidal axons; supplies the lateral (crossed) and anterior (uncrossed) corticospinal tracts.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Motor output bottleneck to separate upper motor neuron pyramidal strokes from functional weakness or catatonia.",
+        "details": [
+          {
+            "id": "med-pyr-psych",
+            "text": "A positive Babinski sign and hyperreflexia reliably distinguish organic pyramidal tract injury from functional neurological disorder.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "openstax-a-p"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Medial medullary (Dejerine) syndrome: ASA infarct hits pyramid → contralateral hemiparesis (+ tongue deviation via CN XII, ML loss).",
+        "details": [
+          {
+            "id": "med-pyr-clin",
+            "text": "Mnemonic for medial medullary syndrome (\"3 Ms\"): Motor hemiparesis (contralateral pyramid), Medial lemniscus (contralateral vibration/proprioception), Midline tongue (ipsilateral CN XII deviation toward lesion).",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": [
+        "medulla-oblongata",
+        "corticospinal-tract",
+        "pons"
+      ],
+      "disorderLinks": [],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-30"
     }
   ]
 }

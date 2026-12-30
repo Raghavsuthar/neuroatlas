@@ -2301,6 +2301,107 @@
         "cstc_loop"
       ],
       "lastReviewed": "2026-12-19"
+    },
+    {
+      "id": "mca-m3-segment",
+      "label": "Middle cerebral artery (M3 segment)",
+      "system": "arteries",
+      "category": "arteries",
+      "side": "both",
+      "precision": "exact",
+      "atlasLabels": [
+        "Middle cerebral artery (M3 segment)",
+        "Middle cerebral artery (M3-segment)"
+      ],
+      "synonyms": [
+        "opercular segment of MCA",
+        "M3 MCA"
+      ],
+      "ta2": [
+        "Aorta",
+        "Bonus collection",
+        "Cardiovascular system",
+        "Common carotid artery",
+        "Head",
+        "Main divisions",
+        "Regions of human body",
+        "Scene Collection",
+        "Systemic arteries"
+      ],
+      "anatomy": {
+        "summary": "Opercular segment of the MCA exiting the circular insular sulcus onto the lateral surface of the brain.",
+        "details": [
+          {
+            "id": "mca-m3-anat",
+            "text": "Runs outward from the M2 insular trunks over the frontal, parietal, and temporal opercula before turning onto the lateral convexity as M4 cortical branches.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy",
+              "braininfo-neurolog"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "anatomy"
+          }
+        ]
+      },
+      "physiology": {
+        "summary": "Supplies lateral opercular cortex including motor/sensory face areas, Broca area (inferior frontal), and superior temporal regions.",
+        "details": [
+          {
+            "id": "mca-m3-phys",
+            "text": "Bridges the Sylvian fissure to perfuse key speech, face-representation, and multimodal auditory-parietal cortices.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "physiology"
+          }
+        ]
+      },
+      "psychiatry": {
+        "summary": "Small M3 branch occlusions can cause isolated fluent/non-fluent aphasia that may be mistaken for acute confusion or psychosis.",
+        "details": [
+          {
+            "id": "mca-m3-psych",
+            "text": "Sudden word-salad speech (Wernicke) or telegraphic frustration (Broca) demands stroke exclusion before psychiatric diagnosis.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "openstax-a-p"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "psychiatry"
+          }
+        ]
+      },
+      "clinical": {
+        "summary": "Superior M3 occlusion → Broca aphasia + face/arm weakness; inferior M3 occlusion → Wernicke aphasia + quadrantanopia.",
+        "details": [
+          {
+            "id": "mca-m3-clin",
+            "text": "Distal M3 strokes produce patchy, focal cortical deficits (isolated aphasia or face/hand weakness) while sparing deep internal-capsule fibers.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2026-12-30",
+            "domain": "lesion"
+          }
+        ]
+      },
+      "relatedStructures": [
+        "middle-cerebral-artery-m1",
+        "insular-branches-mca-m2",
+        "parietal-branches-mca",
+        "temporal-branches-mca"
+      ],
+      "disorderLinks": [],
+      "circuitLinks": [],
+      "lastReviewed": "2026-12-30"
     }
   ]
 }
