@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { appState, announceSR } from './state.js';
 
-const CIRCUITS3D_URL = '/data/brain-atlas/circuits3d.json';
+const CIRCUITS3D_URL = `${import.meta.env?.BASE_URL || '/'}data/brain-atlas/circuits3d.json`;
 
 export function createCircuitEngine(viewer) {
   let circuits3d = [];

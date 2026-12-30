@@ -9,7 +9,7 @@ import { escHtml, debounce, announceSR } from './state.js';
  * hard-coded, so the panel always reflects what is actually cited in the app.
  */
 
-const EVIDENCE_URL = '/data/content/generated/evidence-index.json';
+const EVIDENCE_URL = `${import.meta.env?.BASE_URL || '/'}data/content/generated/evidence-index.json`;
 
 const TYPE_LABELS = {
   classification: 'Classification',

@@ -12,7 +12,7 @@ import {
   bindResidentNoteInputs,
 } from './state.js';
 
-const CONTENT_BASE = '/data/content';
+const CONTENT_BASE = `${import.meta.env?.BASE_URL || '/'}data/content`;
 
 const DISORDER_TABS = [
   { id: 'overview', label: 'Overview' },

@@ -9,8 +9,9 @@ import {
   bindResidentNoteInputs,
 } from './state.js';
 
-const CLINICAL_BASE = '/data/clinical';
-const REGISTRY_BASE = '/data/content/registries';
+const ASSET_BASE = import.meta.env?.BASE_URL || '/';
+const CLINICAL_BASE = `${ASSET_BASE}data/clinical`;
+const REGISTRY_BASE = `${ASSET_BASE}data/content/registries`;
 
 const REGISTRY_ID_ALIAS = {
   divalproex: 'valproate',

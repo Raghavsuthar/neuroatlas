@@ -19,7 +19,8 @@
 
 import { appState, escHtml } from './state.js';
 
-const CONTENT_BASE = '/data/content';
+const ASSET_BASE = import.meta.env?.BASE_URL || '/';
+const CONTENT_BASE = `${ASSET_BASE}data/content`;
 
 const LOOKUP_URL = `${CONTENT_BASE}/structures/lookup.json`;
 const SOURCES_URL = `${CONTENT_BASE}/registries/sources.json`;
@@ -242,8 +243,8 @@ async function ensureConnectionData() {
         }
       }
       const [circuits, sensory] = await Promise.all([
-        fetch('/data/clinical/circuits.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : [])).catch(() => []),
-        fetch('/data/content/pathways/sensory-pathways.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+        fetch(`${ASSET_BASE}data/clinical/circuits.json`, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : [])).catch(() => []),
+        fetch(`${ASSET_BASE}data/content/pathways/sensory-pathways.json`, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
       ]);
       connData = {
         byId,

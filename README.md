@@ -161,6 +161,18 @@ A detailed analysis of the reference app *Brain to Ion* (`3d-brain-rho.vercel.ap
 
 **Honesty disclosures (lab Help dialog):** sub-brain scenes are stylized live teaching simulations at consistent relative scale (simplified cable/integrate-and-fire models); channel shapes represent the measured PDB structures but are not atomistic models; hand-tracking video is processed locally. The lab hides the main atlas chrome while open and restores camera, cortex opacity, lobe colours, explode and highlights exactly on close. Educational reference only.
 
+## Deployment — open the live site
+
+GitHub itself only stores the source code; use one of these deployments:
+
+- **GitHub Pages (automatic):** the `Deploy NeuroAtlas to GitHub Pages` Actions workflow (`.github/workflows/pages.yml`) builds the Vite app with base path `/neuroatlas/` on every push to `main` and publishes it at:
+
+  **https://raghavsuthar.github.io/neuroatlas/**
+
+  All runtime data/asset URLs are base-aware (`import.meta.env.BASE_URL`), so the same build also works at a domain root. If Pages is not enabled yet, the workflow’s `configure-pages` step attempts to enable it; otherwise enable **Settings → Pages → Source: GitHub Actions** once.
+- **Vercel:** import `Raghavsuthar/neuroatlas` at vercel.com/new — `vercel.json` already sets framework/build/output (`npm run build` → `dist`), so the defaults deploy as-is at the domain root.
+- **Locally:** `npm install && npm run dev`, then open http://localhost:3000 (do not just double-click `index.html`; it needs Vite/a server for modules and data).
+
 ## Licences & Attribution
 
 - **3D Brain Geometry (`brain.glb`, `manifest.json`)**: Derived from Z-Anatomy and BodyParts3D (DBCLS), licensed under **CC BY-SA 4.0** (see `DATA_LICENSES.md`).

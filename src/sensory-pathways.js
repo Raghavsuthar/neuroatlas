@@ -39,11 +39,12 @@ import {
   subscribeState,
 } from './state.js';
 
-const CONTENT_BASE = '/data/content';
+const ASSET_BASE = import.meta.env?.BASE_URL || '/';
+const CONTENT_BASE = `${ASSET_BASE}data/content`;
 const PATHWAYS_URL = `${CONTENT_BASE}/pathways/sensory-pathways.json`;
 const SOURCES_URL = `${CONTENT_BASE}/registries/sources.json`;
-const CIRCUITS_URL = '/data/clinical/circuits.json';
-const CIRCUITS3D_URL = '/data/brain-atlas/circuits3d.json';
+const CIRCUITS_URL = `${ASSET_BASE}data/clinical/circuits.json`;
+const CIRCUITS3D_URL = `${ASSET_BASE}data/brain-atlas/circuits3d.json`;
 const PLAY_MS = 2600;
 
 // Hops in circuits.json without an atlasLabel map to schematic markers when one

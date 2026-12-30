@@ -8,7 +8,7 @@ import {
   announceSR,
 } from './state.js';
 
-const CASES_URL = '/data/clinical/resident-cases.json';
+const CASES_URL = `${import.meta.env?.BASE_URL || '/'}data/clinical/resident-cases.json`;
 
 /* =========================================================================
    18 VERIFIED 3D ANATOMY PINPOINT DRILL PROMPTS

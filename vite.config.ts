@@ -8,6 +8,7 @@ const THREE_CDN_BASE = 'https://cdn.jsdelivr.net/npm/three@0.160.0';
 
 export default defineConfig(() => {
   return {
+    base: process.env.VITE_BASE_URL || '/',
     plugins: [
       {
         name: 'externalize-cdn-three-importmap',

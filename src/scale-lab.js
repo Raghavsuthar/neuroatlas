@@ -901,7 +901,7 @@ export function createScaleLab({ viewer, onOpenInAtlas } = {}) {
   function ensureSources() {
     if (sources) return sources;
     sources = new Map();
-    fetch('/data/content/registries/sources.json', { cache: 'no-cache' })
+    fetch(`${import.meta.env?.BASE_URL || '/'}data/content/registries/sources.json`, { cache: 'no-cache' })
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         for (const s of (j?.sources || [])) sources.set(s.id, s);
@@ -1031,8 +1031,8 @@ export function createScaleLab({ viewer, onOpenInAtlas } = {}) {
     if (!seqDataPromise) {
       seqDataPromise = (async () => {
         const [sens, circ] = await Promise.all([
-          fetch('/data/content/pathways/sensory-pathways.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
-          fetch('/data/clinical/circuits.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+          fetch(`${import.meta.env?.BASE_URL || '/'}data/content/pathways/sensory-pathways.json`, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+          fetch(`${import.meta.env?.BASE_URL || '/'}data/clinical/circuits.json`, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
         ]);
         const byId = {};
         for (const p of sens?.pathways || []) {

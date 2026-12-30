@@ -5,13 +5,14 @@ import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { appState, announceSR, escHtml, setDeepHash, serializeCameraParam } from './state.js';
 
-const MODEL_URL = '/data/brain-atlas/models/brain.glb';
-const MANIFEST_URL = '/data/brain-atlas/models/manifest.json';
-const FUNCTIONS_URL = '/data/brain-atlas/functions.json';
-const FUNC_SYS_URL = '/data/brain-atlas/function-systems.json';
-const MARKERS_URL = '/data/content/markers.json';
-const FALLBACK_URL = '/data/brain-atlas/procedural-fallback.json';
-const DRACO_PATH = '/vendor/draco/';
+const ASSET_BASE = import.meta.env?.BASE_URL || '/';
+const MODEL_URL = `${ASSET_BASE}data/brain-atlas/models/brain.glb`;
+const MANIFEST_URL = `${ASSET_BASE}data/brain-atlas/models/manifest.json`;
+const FUNCTIONS_URL = `${ASSET_BASE}data/brain-atlas/functions.json`;
+const FUNC_SYS_URL = `${ASSET_BASE}data/brain-atlas/function-systems.json`;
+const MARKERS_URL = `${ASSET_BASE}data/content/markers.json`;
+const FALLBACK_URL = `${ASSET_BASE}data/brain-atlas/procedural-fallback.json`;
+const DRACO_PATH = `${ASSET_BASE}vendor/draco/`;
 
 export const CATEGORY_META = {
   cortex: { label: 'Cerebral Cortex', color: 0xb88979, roughness: 0.56, defaultOpacity: 0.88 },

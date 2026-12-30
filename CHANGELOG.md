@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased — GitHub Pages deployment (directly openable site link)
+
+### Added
+- **GitHub Pages workflow** (`.github/workflows/pages.yml`): on every push to `main`, builds with `VITE_BASE_URL=/neuroatlas/` and deploys `dist/` via `actions/deploy-pages`, publishing **https://raghavsuthar.github.io/neuroatlas/**. `configure-pages` attempts to enable Pages for the repo.
+- **Base-aware runtime paths:** all `/data/...` and `/vendor/draco/` URLs in `src/*.js` now use `import.meta.env.BASE_URL`, and `vite.config.ts` honours `VITE_BASE_URL` — so the identical app runs at a domain root (Vercel/local `/`) and under the `/neuroatlas/` Pages subpath.
+- **Dependency fix:** bumped the `esbuild` devDependency pin to `^0.28.0` (Vite 8 requires `^0.27 || ^0.28`; the old `^0.25` pin made a clean `npm install` fail with ERESOLVE) and committed `package-lock.json` for reproducible CI installs.
+
+### Verification
+- `npm run build` with `VITE_BASE_URL=/neuroatlas/` succeeds (strict lints + Vite); built HTML references `/neuroatlas/assets/...` and the bundle resolves data/vendor URLs under `/neuroatlas/`; `dist/data/brain-atlas/models/brain.glb` present.
+- Previewed the production build locally under the subpath and loaded it in headless Edge (0 runtime errors, brain/data loaded).
+
 ## Unreleased — Point-at-structure evidence cards (cursor hover + hand pointing)
 
 ### Added
