@@ -146,7 +146,8 @@ export function createEvidenceHub({ onOpenDisorder, onOpenCircuit, onOpenSensory
     if (kind === 'structure') return data.structures.find((s) => s.id === id)?.label || id;
     if (kind === 'clinical') {
       const [layer, itemId] = String(id).split(':');
-      const list = data.clinical?.[layer] || [];
+      const listKey = { transmitter: 'transmitters', syndrome: 'syndromes', drug: 'drugs' }[layer] || layer;
+      const list = data.clinical?.[listKey] || data.clinical?.[layer] || [];
       const item = list.find((x) => x.id === itemId);
       return `${CLINICAL_PREFIX[layer] || layer}: ${item?.name || itemId}`;
     }

@@ -269,13 +269,26 @@ const clinicalRowsOut = {
   drugs: clinicalRows(drugs, 'drugs'),
 };
 const registryRows = {};
+const drugGenericById = new Map((registries.drugs || []).map((d) => [d.id, d.generic || d.name || d.id]));
+const TX_ACRONYMS = { lai: 'LAI', ect: 'ECT', rtms: 'rTMS', tdcs: 'tDCS', cbt: 'CBT', cbtp: 'CBTp', crt: 'CRT', dbs: 'DBS', vns: 'VNS', cpt: 'CPT', pe: 'PE', emdr: 'EMDR', avh: 'AVH', erp: 'ERP', ocd: 'OCD', gad: 'GAD', sad: 'SAD', asd: 'ASD', adhd: 'ADHD', trs: 'TRS' };
+function treatmentDisplayName(item) {
+  if (item.drugId && drugGenericById.has(item.drugId)) return drugGenericById.get(item.drugId);
+  const stem = String(item.id || '').replace(/^tx-/, '');
+  return stem
+    .split('-')
+    .map((tok) => TX_ACRONYMS[tok.toLowerCase()] || tok.charAt(0).toUpperCase() + tok.slice(1))
+    .join(' ');
+}
 for (const [layer, list] of Object.entries(registries)) {
   registryRows[layer] = list.map((item) => {
     const id = registryIdOf[layer](item);
     const st = scopeStats('registry', `${layer}:${id}`);
     return {
       id,
-      name: item.name || item.generic || item.symbol || id,
+      name:
+        layer === 'treatments'
+          ? treatmentDisplayName(item)
+          : item.name || item.generic || item.symbol || id,
       ...st,
     };
   });

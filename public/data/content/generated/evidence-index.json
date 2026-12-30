@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T08:50:31.476Z",
+  "generatedAt": "2026-12-30T08:58:53.097Z",
   "summary": {
     "sources": 93,
     "sourcesCited": 93,
@@ -4708,7 +4708,7 @@
     "treatments": [
       {
         "id": "tx-risperidone",
-        "name": "tx-risperidone",
+        "name": "Risperidone",
         "claims": 4,
         "refs": 4,
         "sourceIds": [
@@ -4721,7 +4721,7 @@
       },
       {
         "id": "tx-olanzapine",
-        "name": "tx-olanzapine",
+        "name": "Olanzapine",
         "claims": 3,
         "refs": 3,
         "sourceIds": [
@@ -4733,7 +4733,7 @@
       },
       {
         "id": "tx-aripiprazole",
-        "name": "tx-aripiprazole",
+        "name": "Aripiprazole",
         "claims": 3,
         "refs": 3,
         "sourceIds": [
@@ -4745,7 +4745,7 @@
       },
       {
         "id": "tx-quetiapine",
-        "name": "tx-quetiapine",
+        "name": "Quetiapine",
         "claims": 2,
         "refs": 2,
         "sourceIds": [
@@ -4756,7 +4756,7 @@
       },
       {
         "id": "tx-haloperidol",
-        "name": "tx-haloperidol",
+        "name": "Haloperidol",
         "claims": 2,
         "refs": 2,
         "sourceIds": [
@@ -4766,7 +4766,7 @@
       },
       {
         "id": "tx-clozapine-trs",
-        "name": "tx-clozapine-trs",
+        "name": "Clozapine",
         "claims": 2,
         "refs": 2,
         "sourceIds": [
@@ -4778,7 +4778,7 @@
       },
       {
         "id": "tx-xanomeline",
-        "name": "tx-xanomeline",
+        "name": "Xanomeline-trospium",
         "claims": 2,
         "refs": 2,
         "sourceIds": [
@@ -4787,7 +4787,7 @@
       },
       {
         "id": "tx-lai",
-        "name": "tx-lai",
+        "name": "LAI",
         "claims": 2,
         "refs": 2,
         "sourceIds": [
@@ -4796,7 +4796,7 @@
       },
       {
         "id": "tx-ect-catatonia",
-        "name": "tx-ect-catatonia",
+        "name": "ECT Catatonia",
         "claims": 2,
         "refs": 2,
         "sourceIds": [
@@ -4805,7 +4805,7 @@
       },
       {
         "id": "tx-rtms-avh",
-        "name": "tx-rtms-avh",
+        "name": "rTMS AVH",
         "claims": 2,
         "refs": 2,
         "sourceIds": [
@@ -4814,7 +4814,7 @@
       },
       {
         "id": "tx-rtms-neg",
-        "name": "tx-rtms-neg",
+        "name": "rTMS Neg",
         "claims": 2,
         "refs": 2,
         "sourceIds": [
@@ -4823,7 +4823,7 @@
       },
       {
         "id": "tx-tdcs",
-        "name": "tx-tdcs",
+        "name": "tDCS",
         "claims": 2,
         "refs": 2,
         "sourceIds": [
@@ -4832,7 +4832,7 @@
       },
       {
         "id": "tx-cbtp",
-        "name": "tx-cbtp",
+        "name": "CBTp",
         "claims": 2,
         "refs": 2,
         "sourceIds": [
@@ -4841,7 +4841,7 @@
       },
       {
         "id": "tx-family",
-        "name": "tx-family",
+        "name": "Family",
         "claims": 2,
         "refs": 2,
         "sourceIds": [
@@ -4850,7 +4850,7 @@
       },
       {
         "id": "tx-crt",
-        "name": "tx-crt",
+        "name": "CRT",
         "claims": 2,
         "refs": 2,
         "sourceIds": [
@@ -4860,7 +4860,7 @@
       },
       {
         "id": "tx-csc",
-        "name": "tx-csc",
+        "name": "Csc",
         "claims": 2,
         "refs": 2,
         "sourceIds": [
@@ -4869,7 +4869,7 @@
       },
       {
         "id": "tx-ssri",
-        "name": "tx-ssri",
+        "name": "Fluoxetine",
         "claims": 3,
         "refs": 3,
         "sourceIds": [
@@ -4881,7 +4881,7 @@
       },
       {
         "id": "tx-ssri-sertraline",
-        "name": "tx-ssri-sertraline",
+        "name": "Sertraline",
         "claims": 2,
         "refs": 2,
         "sourceIds": [
@@ -4891,7 +4891,7 @@
       },
       {
         "id": "tx-ssri-escitalopram",
-        "name": "tx-ssri-escitalopram",
+        "name": "Escitalopram",
         "claims": 2,
         "refs": 2,
         "sourceIds": [
@@ -4901,7 +4901,7 @@
       },
       {
         "id": "tx-snri",
-        "name": "tx-snri",
+        "name": "Venlafaxine",
         "claims": 3,
         "refs": 3,
         "sourceIds": [
@@ -4913,7 +4913,7 @@
       },
       {
         "id": "tx-mirtazapine",
-        "name": "tx-mirtazapine",
+        "name": "Mirtazapine",
         "claims": 2,
         "refs": 2,
         "sourceIds": [
@@ -4923,7 +4923,7 @@
       },
       {
         "id": "tx-bupropion",
-        "name": "tx-bupropion",
+        "name": "Bupropion",
         "claims": 2,
         "refs": 2,
         "sourceIds": [
@@ -4933,7 +4933,7 @@
       },
       {
         "id": "tx-tca",
-        "name": "tx-tca",
+        "name": "Amitriptyline",
         "claims": 2,
         "refs": 2,
         "sourceIds": [
@@ -4943,7 +4943,7 @@
       },
       {
         "id": "tx-esketamine",
-        "name": "tx-esketamine",
+        "name": "Esketamine (intranasal)",
         "claims": 3,
         "refs": 3,
         "sourceIds": [
@@ -4954,7 +4954,7 @@
       },
       {
         "id": "tx-ect-depression",
-        "name": "tx-ect-depression",
+        "name": "ECT Depression",
         "claims": 2,
         "refs": 2,
         "sourceIds": [
@@ -4964,7 +4964,7 @@
       },
       {
         "id": "tx-rtms-depression",
-        "name": "tx-rtms-depression",
+        "name": "rTMS Depression",
         "claims": 2,
         "refs": 2,
         "sourceIds": [
@@ -4974,7 +4974,7 @@
       },
       {
         "id": "tx-vns-depression",
-        "name": "tx-vns-depression",
+        "name": "VNS Depression",
         "claims": 2,
         "refs": 2,
         "sourceIds": [
@@ -4983,7 +4983,7 @@
       },
       {
         "id": "tx-psych-depression",
-        "name": "tx-psych-depression",
+        "name": "Psych Depression",
         "claims": 2,
         "refs": 2,
         "sourceIds": [
@@ -4993,7 +4993,7 @@
       },
       {
         "id": "tx-lithium-bipolar",
-        "name": "tx-lithium-bipolar",
+        "name": "Lithium",
         "claims": 3,
         "refs": 3,
         "sourceIds": [
@@ -5006,7 +5006,7 @@
       },
       {
         "id": "tx-lithium-bipolar2",
-        "name": "tx-lithium-bipolar2",
+        "name": "Lithium",
         "claims": 2,
         "refs": 2,
         "sourceIds": [
@@ -5017,7 +5017,7 @@
       },
       {
         "id": "tx-valproate-bipolar",
-        "name": "tx-valproate-bipolar",
+        "name": "Sodium valproate / divalproex",
         "claims": 2,
         "refs": 2,
         "sourceIds": [
@@ -5029,7 +5029,7 @@
       },
       {
         "id": "tx-quetiapine-bipolar",
-        "name": "tx-quetiapine-bipolar",
+        "name": "Quetiapine",
         "claims": 2,
         "refs": 2,
         "sourceIds": [
@@ -5038,7 +5038,7 @@
       },
       {
         "id": "tx-quetiapine-bipolar2",
-        "name": "tx-quetiapine-bipolar2",
+        "name": "Quetiapine",
         "claims": 2,
         "refs": 2,
         "sourceIds": [
@@ -5047,7 +5047,7 @@
       },
       {
         "id": "tx-aripiprazole-bipolar",
-        "name": "tx-aripiprazole-bipolar",
+        "name": "Aripiprazole",
         "claims": 2,
         "refs": 2,
         "sourceIds": [
@@ -5056,7 +5056,7 @@
       },
       {
         "id": "tx-lamotrigine-bipolar",
-        "name": "tx-lamotrigine-bipolar",
+        "name": "Lamotrigine",
         "claims": 2,
         "refs": 2,
         "sourceIds": [
@@ -5065,7 +5065,7 @@
       },
       {
         "id": "tx-lamotrigine-bipolar2",
-        "name": "tx-lamotrigine-bipolar2",
+        "name": "Lamotrigine",
         "claims": 2,
         "refs": 2,
         "sourceIds": [
@@ -5074,7 +5074,7 @@
       },
       {
         "id": "tx-lurasidone-bipolar",
-        "name": "tx-lurasidone-bipolar",
+        "name": "Lurasidone",
         "claims": 2,
         "refs": 2,
         "sourceIds": [
@@ -5084,7 +5084,7 @@
       },
       {
         "id": "tx-lurasidone-bipolar2",
-        "name": "tx-lurasidone-bipolar2",
+        "name": "Lurasidone",
         "claims": 2,
         "refs": 2,
         "sourceIds": [
@@ -5094,7 +5094,7 @@
       },
       {
         "id": "tx-ect-bipolar",
-        "name": "tx-ect-bipolar",
+        "name": "ECT Bipolar",
         "claims": 2,
         "refs": 2,
         "sourceIds": [
@@ -5103,7 +5103,7 @@
       },
       {
         "id": "tx-rtms-bipolar",
-        "name": "tx-rtms-bipolar",
+        "name": "rTMS Bipolar",
         "claims": 2,
         "refs": 2,
         "sourceIds": [
@@ -5113,7 +5113,7 @@
       },
       {
         "id": "tx-psychoeducation-bipolar",
-        "name": "tx-psychoeducation-bipolar",
+        "name": "Psychoeducation Bipolar",
         "claims": 2,
         "refs": 2,
         "sourceIds": [
@@ -5124,7 +5124,7 @@
       },
       {
         "id": "tx-cbt-bipolar",
-        "name": "tx-cbt-bipolar",
+        "name": "CBT Bipolar",
         "claims": 2,
         "refs": 2,
         "sourceIds": [
@@ -5133,7 +5133,7 @@
       },
       {
         "id": "tx-family-bipolar",
-        "name": "tx-family-bipolar",
+        "name": "Family Bipolar",
         "claims": 2,
         "refs": 2,
         "sourceIds": [
@@ -5144,7 +5144,7 @@
       },
       {
         "id": "tx-erp-ocd",
-        "name": "tx-erp-ocd",
+        "name": "ERP OCD",
         "claims": 2,
         "refs": 2,
         "sourceIds": [
@@ -5156,7 +5156,7 @@
       },
       {
         "id": "tx-ssri-ocd",
-        "name": "tx-ssri-ocd",
+        "name": "Fluvoxamine",
         "claims": 3,
         "refs": 3,
         "sourceIds": [
@@ -5169,7 +5169,7 @@
       },
       {
         "id": "tx-clomipramine-ocd",
-        "name": "tx-clomipramine-ocd",
+        "name": "Clomipramine",
         "claims": 2,
         "refs": 2,
         "sourceIds": [
@@ -5181,7 +5181,7 @@
       },
       {
         "id": "tx-risperidone-ocd",
-        "name": "tx-risperidone-ocd",
+        "name": "Risperidone",
         "claims": 2,
         "refs": 2,
         "sourceIds": [
@@ -5191,7 +5191,7 @@
       },
       {
         "id": "tx-rtms-ocd",
-        "name": "tx-rtms-ocd",
+        "name": "rTMS OCD",
         "claims": 2,
         "refs": 2,
         "sourceIds": [
@@ -5201,7 +5201,7 @@
       },
       {
         "id": "tx-psychoeducation-bipolar2",
-        "name": "tx-psychoeducation-bipolar2",
+        "name": "Psychoeducation Bipolar2",
         "claims": 2,
         "refs": 2,
         "sourceIds": [
@@ -5212,7 +5212,7 @@
       },
       {
         "id": "tx-cbt-bipolar2",
-        "name": "tx-cbt-bipolar2",
+        "name": "CBT Bipolar2",
         "claims": 2,
         "refs": 2,
         "sourceIds": [
@@ -5221,7 +5221,7 @@
       },
       {
         "id": "tx-ect-bipolar2",
-        "name": "tx-ect-bipolar2",
+        "name": "ECT Bipolar2",
         "claims": 2,
         "refs": 2,
         "sourceIds": [
@@ -5230,7 +5230,7 @@
       },
       {
         "id": "tx-dbs-ocd",
-        "name": "tx-dbs-ocd",
+        "name": "DBS OCD",
         "claims": 2,
         "refs": 2,
         "sourceIds": [
@@ -5240,7 +5240,7 @@
       },
       {
         "id": "tx-ssri-gad",
-        "name": "tx-ssri-gad",
+        "name": "Sertraline",
         "claims": 3,
         "refs": 3,
         "sourceIds": [
@@ -5250,7 +5250,7 @@
       },
       {
         "id": "tx-snri-gad",
-        "name": "tx-snri-gad",
+        "name": "Venlafaxine",
         "claims": 2,
         "refs": 2,
         "sourceIds": [
@@ -5260,7 +5260,7 @@
       },
       {
         "id": "tx-buspirone-gad",
-        "name": "tx-buspirone-gad",
+        "name": "Buspirone",
         "claims": 2,
         "refs": 2,
         "sourceIds": [
@@ -5269,7 +5269,7 @@
       },
       {
         "id": "tx-pregabalin-gad",
-        "name": "tx-pregabalin-gad",
+        "name": "Pregabalin",
         "claims": 2,
         "refs": 2,
         "sourceIds": [
@@ -5278,7 +5278,7 @@
       },
       {
         "id": "tx-hydroxyzine-gad",
-        "name": "tx-hydroxyzine-gad",
+        "name": "Hydroxyzine",
         "claims": 2,
         "refs": 2,
         "sourceIds": [
@@ -5287,7 +5287,7 @@
       },
       {
         "id": "tx-cbt-gad",
-        "name": "tx-cbt-gad",
+        "name": "CBT GAD",
         "claims": 2,
         "refs": 2,
         "sourceIds": [
@@ -5297,7 +5297,7 @@
       },
       {
         "id": "tx-benzo-gad",
-        "name": "tx-benzo-gad",
+        "name": "Diazepam",
         "claims": 2,
         "refs": 2,
         "sourceIds": [
@@ -5306,7 +5306,7 @@
       },
       {
         "id": "tx-ssri-panic",
-        "name": "tx-ssri-panic",
+        "name": "Sertraline",
         "claims": 3,
         "refs": 3,
         "sourceIds": [
@@ -5316,7 +5316,7 @@
       },
       {
         "id": "tx-buspirone-panic",
-        "name": "tx-buspirone-panic",
+        "name": "Buspirone",
         "claims": 2,
         "refs": 2,
         "sourceIds": [
@@ -5325,7 +5325,7 @@
       },
       {
         "id": "tx-benzo-panic",
-        "name": "tx-benzo-panic",
+        "name": "Diazepam",
         "claims": 2,
         "refs": 2,
         "sourceIds": [
@@ -5335,7 +5335,7 @@
       },
       {
         "id": "tx-cbt-panic",
-        "name": "tx-cbt-panic",
+        "name": "CBT Panic",
         "claims": 2,
         "refs": 2,
         "sourceIds": [
@@ -5345,7 +5345,7 @@
       },
       {
         "id": "tx-ssri-sad",
-        "name": "tx-ssri-sad",
+        "name": "Sertraline",
         "claims": 3,
         "refs": 3,
         "sourceIds": [
@@ -5356,7 +5356,7 @@
       },
       {
         "id": "tx-propranolol-sad",
-        "name": "tx-propranolol-sad",
+        "name": "Propranolol",
         "claims": 2,
         "refs": 2,
         "sourceIds": [
@@ -5366,7 +5366,7 @@
       },
       {
         "id": "tx-benzo-sad",
-        "name": "tx-benzo-sad",
+        "name": "Diazepam",
         "claims": 2,
         "refs": 2,
         "sourceIds": [
@@ -5376,7 +5376,7 @@
       },
       {
         "id": "tx-cbt-sad",
-        "name": "tx-cbt-sad",
+        "name": "CBT SAD",
         "claims": 2,
         "refs": 2,
         "sourceIds": [
@@ -5386,7 +5386,7 @@
       },
       {
         "id": "tx-cpt",
-        "name": "tx-cpt",
+        "name": "CPT",
         "claims": 2,
         "refs": 2,
         "sourceIds": [
@@ -5396,7 +5396,7 @@
       },
       {
         "id": "tx-pe",
-        "name": "tx-pe",
+        "name": "PE",
         "claims": 2,
         "refs": 2,
         "sourceIds": [
@@ -5406,7 +5406,7 @@
       },
       {
         "id": "tx-emdr",
-        "name": "tx-emdr",
+        "name": "EMDR",
         "claims": 2,
         "refs": 2,
         "sourceIds": [
@@ -5416,7 +5416,7 @@
       },
       {
         "id": "tx-ssri-ptsd",
-        "name": "tx-ssri-ptsd",
+        "name": "Sertraline",
         "claims": 2,
         "refs": 2,
         "sourceIds": [
@@ -5426,7 +5426,7 @@
       },
       {
         "id": "tx-prazosin-ptsd",
-        "name": "tx-prazosin-ptsd",
+        "name": "Prazosin",
         "claims": 2,
         "refs": 2,
         "sourceIds": [
@@ -5436,7 +5436,7 @@
       },
       {
         "id": "tx-benzo-ptsd",
-        "name": "tx-benzo-ptsd",
+        "name": "Diazepam",
         "claims": 2,
         "refs": 2,
         "sourceIds": [
@@ -5445,7 +5445,7 @@
       },
       {
         "id": "tx-methylphenidate",
-        "name": "tx-methylphenidate",
+        "name": "Methylphenidate",
         "claims": 3,
         "refs": 3,
         "sourceIds": [
@@ -5456,7 +5456,7 @@
       },
       {
         "id": "tx-lisdexamfetamine",
-        "name": "tx-lisdexamfetamine",
+        "name": "Lisdexamfetamine",
         "claims": 2,
         "refs": 2,
         "sourceIds": [
@@ -5466,7 +5466,7 @@
       },
       {
         "id": "tx-atomoxetine",
-        "name": "tx-atomoxetine",
+        "name": "Atomoxetine",
         "claims": 2,
         "refs": 2,
         "sourceIds": [
@@ -5476,7 +5476,7 @@
       },
       {
         "id": "tx-guanfacine",
-        "name": "tx-guanfacine",
+        "name": "Guanfacine",
         "claims": 2,
         "refs": 2,
         "sourceIds": [
@@ -5486,7 +5486,7 @@
       },
       {
         "id": "tx-parenting-adhd",
-        "name": "tx-parenting-adhd",
+        "name": "Parenting ADHD",
         "claims": 2,
         "refs": 2,
         "sourceIds": [
@@ -5495,7 +5495,7 @@
       },
       {
         "id": "tx-cbt-adhd",
-        "name": "tx-cbt-adhd",
+        "name": "CBT ADHD",
         "claims": 2,
         "refs": 2,
         "sourceIds": [
@@ -5504,7 +5504,7 @@
       },
       {
         "id": "tx-rip-asd",
-        "name": "tx-rip-asd",
+        "name": "Rip ASD",
         "claims": 2,
         "refs": 2,
         "sourceIds": [
@@ -5513,7 +5513,7 @@
       },
       {
         "id": "tx-cbt-asd",
-        "name": "tx-cbt-asd",
+        "name": "CBT ASD",
         "claims": 2,
         "refs": 2,
         "sourceIds": [
@@ -5522,7 +5522,7 @@
       },
       {
         "id": "tx-med-asd",
-        "name": "tx-med-asd",
+        "name": "Risperidone",
         "claims": 2,
         "refs": 2,
         "sourceIds": [
@@ -5531,7 +5531,7 @@
       },
       {
         "id": "tx-sleep-asd",
-        "name": "tx-sleep-asd",
+        "name": "Melatonin",
         "claims": 2,
         "refs": 2,
         "sourceIds": [
@@ -5541,7 +5541,7 @@
       },
       {
         "id": "tx-support-asd",
-        "name": "tx-support-asd",
+        "name": "Support ASD",
         "claims": 2,
         "refs": 2,
         "sourceIds": [
