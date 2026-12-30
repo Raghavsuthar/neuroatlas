@@ -1,5 +1,24 @@
 # Changelog
 
+## Unreleased — Site audit fixes & improved hand gestures
+
+### Fixed
+- **GitHub Pages workflow failure:** the `configure-pages` enable step failed on token permissions and blocked the whole deployment. Pages is now enabled for the repo and the step is `continue-on-error` so it can never block a deploy again; the site is live at https://raghavsuthar.github.io/neuroatlas/ (verified HTTP 200 + successful Pages run).
+- **Hover-cache depth staleness:** `getStructureHoverData` cached by label only, so toggling Resident ↔ Quick Rev kept serving the other depth's truncated card text. Cache key now includes depth.
+- (Audit-wide runtime sweep otherwise clean: 30/30 feature checks pass, zero console/runtime errors, zero failed resources.)
+
+### Improved — hand gestures (main atlas + Brain → Ion lab)
+- **Exponential fingertip smoothing** (teleport-guarded) for point/grab/pinch cursors — removes MediaPipe jitter without lag.
+- **Relaxed pointing classifier:** index-up + middle-folded now counts as point even if ring/pinky are ambiguous (previously required exactly one finger extended).
+- **Pinch-to-select:** thumb–index pinch (distance < 0.38 × hand size) taps the structure under the pinch point instantly — no dwell needed; dwell-select still works as the alternative.
+- **Two-hand pinch zoom:** with both hands visible, spreading index tips zooms in and bringing them together zooms out (detector now tracks 2 hands; all-hand landmark dots drawn).
+- Updated gesture guides + lab Help table (pinch + two-hand rows).
+
+### Verification
+- Full CDP audit after changes: 30/30 checks pass, 0 runtime/console errors, 0 failed resources.
+- Fake-camera Edge test (headless fake media device): MediaPipe + WASM + model load cleanly in both hand systems (640×480 stream, detector running, guide shows 6 gestures, zero errors) — the earlier permission-denied path also still degrades gracefully.
+- Production build (`VITE_BASE_URL=/neuroatlas/`) re-verified.
+
 ## Unreleased — GitHub Pages deployment (directly openable site link)
 
 ### Added

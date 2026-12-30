@@ -27,6 +27,7 @@ jobs:
           node-version: 22
 
       - name: Enable GitHub Pages
+        continue-on-error: true
         uses: actions/configure-pages@v5
         with:
           enablement: true

@@ -479,7 +479,8 @@ const hoverCache = new Map();
  */
 export async function getStructureHoverData(label, anat) {
   if (!label) return null;
-  if (hoverCache.has(label)) return hoverCache.get(label);
+  const cacheKey = `${label}|${appState.depth}`;
+  if (hoverCache.has(cacheKey)) return hoverCache.get(cacheKey);
   await ensureSources();
   const entry = await getStructureMedical(label);
   const conn = await buildConnections(entry, label, anat?.summary || '');
@@ -524,7 +525,7 @@ export async function getStructureHoverData(label, anat) {
     sourceLinks: sourceLinks.slice(0, 4),
     sourceCount: seenSrc.size,
   };
-  hoverCache.set(label, data);
+  hoverCache.set(cacheKey, data);
   return data;
 }
 
