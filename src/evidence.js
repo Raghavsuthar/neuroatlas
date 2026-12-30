@@ -55,6 +55,7 @@ const SCOPE_LABELS = {
   structure: 'Structure systems',
   clinical: 'Pharmacology & clinical',
   registry: 'Registries',
+  functional: 'Brain areas & functions map',
 };
 
 const CLINICAL_PREFIX = { transmitter: 'Transmitter', syndrome: 'Syndrome', drug: 'Drug' };

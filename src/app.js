@@ -11,6 +11,7 @@ import { createHandPointer } from './hand-pointer.js';
 import { createSensoryPathwayExplorer } from './sensory-pathways.js';
 import { createScaleLab } from './scale-lab.js';
 import { createEvidenceHub } from './evidence.js';
+import { createFunctionalMap } from './functional-map.js';
 
 let viewer;
 let circuitEngine;
@@ -21,6 +22,7 @@ let residentLab;
 let pathwayCatFilter = 'all';
 let sensoryExplorer;
 let evidenceHub;
+let functionalMap;
 let scaleLab;
 let handPointer;
 
@@ -762,6 +764,8 @@ async function switchDockTab(tabId) {
     if (listEl) await disorderEngine.renderDisorderPicker(listEl, q);
   } else if (tabId === 'evidence') {
     await evidenceHub?.ensureAndRender();
+  } else if (tabId === 'functions') {
+    functionalMap?.renderAll();
   }
 }
 
@@ -1078,6 +1082,25 @@ async function init() {
       }
     },
   });
+  functionalMap = createFunctionalMap({
+    viewer,
+    onSelectStructure: (id) => {
+      viewer.clearHighlights();
+      functionalMap?.clearActiveState();
+      viewer.selectById(id, { focus: true, isolate: false, pushHash: true });
+    },
+    onOpenSource: async (sourceId) => {
+      await switchDockTab('evidence');
+      if (appState.dockCollapsed) toggleDockCollapse(false);
+      await evidenceHub?.openSource(sourceId);
+    },
+    onSyncFuncBtn: (on) => {
+      const fb = document.getElementById('btn-func-colors');
+      const lb = document.getElementById('btn-lobe-colors');
+      if (fb) fb.classList.toggle('is-active', Boolean(on));
+      if (on && lb) lb.classList.remove('is-active');
+    },
+  });
 
   scaleLab = createScaleLab({
     viewer,
@@ -1358,12 +1381,18 @@ async function init() {
     lobeBtn.classList.toggle('is-active', next);
     if (next) funcBtn?.classList.remove('is-active');
     viewer.setLobeColorMode(next);
+    functionalMap?.clearActiveState();
+    functionalMap?.syncColorButton();
+    functionalMap?.renderLegend();
   });
   funcBtn?.addEventListener('click', () => {
     const next = !funcBtn.classList.contains('is-active');
     funcBtn.classList.toggle('is-active', next);
     if (next) lobeBtn?.classList.remove('is-active');
     viewer.setFuncColorMode(next);
+    functionalMap?.clearActiveState();
+    functionalMap?.syncColorButton();
+    functionalMap?.renderLegend();
   });
 
   document.getElementById('btn-autorotate')?.addEventListener('click', (e) => {

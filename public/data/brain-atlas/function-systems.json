@@ -1,6 +1,6 @@
 {
-  "_note": "Functional grouping for the colour-by-function mode. This is a TEACHING classification derived by rule from each structure's own name and the function note in public/brain-atlas/functions.json. It is not an official parcellation and carries no claim about connectivity or measured function. Rules are ordered: the first match wins, so specific rules precede general ones. Anything unmatched falls back to 'other' and is reported as such in the legend, never silently guessed. Auditable with `npm run check:functions`.",
-  "_provenance": "Derived annotation. No new external dataset, model or third-party asset is introduced; the CC BY-SA 4.0 chain for the atlas is unchanged.",
+  "_note": "Evidence-based functional grouping and color-coding map for NeuroAtlas. Pairs cortical/subcortical rules with canonical Brodmann areas, Yeo et al. (2011) / Buckner et al. (2011) / Glasser et al. (2016) / Menon (2011) network frameworks, and NCBI StatPearls clinical reviews. Every system cites verified sourceIds in content/registries/sources.json.",
+  "_provenance": "Derived teaching map grounded in peer-reviewed parcellation & neuroanatomy literature (cited per system). 3D mesh assets remain CC BY-SA 4.0 (Z-Anatomy / BodyParts3D).",
   "appliesToCategories": [
     "cortex",
     "deep_grey",
@@ -29,85 +29,252 @@
       "id": "motor",
       "label": "Motor control",
       "color": "#E8703A",
-      "blurb": "Voluntary movement, basal ganglia loops and descending motor pathways."
+      "blurb": "Voluntary movement, basal ganglia loops and descending motor pathways.",
+      "brodmann": "BA 4, 6, 8 (FEF)",
+      "yeoNetwork": "Somatomotor + Basal Ganglia",
+      "coreFunction": "Initiates, scales, and executes voluntary movement via corticospinal and direct/indirect basal ganglia loops.",
+      "lesionHook": "M1 stroke → contralateral spastic hemiparesis (UMN); SN/striatum → Parkinsonism (bradykinesia/rigidity) or Huntington chorea.",
+      "mnemonic": "Direct = Go (D1 → disinhibits VA/VL thalamus) · Indirect = Stop (D2 → excites GPi/SNpr).",
+      "evidence": "established",
+      "sourceIds": [
+        "yeo-2011",
+        "statpearls-cortex",
+        "statpearls-basal-ganglia"
+      ],
+      "lastReviewed": "2026-12-30"
     },
     {
       "id": "somatosensory",
       "label": "Somatosensation",
       "color": "#D9A520",
-      "blurb": "Touch, pain, temperature and proprioception from the body."
+      "blurb": "Touch, pain, temperature and proprioception from the body.",
+      "brodmann": "BA 1, 2, 3 (S1) · BA 5, 7 (Assoc.)",
+      "yeoNetwork": "Somatomotor",
+      "coreFunction": "Maps contralateral touch, pain, temperature, vibration, and proprioception onto the sensory homunculus.",
+      "lesionHook": "S1 lesion → contralateral sensory loss; superior parietal lesion (BA 5/7) → astereognosis & agraphesthesia.",
+      "mnemonic": "3-1-2 sits behind central sulcus (Postcentral = Perceive); 4 sits in front (Precentral = Push).",
+      "evidence": "established",
+      "sourceIds": [
+        "yeo-2011",
+        "statpearls-cortex",
+        "statpearls-cortex-phys"
+      ],
+      "lastReviewed": "2026-12-30"
     },
     {
       "id": "vision",
       "label": "Vision",
       "color": "#2E6FB7",
-      "blurb": "Retinal input, visual cortex and the dorsal and ventral visual streams."
+      "blurb": "Retinal input, visual cortex and the dorsal and ventral visual streams.",
+      "brodmann": "BA 17 (V1), 18 (V2), 19 (V3–V5)",
+      "yeoNetwork": "Visual",
+      "coreFunction": "Decodes light into edges, color, motion, objects (\"what\" ventral stream), and spatial location (\"where\" dorsal stream).",
+      "lesionHook": "V1 (calcarine) → contralateral homonymous hemianopia (macular sparing in PCA); chiasm → bitemporal; LOC → object agnosia.",
+      "mnemonic": "Dorsal \"Where\" → Parietal · Ventral \"What\" → Temporal (inferior/fusiform).",
+      "evidence": "established",
+      "sourceIds": [
+        "yeo-2011",
+        "glasser-2016",
+        "statpearls-cortex"
+      ],
+      "lastReviewed": "2026-12-30"
     },
     {
       "id": "audition",
       "label": "Hearing",
       "color": "#3FB0D8",
-      "blurb": "Auditory relay, primary auditory cortex and association."
+      "blurb": "Auditory relay, primary auditory cortex and association.",
+      "brodmann": "BA 41, 42 (A1) · BA 22 (Assoc.)",
+      "yeoNetwork": "Somatomotor / Auditory",
+      "coreFunction": "Tonotopically decodes sound pitch/timing in Heschl gyrus and feeds speech comprehension in planum temporale.",
+      "lesionHook": "Bilateral A1 → cortical deafness; unilateral A1 → subtle sound-localization deficit (bilateral brainstem inputs preserve hearing).",
+      "mnemonic": "Heschl (41/42) = Hears · Planum temporale (left) = larger in most brains for speech.",
+      "evidence": "established",
+      "sourceIds": [
+        "glasser-2016",
+        "schaefer-2018",
+        "statpearls-cortex"
+      ],
+      "lastReviewed": "2026-12-30"
     },
     {
       "id": "language",
       "label": "Language",
       "color": "#D268A2",
-      "blurb": "Production, comprehension, phonological loop and reading."
+      "blurb": "Production, comprehension, phonological loop and reading.",
+      "brodmann": "BA 44, 45 (Broca) · BA 22, 39, 40",
+      "yeoNetwork": "Language / Frontoparietal",
+      "coreFunction": "Drives expressive grammar/speech (Broca), fluent comprehension (Wernicke), repetition (arcuate), and reading (angular).",
+      "lesionHook": "Broca → broken speech, intact comprehension; Wernicke → fluent \"word salad\", poor comprehension; Arcuate → poor repetition.",
+      "mnemonic": "44/45 = Broca (Broken) · 22 = Wernicke (Wordy) · Angular (39) = Reading/Gerstmann.",
+      "evidence": "established",
+      "sourceIds": [
+        "glasser-2016",
+        "statpearls-cortex",
+        "statpearls-cortex-phys"
+      ],
+      "lastReviewed": "2026-12-30"
     },
     {
       "id": "memory",
       "label": "Memory",
       "color": "#2E9E6B",
-      "blurb": "Hippocampal formation, the Papez circuit and episodic retrieval."
+      "blurb": "Hippocampal formation, the Papez circuit and episodic retrieval.",
+      "brodmann": "Allocortex (CA1–CA3, DG) · BA 28, 34–36",
+      "yeoNetwork": "Default Mode / Medial Temporal",
+      "coreFunction": "Consolidates new episodic/declarative memories and spatial cognitive maps via the hippocampus and Papez circuit.",
+      "lesionHook": "Bilateral hippocampus (e.g., H.M., herpes encephalitis) → severe anterograde amnesia; mamillary bodies → Wernicke-Korsakoff.",
+      "mnemonic": "Papez loop: Hippocampus → Fornix → Mamillary → Anterior thalamus → Cingulate → Entorhinal.",
+      "evidence": "established",
+      "sourceIds": [
+        "statpearls-limbic",
+        "yeo-2011",
+        "gray-anatomy-42"
+      ],
+      "lastReviewed": "2026-12-30"
     },
     {
       "id": "emotion",
       "label": "Emotion & interoception",
       "color": "#9B59B6",
-      "blurb": "Amygdala, cingulate, insula and orbitofrontal affect and bodily awareness."
+      "blurb": "Amygdala, cingulate, insula and orbitofrontal affect and bodily awareness.",
+      "brodmann": "BA 24, 25, 32 (ACC) · BA 11, 47 (OFC) · Insula",
+      "yeoNetwork": "Salience / Ventral Attention & Limbic",
+      "coreFunction": "Evaluates threat/fear (amygdala), visceral interoception (insula), emotional conflict (ACC), and value/social rules (OFC).",
+      "lesionHook": "Bilateral amygdala → Kluver-Bucy (docility/hypersexuality); OFC → disinhibition; anterior insula → blunted empathy/awareness.",
+      "mnemonic": "Triple-network switch: Anterior Insula + dACC (Salience) toggles between DMN (rest) and CEN (task).",
+      "evidence": "strong",
+      "sourceIds": [
+        "menon-2011",
+        "yeo-2011",
+        "statpearls-limbic"
+      ],
+      "lastReviewed": "2026-12-30"
     },
     {
       "id": "executive",
       "label": "Executive & association",
       "color": "#5D6D7E",
-      "blurb": "Prefrontal working memory, planning, attention and association cortex."
+      "blurb": "Prefrontal working memory, planning, attention and association cortex.",
+      "brodmann": "BA 9, 46 (DLPFC) · BA 10, 7, 39/40",
+      "yeoNetwork": "Frontoparietal Control (CEN) & DMN",
+      "coreFunction": "Sustains working memory, planning, set-shifting, top-down attention, and goal-directed cognitive control.",
+      "lesionHook": "DLPFC → dysexecutive syndrome (poor planning/flexibility, concrete thinking); R parietal → contralateral hemispatial neglect.",
+      "mnemonic": "DLPFC = \"Desk top\" working memory & rTMS target in MDD · DMN = daydreaming / rumination.",
+      "evidence": "strong",
+      "sourceIds": [
+        "yeo-2011",
+        "menon-2011",
+        "schaefer-2018"
+      ],
+      "lastReviewed": "2026-12-30"
     },
     {
       "id": "reward",
       "label": "Reward & habit",
       "color": "#B8860B",
-      "blurb": "Ventral striatum, reinforcement, habit and action selection."
+      "blurb": "Ventral striatum, reinforcement, habit and action selection.",
+      "brodmann": "Ventral Striatum (NAc) · Caudate · OFC link",
+      "yeoNetwork": "Limbic / Striatal-Thalamic Loops",
+      "coreFunction": "Encodes reward prediction error, incentive salience (\"wanting\"), reinforcement learning, and habit automation.",
+      "lesionHook": "Hyperactive mesolimbic DA → aberrant salience/psychosis; ventral striatal hypoactivity → anhedonia & avolition.",
+      "mnemonic": "Wanting = Dopamine (VTA → NAc) · Liking = Opioids/hedonic hotspots · Habit shifts ventral → dorsal striatum.",
+      "evidence": "strong",
+      "sourceIds": [
+        "statpearls-basal-ganglia",
+        "statpearls-limbic",
+        "howes-kapur-2009"
+      ],
+      "lastReviewed": "2026-12-30"
     },
     {
       "id": "arousal",
       "label": "Arousal, sleep & body",
       "color": "#17A2A2",
-      "blurb": "Sleep-wake switching, hypothalamus, brainstem autonomic and endocrine control."
+      "blurb": "Sleep-wake switching, hypothalamus, brainstem autonomic and endocrine control.",
+      "brodmann": "Diencephalic & Brainstem Nuclei",
+      "yeoNetwork": "Ascending Arousal & Homeostatic",
+      "coreFunction": "Governs wakefulness/sleep switching, circadian rhythm (SCN), stress axis (HPA), appetite, temperature, and autonomic tone.",
+      "lesionHook": "Ventrolateral/posterior hypothalamus → hypersomnia/thermoregulatory failure; bilateral brainstem tegmentum → coma.",
+      "mnemonic": "Hypothalamus 4 Fs + Sleep/Circadian (SCN) + Pituitary control (CRH/TRH/GnRH/DA).",
+      "evidence": "established",
+      "sourceIds": [
+        "statpearls-limbic",
+        "openstax-a-p",
+        "duus-neuroanatomy"
+      ],
+      "lastReviewed": "2026-12-30"
     },
     {
       "id": "coordination",
       "label": "Balance & coordination",
       "color": "#8B5E3C",
-      "blurb": "Cerebellar timing, posture, balance and gaze stabilisation."
+      "blurb": "Cerebellar timing, posture, balance and gaze stabilisation.",
+      "brodmann": "Cerebellar Lobules I–X · Deep Nuclei",
+      "yeoNetwork": "Cerebello-Cortical Networks (Motor + Cognitive)",
+      "coreFunction": "Smoothens motor timing/balance and contributes to cognitive/affective sequencing via contralateral cortical loops.",
+      "lesionHook": "Hemisphere → IPSILATERAL ataxia/dysmetria/intention tremor; vermis → truncal ataxia; posterior lobe → CCAS (Schmahmann).",
+      "mnemonic": "DANISH (Dysdiadochokinesia, Ataxia, Nystagmus, Intention tremor, Slurred speech, Hypotonia) — same side!",
+      "evidence": "strong",
+      "sourceIds": [
+        "buckner-2011",
+        "gray-anatomy-42",
+        "duus-neuroanatomy"
+      ],
+      "lastReviewed": "2026-12-30"
     },
     {
       "id": "csf",
       "label": "CSF spaces",
       "color": "#6FB7D6",
-      "blurb": "Ventricular system and the fluid channels that drain and produce cerebrospinal fluid."
+      "blurb": "Ventricular system and the fluid channels that drain and produce cerebrospinal fluid.",
+      "brodmann": "Ventricular System & Cisterns",
+      "yeoNetwork": "Infrastructure (Non-neural CSF)",
+      "coreFunction": "Produces (choroid plexus), circulates, and drains cerebrospinal fluid to cushion the brain and clear metabolites.",
+      "lesionHook": "Aqueduct stenosis → non-communicating hydrocephalus; ventriculomegaly in NPH → Wet, Wobbly, Wacky triad.",
+      "mnemonic": "Lateral → Monro → 3rd → Sylvius → 4th → Luschka (lateral) / Magendie (medial) → arachnoid villi.",
+      "evidence": "anatomy-textbook",
+      "sourceIds": [
+        "gray-anatomy-42",
+        "openstax-a-p",
+        "z-anatomy"
+      ],
+      "lastReviewed": "2026-12-30"
     },
     {
       "id": "tracts",
       "label": "White-matter tracts",
       "color": "#B8B8B8",
-      "blurb": "Commissures, association bundles, radiations and projection pathways."
+      "blurb": "Commissures, association bundles, radiations and projection pathways.",
+      "brodmann": "Commissural · Association · Projection White Matter",
+      "yeoNetwork": "Structural Connectome Highways",
+      "coreFunction": "Connects distant lobes, hemispheres (corpus callosum), and brain-to-spine relays for fast synchronized firing.",
+      "lesionHook": "Corpus callosum → disconnection syndromes; internal capsule → dense contralateral pure motor/sensory stroke; arcuate → conduction aphasia.",
+      "mnemonic": "CAP = Commissural (left↔right), Association (front↔back same side), Projection (cortex↕spine).",
+      "evidence": "anatomy-textbook",
+      "sourceIds": [
+        "glasser-2016",
+        "gray-anatomy-42",
+        "duus-neuroanatomy"
+      ],
+      "lastReviewed": "2026-12-30"
     },
     {
       "id": "other",
       "label": "Not classified",
       "color": "#6E6E6E",
-      "blurb": "No rule matched. Treated as unclassified rather than assigned by guess."
+      "blurb": "No rule matched. Treated as unclassified rather than assigned by guess.",
+      "brodmann": "Unclassified Landmark",
+      "yeoNetwork": "Not assigned (cistern / fossa)",
+      "coreFunction": "Non-parenchymal cisternal landmark or boundary region kept honestly unclassified rather than guessed.",
+      "lesionHook": "Subarachnoid spaces act as surgical corridors and sites of CSF pooling or hemorrhage.",
+      "mnemonic": "When evidence does not map a label to one functional system, NeuroAtlas marks it openly.",
+      "evidence": "anatomy-textbook",
+      "sourceIds": [
+        "z-anatomy",
+        "braininfo-neurolog"
+      ],
+      "lastReviewed": "2026-12-30"
     }
   ],
   "rules": [
@@ -140,7 +307,10 @@
         "speech initiation",
         "reading",
         "semantic memory",
-        "word recognition"
+        "word recognition",
+        "lat fis-ant-horizont",
+        "lat fis-ant-vertical",
+        "sulcus interm prim-jensen"
       ]
     },
     {
@@ -155,7 +325,8 @@
         "temporal plane",
         "planum temporale",
         "superior temporal sulcus",
-        "superior temporal gyrus"
+        "superior temporal gyrus",
+        "lat fis-post"
       ]
     },
     {

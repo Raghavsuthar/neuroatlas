@@ -1024,11 +1024,12 @@ label.file-btn:focus-within {
   background: transparent;
   border: none;
   color: var(--text-muted);
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   font-weight: 600;
-  padding: 6px 11px;
+  padding: 6px 8px;
   min-height: 34px;
   border-radius: 7px;
+  white-space: nowrap;
 }
 
 .dock-tab:hover {
@@ -4548,4 +4549,373 @@ body.lab-active #sticky-station-card {
   border-radius: 5px;
   margin: 4px 0;
 }
+
+/* =========================================================================
+   COLOR-CODED BRAIN AREAS & FUNCTIONS MAP (TAB, LEGEND, INSPECTOR, TABLE)
+   ========================================================================= */
+
+.fn-strip {
+  gap: 7px;
+  padding-bottom: 4px;
+}
+
+.fn-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px 6px 8px;
+  min-height: 44px;
+  border-radius: 9px;
+  border: 1px solid rgba(120, 99, 75, 0.24);
+  border-left: 4px solid var(--fn-color, #0f766e);
+  background: rgba(255, 253, 247, 0.94);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  cursor: pointer;
+  flex-shrink: 0;
+  text-align: left;
+  transition: transform 140ms var(--ease-out), border-color 140ms var(--ease-out), box-shadow 140ms var(--ease-out);
+}
+
+.fn-card:hover {
+  transform: translateY(-1px);
+  border-color: var(--fn-color, #0f766e);
+  box-shadow: 0 3px 10px rgba(62, 48, 34, 0.12);
+}
+
+.fn-card.is-active {
+  background: #ffffff;
+  border-color: var(--fn-color, #0f766e);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--fn-color, #0f766e) 28%, transparent);
+}
+
+.fn-swatch {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--fn-color, #0f766e);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12);
+  flex-shrink: 0;
+}
+
+.fn-card-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.fn-card-title {
+  font-size: 0.76rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.fn-card-sub {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.fn-card-count {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  background: rgba(120, 99, 75, 0.1);
+  border-radius: 999px;
+  padding: 2px 6px;
+  margin-left: 2px;
+}
+
+/* Floating Live Color Legend */
+.fn-legend {
+  position: fixed;
+  top: 74px;
+  left: 12px;
+  z-index: 22;
+  width: 220px;
+  max-height: calc(100vh - 290px);
+  overflow-y: auto;
+  border-radius: var(--radius-outer);
+  padding: 10px 10px 9px;
+  transition: left 240ms var(--ease-out);
+}
+
+#left-drawer:not(.collapsed) ~ #func-color-legend {
+  left: 292px;
+}
+
+.fn-legend-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  font-size: 0.67rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+  padding: 0 2px 6px;
+  margin-bottom: 5px;
+  border-bottom: 1px solid rgba(120, 99, 75, 0.16);
+}
+
+.fn-legend-reset {
+  background: rgba(15, 118, 110, 0.1);
+  border: 1px solid rgba(15, 118, 110, 0.28);
+  color: var(--turquoise-ink);
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.fn-legend-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.fn-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  border: 1px solid transparent;
+  background: transparent;
+  border-radius: 6px;
+  padding: 4px 6px;
+  cursor: pointer;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  text-align: left;
+}
+
+.fn-legend-item:hover {
+  background: rgba(120, 99, 75, 0.08);
+}
+
+.fn-legend-item.is-active {
+  background: #ffffff;
+  border-color: rgba(120, 99, 75, 0.3);
+  font-weight: 700;
+}
+
+.fn-legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.14);
+}
+
+.fn-legend-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fn-legend-num {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  color: var(--text-muted);
+}
+
+/* Inspector Detail Card */
+.fn-kicker-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15);
+}
+
+.fn-hero-banner {
+  border-radius: 10px;
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--fn-color, #0f766e) 35%, transparent);
+  border-left: 5px solid var(--fn-color, #0f766e);
+  background: color-mix(in srgb, var(--fn-color, #0f766e) 9%, #fffdf7);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+.fn-hero-top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.fn-hero-swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--fn-color, #0f766e);
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.9), 0 0 0 2.5px rgba(0, 0, 0, 0.12);
+}
+
+.fn-hero-code {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.fn-hero-meta {
+  font-size: 0.77rem;
+  color: var(--text-primary);
+  line-height: 1.38;
+}
+
+.fn-area-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.fn-area-row {
+  width: 100%;
+  text-align: left;
+  background: rgba(255, 253, 247, 0.9);
+  border: 1px solid rgba(120, 99, 75, 0.2);
+  border-left: 3px solid var(--fn-color, #0f766e);
+  border-radius: 7px;
+  padding: 7px 10px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-family: var(--font-sans);
+}
+
+.fn-area-row:hover {
+  border-color: var(--fn-color, #0f766e);
+  background: #ffffff;
+}
+
+.fn-area-name {
+  font-size: 0.79rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.fn-area-desc {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  line-height: 1.36;
+}
+
+/* Printable / Modal Color Reference Table */
+.fn-table-wrap {
+  overflow-x: auto;
+  border: 1px solid rgba(120, 99, 75, 0.2);
+  border-radius: 10px;
+  background: #fffdf7;
+}
+
+.fn-ref-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.76rem;
+  line-height: 1.42;
+}
+
+.fn-ref-table th {
+  text-align: left;
+  padding: 9px 10px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  background: rgba(120, 99, 75, 0.08);
+  border-bottom: 1px solid rgba(120, 99, 75, 0.22);
+  position: sticky;
+  top: 0;
+}
+
+.fn-ref-table td {
+  padding: 9px 10px;
+  vertical-align: top;
+  border-bottom: 1px solid rgba(120, 99, 75, 0.13);
+}
+
+.fn-table-row {
+  cursor: pointer;
+}
+
+.fn-table-row:hover td {
+  background: rgba(15, 118, 110, 0.05);
+}
+
+.fn-table-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.79rem;
+  color: var(--text-primary);
+}
+
+.fn-table-sub {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--text-secondary);
+  margin-top: 3px;
+}
+
+.fn-table-net {
+  font-size: 0.66rem;
+  color: var(--text-muted);
+  margin-top: 1px;
+}
+
+.fn-table-fn {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.fn-table-mnem {
+  font-size: 0.71rem;
+  color: #6f3506;
+  margin-top: 3px;
+}
+
+.fn-table-areas {
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+}
+
+.fn-table-lesion {
+  color: var(--rose-ink);
+  font-size: 0.72rem;
+}
+
+.fn-table-src {
+  font-size: 0.66rem;
+  margin-top: 4px;
+  line-height: 1.4;
+}
+
+.fn-table-src a {
+  color: var(--turquoise-ink);
+  text-decoration: underline;
+}
+
+@media (max-width: 720px) {
+  .fn-legend {
+    display: none !important;
+  }
+}
+
 

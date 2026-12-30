@@ -37,6 +37,7 @@ const transmitters = read('public/data/clinical/transmitters.json');
 const syndromes = read('public/data/clinical/syndromes.json');
 const drugs = read('public/data/clinical/drugs.json');
 const sensory = (read('content/pathways/sensory-pathways.json').pathways || []);
+const functionSystems = (read('public/data/brain-atlas/function-systems.json').systems || []);
 const registries = {
   genes: read('content/registries/genes.json').genes || [],
   receptors: read('content/registries/receptors.json').receptors || [],
@@ -106,6 +107,7 @@ for (const [layer, list] of Object.entries(registries)) {
 for (const t of transmitters) walkClaim(t, 'clinical', `transmitter:${t.id}`);
 for (const s of syndromes) walkClaim(s, 'clinical', `syndrome:${s.id}`);
 for (const d of drugs) walkClaim(d, 'clinical', `drug:${d.id}`);
+for (const fsItem of functionSystems) walkClaim(fsItem, 'functional', fsItem.id);
 
 const unresolved = [];
 for (const r of refs) for (const id of r.ids) if (!sourceById.has(id)) unresolved.push({ ...r, missingId: id });

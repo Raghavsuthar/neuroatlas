@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-12-30T19:21:38.085Z",
+  "generatedAt": "2026-12-30T19:35:22.427Z",
   "summary": {
-    "sources": 93,
-    "sourcesCited": 93,
+    "sources": 102,
+    "sourcesCited": 102,
     "orphanSources": 0,
-    "withDoi": 54,
-    "withPmid": 58,
-    "withUrl": 93,
-    "withYear": 71,
-    "recentSources": 42,
-    "claims": 1855,
-    "citations": 2156,
-    "uniqueSourcesCited": 93,
+    "withDoi": 59,
+    "withPmid": 64,
+    "withUrl": 102,
+    "withYear": 80,
+    "recentSources": 46,
+    "claims": 1869,
+    "citations": 2170,
+    "uniqueSourcesCited": 102,
     "unresolved": 0,
     "disorders": 11,
     "quizItems": 176,
@@ -38,11 +38,11 @@
   "evidenceLevels": [
     {
       "level": "established",
-      "count": 283
+      "count": 290
     },
     {
       "level": "strong",
-      "count": 677
+      "count": 681
     },
     {
       "level": "moderate",
@@ -58,7 +58,7 @@
     },
     {
       "level": "anatomy-textbook",
-      "count": 374
+      "count": 377
     },
     {
       "level": "schematic",
@@ -94,6 +94,11 @@
       "moderate": 90,
       "established": 69,
       "emerging": 5
+    },
+    "functional": {
+      "established": 7,
+      "strong": 4,
+      "anatomy-textbook": 3
     }
   },
   "sourceTypes": [
@@ -106,16 +111,16 @@
       "count": 17
     },
     {
-      "type": "database",
-      "count": 12
-    },
-    {
       "type": "review",
-      "count": 8
+      "count": 13
     },
     {
       "type": "primary",
-      "count": 8
+      "count": 12
+    },
+    {
+      "type": "database",
+      "count": 12
     },
     {
       "type": "gwas",
@@ -527,6 +532,83 @@
           "treatments:tx-cpt",
           "treatments:tx-emdr",
           "treatments:tx-pe"
+        ]
+      }
+    },
+    {
+      "id": "statpearls-basal-ganglia",
+      "type": "review",
+      "title": "Neuroanatomy, Basal Ganglia",
+      "authors": "StatPearls Publishing",
+      "year": 2023,
+      "journal": "StatPearls, NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK537141/",
+      "doi": null,
+      "pmid": null,
+      "usage": {
+        "total": 2,
+        "functional": [
+          "motor",
+          "reward"
+        ]
+      }
+    },
+    {
+      "id": "statpearls-cortex",
+      "type": "review",
+      "title": "Neuroanatomy, Cerebral Cortex",
+      "authors": "Javed K, Reddy V, Lui F",
+      "year": 2023,
+      "journal": "StatPearls, NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK537247/",
+      "doi": null,
+      "pmid": "30725932",
+      "usage": {
+        "total": 5,
+        "functional": [
+          "audition",
+          "language",
+          "motor",
+          "somatosensory",
+          "vision"
+        ]
+      }
+    },
+    {
+      "id": "statpearls-limbic",
+      "type": "review",
+      "title": "Neuroanatomy, Limbic System",
+      "authors": "Torrico TJ, Abdijadid S",
+      "year": 2023,
+      "journal": "StatPearls, NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK538491/",
+      "doi": null,
+      "pmid": null,
+      "usage": {
+        "total": 4,
+        "functional": [
+          "arousal",
+          "emotion",
+          "memory",
+          "reward"
+        ]
+      }
+    },
+    {
+      "id": "statpearls-cortex-phys",
+      "type": "review",
+      "title": "Physiology, Cerebral Cortex Functions",
+      "authors": "StatPearls Publishing",
+      "year": 2023,
+      "journal": "StatPearls, NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK538496/",
+      "doi": null,
+      "pmid": null,
+      "usage": {
+        "total": 2,
+        "functional": [
+          "language",
+          "somatosensory"
         ]
       }
     },
@@ -1144,7 +1226,7 @@
       "doi": null,
       "pmid": null,
       "usage": {
-        "total": 24,
+        "total": 28,
         "circuit": [
           "cerebello_thalamo_cortical",
           "direct_indirect_basal_ganglia",
@@ -1174,6 +1256,12 @@
           "veins-sinuses",
           "ventricular-system",
           "white-matter-tracts"
+        ],
+        "functional": [
+          "coordination",
+          "csf",
+          "memory",
+          "tracts"
         ]
       }
     },
@@ -1462,6 +1550,24 @@
       }
     },
     {
+      "id": "schaefer-2018",
+      "type": "primary",
+      "title": "Local-Global Parcellation of the Human Cerebral Cortex from Intrinsic Functional Connectivity MRI",
+      "authors": "Schaefer A, Kong R, Gordon EM, Laumann TO, Zuo XN, Holmes AJ, et al.",
+      "year": 2018,
+      "journal": "Cerebral Cortex 28(9):3095–3114",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28981612/",
+      "doi": "10.1093/cercor/bhx179",
+      "pmid": "28981612",
+      "usage": {
+        "total": 2,
+        "functional": [
+          "audition",
+          "executive"
+        ]
+      }
+    },
+    {
       "id": "logue-ptsd-2018",
       "type": "meta-analysis",
       "title": "Smaller hippocampal volume in posttraumatic stress disorder: a multisite ENIGMA-PGC study",
@@ -1615,6 +1721,26 @@
         "registry": [
           "drugs:clozapine",
           "treatments:tx-clozapine-trs"
+        ]
+      }
+    },
+    {
+      "id": "glasser-2016",
+      "type": "primary",
+      "title": "A multi-modal parcellation of human cerebral cortex (HCP-MMP1.0)",
+      "authors": "Glasser MF, Coalson TS, Robinson EC, Hacker CD, Harwell J, Yacoub E, et al.",
+      "year": 2016,
+      "journal": "Nature 536(7615):171–178",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27437579/",
+      "doi": "10.1038/nature18933",
+      "pmid": "27437579",
+      "usage": {
+        "total": 4,
+        "functional": [
+          "audition",
+          "language",
+          "tracts",
+          "vision"
         ]
       }
     },
@@ -1923,6 +2049,63 @@
       }
     },
     {
+      "id": "menon-2011",
+      "type": "review",
+      "title": "Large-scale brain networks and psychopathology: a unifying triple network model",
+      "authors": "Menon V",
+      "year": 2011,
+      "journal": "Trends in Cognitive Sciences 15(10):483–506",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21908230/",
+      "doi": "10.1016/j.tics.2011.08.003",
+      "pmid": "21908230",
+      "usage": {
+        "total": 2,
+        "functional": [
+          "emotion",
+          "executive"
+        ]
+      }
+    },
+    {
+      "id": "buckner-2011",
+      "type": "primary",
+      "title": "The organization of the human cerebellum estimated by intrinsic functional connectivity",
+      "authors": "Buckner RL, Krienen FM, Castellanos A, Diaz JC, Yeo BTT",
+      "year": 2011,
+      "journal": "Journal of Neurophysiology 106(5):2322–2345",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21795627/",
+      "doi": "10.1152/jn.00339.2011",
+      "pmid": "21795627",
+      "usage": {
+        "total": 1,
+        "functional": [
+          "coordination"
+        ]
+      }
+    },
+    {
+      "id": "yeo-2011",
+      "type": "primary",
+      "title": "The organization of the human cerebral cortex estimated by intrinsic functional connectivity",
+      "authors": "Yeo BTT, Krienen FM, Sepulcre J, Sabuncu MR, Lashkari D, Hollinshead M, et al.",
+      "year": 2011,
+      "journal": "Journal of Neurophysiology 106(3):1125–1165",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21653723/",
+      "doi": "10.1152/jn.00338.2011",
+      "pmid": "21653723",
+      "usage": {
+        "total": 6,
+        "functional": [
+          "emotion",
+          "executive",
+          "memory",
+          "motor",
+          "somatosensory",
+          "vision"
+        ]
+      }
+    },
+    {
       "id": "duus-neuroanatomy",
       "type": "anatomy-textbook",
       "title": "The Central Nervous System: Structure and Function, 4th edition",
@@ -1933,7 +2116,7 @@
       "doi": null,
       "pmid": null,
       "usage": {
-        "total": 32,
+        "total": 35,
         "circuit": [
           "central_executive_network",
           "cerebello_thalamo_cortical",
@@ -1971,6 +2154,11 @@
           "veins-sinuses",
           "ventricular-system",
           "white-matter-tracts"
+        ],
+        "functional": [
+          "arousal",
+          "coordination",
+          "tracts"
         ]
       }
     },
@@ -1985,7 +2173,7 @@
       "doi": "10.1093/schbul/sbp006",
       "pmid": "19325164",
       "usage": {
-        "total": 15,
+        "total": 16,
         "disorder": [
           "schizophrenia"
         ],
@@ -2010,6 +2198,9 @@
           "treatments:tx-aripiprazole",
           "treatments:tx-olanzapine",
           "treatments:tx-risperidone"
+        ],
+        "functional": [
+          "reward"
         ]
       }
     },
@@ -2082,7 +2273,7 @@
       "doi": null,
       "pmid": null,
       "usage": {
-        "total": 20,
+        "total": 22,
         "sensory": [
           "integrative-cerebellar-learning",
           "neuron-fire-rule",
@@ -2106,6 +2297,10 @@
           "veins-sinuses",
           "ventricular-system",
           "white-matter-tracts"
+        ],
+        "functional": [
+          "arousal",
+          "csf"
         ]
       }
     },
@@ -2563,7 +2758,7 @@
       "doi": null,
       "pmid": null,
       "usage": {
-        "total": 11,
+        "total": 12,
         "structure": [
           "arteries",
           "brainstem",
@@ -2576,6 +2771,9 @@
           "veins-sinuses",
           "ventricular-system",
           "white-matter-tracts"
+        ],
+        "functional": [
+          "other"
         ]
       }
     },
@@ -2708,9 +2906,13 @@
       "doi": null,
       "pmid": null,
       "usage": {
-        "total": 1,
+        "total": 3,
         "structure": [
           "brainstem"
+        ],
+        "functional": [
+          "csf",
+          "other"
         ]
       }
     }

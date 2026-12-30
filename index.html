@@ -153,6 +153,9 @@
     <section id="tour-banner" class="hud-surface" aria-label="Guided disorder tour"></section>
     <section id="pinpoint-banner" class="hud-surface" aria-label="3D Anatomy Pinpoint Drill"></section>
 
+    <!-- Live Color-Coded Brain Function Legend (shown when Function Colors mode is ON) -->
+    <aside id="func-color-legend" class="fn-legend hud-surface" hidden aria-label="Color-coded brain functions legend"></aside>
+
     <!-- Right Inspector Drawer (Structure / Clinical / Disorder) -->
     <aside id="inspector-drawer" class="inspector-drawer hud-surface" aria-label="Clinical and anatomical inspector">
       <div class="inspector-header">
@@ -186,11 +189,12 @@
         <div class="dock-header-row">
           <div class="dock-tabs" role="tablist" aria-label="Explorer tabs">
             <button type="button" class="dock-tab active" role="tab" aria-selected="true" data-tab="pathways">Pathways (19)</button>
+            <button type="button" class="dock-tab" role="tab" aria-selected="false" data-tab="functions" title="Color-coded brain areas, Brodmann areas, Yeo networks, core functions, and lesion signs">Color Map</button>
             <button type="button" class="dock-tab" role="tab" aria-selected="false" data-tab="transmitters">Transmitters</button>
             <button type="button" class="dock-tab" role="tab" aria-selected="false" data-tab="syndromes">Syndromes</button>
             <button type="button" class="dock-tab" role="tab" aria-selected="false" data-tab="drugs">Pharmacology (39)</button>
             <button type="button" class="dock-tab" role="tab" aria-selected="false" data-tab="disorders">Disorders (11)</button>
-            <button type="button" class="dock-tab" role="tab" aria-selected="false" data-tab="evidence" title="Evidence &amp; sources audit: every cited source, coverage by disorder, and evidence levels">Evidence (93)</button>
+            <button type="button" class="dock-tab" role="tab" aria-selected="false" data-tab="evidence" title="Evidence &amp; sources audit: every cited source, coverage by disorder, and evidence levels">Evidence (102)</button>
             <button type="button" class="dock-tab" role="tab" aria-selected="false" data-tab="study">Resident Study</button>
             <button type="button" class="dock-tab" role="tab" aria-selected="false" data-tab="view">View &amp; Model</button>
           </div>
@@ -224,6 +228,18 @@
             <button type="button" class="ctrl-btn" id="btn-circuit-clear">Reset Overlay</button>
             <span id="pathways-omitted-line" class="metric-key" hidden style="color:var(--amber-ink)"></span>
           </div>
+        </div>
+
+        <!-- Brain Areas & Functions Color-Coded Panel -->
+        <div id="panel-functions" class="dock-panel" role="tabpanel" aria-label="Color-coded brain areas and functions">
+          <div class="dock-filter-row">
+            <input type="search" id="search-functions" class="dock-search" placeholder="Search area, function, or BA (e.g. BA 17, fear, speech)…" aria-label="Search brain areas and functions" />
+            <button type="button" class="ctrl-btn" id="btn-dock-func-colors" aria-pressed="false">Color 3D Brain by Function</button>
+            <button type="button" class="ctrl-btn" id="btn-dock-func-reset">Show All Colored</button>
+            <button type="button" class="mini-btn active" id="btn-open-func-table" style="margin-left:auto">Color Reference Table ↗</button>
+          </div>
+          <div class="sensory-strip-label">Click any color-coded system to highlight its brain areas in 3D &amp; view Brodmann areas, Yeo networks, lesion signs, and verified citations</div>
+          <div id="functions-strip" class="dock-strip fn-strip"></div>
         </div>
 
         <!-- Transmitters Panel -->
@@ -426,6 +442,20 @@
             </ul>
           </div>
         </div>
+      </div>
+    </div>
+
+    <!-- Modal 6: Color-Coded Brain Areas & Functions Reference Table -->
+    <div id="func-map-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="func-map-title">
+      <div class="modal-card modal-card-wide hud-surface">
+        <div class="drawer-head">
+          <div>
+            <div id="func-map-title" class="drawer-head-title">Brain Areas &amp; Functions — Color-Coded Reference</div>
+            <div class="drawer-head-sub">Brodmann Areas · Yeo (2011) / Buckner (2011) / Glasser (2016) / Menon (2011) Networks · StatPearls</div>
+          </div>
+          <button type="button" class="icon-btn" data-close-modal aria-label="Close color reference table">✕</button>
+        </div>
+        <div id="func-map-modal-body" class="modal-body"></div>
       </div>
     </div>
 

@@ -1424,6 +1424,32 @@ export function createBrainViewer({ mountEl, labelsLayerEl, onSelectStructure, o
     setNotePins,
     applyHighlightSet,
     clearHighlights,
+    getFuncSystems: () => funcSystems,
+    getFunctionsMap: () => functionsMap,
+    isFuncColorMode: () => funcColorMode,
+    highlightFuncSystem(sysId) {
+      highlightMap.clear();
+      circuitFocusSet = null;
+      isolatedSet = null;
+      if (!sysId || !funcSystems) {
+        refreshMaterialsAndVisibility();
+        return 0;
+      }
+      const sysMeta = (funcSystems.systems || []).find((s) => s.id === sysId);
+      const colHex = sysMeta?.color || '#0f766e';
+      const set = new Set();
+      let count = 0;
+      for (const mesh of anatomyMeshes) {
+        if (mesh.userData.anat?.funcSystem === sysId) {
+          set.add(mesh);
+          highlightMap.set(mesh, { colorHex: colHex });
+          count++;
+        }
+      }
+      circuitFocusSet = set;
+      refreshMaterialsAndVisibility();
+      return count;
+    },
     showSchematicMarkers,
     clearSchematicMarkers,
     captureScreenshot,

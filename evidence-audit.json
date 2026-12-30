@@ -1,18 +1,18 @@
 {
-  "generatedAt": "2026-12-30T19:21:38.085Z",
+  "generatedAt": "2026-12-30T19:35:22.427Z",
   "strict": true,
   "summary": {
-    "sources": 93,
-    "sourcesCited": 93,
+    "sources": 102,
+    "sourcesCited": 102,
     "orphanSources": 0,
-    "withDoi": 54,
-    "withPmid": 58,
-    "withUrl": 93,
-    "withYear": 71,
-    "recentSources": 42,
-    "claims": 1855,
-    "citations": 2156,
-    "uniqueSourcesCited": 93,
+    "withDoi": 59,
+    "withPmid": 64,
+    "withUrl": 102,
+    "withYear": 80,
+    "recentSources": 46,
+    "claims": 1869,
+    "citations": 2170,
+    "uniqueSourcesCited": 102,
     "unresolved": 0,
     "disorders": 11,
     "quizItems": 176,
@@ -39,11 +39,11 @@
   "evidenceLevels": [
     {
       "level": "established",
-      "count": 283
+      "count": 290
     },
     {
       "level": "strong",
-      "count": 677
+      "count": 681
     },
     {
       "level": "moderate",
@@ -59,7 +59,7 @@
     },
     {
       "level": "anatomy-textbook",
-      "count": 374
+      "count": 377
     },
     {
       "level": "schematic",
@@ -95,6 +95,11 @@
       "moderate": 90,
       "established": 69,
       "emerging": 5
+    },
+    "functional": {
+      "established": 7,
+      "strong": 4,
+      "anatomy-textbook": 3
     }
   },
   "sourceTypes": [
@@ -107,16 +112,16 @@
       "count": 17
     },
     {
-      "type": "database",
-      "count": 12
-    },
-    {
       "type": "review",
-      "count": 8
+      "count": 13
     },
     {
       "type": "primary",
-      "count": 8
+      "count": 12
+    },
+    {
+      "type": "database",
+      "count": 12
     },
     {
       "type": "gwas",
@@ -148,8 +153,8 @@
     }
   ],
   "references": {
-    "total": 2156,
-    "uniqueResolved": 93,
+    "total": 2170,
+    "uniqueResolved": 102,
     "unresolvedCount": 0,
     "unresolved": [],
     "orphanCount": 0,
