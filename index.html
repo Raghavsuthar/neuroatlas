@@ -88,6 +88,7 @@
         <button type="button" class="action-btn hide-xs" id="btn-focus-mode" aria-label="Toggle focus mode (F)">Focus</button>
         <button type="button" class="action-btn hide-xs" id="btn-depth-toggle" aria-label="Toggle Resident or Quick Revision depth">Resident</button>
         <button type="button" class="action-btn active" id="btn-resident-lab" aria-label="Open Resident Study Lab (K)">Resident Lab</button>
+        <button type="button" class="action-btn" id="btn-scale-lab" aria-label="Open Brain to Ion scale lab: zoom from whole brain to a single ion (with hand gestures and VR)" title="Brain → Ion: zoom 17 cm → 1 nm with live neuron, synapse, channel and ion simulations">Brain → Ion</button>
         <button type="button" class="action-btn hide-xs" id="btn-revision" aria-label="Open DNB Exam Revision Flashcards">Flashcards</button>
         <button type="button" class="action-btn hide-xs" id="btn-screenshot" aria-label="Export PNG screenshot">PNG</button>
         <button type="button" class="action-btn hide-xs" id="btn-shortcuts" aria-label="Keyboard shortcuts (?)">?</button>
@@ -420,6 +421,60 @@
           Your browser or graphics driver does not currently support WebGL rendering. Enable hardware acceleration or open NeuroCircuitry Atlas in a modern Chromium, Firefox, or Safari browser to inspect the 437-structure 3D brain.
         </p>
       </div>
+    </div>
+
+    <!-- Brain → Ion Scale Lab overlay (multi-scale zoom: whole brain → cortex tissue → neuron → synapse → membrane → pore → ion) -->
+    <div id="scale-lab" class="scale-lab" hidden role="dialog" aria-label="Brain to Ion scale lab">
+      <div class="lab-topbar">
+        <div class="lab-title-wrap">
+          <h2>Brain <span aria-hidden="true">→</span> Ion</h2>
+          <p id="lab-width" class="lab-width" aria-live="polite"></p>
+        </div>
+        <div class="lab-tools">
+          <button type="button" class="mini-btn" id="lab-b-hands" aria-pressed="false" title="Control with webcam hand gestures (MediaPipe, runs locally)">Use my hands</button>
+          <button type="button" class="mini-btn" id="lab-b-vr" hidden title="Enter immersive VR (WebXR headset)">Enter VR</button>
+          <button type="button" class="mini-btn active" id="lab-b-labels" aria-pressed="true">Labels</button>
+          <button type="button" class="mini-btn" id="lab-b-help">Help</button>
+          <button type="button" class="mini-btn" id="lab-b-close" aria-label="Close scale lab (Esc)">✕ Close</button>
+        </div>
+      </div>
+      <nav id="lab-rail" class="lab-rail" aria-label="Scale levels from whole brain to single ion"></nav>
+      <div id="lab-labels" class="lab-labels" aria-hidden="true"></div>
+      <aside id="lab-info" class="lab-info" aria-live="polite"></aside>
+      <div id="lab-caption" class="lab-caption" role="status"></div>
+      <div id="lab-dock" class="lab-dock" role="group" aria-label="Scale lab actions"></div>
+      <figure id="lab-scope" class="lab-scope">
+        <figcaption id="lab-scope-title"></figcaption>
+        <canvas id="lab-scope-canvas" width="260" height="92"></canvas>
+        <p id="lab-scope-note"></p>
+      </figure>
+      <div id="lab-cam" class="lab-cam" hidden>
+        <video id="lab-cam-video" playsinline muted aria-hidden="true"></video>
+        <canvas id="lab-cam-canvas" width="160" height="120" aria-hidden="true"></canvas>
+        <p id="lab-cam-mode">Show one hand to the camera.</p>
+        <ul id="lab-guide" aria-label="Hand gestures"></ul>
+      </div>
+      <div id="lab-tip" class="lab-tip" hidden></div>
+      <div id="lab-cursor" class="lab-cursor" hidden aria-hidden="true">
+        <svg viewBox="0 0 64 64"><circle class="lab-cursor-track" cx="32" cy="32" r="26"/><circle class="lab-cursor-ring" cx="32" cy="32" r="26" pathLength="100"/><circle class="lab-cursor-dot" cx="32" cy="32" r="4"/></svg>
+      </div>
+      <div id="lab-fade" class="lab-fade" aria-hidden="true"></div>
+      <dialog id="lab-help" class="lab-help">
+        <h2>How to move — Brain → Ion</h2>
+        <p>Zoom from a whole human brain (about 17&nbsp;cm) down to a single potassium ion (about 1&nbsp;nm). Scroll or use the scale rail on the right; keep scrolling in at the closest view to go one level deeper, and scroll back out to return.</p>
+        <table>
+          <thead><tr><th></th><th>Hands (webcam)</th><th>Mouse, touch or keys</th></tr></thead>
+          <tbody>
+            <tr><th>Go in</th><td>👍 Thumb up — hold it</td><td>Scroll in, spread two fingers, or ↓ / →</td></tr>
+            <tr><th>Go out</th><td>👎 Thumb down — hold it</td><td>Scroll out, pinch, or ↑ / ←</td></tr>
+            <tr><th>Turn</th><td>✊ Fist — grab, then move your hand</td><td>Drag (Shift + drag slides the view)</td></tr>
+            <tr><th>Select</th><td>☝️ Point one finger — hold still until the ring fills</td><td>Click a part</td></tr>
+          </tbody>
+        </table>
+        <p>Keys: <strong>↑ ↓ ← →</strong> change scale · <strong>Space</strong> runs the main action of the current level · <strong>R</strong> resets the view · <strong>Esc</strong> closes the lab. In a VR headset: pinch and pull toward you to go in, push away to go out, move sideways to turn, pinch once to select.</p>
+        <p class="lab-help-note">The neuron, synapse, membrane, pore and ion scenes are <strong>stylized live teaching simulations</strong> (simplified cable / integrate-and-fire models), drawn at consistent relative scale — the ion channels represent the measured PDB structures Nav1.7 (6J8J), Kv1.2 (2R9R) and GluA2 AMPA (3KG2) and are not atomistic models. Your camera image, if you enable hand control, is processed locally in your browser and never uploaded. Educational reference only — not for clinical decisions.</p>
+        <form method="dialog"><button class="mini-btn active" id="lab-help-close">Start exploring</button></form>
+      </dialog>
     </div>
 
     <script type="module" src="/src/app.js"></script>

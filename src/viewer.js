@@ -176,6 +176,8 @@ export function createBrainViewer({ mountEl, labelsLayerEl, onSelectStructure, o
   let sliceT = 0.5;
   let selectedMesh = null;
   let hoveredMesh = null;
+  let pickingEnabled = true; // Scale Lab disables atlas picking while active
+  let loopPaused = false; // Scale Lab VR drives its own XR animation loop
   let isolatedSet = null; // Set<Mesh> or null
   let highlightMap = new Map(); // Mesh -> { colorHex, emissiveHex, opacity }
   let ghostOpacity = 0.08;
@@ -802,7 +804,7 @@ export function createBrainViewer({ mountEl, labelsLayerEl, onSelectStructure, o
     return box.getCenter(new THREE.Vector3());
   }
 
-  function applyHighlightSet({ labels = [], colorHex = '#14b8a6', markerIds = [], focus = true, ghost = 0.09 } = {}) {
+  function applyHighlightSet({ labels = [], colorHex = '#14b8a6', markerIds = [], focus = true, ghost = 0.09, fly = true } = {}) {
     highlightMap.clear();
     const matched = findMeshesByLabels(labels);
     for (const m of matched) {
@@ -813,7 +815,7 @@ export function createBrainViewer({ mountEl, labelsLayerEl, onSelectStructure, o
     const shownMarkers = showSchematicMarkers(markerIds, '#fb7185');
     refreshMaterialsAndVisibility();
 
-    if (matched.length) {
+    if (matched.length && fly) {
       const box = new THREE.Box3();
       for (const m of matched) box.expandByObject(m);
       const center = box.getCenter(new THREE.Vector3());
@@ -821,7 +823,7 @@ export function createBrainViewer({ mountEl, labelsLayerEl, onSelectStructure, o
       const dir = camera.position.clone().sub(controls.target).normalize();
       if (dir.lengthSq() < 0.01) dir.set(0.5, 0.25, 0.85).normalize();
       flyCameraTo(center.clone().addScaledVector(dir, dist), center);
-    } else if (shownMarkers.length) {
+    } else if (shownMarkers.length && fly) {
       // Schematic-only station (e.g. VTA / raphe / locus coeruleus): arrive at the
       // marker itself rather than leaving the camera at the whole-brain view.
       const center = resolveMarkerPosition(shownMarkers[0]).clone();
@@ -943,6 +945,7 @@ export function createBrainViewer({ mountEl, labelsLayerEl, onSelectStructure, o
   });
 
   function pickAt(clientX, clientY) {
+    if (!pickingEnabled) return null;
     const rect = renderer.domElement.getBoundingClientRect();
     pointerNdc.x = ((clientX - rect.left) / rect.width) * 2 - 1;
     pointerNdc.y = -((clientY - rect.top) / rect.height) * 2 + 1;
@@ -1221,6 +1224,10 @@ export function createBrainViewer({ mountEl, labelsLayerEl, onSelectStructure, o
   }
 
   function tick() {
+    if (loopPaused) {
+      frameId = requestAnimationFrame(tick);
+      return;
+    }
     const dt = Math.min(clock.getDelta(), 0.08);
     const elapsed = clock.getElapsedTime();
 
@@ -1276,10 +1283,27 @@ export function createBrainViewer({ mountEl, labelsLayerEl, onSelectStructure, o
     scene,
     camera,
     controls,
+    renderer,
     overlayGroup,
     slicePlane,
     prefersReducedMotion,
     isSoftwareGl,
+    getModelRoot: () => modelRoot,
+    setModelVisible(v) {
+      modelRoot.visible = Boolean(v);
+      if (!v) tooltipEl?.classList.remove('visible');
+    },
+    setPickingEnabled(on) {
+      pickingEnabled = Boolean(on);
+      if (!pickingEnabled) {
+        hoveredMesh = null;
+        tooltipEl?.classList.remove('visible');
+        renderer.domElement.style.cursor = '';
+      }
+    },
+    setLoopPaused(v) {
+      loopPaused = Boolean(v);
+    },
     loadPrimaryAtlas,
     loadCustomGlbBuffer,
     getAnatomyMeshes: () => anatomyMeshes,
@@ -1350,6 +1374,9 @@ export function createBrainViewer({ mountEl, labelsLayerEl, onSelectStructure, o
       refreshMaterialsAndVisibility();
     },
     setCameraPreset,
+    cancelCameraTransition() {
+      camTransition = null;
+    },
     getCameraState,
     restoreCamera,
     focusOnMesh,

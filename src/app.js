@@ -21,6 +21,7 @@ import { createRevisionTools } from './revision.js';
 import { createResidentLab } from './resident-lab.js';
 import { renderStructureMedicalHtml } from './structure-medical.js';
 import { createSensoryPathwayExplorer } from './sensory-pathways.js';
+import { createScaleLab } from './scale-lab.js';
 import { createEvidenceHub } from './evidence.js';
 
 let viewer;
@@ -32,6 +33,7 @@ let residentLab;
 let pathwayCatFilter = 'all';
 let sensoryExplorer;
 let evidenceHub;
+let scaleLab;
 
 // Last inspected structure, used to re-render the medical-knowledge panel
 // when the Resident / Quick Rev depth toggle changes.
@@ -859,6 +861,18 @@ async function init() {
         if (appState.dockCollapsed) toggleDockCollapse(false);
       }
     },
+  });
+
+  scaleLab = createScaleLab({
+    viewer,
+    onOpenInAtlas: (anatId) => {
+      if (!anatId) return;
+      viewer.selectById(anatId, { focus: true, pushHash: true });
+    },
+  });
+  document.getElementById('btn-scale-lab')?.addEventListener('click', () => {
+    if (scaleLab.isActive()) scaleLab.close();
+    else scaleLab.open();
   });
 
   // Initial panel state

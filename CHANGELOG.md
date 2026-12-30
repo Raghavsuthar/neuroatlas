@@ -1,5 +1,22 @@
 # Changelog
 
+## Unreleased — Brain → Ion Scale Lab (7 zoom levels, live sims, hands + VR)
+
+### Added
+- **Brain → Ion Scale Lab (`src/scale-lab.js`, top-bar `Brain → Ion` button)** — feature-port of the reference app *Brain to Ion* (see README comparison table): continuous zoom 17 cm → ~1 nm across Whole brain / Cortex tissue / Neuron / Synapse / Membrane / Channel pore / Ion, with right scale rail, interpolated true-size width readout (cm/mm/µm/nm/Å), portal fades, click-to-inspect info cards with facts + resolved citations, hover tooltips, projected labels, caption narration, and per-level oscilloscope scopes.
+- **Whole-brain level** reuses the 437-mesh atlas: *Open the brain* (explode), *See-through* (cortex opacity + meninges off), *Colour by lobe*, and *Watch it work* sequences (See a face / Move the right hand / Hear and repeat a word from `sensory-pathways.json` stations; Store a memory from the Papez circuit) with step captions.
+- **Live cellular simulations:** 130-neuron integrate-and-fire cortical slice (6 layers, spike raster, *Send a wave of input*, *Block inhibition*, click-to-inject); cable-model pyramidal neuron (dendrite click inputs, threshold, travelling axon spike, voltage colouring, soma trace, *Fire a spike / Send a weak input*); synapse release animation (Ca²⁺ → vesicle fusion → glutamate particles → spine PSP, 3-trace timing scope); membrane with lipid bilayer + stylized Nav1.7/Kv1.2/AMPA channels (PDB 6J8J/2R9R/3KG2 represented, disclosed not atomistic) and *Run an action potential* ion flows; K⁺ selectivity pore (single-file queue, *Offer a sodium ion* rejection demo, counters); hydrated single ion switchable K⁺/Na⁺/Cl⁻/Ca²⁺ with radii scope.
+- **Webcam hand control** (MediaPipe HandLandmarker via jsDelivr, GPU→CPU fallback, local-only): 👍 zoom in, 👎 zoom out, ✊ grab-and-turn, ☝️ point-and-hold dwell select with ring cursor; camera preview, landmark dots, gesture guide and mode captions; graceful errors when camera/model unavailable.
+- **WebXR VR** when `immersive-vr` is supported: in-headset stage, pinch-pull dolly, pinch-tap select, clean pause/restore of the main loop.
+
+### Changed
+- `src/viewer.js`: exposes `renderer`, `setModelVisible`, `setPickingEnabled`, `setLoopPaused`, `cancelCameraTransition`, and `applyHighlightSet(..., { fly })` (lab sequences highlight without flying the camera) — all backwards-compatible.
+- Lab is immersive: main top bar/dock/drawers/footer hidden via `body.lab-active`; camera, cortex opacity, lobe mode, explode and highlights restored exactly on close. Keys: ↑↓←→ scale, Space main action, R reset, Esc close.
+
+### Verification
+- `node --check` clean; `validate-disorders --strict` and `audit-evidence --strict` clean; CSS braces balanced.
+- Headless-Edge CDP (0 runtime errors): all 7 levels via rail, brain open/glass/lobe + sequence captions advancing (`1/8 · Optic nerve…`), tissue wave/block, neuron fire + soma click info, synapse spike, membrane action potential, pore Na⁺ offer, ion switching, keyboard ↑/Space/R/Esc, hands panel (permission-denied path), VR button hidden without XR, help dialog; desktop + 375px mobile screenshots reviewed (no horizontal overflow).
+
 ## Unreleased — Evidence audit & Evidence Hub (93 sources, 2,048 citations, 0 unresolved)
 
 ### Added
