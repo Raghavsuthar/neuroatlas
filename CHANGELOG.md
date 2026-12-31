@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased — Slim, translucent bottom dock (no longer covers the brain)
+
+### Changed
+- **Redesigned expanded dock:** narrower (880 px max), translucent blurred surface, hard height caps (dock ≤ 40vh, panel ≤ 30vh with internal scroll) so most of the 3D brain stays visible while the dock is open; evidence list height reduced to match (no nested double-scroll).
+- **Decluttered tab bar:** icon + short labels (Drugs, Study, View) in a single compact row; tab counts preserved; the atlas summary line hides below 1500 px widths so tabs never wrap/clip on typical screens. Collapsed dock still reduces to just the “Expand Dock” strip for a fully clear brain view.
+- Verified with CDP measurements + screenshots at 1440×900 (expanded pathways/evidence ≈ 362 px ≈ 40vh worst case, most panels ≈ 140 px; collapsed ≈ 28 px strip), zero runtime errors.
+
 ## Unreleased — Site audit fixes & improved hand gestures
 
 ### Fixed

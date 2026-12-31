@@ -508,7 +508,7 @@ export function createEvidenceHub({ onOpenDisorder, onOpenCircuit, onOpenSensory
       return;
     }
     const tabBtn = document.querySelector('.dock-tab[data-tab="evidence"]');
-    if (tabBtn) tabBtn.textContent = `Evidence (${data.summary.sources})`;
+    if (tabBtn) tabBtn.innerHTML = `<span class="tab-ico" aria-hidden="true">🔬</span>Evidence (${data.summary.sources})`;
     renderSummary();
     renderTypeChips();
     updateViewButtons();
