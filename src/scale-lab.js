@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { escHtml, announceSR } from './state.js';
+import { openWebcamStream, describeCameraError, loadHandLandmarker } from './hand-pointer.js';
 
 /*
  * Brain → Ion Scale Lab
@@ -1351,42 +1352,69 @@ export function createScaleLab({ viewer, onOpenInAtlas } = {}) {
     if (dy > 1.1 && Math.abs(dy) > dx * 1.1) return 'out';
     return 'grab';
   }
+  const camCloseBtn = document.getElementById('lab-cam-close');
+  const camRetryBtn = document.getElementById('lab-cam-retry');
+  function setCamStatus(text, showRetry = false) {
+    if (camModeEl) camModeEl.textContent = text;
+    if (camRetryBtn) camRetryBtn.hidden = !showRetry;
+  }
   async function startHands() {
     if (hands) { stopHands(); return; }
     camEl.hidden = false;
+    if (camRetryBtn) camRetryBtn.hidden = true;
     btnHands.classList.add('active');
     btnHands.setAttribute('aria-pressed', 'true');
-    setHandMode('none');
-    const stop = () => {
+    setCamStatus('Starting camera…', false);
+    const stop = ({ hidePanel = true } = {}) => {
       hands?.raf && cancelAnimationFrame(hands.raf);
       hands?.stream?.getTracks().forEach((t) => t.stop());
+      if (camVideo) {
+        try { camVideo.pause(); } catch {}
+        camVideo.srcObject = null;
+      }
       try { hands?.det?.close?.(); } catch {}
+      const g = camCanvas?.getContext('2d');
+      if (g) g.clearRect(0, 0, camCanvas.width || 160, camCanvas.height || 120);
       hands = null;
-      camEl.hidden = true;
+      if (hidePanel) camEl.hidden = true;
       cursorEl.hidden = true;
+      if (camRetryBtn) camRetryBtn.hidden = true;
       btnHands.classList.remove('active');
       btnHands.setAttribute('aria-pressed', 'false');
     };
-    hands = { stop };
+    const session = { stop, stream: null, det: null, raf: null };
+    hands = session;
     try {
-      if (!navigator.mediaDevices?.getUserMedia) throw new Error('Camera unavailable here (needs HTTPS or localhost).');
-      const stream = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 640 }, height: { ideal: 480 }, frameRate: { ideal: 30 }, facingMode: 'user' }, audio: false });
-      hands.stream = stream;
-      camVideo.srcObject = stream;
-      await camVideo.play();
-      const { FilesetResolver, HandLandmarker } = await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/+esm');
-      const vision = await FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm');
-      const make = (delegate) => HandLandmarker.createFromOptions(vision, {
-        baseOptions: { modelAssetPath: 'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task', delegate },
-        runningMode: 'VIDEO', numHands: 2, minHandDetectionConfidence: 0.5, minHandPresenceConfidence: 0.5, minTrackingConfidence: 0.5,
-      });
-      try { hands.det = await make('GPU'); } catch { hands.det = await make('CPU'); }
+      const stream = await openWebcamStream(camVideo);
+      if (hands !== session) {
+        stream.getTracks().forEach((t) => t.stop());
+        return;
+      }
+      session.stream = stream;
     } catch (e) {
-      if (camModeEl) camModeEl.textContent = `Hand control unavailable: ${e.message || e}`;
-      console.warn('hand control unavailable', e);
+      const msg = describeCameraError(e);
+      stop({ hidePanel: false });
+      setCamStatus(msg, true);
+      console.warn('hand control camera error', e);
       return;
     }
-    const st = { shape: 'none', stable: 0, cand: null, still: 0, anchor: null, fired: false, pinchFired: false, lastTip: null, frame: 0, smoothTip: null, prevPinchDist: null };
+    setCamStatus('Camera active. Loading hand-tracking model…', false);
+    try {
+      const det = await loadHandLandmarker();
+      if (hands !== session) {
+        try { det?.close?.(); } catch {}
+        return;
+      }
+      session.det = det;
+    } catch (e) {
+      // Keep the live webcam preview running so user sees the camera works.
+      const msg = `Camera is live, but hand tracking failed to load (${e?.message || e}). Check internet or ad-blockers, then tap Retry.`;
+      setCamStatus(msg, true);
+      console.warn('hand control model error', e);
+      return;
+    }
+    setHandMode('none');
+    const st = { shape: 'none', stable: 0, cand: null, still: 0, anchor: null, fired: false, pinchFired: false, lastTip: null, frame: 0, smoothTip: null, prevPinchDist: null, lastVideoTime: -1, lastTs: 0 };
     const smooth = (raw) => {
       if (!st.smoothTip || Math.hypot(raw.x - st.smoothTip.x, raw.y - st.smoothTip.y) > 140) st.smoothTip = { ...raw };
       else {
@@ -1396,19 +1424,32 @@ export function createScaleLab({ viewer, onOpenInAtlas } = {}) {
       return st.smoothTip;
     };
     const loop = () => {
-      if (!hands) return;
-      hands.raf = requestAnimationFrame(loop);
-      if (!active || camVideo.readyState < 2) return;
-      if ((st.frame++ & 1) === 1) return;
+      if (hands !== session || !session.det) return;
+      session.raf = requestAnimationFrame(loop);
+      if (!active || !camVideo || camVideo.readyState < 2) return;
+      if (camVideo.currentTime === st.lastVideoTime) return;
+      st.lastVideoTime = camVideo.currentTime;
+      const ts = Math.max(st.lastTs + 1, performance.now());
+      st.lastTs = ts;
       let result;
-      try { result = hands.det.detectForVideo(camVideo, performance.now()); } catch { return; }
+      try { result = session.det.detectForVideo(camVideo, ts); } catch { return; }
       const allLm = result?.landmarks || [];
       const lm = allLm[0];
       const g = camCanvas.getContext('2d');
       if (g) {
         g.clearRect(0, 0, 160, 120);
         g.fillStyle = '#f0b24e';
-        for (const hand of allLm) for (const p of hand) { g.beginPath(); g.arc((1 - p.x) * 160, p.y * 120, 2.2, 0, 7); g.fill(); }
+        g.strokeStyle = 'rgba(20, 16, 12, 0.7)';
+        g.lineWidth = 1;
+        // Mirror x to align with the mirrored <video> behind this overlay canvas.
+        for (const hand of allLm) {
+          for (const p of hand) {
+            g.beginPath();
+            g.arc((1 - p.x) * 160, p.y * 120, 2.5, 0, Math.PI * 2);
+            g.fill();
+            g.stroke();
+          }
+        }
       }
       if (allLm.length >= 2) {
         const a = allLm[0][8], b = allLm[1][8];
@@ -1422,7 +1463,7 @@ export function createScaleLab({ viewer, onOpenInAtlas } = {}) {
         return;
       }
       st.prevPinchDist = null;
-      if (!lm) { setHandMode('none'); st.cand = null; st.stable = 0; st.smoothTip = null; return; }
+      if (!lm) { if (st.shape !== 'none') { st.shape = 'none'; setHandMode('none'); } st.cand = null; st.stable = 0; st.smoothTip = null; return; }
       const shape = classifyHand(lm);
       if (shape === st.cand) st.stable++; else { st.cand = shape; st.stable = 0; st.still = 0; st.fired = false; st.pinchFired = false; st.anchor = null; }
       if (st.stable < 3) return;
@@ -1431,7 +1472,7 @@ export function createScaleLab({ viewer, onOpenInAtlas } = {}) {
       else if (shape === 'out') dollyCamera(1.015);
       else if (shape === 'pinch') {
         const mid = smooth({
-          x: ((1 - (lm[4].x + lm[8].x) / 2)) * window.innerWidth,
+          x: (1 - (lm[4].x + lm[8].x) / 2) * window.innerWidth,
           y: ((lm[4].y + lm[8].y) / 2) * window.innerHeight,
         });
         cursorEl.hidden = false;
@@ -1455,9 +1496,17 @@ export function createScaleLab({ viewer, onOpenInAtlas } = {}) {
       }
       if (shape !== 'grab') st.lastTip = null;
     };
-    hands.raf = requestAnimationFrame(loop);
+    session.raf = requestAnimationFrame(loop);
   }
   function stopHands() { hands?.stop?.(); }
+  camCloseBtn?.addEventListener('click', () => {
+    stopHands();
+    camEl.hidden = true;
+  });
+  camRetryBtn?.addEventListener('click', () => {
+    stopHands();
+    startHands();
+  });
 
   /* ── VR (WebXR) ── */
   if (navigator.xr?.isSessionSupported) {

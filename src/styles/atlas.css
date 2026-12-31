@@ -3542,16 +3542,90 @@ body.lab-active #sticky-station-card {
   padding: 8px;
 }
 
-.lab-cam video {
-  display: none;
+.cam-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+  margin-bottom: 5px;
 }
 
-.lab-cam canvas {
+.cam-head-dark {
+  color: #e2d3b5;
+}
+
+.cam-close-btn {
+  border: 1px solid rgba(120, 99, 75, 0.3);
+  background: transparent;
+  color: inherit;
+  border-radius: 5px;
+  width: 20px;
+  height: 20px;
+  line-height: 1;
+  font-size: 0.7rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cam-close-btn:hover {
+  background: rgba(120, 99, 75, 0.18);
+}
+
+.cam-stage {
+  position: relative;
   width: 160px;
   height: 120px;
   border-radius: 8px;
-  background: #0d0a06;
+  overflow: hidden;
+  background: #17110e;
+}
+
+.cam-stage video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   transform: scaleX(-1);
+}
+
+.cam-stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background: transparent;
+}
+
+.cam-retry-btn {
+  width: 100%;
+  margin: 0 0 6px;
+  padding: 5px 8px;
+  border-radius: 7px;
+  border: 1px solid rgba(15, 118, 110, 0.45);
+  background: rgba(15, 118, 110, 0.12);
+  color: var(--turquoise-ink);
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cam-head-dark ~ .cam-retry-btn {
+  border-color: rgba(232, 169, 74, 0.55);
+  background: rgba(232, 169, 74, 0.18);
+  color: #ffd98a;
+}
+
+.cam-retry-btn:hover {
+  filter: brightness(1.06);
 }
 
 .lab-cam p {
@@ -3894,18 +3968,6 @@ body.lab-active #sticky-station-card {
   width: 176px;
   border-radius: 12px;
   padding: 8px;
-}
-
-.hand-cam video {
-  display: none;
-}
-
-.hand-cam canvas {
-  width: 160px;
-  height: 120px;
-  border-radius: 8px;
-  background: #17110e;
-  transform: scaleX(-1);
 }
 
 .hand-cam p {

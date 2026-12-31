@@ -10,8 +10,117 @@ import { announceSR } from './state.js';
  * inspector entry. Thumb up/down dollies the camera, a fist grabs and turns
  * (same gesture vocabulary as the Brain → Ion scale lab). The camera image
  * is processed in-browser and never uploaded. If the camera or the model
- * cannot load, the panel explains instead of failing silently.
+ * cannot load, the panel explains clearly and lets you retry.
  */
+
+const MEDIAPIPE_ESM = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/+esm';
+const MEDIAPIPE_WASM = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm';
+const MEDIAPIPE_MODEL = 'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task';
+
+/**
+ * Shared webcam opener with progressive constraint fallback so laptops, USB
+ * webcams, and mobile devices work even if ideal resolution/frameRate fails.
+ */
+export async function openWebcamStream(videoEl) {
+  if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) {
+    const err = new Error('Camera requires HTTPS or localhost.');
+    err.name = 'InsecureContextError';
+    throw err;
+  }
+
+  const attempts = [
+    { video: { width: { ideal: 640 }, height: { ideal: 480 }, frameRate: { ideal: 30 }, facingMode: 'user' }, audio: false },
+    { video: { facingMode: 'user' }, audio: false },
+    { video: true, audio: false },
+  ];
+
+  let lastErr = null;
+  let stream = null;
+  for (const constraints of attempts) {
+    try {
+      stream = await navigator.mediaDevices.getUserMedia(constraints);
+      break;
+    } catch (e) {
+      lastErr = e;
+      // Don't retry permission denied or hardware-busy errors with weaker constraints.
+      if (e?.name === 'NotAllowedError' || e?.name === 'PermissionDeniedError' || e?.name === 'NotReadableError' || e?.name === 'TrackStartError') {
+        throw e;
+      }
+    }
+  }
+  if (!stream) throw lastErr || new Error('Could not access camera.');
+
+  if (videoEl) {
+    videoEl.muted = true;
+    videoEl.defaultMuted = true;
+    videoEl.playsInline = true;
+    videoEl.setAttribute('playsinline', '');
+    videoEl.setAttribute('webkit-playsinline', '');
+    videoEl.setAttribute('autoplay', '');
+    videoEl.srcObject = stream;
+    try {
+      await videoEl.play();
+    } catch {
+      // Some browsers wait for loadedmetadata before play() resolves.
+      await new Promise((resolve) => {
+        const done = () => {
+          videoEl.removeEventListener('loadedmetadata', done);
+          resolve();
+        };
+        if (videoEl.readyState >= 1) resolve();
+        else videoEl.addEventListener('loadedmetadata', done, { once: true });
+        setTimeout(done, 1200);
+      });
+      await videoEl.play().catch(() => {});
+    }
+  }
+  return stream;
+}
+
+/**
+ * Translate browser getUserMedia / MediaPipe errors into clear, actionable advice.
+ */
+export function describeCameraError(err) {
+  const name = err?.name || '';
+  if (name === 'InsecureContextError') {
+    return 'Camera requires HTTPS (or localhost). Open the HTTPS site URL to use your webcam.';
+  }
+  if (name === 'NotAllowedError' || name === 'PermissionDeniedError') {
+    return 'Camera permission was blocked. Click the camera/lock icon in your browser address bar to allow access, then tap Retry.';
+  }
+  if (name === 'NotFoundError' || name === 'DevicesNotFoundError') {
+    return 'No camera was found on this device. Connect a webcam and tap Retry.';
+  }
+  if (name === 'NotReadableError' || name === 'TrackStartError') {
+    return 'Camera is already in use by another app or tab. Close it and tap Retry.';
+  }
+  if (name === 'OverconstrainedError') {
+    return 'Your camera did not match the requested video settings. Tap Retry.';
+  }
+  return err?.message || String(err);
+}
+
+/**
+ * Shared MediaPipe HandLandmarker loader (GPU with automatic CPU fallback).
+ */
+export async function loadHandLandmarker() {
+  const { FilesetResolver, HandLandmarker } = await import(/* @vite-ignore */ MEDIAPIPE_ESM);
+  const vision = await FilesetResolver.forVisionTasks(MEDIAPIPE_WASM);
+  const make = (delegate) =>
+    HandLandmarker.createFromOptions(vision, {
+      baseOptions: { modelAssetPath: MEDIAPIPE_MODEL, delegate },
+      runningMode: 'VIDEO',
+      numHands: 2,
+      minHandDetectionConfidence: 0.5,
+      minHandPresenceConfidence: 0.5,
+      minTrackingConfidence: 0.5,
+    });
+  try {
+    return await make('GPU');
+  } catch {
+    return await make('CPU');
+  }
+}
 
 const HAND_MODES = {
   none: 'Show one hand to the camera.',
@@ -59,8 +168,11 @@ export function createHandPointer({ viewer, onHoverPreview, onSelectMesh, isBloc
   const cursorEl = document.getElementById('hand-cursor');
   const cursorRing = cursorEl?.querySelector('.hand-cursor-ring');
   const btn = document.getElementById('btn-hand-pointer');
+  const closeBtn = document.getElementById('hand-cam-close');
+  const retryBtn = document.getElementById('hand-cam-retry');
 
   let active = false;
+  let starting = false;
   let raf = null;
   let stream = null;
   let det = null;
@@ -69,9 +181,9 @@ export function createHandPointer({ viewer, onHoverPreview, onSelectMesh, isBloc
     shape: 'none', cand: null, stable: 0, still: 0, anchor: null, fired: false,
     lastTip: null, frame: 0, lastHoverAt: 0, hoverMesh: null,
     pinchFired: false, smoothTip: null, prevPinchDist: null,
+    lastVideoTime: -1, lastTs: 0,
   };
 
-  // Exponential fingertip smoothing: kills MediaPipe jitter while staying responsive.
   function smoothTip(raw) {
     if (!st.smoothTip || Math.hypot(raw.x - st.smoothTip.x, raw.y - st.smoothTip.y) > 140) st.smoothTip = { ...raw };
     else {
@@ -85,6 +197,11 @@ export function createHandPointer({ viewer, onHoverPreview, onSelectMesh, isBloc
     if (modeEl) modeEl.textContent = HAND_MODES[mode] || HAND_MODES.none;
     guideEl?.querySelectorAll('li').forEach((li) => li.classList.toggle('active', li.dataset.m === mode));
     if (mode !== 'point' && mode !== 'pinch' && cursorEl) cursorEl.hidden = true;
+  }
+
+  function setStatus(text, showRetry = false) {
+    if (modeEl) modeEl.textContent = text;
+    if (retryBtn) retryBtn.hidden = !showRetry;
   }
 
   function dollyCamera(factor) {
@@ -102,69 +219,132 @@ export function createHandPointer({ viewer, onHoverPreview, onSelectMesh, isBloc
     viewer.camera.position.copy(viewer.controls.target).add(new THREE.Vector3().setFromSpherical(sph));
   }
 
-  function stop() {
-    if (raf) cancelAnimationFrame(raf);
-    raf = null;
+  function releaseCamera() {
     stream?.getTracks().forEach((t) => t.stop());
     stream = null;
+    if (video) {
+      try { video.pause(); } catch { /* noop */ }
+      video.srcObject = null;
+    }
+  }
+
+  function clearCanvas() {
+    const g = canvas?.getContext('2d');
+    if (g) g.clearRect(0, 0, canvas.width || 160, canvas.height || 120);
+  }
+
+  function stop({ hidePanel = true } = {}) {
+    if (raf) cancelAnimationFrame(raf);
+    raf = null;
+    releaseCamera();
     try { det?.close?.(); } catch { /* noop */ }
     det = null;
+    clearCanvas();
     active = false;
-    if (panel) panel.hidden = true;
+    starting = false;
+    if (hidePanel && panel) panel.hidden = true;
     if (cursorEl) cursorEl.hidden = true;
+    if (retryBtn) retryBtn.hidden = true;
     btn?.classList.remove('active');
     btn?.setAttribute('aria-pressed', 'false');
     onHoverPreview?.(null, null, 0, 0, 0);
   }
 
   async function start() {
+    if (starting) return;
     if (active) { stop(); return; }
     if (isBlocked?.()) {
       announceSR('Close the Brain to Ion lab first — it has its own hand control — then use Hand Point here.');
       return;
     }
+
+    starting = true;
     active = true;
     if (panel) panel.hidden = false;
+    if (retryBtn) retryBtn.hidden = true;
     btn?.classList.add('active');
     btn?.setAttribute('aria-pressed', 'true');
-    setMode('none');
-    announceSR('Hand pointing on. Point one finger at a structure to see its evidence card beside your fingertip.');
+    setStatus('Starting camera…', false);
+    announceSR('Starting webcam hand pointing.');
+
+    // Step 1: Open the webcam stream so the user immediately sees their live feed.
     try {
-      if (!navigator.mediaDevices?.getUserMedia) throw new Error('Camera unavailable here (needs HTTPS or localhost).');
-      stream = await navigator.mediaDevices.getUserMedia({
-        video: { width: { ideal: 640 }, height: { ideal: 480 }, frameRate: { ideal: 30 }, facingMode: 'user' },
-        audio: false,
-      });
-      video.srcObject = stream;
-      await video.play();
-      const { FilesetResolver, HandLandmarker } = await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/+esm');
-      const vision = await FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm');
-      const make = (delegate) => HandLandmarker.createFromOptions(vision, {
-        baseOptions: { modelAssetPath: 'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task', delegate },
-        runningMode: 'VIDEO', numHands: 2, minHandDetectionConfidence: 0.5, minHandPresenceConfidence: 0.5, minTrackingConfidence: 0.5,
-      });
-      try { det = await make('GPU'); } catch { det = await make('CPU'); }
+      stream = await openWebcamStream(video);
     } catch (e) {
-      if (modeEl) modeEl.textContent = `Hand control unavailable: ${e.message || e}. Mouse hover still works.`;
-      announceSR(`Hand control unavailable: ${e.message || e}`);
-      console.warn('hand pointer unavailable', e);
+      const msg = describeCameraError(e);
+      stop({ hidePanel: false });
+      setStatus(msg, true);
+      announceSR(msg);
+      console.warn('hand pointer camera error', e);
       return;
     }
+
+    // Check if the user closed the panel while awaiting permission.
+    if (!active) {
+      releaseCamera();
+      return;
+    }
+
+    // Step 2: Load the local MediaPipe HandLandmarker model.
+    setStatus('Camera active. Loading hand-tracking model…', false);
+    try {
+      det = await loadHandLandmarker();
+    } catch (e) {
+      // Keep the live camera preview visible so users know their webcam works.
+      starting = false;
+      const msg = `Camera is live, but hand tracking failed to load (${e?.message || e}). Check internet or ad-blockers, then tap Retry.`;
+      setStatus(msg, true);
+      announceSR(msg);
+      console.warn('hand pointer model error', e);
+      return;
+    }
+
+    if (!active) {
+      try { det?.close?.(); } catch { /* noop */ }
+      det = null;
+      releaseCamera();
+      return;
+    }
+
+    starting = false;
+    st.lastVideoTime = -1;
+    st.lastTs = 0;
+    st.cand = null;
+    st.stable = 0;
+    st.shape = 'none';
+    setMode('none');
+    announceSR('Hand pointing ready. Point one finger at a structure to see its evidence card beside your fingertip.');
+
     const loop = () => {
-      if (!active) return;
+      if (!active || !det) return;
       raf = requestAnimationFrame(loop);
-      if (video.readyState < 2) return;
-      if ((st.frame++ & 1) === 1) return;
+      if (!video || video.readyState < 2) return;
+      if (video.currentTime === st.lastVideoTime) return;
+      st.lastVideoTime = video.currentTime;
+      const ts = Math.max(st.lastTs + 1, performance.now());
+      st.lastTs = ts;
+
       let result;
-      try { result = det.detectForVideo(video, performance.now()); } catch { return; }
+      try { result = det.detectForVideo(video, ts); } catch { return; }
       const allLm = result?.landmarks || [];
       const lm = allLm[0];
       const g = canvas?.getContext('2d');
       if (g) {
         g.clearRect(0, 0, 160, 120);
         g.fillStyle = '#f0b24e';
-        for (const hand of allLm) for (const p of hand) { g.beginPath(); g.arc((1 - p.x) * 160, p.y * 120, 2.2, 0, 7); g.fill(); }
+        g.strokeStyle = 'rgba(20, 16, 12, 0.7)';
+        g.lineWidth = 1;
+        // Mirror x to match the mirrored <video> behind this un-mirrored overlay canvas.
+        for (const hand of allLm) {
+          for (const p of hand) {
+            g.beginPath();
+            g.arc((1 - p.x) * 160, p.y * 120, 2.5, 0, Math.PI * 2);
+            g.fill();
+            g.stroke();
+          }
+        }
       }
+
       // Two-hand pinch zoom: index-tip distance grows = zoom in, shrinks = out.
       if (allLm.length >= 2) {
         const a = allLm[0][8], b = allLm[1][8];
@@ -174,13 +354,14 @@ export function createHandPointer({ viewer, onHoverPreview, onSelectMesh, isBloc
           dollyCamera(Math.pow(ratio, 0.6));
         }
         st.prevPinchDist = dist;
-        if (st.shape !== 'pinch2') { st.shape = 'pinch2'; setHandMode('pinch2'); }
+        if (st.shape !== 'pinch2') { st.shape = 'pinch2'; setMode('pinch2'); }
         onHoverPreview?.(null, null, 0, 0, 0);
         return;
       }
       st.prevPinchDist = null;
       if (!lm) {
-        setMode('none'); st.cand = null; st.stable = 0; st.smoothTip = null;
+        if (st.shape !== 'none') { st.shape = 'none'; setMode('none'); }
+        st.cand = null; st.stable = 0; st.smoothTip = null;
         onHoverPreview?.(null, null, 0, 0, 0);
         return;
       }
@@ -193,7 +374,7 @@ export function createHandPointer({ viewer, onHoverPreview, onSelectMesh, isBloc
       else if (shape === 'out') { dollyCamera(1.015); onHoverPreview?.(null, null, 0, 0, 0); }
       else if (shape === 'pinch') {
         const mid = smoothTip({
-          x: ((1 - (lm[4].x + lm[8].x) / 2)) * window.innerWidth,
+          x: (1 - (lm[4].x + lm[8].x) / 2) * window.innerWidth,
           y: ((lm[4].y + lm[8].y) / 2) * window.innerHeight,
         });
         if (cursorEl) {
@@ -208,8 +389,7 @@ export function createHandPointer({ viewer, onHoverPreview, onSelectMesh, isBloc
           onSelectMesh?.(mesh);
           announceSR(`Opened ${mesh.userData.anat.label}.`);
         }
-      }
-      else if (shape === 'grab') {
+      } else if (shape === 'grab') {
         const tip = smoothTip({ x: (1 - lm[8].x) * window.innerWidth, y: lm[8].y * window.innerHeight });
         if (st.lastTip) rotateCamera((tip.x - st.lastTip.x) * 0.004, (tip.y - st.lastTip.y) * 0.004);
         st.lastTip = { ...tip };
@@ -247,8 +427,17 @@ export function createHandPointer({ viewer, onHoverPreview, onSelectMesh, isBloc
     raf = requestAnimationFrame(loop);
   }
 
+  closeBtn?.addEventListener('click', () => stop());
+  retryBtn?.addEventListener('click', () => {
+    stop({ hidePanel: false });
+    start();
+  });
+
   document.addEventListener('keydown', (e) => {
-    if (active && e.key === 'Escape') { e.stopPropagation(); stop(); }
+    if ((active || (panel && !panel.hidden)) && e.key === 'Escape') {
+      e.stopPropagation();
+      stop();
+    }
   }, true);
 
   return {

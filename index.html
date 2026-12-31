@@ -48,9 +48,16 @@
 
     <!-- Hand Pointing (webcam) — point at a structure, hold still to open it -->
     <div id="hand-cam" class="hand-cam hud-surface" hidden>
-      <video id="hand-cam-video" playsinline muted aria-hidden="true"></video>
-      <canvas id="hand-cam-canvas" width="160" height="120" aria-hidden="true"></canvas>
+      <div class="cam-head">
+        <span>Hand Point</span>
+        <button type="button" class="cam-close-btn" id="hand-cam-close" aria-label="Close camera">✕</button>
+      </div>
+      <div class="cam-stage">
+        <video id="hand-cam-video" autoplay playsinline muted aria-hidden="true"></video>
+        <canvas id="hand-cam-canvas" width="160" height="120" aria-hidden="true"></canvas>
+      </div>
       <p id="hand-cam-mode">Show one hand to the camera.</p>
+      <button type="button" class="cam-retry-btn" id="hand-cam-retry" hidden>Retry camera</button>
       <ul id="hand-guide" aria-label="Hand gestures">
         <li data-m="in"><span aria-hidden="true">👍</span> Thumb up — zoom in</li>
         <li data-m="out"><span aria-hidden="true">👎</span> Thumb down — zoom out</li>
@@ -498,9 +505,16 @@
         <p id="lab-scope-note"></p>
       </figure>
       <div id="lab-cam" class="lab-cam" hidden>
-        <video id="lab-cam-video" playsinline muted aria-hidden="true"></video>
-        <canvas id="lab-cam-canvas" width="160" height="120" aria-hidden="true"></canvas>
+        <div class="cam-head cam-head-dark">
+          <span>Hand Control</span>
+          <button type="button" class="cam-close-btn" id="lab-cam-close" aria-label="Close camera">✕</button>
+        </div>
+        <div class="cam-stage">
+          <video id="lab-cam-video" autoplay playsinline muted aria-hidden="true"></video>
+          <canvas id="lab-cam-canvas" width="160" height="120" aria-hidden="true"></canvas>
+        </div>
         <p id="lab-cam-mode">Show one hand to the camera.</p>
+        <button type="button" class="cam-retry-btn" id="lab-cam-retry" hidden>Retry camera</button>
         <ul id="lab-guide" aria-label="Hand gestures"></ul>
       </div>
       <div id="lab-tip" class="lab-tip" hidden></div>
