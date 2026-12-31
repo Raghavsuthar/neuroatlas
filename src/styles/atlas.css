@@ -4030,6 +4030,13 @@ body.lab-active #sticky-station-card {
   fill: #0f766e;
 }
 
+/* Fingertip hovered interactive element (hand pinch target) */
+.hand-target-hover {
+  outline: 3px solid #0f766e !important;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px rgba(15, 118, 110, 0.35) !important;
+}
+
 /* =========================================================================
    UNIFIED STRUCTURE EVIDENCE DOSSIER & HIGH-RETENTION RECALL UI
    ========================================================================= */

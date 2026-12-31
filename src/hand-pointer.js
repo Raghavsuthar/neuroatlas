@@ -129,8 +129,9 @@ const HAND_MODES = {
   grab: 'Holding. Move your hand to turn the brain.',
   in: 'Zooming in. Open your hand to stop.',
   out: 'Zooming out. Open your hand to stop.',
-  pinch: 'Pinch — tap! That structure opens.',
+  pinch: 'Pinch — tap to open; pinch-hold a structure to dive through its connections.',
   pinch2: 'Two hands — spread apart to zoom in, bring together to zoom out.',
+  dive: 'Two-finger point (✌️) — hold on a structure to Deep-Dive its connected nuclei.',
 };
 
 function handSizeOf(lm) {
@@ -147,6 +148,8 @@ function classifyHand(lm) {
   const fingers = [ext(8, 6), ext(12, 10), ext(16, 14), ext(20, 18)];
   const count = fingers.filter(Boolean).length;
   if (isPinch(lm)) return 'pinch';
+  // Two-finger point (✌️ index+middle up, ring folded) = Deep Dive sign.
+  if (fingers[0] && fingers[1] && !fingers[2]) return 'dive';
   // Relaxed pointing: index up + middle folded counts even if ring/pinky are ambiguous.
   if (fingers[0] && !fingers[1]) return 'point';
   if (count >= 3) return 'open';
@@ -159,7 +162,7 @@ function classifyHand(lm) {
   return 'grab';
 }
 
-export function createHandPointer({ viewer, onHoverPreview, onSelectMesh, isBlocked } = {}) {
+export function createHandPointer({ viewer, onHoverPreview, onSelectMesh, onPinchHold, onSwipe, onDeepDive, onStop, isBlocked } = {}) {
   const panel = document.getElementById('hand-cam');
   const video = document.getElementById('hand-cam-video');
   const canvas = document.getElementById('hand-cam-canvas');
@@ -181,6 +184,8 @@ export function createHandPointer({ viewer, onHoverPreview, onSelectMesh, isBloc
     shape: 'none', cand: null, stable: 0, still: 0, anchor: null, fired: false,
     lastTip: null, frame: 0, lastHoverAt: 0, hoverMesh: null,
     pinchFired: false, smoothTip: null, prevPinchDist: null,
+    pinchSince: 0, holdFired: false, pinchMesh: null,
+    swipeAccum: 0, lastSwipeAt: 0, domHover: null, diveFired: false,
     lastVideoTime: -1, lastTs: 0,
   };
 
@@ -193,10 +198,23 @@ export function createHandPointer({ viewer, onHoverPreview, onSelectMesh, isBloc
     return st.smoothTip;
   }
 
+  // DOM targeting: pinch can tap ANY interactive element under the fingertip
+  // (quiz answers, connection chips, dock tabs, Next-station buttons...).
+  function domTargetAt(x, y) {
+    const el = document.elementFromPoint(x, y);
+    return el?.closest?.('button, a, summary, [role="tab"], input, select, textarea, label') || null;
+  }
+  function setDomHover(el) {
+    if (st.domHover === el) return;
+    st.domHover?.classList.remove('hand-target-hover');
+    st.domHover = el;
+    el?.classList.add('hand-target-hover');
+  }
+
   function setMode(mode) {
     if (modeEl) modeEl.textContent = HAND_MODES[mode] || HAND_MODES.none;
     guideEl?.querySelectorAll('li').forEach((li) => li.classList.toggle('active', li.dataset.m === mode));
-    if (mode !== 'point' && mode !== 'pinch' && cursorEl) cursorEl.hidden = true;
+    if (mode !== 'point' && mode !== 'pinch' && mode !== 'dive' && cursorEl) cursorEl.hidden = true;
   }
 
   function setStatus(text, showRetry = false) {
@@ -247,7 +265,9 @@ export function createHandPointer({ viewer, onHoverPreview, onSelectMesh, isBloc
     if (retryBtn) retryBtn.hidden = true;
     btn?.classList.remove('active');
     btn?.setAttribute('aria-pressed', 'false');
+    setDomHover(null);
     onHoverPreview?.(null, null, 0, 0, 0);
+    onStop?.();
   }
 
   async function start() {
@@ -366,9 +386,10 @@ export function createHandPointer({ viewer, onHoverPreview, onSelectMesh, isBloc
         return;
       }
       const shape = classifyHand(lm);
-      if (shape === st.cand) st.stable++; else { st.cand = shape; st.stable = 0; st.still = 0; st.fired = false; st.pinchFired = false; st.anchor = null; }
+      if (shape === st.cand) st.stable++; else { st.cand = shape; st.stable = 0; st.still = 0; st.fired = false; st.pinchFired = false; st.holdFired = false; st.pinchSince = 0; st.diveFired = false; st.swipeAccum = 0; st.anchor = null; }
       if (st.stable < 3) return;
       if (shape !== st.shape) { st.shape = shape; setMode(shape === 'open' ? 'rest' : shape); }
+      if (shape !== 'point' && shape !== 'pinch' && shape !== 'dive') setDomHover(null);
 
       if (shape === 'in') { dollyCamera(0.985); onHoverPreview?.(null, null, 0, 0, 0); }
       else if (shape === 'out') { dollyCamera(1.015); onHoverPreview?.(null, null, 0, 0, 0); }
@@ -382,18 +403,71 @@ export function createHandPointer({ viewer, onHoverPreview, onSelectMesh, isBloc
           cursorEl.style.transform = `translate(${mid.x - 32}px, ${mid.y - 32}px)`;
         }
         if (cursorRing) cursorRing.style.strokeDashoffset = '0';
-        const mesh = viewer.pickAt?.(mid.x, mid.y) || null;
-        onHoverPreview?.(mesh ? mesh.userData.anat : null, mesh, mid.x, mid.y, 0);
-        if (!st.pinchFired && mesh) {
-          st.pinchFired = true;
-          onSelectMesh?.(mesh);
-          announceSR(`Opened ${mesh.userData.anat.label}.`);
+        const nowP = performance.now();
+        if (!st.pinchSince) { st.pinchSince = nowP; st.pinchMesh = viewer.pickAt?.(mid.x, mid.y) || null; }
+        const dom = domTargetAt(mid.x, mid.y);
+        setDomHover(dom);
+        if (dom) {
+          onHoverPreview?.(null, null, 0, 0, 0);
+          if (!st.pinchFired) {
+            st.pinchFired = true;
+            dom.click();
+            announceSR(`Activated ${dom.textContent.trim().slice(0, 60) || 'element'}.`);
+          }
+        } else {
+          const mesh = viewer.pickAt?.(mid.x, mid.y) || null;
+          st.pinchMesh = mesh;
+          onHoverPreview?.(mesh ? mesh.userData.anat : null, mesh, mid.x, mid.y, 0);
+          if (!st.pinchFired && mesh) {
+            st.pinchFired = true;
+            onSelectMesh?.(mesh);
+            announceSR(`Opened ${mesh.userData.anat.label}. Pinch-hold to Deep-Dive its connections.`);
+          }
+          if (!st.holdFired && mesh && nowP - st.pinchSince > 850) {
+            st.holdFired = true;
+            onPinchHold?.(mesh);
+          }
         }
       } else if (shape === 'grab') {
         const tip = smoothTip({ x: (1 - lm[8].x) * window.innerWidth, y: lm[8].y * window.innerHeight });
-        if (st.lastTip) rotateCamera((tip.x - st.lastTip.x) * 0.004, (tip.y - st.lastTip.y) * 0.004);
+        if (st.lastTip) {
+          const dx = tip.x - st.lastTip.x;
+          rotateCamera(dx * 0.004, (tip.y - st.lastTip.y) * 0.004);
+          st.swipeAccum += dx;
+          const nowS = performance.now();
+          if (Math.abs(st.swipeAccum) > 170 && nowS - st.lastSwipeAt > 1000) {
+            st.lastSwipeAt = nowS;
+            onSwipe?.(st.swipeAccum > 0 ? 'next' : 'prev');
+            st.swipeAccum = 0;
+          }
+        }
         st.lastTip = { ...tip };
         onHoverPreview?.(null, null, 0, 0, 0);
+      } else if (shape === 'dive') {
+        // ✌️ two-finger point: hold on a structure to Deep-Dive its nuclei network.
+        const mid = smoothTip({
+          x: (1 - (lm[8].x + lm[12].x) / 2) * window.innerWidth,
+          y: ((lm[8].y + lm[12].y) / 2) * window.innerHeight,
+        });
+        if (cursorEl) {
+          cursorEl.hidden = false;
+          cursorEl.style.transform = `translate(${mid.x - 32}px, ${mid.y - 32}px)`;
+        }
+        if (!st.anchor || Math.hypot(mid.x - st.anchor.x, mid.y - st.anchor.y) > 26) { st.anchor = { ...mid }; st.still = 0; st.diveFired = false; }
+        else st.still += 1 / 30;
+        const prog = THREE.MathUtils.clamp(st.still / 0.8, 0, 1);
+        if (cursorRing) cursorRing.style.strokeDashoffset = String(100 - prog * 100);
+        const nowD = performance.now();
+        if (nowD - st.lastHoverAt > 120) {
+          st.lastHoverAt = nowD;
+          const mesh = viewer.pickAt?.(mid.x, mid.y) || null;
+          st.hoverMesh = mesh;
+          onHoverPreview?.(mesh ? mesh.userData.anat : null, mesh, mid.x, mid.y, 0);
+        }
+        if (!st.diveFired && st.still >= 0.8 && st.hoverMesh) {
+          st.diveFired = true;
+          onDeepDive?.(st.hoverMesh);
+        }
       } else if (shape === 'point') {
         const tip = smoothTip({ x: (1 - lm[8].x) * window.innerWidth, y: lm[8].y * window.innerHeight });
         if (cursorEl) {
@@ -410,9 +484,15 @@ export function createHandPointer({ viewer, onHoverPreview, onSelectMesh, isBloc
         const now = performance.now();
         if (now - st.lastHoverAt > 120) {
           st.lastHoverAt = now;
-          const mesh = viewer.pickAt?.(tip.x, tip.y) || null;
-          st.hoverMesh = mesh;
-          onHoverPreview?.(mesh ? mesh.userData.anat : null, mesh, tip.x, tip.y, 0);
+          const dom = domTargetAt(tip.x, tip.y);
+          setDomHover(dom);
+          if (dom) {
+            onHoverPreview?.(null, null, 0, 0, 0);
+          } else {
+            const mesh = viewer.pickAt?.(tip.x, tip.y) || null;
+            st.hoverMesh = mesh;
+            onHoverPreview?.(mesh ? mesh.userData.anat : null, mesh, tip.x, tip.y, 0);
+          }
         }
         if (!st.fired && st.still >= 1.1 && st.hoverMesh) {
           st.fired = true;

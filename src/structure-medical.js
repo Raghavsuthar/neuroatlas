@@ -795,7 +795,7 @@ function connectionsDiagramHtml(conn) {
   const outs = conn.outputs.slice(0, 5);
   if (!ins.length && !outs.length) return '';
   const reduced = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-  const rowH = 36;
+  const rowH = 44;
   const cy = 30 + ins.length * rowH + 34;
   const H = cy + 40 + outs.length * rowH + 26;
   const cx = 180;
@@ -804,11 +804,12 @@ function connectionsDiagramHtml(conn) {
   ins.forEach((c, i) => {
     const y = 24 + i * rowH;
     const off = (i - (ins.length - 1) / 2) * 22;
-    const d = `M ${cx + off} ${y + 30} C ${cx + off} ${y + 52}, ${cx} ${cy - 52}, ${cx} ${cy - 32}`;
+    const d = `M ${cx + off} ${y + 38} C ${cx + off} ${y + 58}, ${cx} ${cy - 52}, ${cx} ${cy - 32}`;
     parts.push(`<path d="${d}" fill="none" stroke="#d97706" stroke-width="1.8" opacity="0.7"/>`);
     if (!reduced) parts.push(`<circle r="3.6" fill="#d97706"><animateMotion dur="${2 + i * 0.3}s" repeatCount="indefinite" path="${d}"/></circle>`);
-    parts.push(`<rect x="16" y="${y}" width="328" height="30" rx="7" fill="#fffdf7" stroke="#d97706" stroke-width="1.2"/>`);
-    parts.push(`<text x="26" y="${y + 19}" font-size="12" font-weight="600" fill="#3a2f22">${escHtml(trunc(c.name, 44))}</text>`);
+    parts.push(`<rect x="16" y="${y}" width="328" height="38" rx="7" fill="#fffdf7" stroke="#d97706" stroke-width="1.2"/>`);
+    parts.push(`<text x="26" y="${y + 17}" font-size="12" font-weight="600" fill="#3a2f22">${escHtml(trunc(c.name, 44))}</text>`);
+    if (c.via && !String(c.via).startsWith('Cited anatomical')) parts.push(`<text x="26" y="${y + 31}" font-size="9" fill="#8a7a5f">${escHtml(trunc(c.via, 52))}</text>`);
   });
   parts.push(`<rect x="36" y="${cy - 32}" width="288" height="64" rx="11" fill="#7c3aed"/>`);
   parts.push(`<text x="${cx}" y="${cy - 7}" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">${escHtml(trunc(conn.centerName, 34))}</text>`);
@@ -821,8 +822,9 @@ function connectionsDiagramHtml(conn) {
     const d = `M ${cx} ${cy + 32} C ${cx} ${cy + 52}, ${cx + off} ${y - 22}, ${cx + off} ${y}`;
     parts.push(`<path d="${d}" fill="none" stroke="#0f766e" stroke-width="1.8" opacity="0.7"/>`);
     if (!reduced) parts.push(`<circle r="3.6" fill="#0f766e"><animateMotion dur="${2.3 + i * 0.3}s" repeatCount="indefinite" path="${d}"/></circle>`);
-    parts.push(`<rect x="16" y="${y}" width="328" height="30" rx="7" fill="#fffdf7" stroke="#0f766e" stroke-width="1.2"/>`);
-    parts.push(`<text x="26" y="${y + 19}" font-size="12" font-weight="600" fill="#3a2f22">${escHtml(trunc(c.name, 44))}</text>`);
+    parts.push(`<rect x="16" y="${y}" width="328" height="38" rx="7" fill="#fffdf7" stroke="#0f766e" stroke-width="1.2"/>`);
+    parts.push(`<text x="26" y="${y + 17}" font-size="12" font-weight="600" fill="#3a2f22">${escHtml(trunc(c.name, 44))}</text>`);
+    if (c.via && !String(c.via).startsWith('Cited anatomical')) parts.push(`<text x="26" y="${y + 31}" font-size="9" fill="#5f7a72">${escHtml(trunc(c.via, 52))}</text>`);
   });
   return `<div class="conn-diagram-wrap" role="img" aria-label="Connections diagram for ${escHtml(conn.centerName)}"><svg viewBox="0 0 360 ${H}" class="conn-diagram" preserveAspectRatio="xMidYMid meet">${parts.join('')}</svg></div>`;
 }
@@ -1156,6 +1158,8 @@ export async function getStructureHoverData(label, anat) {
     caseCount: dossier.linkedCases.length,
     inputs: dossier.connections.inputs.slice(0, 3).map((c) => c.name),
     outputs: dossier.connections.outputs.slice(0, 3).map((c) => c.name),
+    circuitsThrough: (dossier.connections.circuitsThrough || []).slice(0, 3).map((c) => c.name),
+    pathwaysThrough: (dossier.connections.pathwaysThrough || []).slice(0, 2).map((c) => c.name),
     hasEntry: Boolean(entry),
     sourceLinks: sourceLinks.slice(0, 4),
     sourceCount: dossier.totalSources,

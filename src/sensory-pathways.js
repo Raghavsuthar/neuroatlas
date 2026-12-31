@@ -949,6 +949,17 @@ export function createSensoryPathwayExplorer({ viewer, circuitEngine, onOpenCirc
     return true;
   }
 
+  function prevStation() {
+    const item = activeItem();
+    if (!item) return false;
+    if (activeStep <= 0) {
+      announceSR('This is the first station of the walkthrough.');
+      return false;
+    }
+    activateStep(activeStep - 1);
+    return true;
+  }
+
   function renderStrip() {
     const strip = document.getElementById('sensory-pathways-strip');
     if (!strip) return;
@@ -1018,6 +1029,7 @@ export function createSensoryPathwayExplorer({ viewer, circuitEngine, onOpenCirc
     openCircuit,
     resumeActive,
     nextStation,
+    prevStation,
     rerenderActive,
     refreshOverlay,
     clear,

@@ -1309,10 +1309,11 @@ export function createScaleLab({ viewer, onOpenInAtlas } = {}) {
     grab: 'Holding. Move your hand to turn it.',
     in: 'Going in. Open your hand to stop.',
     out: 'Going out. Open your hand to stop.',
-    pinch: 'Pinch — tap to select.',
+    pinch: 'Pinch — tap to select; pinch-hold to dive deeper.',
     pinch2: 'Two hands — spread to go in, together to go out.',
+    dive: 'Two-finger point (✌️) — hold to dive deeper.',
   };
-  for (const [mode, glyph, label] of [['in', '👍', 'Go in'], ['out', '👎', 'Go out'], ['grab', '✊', 'Grab and turn'], ['point', '☝️', 'Point and hold to select'], ['pinch', '🤏', 'Pinch to select'], ['pinch2', '🤏', 'Two hands: spread to zoom']]) {
+  for (const [mode, glyph, label] of [['in', '👍', 'Go in'], ['out', '👎', 'Go out'], ['grab', '✊', 'Grab and turn'], ['point', '☝️', 'Point and hold to select'], ['pinch', '🤏', 'Pinch to select'], ['pinch2', '🤏', 'Two hands: spread to zoom'], ['dive', '✌️', 'Two-finger point → dive deeper'], ['swipe', '↔️', 'Fist swipe → change scale']]) {
     const li = document.createElement('li');
     li.dataset.m = mode;
     li.innerHTML = `<span aria-hidden="true">${glyph}</span> ${escHtml(label)}`;
@@ -1321,7 +1322,7 @@ export function createScaleLab({ viewer, onOpenInAtlas } = {}) {
   function setHandMode(mode) {
     if (camModeEl) camModeEl.textContent = HAND_MODES[mode] || HAND_MODES.none;
     guideEl?.querySelectorAll('li').forEach((li) => li.classList.toggle('active', li.dataset.m === mode));
-    if (mode !== 'point' && mode !== 'pinch') cursorEl.hidden = true;
+    if (mode !== 'point' && mode !== 'pinch' && mode !== 'dive') cursorEl.hidden = true;
   }
   function rotateCamera(dAz, dPol) {
     const off = viewer.camera.position.clone().sub(viewer.controls.target);
@@ -1342,6 +1343,7 @@ export function createScaleLab({ viewer, onOpenInAtlas } = {}) {
     const count = fingers.filter(Boolean).length;
     const handSize = Math.hypot(lm[9].x - lm[0].x, lm[9].y - lm[0].y) || 0.001;
     if (Math.hypot(lm[4].x - lm[8].x, lm[4].y - lm[8].y) < handSize * 0.38) return 'pinch';
+    if (fingers[0] && fingers[1] && !fingers[2]) return 'dive';
     if (fingers[0] && !fingers[1]) return 'point';
     if (count >= 3) return 'open';
     if (count >= 1) return 'rest';
@@ -1414,7 +1416,7 @@ export function createScaleLab({ viewer, onOpenInAtlas } = {}) {
       return;
     }
     setHandMode('none');
-    const st = { shape: 'none', stable: 0, cand: null, still: 0, anchor: null, fired: false, pinchFired: false, lastTip: null, frame: 0, smoothTip: null, prevPinchDist: null, lastVideoTime: -1, lastTs: 0 };
+    const st = { shape: 'none', stable: 0, cand: null, still: 0, anchor: null, fired: false, pinchFired: false, lastTip: null, frame: 0, smoothTip: null, prevPinchDist: null, lastVideoTime: -1, lastTs: 0, pinchSince: 0, holdFired: false, swipeAccum: 0, lastSwipeAt: 0, diveFired: false };
     const smooth = (raw) => {
       if (!st.smoothTip || Math.hypot(raw.x - st.smoothTip.x, raw.y - st.smoothTip.y) > 140) st.smoothTip = { ...raw };
       else {
@@ -1465,7 +1467,7 @@ export function createScaleLab({ viewer, onOpenInAtlas } = {}) {
       st.prevPinchDist = null;
       if (!lm) { if (st.shape !== 'none') { st.shape = 'none'; setHandMode('none'); } st.cand = null; st.stable = 0; st.smoothTip = null; return; }
       const shape = classifyHand(lm);
-      if (shape === st.cand) st.stable++; else { st.cand = shape; st.stable = 0; st.still = 0; st.fired = false; st.pinchFired = false; st.anchor = null; }
+      if (shape === st.cand) st.stable++; else { st.cand = shape; st.stable = 0; st.still = 0; st.fired = false; st.pinchFired = false; st.holdFired = false; st.pinchSince = 0; st.diveFired = false; st.swipeAccum = 0; st.anchor = null; }
       if (st.stable < 3) return;
       if (shape !== st.shape) { st.shape = shape; setHandMode(shape === 'open' ? 'rest' : shape); }
       if (shape === 'in') dollyCamera(0.985);
@@ -1478,12 +1480,48 @@ export function createScaleLab({ viewer, onOpenInAtlas } = {}) {
         cursorEl.hidden = false;
         cursorEl.style.transform = `translate(${mid.x - 32}px, ${mid.y - 32}px)`;
         if (cursorRing) cursorRing.style.strokeDashoffset = '0';
-        if (!st.pinchFired) { st.pinchFired = true; selectAt(mid.x, mid.y); }
+        const nowP = performance.now();
+        if (!st.pinchSince) st.pinchSince = nowP;
+        const dom = document.elementFromPoint(mid.x, mid.y)?.closest?.('button, a, summary, [role="tab"]');
+        if (dom) {
+          if (!st.pinchFired) { st.pinchFired = true; dom.click(); }
+        } else {
+          if (!st.pinchFired) { st.pinchFired = true; selectAt(mid.x, mid.y); }
+          if (!st.holdFired && levelIdx < LEVELS.length - 1 && nowP - st.pinchSince > 850) {
+            st.holdFired = true;
+            goTo(levelIdx + 1, { preserveDir: true, hint: `Pinch-hold dove deeper into ${LEVELS[levelIdx + 1].name}.` });
+          }
+        }
       }
       else if (shape === 'grab') {
         const tip = smooth({ x: (1 - lm[8].x) * window.innerWidth, y: lm[8].y * window.innerHeight });
-        if (st.lastTip) rotateCamera((tip.x - st.lastTip.x) * 0.004, (tip.y - st.lastTip.y) * 0.004);
+        if (st.lastTip) {
+          const dx = tip.x - st.lastTip.x;
+          rotateCamera(dx * 0.004, (tip.y - st.lastTip.y) * 0.004);
+          st.swipeAccum += dx;
+          const nowS = performance.now();
+          if (Math.abs(st.swipeAccum) > 170 && nowS - st.lastSwipeAt > 1100) {
+            st.lastSwipeAt = nowS;
+            goTo(levelIdx + (st.swipeAccum > 0 ? 1 : -1), { preserveDir: true });
+            st.swipeAccum = 0;
+          }
+        }
         st.lastTip = { ...tip };
+      } else if (shape === 'dive') {
+        const mid = smooth({
+          x: (1 - (lm[8].x + lm[12].x) / 2) * window.innerWidth,
+          y: ((lm[8].y + lm[12].y) / 2) * window.innerHeight,
+        });
+        cursorEl.hidden = false;
+        cursorEl.style.transform = `translate(${mid.x - 32}px, ${mid.y - 32}px)`;
+        if (!st.anchor || Math.hypot(mid.x - st.anchor.x, mid.y - st.anchor.y) > 26) { st.anchor = { ...mid }; st.still = 0; st.diveFired = false; }
+        else st.still += 1 / 30;
+        const prog = THREE.MathUtils.clamp(st.still / 0.8, 0, 1);
+        if (cursorRing) cursorRing.style.strokeDashoffset = String(100 - prog * 100);
+        if (!st.diveFired && st.still >= 0.8 && levelIdx < LEVELS.length - 1) {
+          st.diveFired = true;
+          goTo(levelIdx + 1, { preserveDir: true, hint: `✌️ Deep dive into ${LEVELS[levelIdx + 1].name}.` });
+        }
       } else if (shape === 'point') {
         const tip = smooth({ x: (1 - lm[8].x) * window.innerWidth, y: lm[8].y * window.innerHeight });
         cursorEl.hidden = false;

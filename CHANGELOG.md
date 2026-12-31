@@ -12,7 +12,10 @@
 - **Relaxed pointing classifier:** index-up + middle-folded now counts as point even if ring/pinky are ambiguous (previously required exactly one finger extended).
 - **Pinch-to-select:** thumb–index pinch (distance < 0.38 × hand size) taps the structure under the pinch point instantly — no dwell needed; dwell-select still works as the alternative.
 - **Two-hand pinch zoom:** with both hands visible, spreading index tips zooms in and bringing them together zooms out (detector now tracks 2 hands; all-hand landmark dots drawn).
-- Updated gesture guides + lab Help table (pinch + two-hand rows).
+- **Pinch any UI element:** fingertip hover highlights interactive DOM targets (buttons, connection chips, quiz answers, tabs) and pinch clicks them — entire lessons (quiz answering, following connection chips, dock tabs, walkthrough Next) are hand-driveable.
+- **✌️ Two-finger Deep Dive sign (new):** two-finger point-and-hold on any structure — e.g. Putamen, globus pallidus, caudate, thalamus, hypothalamus, hippocampus — opens it, switches its 3D connection lines on, then auto-tours each connected structure in signal-flow order (subcortical nuclei first) with step announcements. Pinch-hold triggers the same dive; fist-swipe right advances the tour (or next walkthrough station), swipe left stops it. In the Brain → Ion lab, ✌️/pinch-hold dives one scale deeper.
+- **Hover cards** now also list the circuits/pathways passing through the pointed structure, and connection-diagram boxes carry circuit/transmitter *via* sublabels.
+- Updated gesture guides + lab Help table (pinch + two-hand + dive + swipe rows).
 
 ### Verification
 - Full CDP audit after changes: 30/30 checks pass, 0 runtime/console errors, 0 failed resources.

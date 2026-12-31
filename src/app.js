@@ -94,6 +94,91 @@ function clearStructureConnections3d(restoreHighlights = true) {
   void wasOn;
 }
 
+/* ── Deep Dive tour (✌️ two-finger point or pinch-hold on a structure) ──
+   Opens the structure, switches its 3D connections on, then tours each
+   connected structure in signal-flow order (subcortical nuclei first),
+   announcing every step. Any manual selection stops the tour. */
+let deepDive = { timer: null, queue: [], idx: 0, active: false, advancing: false };
+
+function stopDeepDive(announce = true) {
+  if (deepDive.timer) { clearInterval(deepDive.timer); deepDive.timer = null; }
+  const was = deepDive.active;
+  deepDive.active = false;
+  deepDive.queue = [];
+  deepDive.idx = 0;
+  if (was && announce) announceSR('Deep dive tour stopped.');
+}
+
+function applyConnectionsAfterRender(anatLabel, cb) {
+  let tries = 0;
+  const iv = setInterval(() => {
+    const conn = getLastStructureConnections();
+    const b = document.querySelector('[data-connections-3d]');
+    if (b && conn?.centerLabel === anatLabel) {
+      clearInterval(iv);
+      if (b.getAttribute('aria-pressed') !== 'true') b.click();
+      cb?.(conn);
+    } else if (++tries > 18) {
+      clearInterval(iv);
+      cb?.(conn);
+    }
+  }, 180);
+}
+
+function deepDiveStep() {
+  if (!deepDive.active) return;
+  if (deepDive.idx >= deepDive.queue.length) {
+    stopDeepDive(false);
+    announceSR('Deep dive complete — you toured every connected structure. Two-finger point (✌️) any nucleus to dive again.');
+    return;
+  }
+  const item = deepDive.queue[deepDive.idx++];
+  const anat = item.mesh.userData.anat;
+  deepDive.advancing = true;
+  viewer.selectMesh(item.mesh, { focus: true, pushHash: true });
+  announceSR(`Deep dive ${deepDive.idx}/${deepDive.queue.length}: ${anat.label} (${item.dir} link).`);
+  applyConnectionsAfterRender(anat.label, () => { deepDive.advancing = false; });
+  setTimeout(() => { deepDive.advancing = false; }, 1000);
+}
+
+function startDeepDive(mesh) {
+  if (!mesh) return;
+  stopDeepDive(false);
+  deepDive.active = true;
+  deepDive.advancing = true;
+  const anat = mesh.userData.anat;
+  viewer.selectMesh(mesh, { focus: true, pushHash: true });
+  announceSR(`Deep dive: ${anat.label}. Showing its connections, then touring its connected structures.`);
+  applyConnectionsAfterRender(anat.label, (conn) => {
+    deepDive.advancing = false;
+    if (!deepDive.active) return;
+    const seen = new Set([anat.label]);
+    const items = [];
+    const pushItems = (list, dir) => {
+      for (const c of list || []) {
+        if (!c.atlasLabel || seen.has(c.atlasLabel)) continue;
+        seen.add(c.atlasLabel);
+        const m = viewer.findMeshesByLabels([c.atlasLabel])?.[0];
+        if (m) items.push({ mesh: m, dir, name: c.name });
+      }
+    };
+    pushItems(conn?.inputs, 'input');
+    pushItems(conn?.outputs, 'output');
+    const subcortical = new Set(['deep_grey', 'diencephalon', 'brainstem']);
+    items.sort((a, b) => Number(subcortical.has(b.mesh.userData.anat.cat)) - Number(subcortical.has(a.mesh.userData.anat.cat)));
+    deepDive.queue = items;
+    deepDive.idx = 0;
+    if (!items.length) {
+      announceSR('No meshed connected structures to tour — its connections are listed in the panel.');
+      deepDive.active = false;
+      return;
+    }
+    announceSR(`Deep dive tour: ${items.length} connected structures, subcortical first.`);
+    deepDive.timer = setInterval(deepDiveStep, 3400);
+    setTimeout(deepDiveStep, 1300);
+  });
+}
+
 function toggleStructureConnections3d(anat, btn) {
   if (connOverlay.on) {
     clearStructureConnections3d(true);
@@ -272,7 +357,8 @@ async function showHoverCard(anat, x, y) {
     ${sec('Physiology', data.physiology)}
     ${sec('Psychiatry', data.psychiatry)}
     ${data.inputs.length || data.outputs.length ? `<div class="hover-card-sec"><span>Connections</span><p class="hover-card-conn">${data.inputs.length ? `<strong>← In:</strong> ${escHtml(data.inputs.join(', '))}` : ''}${data.outputs.length ? `<br><strong>Out →</strong> ${escHtml(data.outputs.join(', '))}` : ''}</p></div>` : ''}
-    <div class="hover-card-foot">Click for full evidence dossier (disorders · receptors/Ki · drugs · circuits · cases · 3D links).${data.sourceLinks.length ? ` Sources: ${data.sourceLinks.map((s) => (s.url ? `<a href="${escHtml(s.url)}" target="_blank" rel="noopener noreferrer">${escHtml(s.title)}</a>` : escHtml(s.title))).join(' · ')}` : ''}</div>
+    ${data.circuitsThrough?.length || data.pathwaysThrough?.length ? `<div class="hover-card-sec"><span>Circuits through here</span><p class="hover-card-conn">${escHtml([...(data.circuitsThrough || []), ...(data.pathwaysThrough || [])].join(' · '))}</p></div>` : ''}
+    <div class="hover-card-foot">Click for full evidence dossier (disorders · receptors/Ki · drugs · circuits · cases · 3D links). Hand Point: ✌️ two-finger point or pinch-hold here to Deep-Dive its connected nuclei.${data.sourceLinks.length ? ` Sources: ${data.sourceLinks.map((s) => (s.url ? `<a href="${escHtml(s.url)}" target="_blank" rel="noopener noreferrer">${escHtml(s.title)}</a>` : escHtml(s.title))).join(' · ')}` : ''}</div>
   `;
   positionHoverCard(x, y);
   el.classList.add('visible');
@@ -948,6 +1034,7 @@ function wireModalsAndShortcuts() {
         return;
       }
       circuitEngine?.clearCircuit();
+      stopDeepDive(false);
       clearStructureConnections3d();
       sensoryExplorer?.clear();
       viewer?.clearSelection();
@@ -1116,7 +1203,29 @@ async function init() {
   handPointer = createHandPointer({
     viewer,
     onHoverPreview: (anat, mesh, x, y, buttons) => onHoverPreview(anat, mesh, x, y, buttons),
-    onSelectMesh: (mesh) => viewer.selectMesh(mesh, { focus: true, pushHash: true }),
+    onSelectMesh: (mesh) => {
+      if (!deepDive.advancing) stopDeepDive(false);
+      viewer.selectMesh(mesh, { focus: true, pushHash: true });
+    },
+    // Pinch-hold OR ✌️ two-finger point-hold: Deep-Dive this structure.
+    onPinchHold: (mesh) => startDeepDive(mesh),
+    onDeepDive: (mesh) => startDeepDive(mesh),
+    onStop: () => stopDeepDive(false),
+    // Fist swipe: advance the deep-dive tour, else walk pathway stations.
+    onSwipe: (dir) => {
+      if (deepDive.active) {
+        if (dir === 'next') deepDiveStep();
+        else stopDeepDive(true);
+        return;
+      }
+      const walk = sensoryExplorer?.getActive?.();
+      if (walk) {
+        const ok = dir === 'next' ? sensoryExplorer.nextStation() : sensoryExplorer.prevStation();
+        if (ok) announceSR(dir === 'next' ? 'Next station.' : 'Previous station.');
+      } else {
+        announceSR('Swipe works during a pathway walkthrough or a Deep Dive tour.');
+      }
+    },
     isBlocked: () => Boolean(scaleLab?.isActive()),
   });
   document.getElementById('btn-hand-pointer')?.addEventListener('click', () => {
@@ -1187,6 +1296,7 @@ async function init() {
   });
 
   document.getElementById('btn-close-inspector')?.addEventListener('click', () => {
+    stopDeepDive(false);
     clearStructureConnections3d();
     appState.inspectorOpen = false;
     inspectorDrawer?.classList.add('collapsed');
