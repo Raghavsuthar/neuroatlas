@@ -10,7 +10,7 @@ Interactive 3D Brain, Neurocircuitry, Clinical Psychopharmacology, and Disorder 
   - Draco-compressed Z-Anatomy / BodyParts3D brain (`brain.glb`, 437 TA2-classified meshes across 12 anatomical systems) with automatic fallback to a 17-structure procedural brain if loading fails, plus custom `.glb` upload / drag-and-drop.
   - Collapsible left 12-system tree with visibility checkboxes, per-system opacity sliders, **Solo**, **Show All / Hide All / Reset**.
   - Live **Sagittal / Coronal / Axial** clipping planes with dark interior cut-cap shading and cut-ring indicator.
-  - **Lobe Colors**, **Function Colors**, **Hemisphere Isolation** (Both / Left / Right), Cortex Opacity, Explode spread, Auto-Rotate, and Camera Presets.
+  - **Lobe Colors**, **Function Colors**, **Brodmann Areas mode** (52-area functional-group palette, Brodmann-first hover card when enabled, inspector section, `BA 17` / `Brodmann 4` search, `#ba=` deep links, compact legend filter, dock browse list, and schematic sulcus pins for `ba17`/`ba3`/`ba41` with approximate gyrus≠Brodmann disclosure), **Hemisphere Isolation** (Both / Left / Right), Cortex Opacity, Explode spread, Auto-Rotate, and Camera Presets.
   - Debounced keyboard-navigable live search (`/`), Click-to-Inspect with TA2 breadcrumbs, laterality, decussation notes, plain-language function (`"No summary — minor structure"` when absent), Isolate toggle, high-DPI watermarked PNG export, and shareable deep-link hashes (`#s=`, `#c=`, `#d=`).
 - **P2 — Animated 3D Psychiatric Circuits**
   - 7 circuits mapped from `circuits3d.json` with member isolation, glowing `CatmullRomCurve3` tracts, `InstancedMesh` traveling pulses, play/pause/speed controls, and `prefers-reduced-motion` support.

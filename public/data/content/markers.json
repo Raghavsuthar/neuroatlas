@@ -29,6 +29,27 @@
       "anchorAtlasLabel": "Midbrain",
       "offset": [0.0, 0.004, -0.006],
       "note": "Median and dorsal raphe nuclei lie on the midline dorsal to the midbrain tegmentum. The atlas has no raphe mesh, so both are shown as calibrated markers offset from the midbrain centroid."
+    },
+    {
+      "id": "ba17",
+      "label": "BA 17 · V1 (schematic)",
+      "anchorAtlasLabel": "Calcarine sulcus",
+      "offset": [0.0, 0.0, 0.002],
+      "note": "Primary visual cortex (BA 17, striate cortex / stripe of Gennari) lies buried on the upper and lower banks of the calcarine sulcus; approximate schematic marker."
+    },
+    {
+      "id": "ba3",
+      "label": "BA 3 · S1 bank (schematic)",
+      "anchorAtlasLabel": "Postcentral gyrus",
+      "offset": [0.0, 0.002, 0.004],
+      "note": "Primary somatosensory area BA 3a/3b sits buried inside the posterior bank of the central sulcus rather than on the exposed gyrus crown; approximate schematic marker."
+    },
+    {
+      "id": "ba41",
+      "label": "BA 41 · A1 Heschl (schematic)",
+      "anchorAtlasLabel": "Transverse temporal gyri",
+      "offset": [0.0, 0.003, 0.0],
+      "note": "Primary auditory cortex (BA 41, anterior Heschl gyrus) lies buried inside the floor of the lateral (Sylvian) fissure; approximate schematic marker."
     }
   ]
 }

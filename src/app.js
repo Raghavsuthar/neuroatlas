@@ -1,12 +1,12 @@
 import * as THREE from 'three';
 import { appState, escHtml, debounce, setDepth, toggleStar, isStarred, parseDeepHash, isHashSuppressed, announceSR, subscribeState, renderResidentNoteBoxHtml, bindResidentNoteInputs, getPathwayProgress } from './state.js';
-import { createBrainViewer, CATEGORY_META } from './viewer.js';
+import { createBrainViewer, CATEGORY_META, BRODMANN_GROUP_COLORS, BRODMANN_GROUP_LABELS } from './viewer.js';
 import { createCircuitEngine } from './circuits.js';
 import { createClinicalLayer } from './clinical.js';
 import { createDisorderEngine } from './disorder.js';
 import { createRevisionTools } from './revision.js';
 import { createResidentLab } from './resident-lab.js';
-import { renderStructureMedicalHtml, getLastStructureConnections, warmConnectionData, getStructureHoverData } from './structure-medical.js';
+import { renderStructureMedicalHtml, renderBrodmannInspectorHtml, getLastStructureConnections, warmConnectionData, getStructureHoverData } from './structure-medical.js';
 import { createHandPointer } from './hand-pointer.js';
 import { createSensoryPathwayExplorer } from './sensory-pathways.js';
 import { createScaleLab } from './scale-lab.js';
@@ -332,8 +332,51 @@ function positionHoverCard(x, y) {
   el.style.transform = `translate3d(${tx}px, ${ty}px, 0)`;
 }
 
+function brodmannHoverBlockHtml(bm) {
+  if (!bm) return '';
+  const isQuick = appState.depth === 'quick';
+  const hexOf = (grp) => {
+    const num = BRODMANN_GROUP_COLORS[grp];
+    return typeof num === 'number' ? `#${num.toString(16).padStart(6, '0')}` : '#6b7280';
+  };
+  if (bm.isBoundary) {
+    const chips = (bm.alsoAreas || [])
+      .map((a) => `<span class="hover-card-ba-chip" style="--ba-color:${escHtml(hexOf(a.group))}">BA ${escHtml(a.number)} ${escHtml(a.name.split('(')[0].trim())}</span>`)
+      .join('');
+    return `
+      <div class="hover-card-ba">
+        <div class="hover-card-ba-head">
+          <span class="hover-card-ba-badge" style="background:#7a6f62">Boundary</span>
+          <span class="hover-card-ba-title">${escHtml(bm.gyrus)} — ${escHtml(bm.lobe)}</span>
+        </div>
+        ${bm.note ? `<p class="hover-card-ba-fn">${escHtml(bm.note)}</p>` : ''}
+        ${chips ? `<div class="hover-card-ba-also"><span class="hover-card-ba-lbl">Borders:</span> ${chips}</div>` : ''}
+        <div class="hover-card-ba-honesty">approximate — gyrus ≠ Brodmann boundary</div>
+      </div>`;
+  }
+  const hex = hexOf(bm.group);
+  const alsoChips = (bm.alsoAreas || [])
+    .map((a) => `<span class="hover-card-ba-chip" style="--ba-color:${escHtml(hexOf(a.group))}">BA ${escHtml(a.number)} ${escHtml(a.name.split('(')[0].trim())}</span>`)
+    .join('');
+  return `
+    <div class="hover-card-ba" style="--ba-color:${escHtml(hex)}">
+      <div class="hover-card-ba-head">
+        <span class="hover-card-ba-badge" style="background:${escHtml(hex)}">BA ${escHtml(bm.number)}</span>
+        <span class="hover-card-ba-title">${escHtml(bm.name)}</span>
+      </div>
+      <div class="hover-card-ba-meta">${escHtml(bm.lobe)} · ${escHtml(bm.gyrus)}${bm.isSchematic ? ' · <span class="badge prec-schematic">schematic marker</span>' : ''}</div>
+      <p class="hover-card-ba-fn"><strong>Function:</strong> ${escHtml(bm.functionPlain)}</p>
+      ${!isQuick && bm.functionResident ? `<p class="hover-card-ba-res">${escHtml(bm.functionResident)}</p>` : ''}
+      ${!isQuick && bm.cytoarchitecture ? `<div class="hover-card-ba-cyto"><strong>Cytoarchitecture:</strong> ${escHtml(bm.cytoarchitecture)}</div>` : ''}
+      ${alsoChips ? `<div class="hover-card-ba-also"><span class="hover-card-ba-lbl">Also in this gyrus:</span> ${alsoChips}</div>` : ''}
+      ${bm.clinicalPearl ? `<div class="hover-card-ba-pearl"><strong>Exam pearl:</strong> ${escHtml(bm.clinicalPearl)}</div>` : ''}
+      <div class="hover-card-ba-honesty">approximate — gyrus ≠ Brodmann boundary</div>
+    </div>`;
+}
+
 async function showHoverCard(anat, x, y) {
-  const data = await getStructureHoverData(anat.label, anat).catch(() => null);
+  const baModeOn = Boolean(viewer?.isBroadmannColorMode?.());
+  const data = await getStructureHoverData(anat.label, anat, viewer?.getBroadmannById?.()).catch(() => null);
   if (!data || hoverCardLabel !== anat.label) return;
   const el = document.getElementById('hover-tooltip');
   if (!el) return;
@@ -346,7 +389,9 @@ async function showHoverCard(anat, x, y) {
   if (data.receptorCount) statParts.push(`${data.receptorCount} receptor${data.receptorCount === 1 ? '' : 's'}`);
   if (data.drugCount) statParts.push(`${data.drugCount} drug${data.drugCount === 1 ? '' : 's'}`);
   if (data.caseCount) statParts.push(`${data.caseCount} case${data.caseCount === 1 ? '' : 's'}`);
+  const baBlock = baModeOn && data.broadmann ? brodmannHoverBlockHtml(data.broadmann) : '';
   el.innerHTML = `
+    ${baBlock}
     <div class="hover-card-title">${escHtml(data.label)}${data.precision ? ` <span class="badge prec-${escHtml(data.precision)}">${escHtml(data.precision)}</span>` : ''}${data.markerId ? ` <span class="badge prec-schematic">marker ${escHtml(data.markerId)}</span>` : ''}</div>
     <div class="hover-card-meta">${escHtml([data.systemLabel, sideLabel, data.region].filter(Boolean).join(' · '))}</div>
     ${statParts.length ? `<div class="hover-card-stats">${statParts.map((p) => `<span>${escHtml(p)}</span>`).join('')}</div>` : ''}
@@ -429,6 +474,7 @@ async function renderStructureInspector(anat, mesh) {
       <div class="section-label">Plain-Language Function</div>
       <p class="inspector-prose">${escHtml(summaryText)}</p>
     </div>
+    <div id="inspector-brodmann-slot"></div>
     <div id="inspector-connections-slot"></div>
     <div id="inspector-medical" class="inspector-medical-host"><p class="inspector-prose metric-key">Loading cited evidence dossier…</p></div>
     <div class="inspector-section">
@@ -471,6 +517,19 @@ async function renderStructureInspector(anat, mesh) {
   document.getElementById('btn-focus-cam-struct')?.addEventListener('click', () => {
     viewer.focusOnMesh(mesh);
   });
+
+  // Brodmann Areas in this gyrus (rendered whenever anat.broadmann is mapped)
+  const baSlot = document.getElementById('inspector-brodmann-slot');
+  if (baSlot) {
+    if (anat.broadmann && viewer.getBroadmannById?.()?.size) {
+      const baHtml = await renderBrodmannInspectorHtml(anat, viewer.getBroadmannById(), BRODMANN_GROUP_COLORS);
+      if (lastInspectedAnat?.id !== anat.id) return;
+      if (baHtml) baSlot.innerHTML = baHtml;
+      else baSlot.remove();
+    } else {
+      baSlot.remove();
+    }
+  }
 
   // Unified evidence dossier: shown in BOTH Quick Revision (concise memory hooks)
   // and Resident (full cited claims, effect sizes, Ki values, genetics & sources).
@@ -822,6 +881,207 @@ function renderPathwaysDock() {
   }
 }
 
+/* =========================================================================
+   BRODMANN AREAS — TOGGLE SYNC, GROUP LEGEND & 52-ROW BROWSE LIST
+   ========================================================================= */
+
+let activeBaGroup = null;
+let baBrowseQuery = '';
+
+function baGroupHex(grp) {
+  const num = BRODMANN_GROUP_COLORS[grp];
+  return typeof num === 'number' ? `#${num.toString(16).padStart(6, '0')}` : '#6b7280';
+}
+
+function updateBrodmannLegendActiveState(legendEl) {
+  legendEl.querySelectorAll('[data-ba-group]').forEach((btn) => {
+    const isAct = activeBaGroup === btn.dataset.baGroup;
+    btn.classList.toggle('is-active', isAct);
+    btn.setAttribute('aria-pressed', String(isAct));
+  });
+  const clearBtn = legendEl.querySelector('[data-ba-group-clear]');
+  if (clearBtn) clearBtn.hidden = !activeBaGroup;
+}
+
+function renderBrodmannLegend() {
+  const legendEl = document.getElementById('ba-legend');
+  if (!legendEl) return;
+  const on = Boolean(viewer?.isBroadmannColorMode?.());
+  legendEl.hidden = !on;
+  if (!on) return;
+
+  if (!legendEl.dataset.baLegendBound) {
+    legendEl.dataset.baLegendBound = '1';
+    legendEl.addEventListener('click', (e) => {
+      const clearHit = e.target.closest?.('[data-ba-group-clear]');
+      if (clearHit) {
+        activeBaGroup = null;
+        viewer?.clearHighlights?.();
+        updateBrodmannLegendActiveState(legendEl);
+        return;
+      }
+      const btn = e.target.closest?.('[data-ba-group]');
+      if (!btn) return;
+      const grp = btn.dataset.baGroup;
+      if (activeBaGroup === grp) {
+        activeBaGroup = null;
+        viewer?.clearHighlights?.();
+      } else {
+        activeBaGroup = grp;
+        viewer?.highlightBroadmannGroup?.(grp);
+      }
+      updateBrodmannLegendActiveState(legendEl);
+    });
+  }
+
+  if (!legendEl.querySelector('.ba-legend-chips')) {
+    const chips = Object.entries(BRODMANN_GROUP_LABELS)
+      .map(([grp, label]) => {
+        const hex = baGroupHex(grp);
+        const isAct = activeBaGroup === grp;
+        return `<button type="button" class="ba-legend-chip${isAct ? ' is-active' : ''}" data-ba-group="${escHtml(grp)}" aria-pressed="${isAct}" title="Highlight ${escHtml(label)}"><span class="ba-legend-dot" style="background:${escHtml(hex)}" aria-hidden="true"></span><span>${escHtml(label)}</span></button>`;
+      })
+      .join('');
+
+    legendEl.innerHTML = `
+      <div class="ba-legend-head">
+        <span>Brodmann Groups (click to isolate)</span>
+        <button type="button" class="mini-btn" data-ba-group-clear${activeBaGroup ? '' : ' hidden'}>Show All</button>
+        <span class="ba-honesty-inline">Approximate — gyrus ≠ BA boundary</span>
+      </div>
+      <div class="ba-legend-chips">${chips}</div>
+    `;
+    return;
+  }
+
+  updateBrodmannLegendActiveState(legendEl);
+}
+
+function syncBrodmannUi() {
+  const supported = Boolean(viewer?.hasBroadmannSupport?.());
+  const on = Boolean(viewer?.isBroadmannColorMode?.());
+  const baBtn = document.getElementById('btn-broadmann-colors');
+  const baDockBtn = document.getElementById('btn-dock-ba-mode');
+  const statusEl = document.getElementById('ba-dock-status');
+  for (const b of [baBtn, baDockBtn]) {
+    if (!b) continue;
+    b.classList.toggle('is-active', on);
+    b.setAttribute('aria-pressed', String(on));
+    b.disabled = !supported;
+    if (!supported) {
+      b.title = 'Not available for fallback or custom model';
+    } else {
+      b.title = 'Colour cortex by approximate Brodmann area functional groups';
+    }
+  }
+  if (baDockBtn) baDockBtn.textContent = !supported ? 'Brodmann (Unavailable)' : on ? 'Brodmann Colours: ON' : 'Brodmann Colours';
+  if (statusEl && !supported) {
+    statusEl.textContent = 'Not available for fallback model — load the Z-Anatomy 437-mesh atlas to use Brodmann mode.';
+  } else if (statusEl) {
+    statusEl.textContent = 'Approximate — gyrus ≠ Brodmann boundary. Hover any gyrus in Brodmann mode for its BA card.';
+  }
+  renderBrodmannLegend();
+}
+
+function renderBrodmannBrowseList() {
+  const listEl = document.getElementById('ba-browse-list');
+  if (!listEl) return;
+  const data = viewer?.getBroadmannData?.();
+  if (!data?.areas?.length || !viewer?.hasBroadmannSupport?.()) {
+    listEl.innerHTML = '<p class="metric-key" style="padding:6px">Brodmann data is not available for the fallback model.</p>';
+    return;
+  }
+
+  const q = baBrowseQuery.trim().toLowerCase();
+  const lobeOrder = ['Frontal lobe', 'Parietal lobe', 'Temporal lobe', 'Occipital lobe', 'Limbic lobe', 'Insula'];
+  const groups = new Map();
+  for (const a of data.areas) {
+    if (q) {
+      const hay = `ba${a.number} ba ${a.number} brodmann ${a.number} ${a.name} ${a.lobe} ${a.gyrus} ${a.functionPlain}`.toLowerCase();
+      if (!hay.includes(q)) continue;
+    }
+    const lobe = a.lobe || 'Other';
+    if (!groups.has(lobe)) groups.set(lobe, []);
+    groups.get(lobe).push(a);
+  }
+
+  const sortedLobes = [...groups.keys()].sort((a, b) => {
+    const ia = lobeOrder.indexOf(a);
+    const ib = lobeOrder.indexOf(b);
+    if (ia >= 0 && ib >= 0) return ia - ib;
+    if (ia >= 0) return -1;
+    if (ib >= 0) return 1;
+    return a.localeCompare(b);
+  });
+
+  if (!sortedLobes.length) {
+    listEl.innerHTML = `<p class="metric-key" style="padding:6px">No Brodmann area matches “${escHtml(baBrowseQuery.trim())}”.</p>`;
+    return;
+  }
+
+  listEl.innerHTML = sortedLobes
+    .map((lobe) => {
+      const rows = groups
+        .get(lobe)
+        .slice()
+        .sort((a, b) => a.number - b.number)
+        .map((a) => {
+          const hex = baGroupHex(a.group);
+          const disabled = a.presentInHuman === false || !a.anchorLabels?.length;
+          const note = a.presentInHuman === false ? 'Not mapped in human Brodmann 1909 diagram' : a.mappingConfidence === 'approximate' ? 'approximate' : '';
+          return `
+            <button
+              type="button"
+              class="ba-row${disabled ? ' is-disabled' : ''}"
+              data-ba-pick="${escHtml(a.id)}"
+              ${disabled ? 'disabled' : ''}
+              title="${escHtml(disabled ? (a.sideNote || note) : `${a.id}: ${a.name} (${a.gyrus})`)}"
+            >
+              <span class="ba-row-num" style="background:${escHtml(disabled ? '#8c8378' : hex)}">${escHtml(a.number)}</span>
+              <span class="ba-row-name">${escHtml(a.name)}</span>
+              ${note ? `<span class="ba-row-note">${escHtml(note)}</span>` : ''}
+            </button>`;
+        })
+        .join('');
+      return `
+        <div class="ba-lobe-group">
+          <div class="ba-lobe-head">${escHtml(lobe)} (${groups.get(lobe).length})</div>
+          <div class="ba-lobe-rows">${rows}</div>
+        </div>`;
+    })
+    .join('');
+
+  listEl.querySelectorAll('[data-ba-pick]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const baId = btn.dataset.baPick;
+      const area = viewer.getBroadmannById?.()?.get(baId);
+      if (!area) return;
+      activeBaGroup = null;
+      viewer.clearHighlights();
+      viewer.setBrodmannColorMode(true);
+      document.getElementById('btn-lobe-colors')?.classList.remove('is-active');
+      document.getElementById('btn-func-colors')?.classList.remove('is-active');
+      functionalMap?.clearActiveState();
+      functionalMap?.syncColorButton();
+      functionalMap?.renderLegend();
+      syncBrodmannUi();
+      const firstLabel = area.anchorLabels?.[0];
+      if (firstLabel) {
+        const meshes = viewer.findMeshesByLabels([firstLabel]);
+        if (meshes?.length) {
+          viewer.selectById(meshes[0].userData.anat.id, { focus: true, isolate: false, pushHash: false });
+          try {
+            history.replaceState(null, '', `#ba=${encodeURIComponent(baId)}`);
+          } catch {
+            window.location.hash = `#ba=${encodeURIComponent(baId)}`;
+          }
+        }
+      }
+      announceSR(`Selected ${baId} (${area.name}).`);
+    });
+  });
+}
+
 async function switchDockTab(tabId) {
   appState.dockTab = tabId;
   document.querySelectorAll('.dock-tab').forEach((b) => {
@@ -852,6 +1112,9 @@ async function switchDockTab(tabId) {
     await evidenceHub?.ensureAndRender();
   } else if (tabId === 'functions') {
     functionalMap?.renderAll();
+  } else if (tabId === 'brodmann') {
+    renderBrodmannBrowseList();
+    syncBrodmannUi();
   }
 }
 
@@ -877,6 +1140,7 @@ function wireTopSearch() {
 
   let results = [];
   let activeIdx = -1;
+  let lastQuery = '';
 
   function renderPop() {
     if (!results.length) {
@@ -889,7 +1153,7 @@ function wireTopSearch() {
       .map(
         (r, i) => `
           <button type="button" class="search-opt${i === activeIdx ? ' active' : ''}" role="option" data-sidx="${i}">
-            <span class="search-opt-name">${escHtml(r.label)}${r.side ? ` (${escHtml(r.side)})` : ''}</span>
+            <span class="search-opt-name">${escHtml(r.label)}${r.side ? ` (${escHtml(r.side)})` : ''}${r.baPrimary ? ` <span class="search-ba-tag">${escHtml(r.baPrimary.toUpperCase())}</span>` : ''}</span>
             <span class="search-opt-meta">${escHtml(r.catLabel)}${r.region ? ` · ${escHtml(r.region)}` : ''}</span>
           </button>
         `,
@@ -907,8 +1171,17 @@ function wireTopSearch() {
   function pickResult(idx) {
     const item = results[idx];
     if (!item) return;
+    const isBaQuery = /^(?:ba|brodmann(?:\s+area)?|area)\s*\d{1,2}$/i.test(lastQuery);
+    if (isBaQuery && viewer.hasBroadmannSupport?.() && !viewer.isBroadmannColorMode?.()) {
+      viewer.setBrodmannColorMode(true);
+      syncBrodmannUi();
+      functionalMap?.clearActiveState();
+      functionalMap?.syncColorButton();
+      functionalMap?.renderLegend();
+    }
     viewer.selectById(item.id, { focus: true, isolate: false, pushHash: true });
     input.value = '';
+    lastQuery = '';
     results = [];
     activeIdx = -1;
     renderPop();
@@ -916,6 +1189,7 @@ function wireTopSearch() {
 
   const runSearch = debounce(() => {
     const q = input.value.trim();
+    lastQuery = q;
     results = q ? viewer.searchStructures(q, 16) : [];
     activeIdx = results.length ? 0 : -1;
     renderPop();
@@ -947,11 +1221,27 @@ function wireTopSearch() {
 }
 
 /* =========================================================================
-   DEEP-LINK HASH ROUTER (#s= / #c= / #d=)
+   DEEP-LINK HASH ROUTER (#s= / #c= / #d= / #ba=)
    ========================================================================= */
 
 async function applyCurrentHash() {
   if (isHashSuppressed()) return;
+  const rawParams = new URLSearchParams((window.location.hash || '').replace(/^#/, ''));
+  if (rawParams.has('ba')) {
+    const baRaw = (rawParams.get('ba') || '').trim().toUpperCase();
+    const baId = /^BA\d{1,2}$/.test(baRaw) ? baRaw : /^(\d{1,2})$/.test(baRaw) ? `BA${baRaw}` : '';
+    const area = baId ? viewer.getBroadmannById?.()?.get(baId) : null;
+    if (area && viewer.hasBroadmannSupport?.()) {
+      viewer.setBrodmannColorMode(true);
+      syncBrodmannUi();
+      const firstLabel = area.anchorLabels?.[0];
+      if (firstLabel) {
+        const meshes = viewer.findMeshesByLabels([firstLabel]);
+        if (meshes?.length) viewer.selectMesh(meshes[0], { focus: true, pushHash: false });
+      }
+      return;
+    }
+  }
   const parsed = parseDeepHash(window.location.hash);
   if (!parsed) return;
 
@@ -1038,6 +1328,9 @@ function wireModalsAndShortcuts() {
       clearStructureConnections3d();
       sensoryExplorer?.clear();
       viewer?.clearSelection();
+      document.getElementById('inspector-drawer')?.classList.add('collapsed');
+      appState.inspectorOpen = false;
+      document.getElementById('btn-toggle-inspector')?.classList.remove('active');
       renderPathwaysDock();
       return;
     }
@@ -1186,6 +1479,7 @@ async function init() {
       const lb = document.getElementById('btn-lobe-colors');
       if (fb) fb.classList.toggle('is-active', Boolean(on));
       if (on && lb) lb.classList.remove('is-active');
+      syncBrodmannUi();
     },
   });
 
@@ -1486,24 +1780,68 @@ async function init() {
 
   const lobeBtn = document.getElementById('btn-lobe-colors');
   const funcBtn = document.getElementById('btn-func-colors');
+  const baBtn = document.getElementById('btn-broadmann-colors');
+  const baDockBtn = document.getElementById('btn-dock-ba-mode');
+  const baSearchInput = document.getElementById('search-brodmann');
+
+  baSearchInput?.addEventListener(
+    'input',
+    debounce(() => {
+      baBrowseQuery = baSearchInput.value || '';
+      renderBrodmannBrowseList();
+    }, 100),
+  );
+
+  function toggleBrodmannMode() {
+    if (!viewer.hasBroadmannSupport?.()) {
+      announceSR('Brodmann Areas mode is not available for the fallback or custom model.');
+      syncBrodmannUi();
+      return;
+    }
+    const next = !viewer.isBroadmannColorMode?.();
+    activeBaGroup = null;
+    viewer.clearHighlights();
+    const enabled = viewer.setBrodmannColorMode(next);
+    if (enabled) {
+      lobeBtn?.classList.remove('is-active');
+      funcBtn?.classList.remove('is-active');
+    }
+    functionalMap?.clearActiveState();
+    functionalMap?.syncColorButton();
+    functionalMap?.renderLegend();
+    syncBrodmannUi();
+    announceSR(enabled ? 'Brodmann Areas colour mode enabled. Hover any cortical gyrus to see its Brodmann card.' : 'Brodmann Areas colour mode turned off.');
+  }
+
   lobeBtn?.addEventListener('click', () => {
     const next = !lobeBtn.classList.contains('is-active');
     lobeBtn.classList.toggle('is-active', next);
-    if (next) funcBtn?.classList.remove('is-active');
+    if (next) {
+      funcBtn?.classList.remove('is-active');
+      activeBaGroup = null;
+    }
     viewer.setLobeColorMode(next);
     functionalMap?.clearActiveState();
     functionalMap?.syncColorButton();
     functionalMap?.renderLegend();
+    syncBrodmannUi();
   });
   funcBtn?.addEventListener('click', () => {
     const next = !funcBtn.classList.contains('is-active');
     funcBtn.classList.toggle('is-active', next);
-    if (next) lobeBtn?.classList.remove('is-active');
+    if (next) {
+      lobeBtn?.classList.remove('is-active');
+      activeBaGroup = null;
+    }
     viewer.setFuncColorMode(next);
     functionalMap?.clearActiveState();
     functionalMap?.syncColorButton();
     functionalMap?.renderLegend();
+    syncBrodmannUi();
   });
+  baBtn?.addEventListener('click', toggleBrodmannMode);
+  baDockBtn?.addEventListener('click', toggleBrodmannMode);
+  syncBrodmannUi();
 
   document.getElementById('btn-autorotate')?.addEventListener('click', (e) => {
     const next = !e.currentTarget.classList.contains('is-active');
@@ -1578,6 +1916,7 @@ async function init() {
   // In-brain walkthrough data + personal Resident Notes pinned inside the brain
   await sensoryExplorer.ensureLoaded();
   refreshNotePins();
+  syncBrodmannUi();
 
   loaderEl?.classList.add('done');
 

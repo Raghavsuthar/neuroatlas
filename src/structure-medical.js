@@ -1106,9 +1106,144 @@ const hoverCache = new Map();
  * anatomy/physiology/psychiatry claim, mnemonic, counts of disorders/receptors/
  * drugs/cases, and top input/output connections.
  */
-export async function getStructureHoverData(label, anat) {
+const BA_SCHEMATIC_IDS = new Set(['BA17', 'BA3', 'BA41']);
+
+function buildBrodmannCardData(anat, broadmannById) {
+  const bm = anat?.broadmann;
+  if (!bm || !broadmannById || !broadmannById.size) return null;
+  const primaryId = bm.primary || null;
+  const primaryArea = primaryId ? broadmannById.get(primaryId) : null;
+  const alsoIds = (bm.also || []).filter((id) => id && id !== primaryId);
+  const alsoAreas = alsoIds
+    .map((id) => broadmannById.get(id))
+    .filter(Boolean)
+    .map((a) => ({
+      id: a.id,
+      number: a.number,
+      name: a.name,
+      lobe: a.lobe,
+      gyrus: a.gyrus,
+      group: a.group,
+      functionPlain: a.functionPlain,
+      functionResident: a.functionResident,
+      cytoarchitecture: a.cytoarchitecture,
+      clinicalPearl: a.clinicalPearl,
+      mnemonic: a.mnemonic,
+      examTrap: a.examTrap,
+      mappingConfidence: a.mappingConfidence || null,
+      isSchematic: BA_SCHEMATIC_IDS.has(a.id),
+      evidence: a.evidence,
+      sourceIds: a.sourceIds || [],
+    }));
+  if (!primaryArea) {
+    if (!alsoAreas.length) return null;
+    return {
+      isBoundary: true,
+      note: bm.note || '',
+      id: null,
+      number: null,
+      name: 'Boundary sulcus',
+      lobe: anat.region || '',
+      gyrus: anat.label || '',
+      group: null,
+      alsoAreas,
+    };
+  }
+  return {
+    isBoundary: false,
+    note: bm.note || '',
+    id: primaryArea.id,
+    number: primaryArea.number,
+    name: primaryArea.name,
+    lobe: primaryArea.lobe,
+    gyrus: primaryArea.gyrus,
+    group: primaryArea.group,
+    sideNote: primaryArea.sideNote || '',
+    functionPlain: primaryArea.functionPlain,
+    functionResident: primaryArea.functionResident,
+    cytoarchitecture: primaryArea.cytoarchitecture,
+    connectionsIn: primaryArea.connectionsIn || [],
+    connectionsOut: primaryArea.connectionsOut || [],
+    clinicalPearl: primaryArea.clinicalPearl,
+    mnemonic: primaryArea.mnemonic,
+    examTrap: primaryArea.examTrap,
+    mappingConfidence: primaryArea.mappingConfidence || null,
+    isSchematic: BA_SCHEMATIC_IDS.has(primaryArea.id),
+    evidence: primaryArea.evidence,
+    sourceIds: primaryArea.sourceIds || [],
+    alsoAreas,
+  };
+}
+
+/**
+ * Render the "Brodmann Areas in this gyrus" inspector section using the exact
+ * same evidence badge and source-list helpers as the medical dossier.
+ */
+export async function renderBrodmannInspectorHtml(anat, broadmannById, groupColors = {}) {
+  const bm = anat?.broadmann;
+  if (!bm || !broadmannById || !broadmannById.size) return '';
+  await ensureSources();
+  const orderedIds = [bm.primary, ...(bm.also || [])].filter(Boolean);
+  const seen = new Set();
+  const uniqueAreas = orderedIds
+    .filter((id) => {
+      if (seen.has(id)) return false;
+      seen.add(id);
+      return broadmannById.has(id);
+    })
+    .map((id) => ({ area: broadmannById.get(id), isPrimary: id === bm.primary }));
+  if (!uniqueAreas.length) return '';
+
+  const colorHexOf = (grp) => {
+    const num = groupColors?.[grp];
+    return typeof num === 'number' ? `#${num.toString(16).padStart(6, '0')}` : '#6b7280';
+  };
+
+  const cardsHtml = uniqueAreas
+    .map(({ area, isPrimary }) => {
+      const hex = colorHexOf(area.group);
+      const isSchematic = BA_SCHEMATIC_IDS.has(area.id);
+      const inOut =
+        (area.connectionsIn?.length || area.connectionsOut?.length)
+          ? `<div class="ba-insp-conn">${area.connectionsIn?.length ? `<div><strong>← In:</strong> ${escHtml(area.connectionsIn.join(' · '))}</div>` : ''}${area.connectionsOut?.length ? `<div><strong>Out →</strong> ${escHtml(area.connectionsOut.join(' · '))}</div>` : ''}</div>`
+          : '';
+      return `
+        <div class="ba-insp-card${isPrimary ? ' is-primary' : ''}" style="--ba-color:${escHtml(hex)}">
+          <div class="ba-insp-head">
+            <span class="ba-badge" style="background:${escHtml(hex)}">BA ${escHtml(area.number)}</span>
+            <strong class="ba-insp-name">${escHtml(area.name)}</strong>
+            ${isPrimary ? '<span class="ba-role-chip">primary</span>' : '<span class="ba-role-chip ba-role-also">also</span>'}
+            ${isSchematic ? '<span class="badge prec-schematic">schematic marker</span>' : ''}
+            ${area.mappingConfidence === 'approximate' ? '<span class="badge ev-moderate">approximate</span>' : ''}
+          </div>
+          <div class="ba-insp-meta">${escHtml(area.lobe)} · ${escHtml(area.gyrus)}${area.sideNote ? ` · ${escHtml(area.sideNote)}` : ''}</div>
+          <p class="inspector-prose" style="margin:4px 0"><strong>Function:</strong> ${escHtml(area.functionPlain)}</p>
+          ${appState.depth !== 'quick' && area.functionResident ? `<p class="inspector-prose ba-insp-res">${escHtml(area.functionResident)}</p>` : ''}
+          ${area.cytoarchitecture ? `<div class="ba-insp-detail"><strong>Cytoarchitecture:</strong> ${escHtml(area.cytoarchitecture)}</div>` : ''}
+          ${inOut}
+          ${area.clinicalPearl ? `<div class="ba-insp-pearl"><strong>Clinical pearl:</strong> ${escHtml(area.clinicalPearl)}</div>` : ''}
+          ${area.examTrap ? `<div class="ba-insp-trap"><strong>Exam trap:</strong> ${escHtml(area.examTrap)}</div>` : ''}
+          ${area.mnemonic ? `<div class="ev-mnemonic-box" style="margin-top:4px"><strong>Mnemonic:</strong> ${escHtml(area.mnemonic)}</div>` : ''}
+          <div class="badge-row" style="margin-top:5px">${evBadge(area.evidence)}</div>
+          ${sourcesDetailsHtml(area.sourceIds)}
+        </div>`;
+    })
+    .join('');
+
+  return `
+    <div class="inspector-section ba-inspector-section" id="sec-brodmann">
+      <div class="section-label">Brodmann Areas in This Gyrus (${uniqueAreas.length})</div>
+      ${bm.note ? `<p class="inspector-prose metric-key" style="margin-bottom:6px">${escHtml(bm.note)}</p>` : ''}
+      <div class="ev-card-stack">${cardsHtml}</div>
+      <p class="ba-honesty-note">Colouring follows the gyrus — real Brodmann borders cut across gyri; treat edges as approximate.</p>
+    </div>
+  `;
+}
+
+export async function getStructureHoverData(label, anat, broadmannById = null) {
   if (!label) return null;
-  const cacheKey = `${label}|${appState.depth}`;
+  const primaryBaId = anat?.broadmann?.primary || (anat?.broadmann?.also?.[0] ? `also-${anat.broadmann.also[0]}` : 'none');
+  const cacheKey = `${label}|${appState.depth}|${primaryBaId}`;
   if (hoverCache.has(cacheKey)) return hoverCache.get(cacheKey);
   await ensureSources();
   const entry = await getStructureMedical(label);
@@ -1138,6 +1273,7 @@ export async function getStructureHoverData(label, anat) {
     }
   }
   const topEff = dossier.disorderFindings.find((x) => x.finding.effectSize);
+  const broadmann = buildBrodmannCardData(anat, broadmannById);
   const data = {
     label: entry?.label || label,
     precision: entry?.precision || null,
@@ -1149,6 +1285,7 @@ export async function getStructureHoverData(label, anat) {
     anatomy,
     physiology,
     psychiatry,
+    broadmann,
     mnemonic: dossier.linkedCircuits.find((c) => c.mnemonic)?.mnemonic || '',
     topEffect: topEff ? `${topEff.disorder.name}: ${formatEffectSize(topEff.finding.effectSize)}` : '',
     disorderCount: dossier.linkedDisorders.length,

@@ -200,6 +200,7 @@
           <div class="dock-tabs" role="tablist" aria-label="Explorer tabs">
             <button type="button" class="dock-tab active" role="tab" aria-selected="true" data-tab="pathways"><span class="tab-ico" aria-hidden="true">🧭</span>Pathways (19)</button>
             <button type="button" class="dock-tab" role="tab" aria-selected="false" data-tab="functions" title="Color-coded brain areas, Brodmann areas, Yeo networks, core functions, and lesion signs"><span class="tab-ico" aria-hidden="true">🎨</span>Color Map</button>
+            <button type="button" class="dock-tab" role="tab" aria-selected="false" data-tab="brodmann" title="Browse all 52 Brodmann areas grouped by lobe with colour mode, hover cards, and schematic markers"><span class="tab-ico" aria-hidden="true">🗺️</span>Brodmann (52)</button>
             <button type="button" class="dock-tab" role="tab" aria-selected="false" data-tab="transmitters"><span class="tab-ico" aria-hidden="true">🧪</span>Transmitters</button>
             <button type="button" class="dock-tab" role="tab" aria-selected="false" data-tab="syndromes"><span class="tab-ico" aria-hidden="true">🩺</span>Syndromes</button>
             <button type="button" class="dock-tab" role="tab" aria-selected="false" data-tab="drugs"><span class="tab-ico" aria-hidden="true">💊</span>Drugs (39)</button>
@@ -250,6 +251,19 @@
           </div>
           <div class="sensory-strip-label">Click any color-coded system to highlight its brain areas in 3D &amp; view Brodmann areas, Yeo networks, lesion signs, and verified citations</div>
           <div id="functions-strip" class="dock-strip fn-strip"></div>
+        </div>
+
+        <!-- Brodmann Areas (1-52) Browse Panel -->
+        <div id="panel-brodmann" class="dock-panel" role="tabpanel" aria-label="Brodmann areas 1 to 52">
+          <div class="dock-filter-row">
+            <input type="search" id="search-brodmann" class="dock-search" placeholder="Filter BA 1–52 (e.g. BA 17, Broca, motor)…" aria-label="Filter Brodmann areas" />
+            <button type="button" class="ctrl-btn" id="btn-dock-ba-mode" aria-pressed="false">Brodmann Colours</button>
+            <span id="ba-dock-status" class="metric-key">Approximate — gyrus ≠ Brodmann boundary. Hover any gyrus in Brodmann mode for its BA card.</span>
+          </div>
+          <details class="ba-browse-wrap" open>
+            <summary class="ba-browse-summary">Browse Brodmann Areas 1–52 (grouped by lobe)</summary>
+            <div id="ba-browse-list" class="ba-list"></div>
+          </details>
         </div>
 
         <!-- Transmitters Panel -->
@@ -341,6 +355,7 @@
             </div>
             <button type="button" class="ctrl-btn" id="btn-lobe-colors">Lobe Colors</button>
             <button type="button" class="ctrl-btn" id="btn-func-colors">Function Colors</button>
+            <button type="button" class="ctrl-btn" id="btn-broadmann-colors" aria-pressed="false" title="Colour cortex by approximate Brodmann area functional groups">Brodmann Areas</button>
             <button type="button" class="ctrl-btn" id="btn-autorotate">Auto-Rotate</button>
             <select id="select-structure" class="select-input" aria-label="Jump to structure">
               <option value="">Jump to structure…</option>
@@ -350,6 +365,7 @@
               <input type="file" id="input-glb" accept=".glb" aria-label="Load custom GLB brain file" />
             </label>
           </div>
+          <div id="ba-legend" class="ba-legend" hidden aria-label="Brodmann area group legend"></div>
         </div>
       </section>
     </div>

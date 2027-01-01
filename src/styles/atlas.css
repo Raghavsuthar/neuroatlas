@@ -3987,6 +3987,387 @@ body.lab-active #sticky-station-card {
   color: var(--sky-ink);
 }
 
+/* =========================================================================
+   BRODMANN AREAS — HOVER CARD, INSPECTOR, LEGEND, 52-ROW LIST & SEARCH TAG
+   ========================================================================= */
+
+.hover-card-ba {
+  border-radius: 9px;
+  padding: 8px 10px;
+  margin-bottom: 9px;
+  border: 1px solid color-mix(in srgb, var(--ba-color, #6b7280) 35%, transparent);
+  border-left: 4px solid var(--ba-color, #6b7280);
+  background: color-mix(in srgb, var(--ba-color, #6b7280) 9%, #fffdf7);
+}
+
+.hover-card-ba-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.hover-card-ba-badge,
+.ba-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 6px;
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+}
+
+.hover-card-ba-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.25;
+}
+
+.hover-card-ba-meta {
+  font-size: 0.69rem;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+
+.hover-card-ba-fn,
+.hover-card-ba-res {
+  font-size: 0.74rem;
+  line-height: 1.4;
+  color: var(--text-primary);
+  margin: 5px 0 0;
+}
+
+.hover-card-ba-res {
+  font-size: 0.71rem;
+  color: var(--text-secondary);
+}
+
+.hover-card-ba-cyto {
+  font-size: 0.68rem;
+  color: var(--text-secondary);
+  margin-top: 4px;
+  line-height: 1.35;
+}
+
+.hover-card-ba-also {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin-top: 5px;
+}
+
+.hover-card-ba-lbl {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.hover-card-ba-chip {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--ba-color, #6b7280) 40%, transparent);
+  background: rgba(255, 253, 247, 0.9);
+  color: var(--text-primary);
+}
+
+.hover-card-ba-pearl {
+  font-size: 0.69rem;
+  line-height: 1.36;
+  color: #6f3506;
+  background: rgba(255, 251, 235, 0.9);
+  border-left: 2.5px solid #d97706;
+  padding: 4px 7px;
+  border-radius: 0 5px 5px 0;
+  margin-top: 5px;
+}
+
+.hover-card-ba-honesty,
+.ba-honesty-note,
+.ba-honesty-inline {
+  font-size: 0.64rem;
+  font-style: italic;
+  color: var(--text-muted);
+  margin-top: 5px;
+}
+
+.ba-honesty-inline {
+  margin-top: 0;
+  margin-left: auto;
+}
+
+/* Inspector Brodmann section */
+.ba-insp-card {
+  border: 1px solid rgba(120, 99, 75, 0.22);
+  border-left: 4px solid var(--ba-color, #6b7280);
+  border-radius: 9px;
+  padding: 8px 10px;
+  background: rgba(255, 253, 247, 0.88);
+}
+
+.ba-insp-card.is-primary {
+  background: color-mix(in srgb, var(--ba-color, #6b7280) 7%, #fffdf7);
+}
+
+.ba-insp-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.ba-insp-name {
+  font-size: 0.81rem;
+  color: var(--text-primary);
+  line-height: 1.25;
+}
+
+.ba-role-chip {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: rgba(15, 118, 110, 0.14);
+  color: var(--turquoise-ink);
+}
+
+.ba-role-also {
+  background: rgba(120, 99, 75, 0.12);
+  color: var(--text-secondary);
+}
+
+.ba-insp-meta {
+  font-size: 0.69rem;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+
+.ba-insp-res {
+  font-size: 0.77rem;
+  color: var(--text-secondary);
+  margin: 3px 0;
+}
+
+.ba-insp-detail,
+.ba-insp-conn {
+  font-size: 0.73rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  margin-top: 4px;
+}
+
+.ba-insp-pearl {
+  font-size: 0.74rem;
+  line-height: 1.42;
+  color: #115e59;
+  background: rgba(240, 253, 250, 0.85);
+  border-left: 3px solid #0f766e;
+  padding: 4px 8px;
+  border-radius: 0 5px 5px 0;
+  margin-top: 5px;
+}
+
+.ba-insp-trap {
+  font-size: 0.73rem;
+  line-height: 1.4;
+  color: #7c2d12;
+  background: rgba(254, 242, 242, 0.75);
+  border-left: 3px solid #b9383c;
+  padding: 4px 8px;
+  border-radius: 0 5px 5px 0;
+  margin-top: 4px;
+}
+
+/* Compact Brodmann group legend inside View panel */
+.ba-legend {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(120, 99, 75, 0.16);
+}
+
+.ba-legend-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.ba-legend-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.ba-legend-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid rgba(120, 99, 75, 0.24);
+  background: rgba(255, 253, 247, 0.92);
+  color: var(--text-primary);
+  border-radius: 999px;
+  padding: 3px 8px;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ba-legend-chip:hover {
+  border-color: var(--turquoise);
+}
+
+.ba-legend-chip.is-active {
+  background: #ffffff;
+  border-color: var(--text-primary);
+  box-shadow: 0 0 0 1.5px rgba(43, 36, 29, 0.22);
+}
+
+.ba-legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Collapsible 52-row Brodmann Areas browse list */
+.ba-browse-wrap {
+  border: 1px solid rgba(120, 99, 75, 0.2);
+  border-radius: 9px;
+  background: rgba(255, 253, 247, 0.72);
+  overflow: hidden;
+}
+
+.ba-browse-summary {
+  padding: 6px 10px;
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  cursor: pointer;
+  background: rgba(120, 99, 75, 0.06);
+}
+
+.ba-list {
+  max-height: 168px;
+  overflow-y: auto;
+  padding: 8px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 8px;
+  scrollbar-width: thin;
+}
+
+.ba-lobe-group {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ba-lobe-head {
+  font-size: 0.66rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  padding: 2px 4px;
+  border-bottom: 1px solid rgba(120, 99, 75, 0.14);
+}
+
+.ba-lobe-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ba-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  text-align: left;
+  padding: 4px 6px;
+  border-radius: 6px;
+  border: 1px solid rgba(120, 99, 75, 0.18);
+  background: #ffffff;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.71rem;
+  cursor: pointer;
+}
+
+.ba-row:hover:not(:disabled) {
+  border-color: var(--turquoise);
+  background: var(--turquoise-soft);
+}
+
+.ba-row.is-disabled,
+.ba-row:disabled {
+  opacity: 0.56;
+  cursor: not-allowed;
+  background: rgba(120, 99, 75, 0.06);
+}
+
+.ba-row-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 18px;
+  border-radius: 4px;
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.ba-row-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ba-row-note {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.search-ba-tag {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(107, 78, 168, 0.14);
+  color: #4c2d8a;
+  margin-left: 4px;
+}
+
+.pin-label.is-ba-schematic {
+  border-style: dashed;
+}
+
+
 /* Hand pointing overlay */
 .hand-cam {
   position: fixed;

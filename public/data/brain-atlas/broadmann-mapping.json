@@ -1,0 +1,956 @@
+{
+  "version": "1.0.0",
+  "generatedBy": "scripts/build-broadmann-mapping.mjs",
+  "lastReviewed": "2027-01-01",
+  "notes": "Maps all 128 cortex-category manifest node IDs (64 unique labels x left/right) to primary and secondary (\"also\") Brodmann areas. Boundary sulci with no single owner (Central sulcus, Parieto-occipital sulcus, Circular sulcus of insula) use primary: null with also: [...] and keep base tissue material. Non-cortex meshes (deep nuclei, tracts, brainstem, cerebellum, vessels, ventricles, cranial nerves, meninges) are intentionally omitted. Both hemispheres receive the same structural mapping; lateralisation notes (Broca BA 44/45, Wernicke BA 22, FFA/VWFA BA 37) live in broadmann.json. Approximate teaching mapping only — real cytoarchitectonic borders cut across gyri.",
+  "totalCortexNodes": 128,
+  "mappedNodes": 128,
+  "meshIdToAreas": {
+    "0": {
+      "primary": "BA37",
+      "also": [
+        "BA19",
+        "BA36"
+      ]
+    },
+    "1": {
+      "primary": "BA37",
+      "also": [
+        "BA19",
+        "BA36"
+      ]
+    },
+    "11": {
+      "primary": "BA39",
+      "also": [
+        "BA40"
+      ]
+    },
+    "12": {
+      "primary": "BA39",
+      "also": [
+        "BA40"
+      ]
+    },
+    "26": {
+      "primary": "BA19",
+      "also": [
+        "BA37"
+      ],
+      "note": "Approximate lateral occipital/temporal junction near motion area V5/MT."
+    },
+    "27": {
+      "primary": "BA19",
+      "also": [
+        "BA37"
+      ],
+      "note": "Approximate lateral occipital/temporal junction near motion area V5/MT."
+    },
+    "45": {
+      "primary": "BA17",
+      "also": [
+        "BA18"
+      ],
+      "note": "BA 17 (V1 / striate cortex) lines both upper and lower banks inside the calcarine sulcus. Schematic marker ba17 marks the buried bank."
+    },
+    "46": {
+      "primary": "BA17",
+      "also": [
+        "BA18"
+      ],
+      "note": "BA 17 (V1 / striate cortex) lines both upper and lower banks inside the calcarine sulcus. Schematic marker ba17 marks the buried bank."
+    },
+    "56": {
+      "primary": null,
+      "also": [
+        "BA4",
+        "BA3"
+      ],
+      "note": "Boundary sulcus: anterior bank = primary motor (BA 4); posterior bank = primary somatosensory (BA 3b)."
+    },
+    "57": {
+      "primary": null,
+      "also": [
+        "BA4",
+        "BA3"
+      ],
+      "note": "Boundary sulcus: anterior bank = primary motor (BA 4); posterior bank = primary somatosensory (BA 3b)."
+    },
+    "60": {
+      "primary": "BA23",
+      "also": [
+        "BA29",
+        "BA30",
+        "BA26"
+      ],
+      "note": "Includes ventral PCC (BA 23) and buried retrosplenial/ectosplenial areas (BA 29, 30, 26) around the splenium."
+    },
+    "61": {
+      "primary": "BA23",
+      "also": [
+        "BA29",
+        "BA30",
+        "BA26"
+      ],
+      "note": "Includes ventral PCC (BA 23) and buried retrosplenial/ectosplenial areas (BA 29, 30, 26) around the splenium."
+    },
+    "62": {
+      "primary": "BA24",
+      "also": [
+        "BA32",
+        "BA25",
+        "BA33"
+      ],
+      "note": "Spans anterior/midcingulate cortex (BA 24/32); subgenual BA 25 and callosal strip BA 33 have no separate mesh."
+    },
+    "63": {
+      "primary": "BA24",
+      "also": [
+        "BA32",
+        "BA25",
+        "BA33"
+      ],
+      "note": "Spans anterior/midcingulate cortex (BA 24/32); subgenual BA 25 and callosal strip BA 33 have no separate mesh."
+    },
+    "64": {
+      "primary": "BA24",
+      "also": [
+        "BA23",
+        "BA31"
+      ],
+      "note": "Midcingulate transition between anterior BA 24 and posterior BA 23/31."
+    },
+    "65": {
+      "primary": "BA24",
+      "also": [
+        "BA23",
+        "BA31"
+      ],
+      "note": "Midcingulate transition between anterior BA 24 and posterior BA 23/31."
+    },
+    "66": {
+      "primary": "BA31",
+      "also": [
+        "BA23"
+      ],
+      "note": "Dorsal posterior cingulate cortex (DMN hub)."
+    },
+    "67": {
+      "primary": "BA31",
+      "also": [
+        "BA23"
+      ],
+      "note": "Dorsal posterior cingulate cortex (DMN hub)."
+    },
+    "68": {
+      "primary": "BA31",
+      "also": [
+        "BA7",
+        "BA4"
+      ],
+      "note": "Pars marginalis separating paracentral lobule from precuneus (\"bracket sign\" on axial MRI)."
+    },
+    "69": {
+      "primary": "BA31",
+      "also": [
+        "BA7",
+        "BA4"
+      ],
+      "note": "Pars marginalis separating paracentral lobule from precuneus (\"bracket sign\" on axial MRI)."
+    },
+    "70": {
+      "primary": null,
+      "also": [
+        "BA13"
+      ],
+      "note": "Boundary groove encircling the insular cortex (broadly labelled BA 13–16 in modern atlases)."
+    },
+    "71": {
+      "primary": null,
+      "also": [
+        "BA13"
+      ],
+      "note": "Boundary groove encircling the insular cortex (broadly labelled BA 13–16 in modern atlases)."
+    },
+    "72": {
+      "primary": "BA35",
+      "also": [
+        "BA36",
+        "BA28"
+      ],
+      "note": "Medial bank/fundus houses perirhinal cortex (BA 35/36) — early Braak tauopathy site."
+    },
+    "73": {
+      "primary": "BA35",
+      "also": [
+        "BA36",
+        "BA28"
+      ],
+      "note": "Medial bank/fundus houses perirhinal cortex (BA 35/36) — early Braak tauopathy site."
+    },
+    "94": {
+      "primary": "BA18",
+      "also": [
+        "BA17",
+        "BA19"
+      ],
+      "note": "Ventral rim bordering calcarine sulcus belongs to BA 17 (lower visual field); outer body is BA 18/19."
+    },
+    "95": {
+      "primary": "BA18",
+      "also": [
+        "BA17",
+        "BA19"
+      ],
+      "note": "Ventral rim bordering calcarine sulcus belongs to BA 17 (lower visual field); outer body is BA 18/19."
+    },
+    "122": {
+      "primary": "BA28",
+      "also": [
+        "BA27",
+        "BA34",
+        "BA48"
+      ],
+      "note": "Hippocampal allocortex (CA1–CA3, DG) is not a classic neocortical Brodmann area; linked here to its entorhinal/subicular gateway areas (BA 28, 27, 34, 48)."
+    },
+    "123": {
+      "primary": "BA28",
+      "also": [
+        "BA27",
+        "BA34",
+        "BA48"
+      ],
+      "note": "Hippocampal allocortex (CA1–CA3, DG) is not a classic neocortical Brodmann area; linked here to its entorhinal/subicular gateway areas (BA 28, 27, 34, 48)."
+    },
+    "136": {
+      "primary": "BA19",
+      "also": [
+        "BA18",
+        "BA37"
+      ]
+    },
+    "137": {
+      "primary": "BA19",
+      "also": [
+        "BA18",
+        "BA37"
+      ]
+    },
+    "143": {
+      "primary": "BA20",
+      "also": [
+        "BA37"
+      ]
+    },
+    "144": {
+      "primary": "BA20",
+      "also": [
+        "BA37"
+      ]
+    },
+    "145": {
+      "primary": "BA13",
+      "also": [
+        "BA43",
+        "BA14"
+      ],
+      "note": "Modern human atlases treat insula broadly as BA 13–16 (originally monkey labels); subcentral operculum corresponds to gustatory BA 43."
+    },
+    "146": {
+      "primary": "BA13",
+      "also": [
+        "BA43",
+        "BA14"
+      ],
+      "note": "Modern human atlases treat insula broadly as BA 13–16 (originally monkey labels); subcentral operculum corresponds to gustatory BA 43."
+    },
+    "155": {
+      "primary": "BA45",
+      "also": [
+        "BA47"
+      ],
+      "note": "Anterior horizontal ramus separating pars orbitalis (BA 47) from pars triangularis (BA 45)."
+    },
+    "156": {
+      "primary": "BA45",
+      "also": [
+        "BA47"
+      ],
+      "note": "Anterior horizontal ramus separating pars orbitalis (BA 47) from pars triangularis (BA 45)."
+    },
+    "157": {
+      "primary": "BA44",
+      "also": [
+        "BA45"
+      ],
+      "note": "Anterior ascending ramus separating pars triangularis (BA 45) from pars opercularis (BA 44)."
+    },
+    "158": {
+      "primary": "BA44",
+      "also": [
+        "BA45"
+      ],
+      "note": "Anterior ascending ramus separating pars triangularis (BA 45) from pars opercularis (BA 44)."
+    },
+    "159": {
+      "primary": "BA40",
+      "also": [
+        "BA22",
+        "BA41"
+      ],
+      "note": "Posterior Sylvian fissure separating temporal auditory cortex (BA 22/41) from parietal operculum (BA 40)."
+    },
+    "160": {
+      "primary": "BA40",
+      "also": [
+        "BA22",
+        "BA41"
+      ],
+      "note": "Posterior Sylvian fissure separating temporal auditory cortex (BA 22/41) from parietal operculum (BA 40)."
+    },
+    "167": {
+      "primary": "BA19",
+      "also": [
+        "BA18"
+      ]
+    },
+    "168": {
+      "primary": "BA19",
+      "also": [
+        "BA18"
+      ]
+    },
+    "169": {
+      "primary": "BA37",
+      "also": [
+        "BA20",
+        "BA19"
+      ],
+      "note": "Fusiform gyrus: right FFA (faces), left VWFA (written words)."
+    },
+    "170": {
+      "primary": "BA37",
+      "also": [
+        "BA20",
+        "BA19"
+      ],
+      "note": "Fusiform gyrus: right FFA (faces), left VWFA (written words)."
+    },
+    "175": {
+      "primary": "BA18",
+      "also": [
+        "BA17",
+        "BA19"
+      ],
+      "note": "Superior rim bordering calcarine sulcus belongs to BA 17 (upper visual field); body is BA 18/19."
+    },
+    "176": {
+      "primary": "BA18",
+      "also": [
+        "BA17",
+        "BA19"
+      ],
+      "note": "Superior rim bordering calcarine sulcus belongs to BA 17 (upper visual field); body is BA 18/19."
+    },
+    "180": {
+      "primary": "BA19",
+      "also": [
+        "BA18",
+        "BA17"
+      ],
+      "note": "Variable occipital sulcus approximating the lateral V1/V2/V3 margin."
+    },
+    "181": {
+      "primary": "BA19",
+      "also": [
+        "BA18",
+        "BA17"
+      ],
+      "note": "Variable occipital sulcus approximating the lateral V1/V2/V3 margin."
+    },
+    "190": {
+      "primary": "BA28",
+      "also": [
+        "BA36",
+        "BA35",
+        "BA27",
+        "BA34",
+        "BA37",
+        "BA48"
+      ],
+      "note": "Spans entorhinal (BA 28/34), perirhinal (BA 35/36), subicular borders (BA 27/48), and posterior parahippocampal cortex."
+    },
+    "191": {
+      "primary": "BA28",
+      "also": [
+        "BA36",
+        "BA35",
+        "BA27",
+        "BA34",
+        "BA37",
+        "BA48"
+      ],
+      "note": "Spans entorhinal (BA 28/34), perirhinal (BA 35/36), subicular borders (BA 27/48), and posterior parahippocampal cortex."
+    },
+    "208": {
+      "primary": "BA9",
+      "also": [
+        "BA46",
+        "BA8"
+      ],
+      "note": "DLPFC spans BA 9 and BA 46; posterior margin near SFS contains frontal eye fields (BA 8)."
+    },
+    "209": {
+      "primary": "BA9",
+      "also": [
+        "BA46",
+        "BA8"
+      ],
+      "note": "DLPFC spans BA 9 and BA 46; posterior margin near SFS contains frontal eye fields (BA 8)."
+    },
+    "212": {
+      "primary": "BA21",
+      "also": [
+        "BA37",
+        "BA22"
+      ]
+    },
+    "213": {
+      "primary": "BA21",
+      "also": [
+        "BA37",
+        "BA22"
+      ]
+    },
+    "226": {
+      "primary": "BA17",
+      "also": [
+        "BA18"
+      ],
+      "note": "Macular/foveal V1 tip transitioning into V2 (BA 18)."
+    },
+    "227": {
+      "primary": "BA17",
+      "also": [
+        "BA18"
+      ],
+      "note": "Macular/foveal V1 tip transitioning into V2 (BA 18)."
+    },
+    "229": {
+      "primary": "BA20",
+      "also": [
+        "BA37"
+      ]
+    },
+    "230": {
+      "primary": "BA20",
+      "also": [
+        "BA37"
+      ]
+    },
+    "249": {
+      "primary": "BA10",
+      "also": [
+        "BA11"
+      ]
+    },
+    "250": {
+      "primary": "BA10",
+      "also": [
+        "BA11"
+      ]
+    },
+    "251": {
+      "primary": "BA11",
+      "also": [
+        "BA47",
+        "BA10"
+      ]
+    },
+    "252": {
+      "primary": "BA11",
+      "also": [
+        "BA47",
+        "BA10"
+      ]
+    },
+    "253": {
+      "primary": "BA47",
+      "also": [
+        "BA45",
+        "BA11"
+      ]
+    },
+    "254": {
+      "primary": "BA47",
+      "also": [
+        "BA45",
+        "BA11"
+      ]
+    },
+    "255": {
+      "primary": "BA11",
+      "also": [
+        "BA47"
+      ]
+    },
+    "256": {
+      "primary": "BA11",
+      "also": [
+        "BA47"
+      ]
+    },
+    "257": {
+      "primary": "BA47",
+      "also": [
+        "BA11"
+      ]
+    },
+    "258": {
+      "primary": "BA47",
+      "also": [
+        "BA11"
+      ]
+    },
+    "261": {
+      "primary": "BA4",
+      "also": [
+        "BA6",
+        "BA3",
+        "BA1",
+        "BA2"
+      ],
+      "note": "Medial continuation of both precentral (BA 4/6 leg motor) and postcentral (BA 3/1/2 leg sensory) cortex."
+    },
+    "262": {
+      "primary": "BA4",
+      "also": [
+        "BA6",
+        "BA3",
+        "BA1",
+        "BA2"
+      ],
+      "note": "Medial continuation of both precentral (BA 4/6 leg motor) and postcentral (BA 3/1/2 leg sensory) cortex."
+    },
+    "269": {
+      "primary": "BA3",
+      "also": [
+        "BA1",
+        "BA2"
+      ],
+      "note": "BA 3 sits on the anterior/posterior central-sulcus bank; BA 1 on the crown; BA 2 on the posterior slope. Schematic marker ba3 marks the buried BA 3 bank."
+    },
+    "270": {
+      "primary": "BA3",
+      "also": [
+        "BA1",
+        "BA2"
+      ],
+      "note": "BA 3 sits on the anterior/posterior central-sulcus bank; BA 1 on the crown; BA 2 on the posterior slope. Schematic marker ba3 marks the buried BA 3 bank."
+    },
+    "284": {
+      "primary": "BA4",
+      "also": [
+        "BA6"
+      ]
+    },
+    "285": {
+      "primary": "BA4",
+      "also": [
+        "BA6"
+      ]
+    },
+    "286": {
+      "primary": "BA7",
+      "also": [
+        "BA31"
+      ],
+      "note": "Medial BA 7 (visuospatial/DMN), bordering posterior cingulate BA 31."
+    },
+    "287": {
+      "primary": "BA7",
+      "also": [
+        "BA31"
+      ],
+      "note": "Medial BA 7 (visuospatial/DMN), bordering posterior cingulate BA 31."
+    },
+    "297": {
+      "primary": "BA46",
+      "also": [
+        "BA9",
+        "BA44",
+        "BA45"
+      ],
+      "note": "Boundary sulcus separating middle frontal (DLPFC) from inferior frontal (Broca) gyri."
+    },
+    "298": {
+      "primary": "BA46",
+      "also": [
+        "BA9",
+        "BA44",
+        "BA45"
+      ],
+      "note": "Boundary sulcus separating middle frontal (DLPFC) from inferior frontal (Broca) gyri."
+    },
+    "299": {
+      "primary": "BA20",
+      "also": [
+        "BA21"
+      ]
+    },
+    "300": {
+      "primary": "BA20",
+      "also": [
+        "BA21"
+      ]
+    },
+    "301": {
+      "primary": "BA7",
+      "also": [
+        "BA39",
+        "BA40"
+      ],
+      "note": "Sulcus dividing superior (BA 7) and inferior (BA 39/40) parietal lobules."
+    },
+    "302": {
+      "primary": "BA7",
+      "also": [
+        "BA39",
+        "BA40"
+      ],
+      "note": "Sulcus dividing superior (BA 7) and inferior (BA 39/40) parietal lobules."
+    },
+    "303": {
+      "primary": "BA11",
+      "also": [
+        "BA12"
+      ],
+      "note": "Groove separating gyrus rectus from medial orbital gyrus."
+    },
+    "304": {
+      "primary": "BA11",
+      "also": [
+        "BA12"
+      ],
+      "note": "Groove separating gyrus rectus from medial orbital gyrus."
+    },
+    "305": {
+      "primary": "BA44",
+      "also": [
+        "BA6"
+      ],
+      "note": "Left hemisphere = posterior Broca area (expressive speech)."
+    },
+    "306": {
+      "primary": "BA44",
+      "also": [
+        "BA6"
+      ],
+      "note": "Left hemisphere = posterior Broca area (expressive speech)."
+    },
+    "307": {
+      "primary": "BA6",
+      "also": [
+        "BA4"
+      ],
+      "note": "Anterior medial boundary of the paracentral lobule (SMA margin)."
+    },
+    "308": {
+      "primary": "BA6",
+      "also": [
+        "BA4"
+      ],
+      "note": "Anterior medial boundary of the paracentral lobule (SMA margin)."
+    },
+    "309": {
+      "primary": null,
+      "also": [
+        "BA7",
+        "BA18",
+        "BA19"
+      ],
+      "note": "Boundary sulcus dividing parietal lobe (BA 7) from occipital lobe (BA 18/19)."
+    },
+    "310": {
+      "primary": null,
+      "also": [
+        "BA7",
+        "BA18",
+        "BA19"
+      ],
+      "note": "Boundary sulcus dividing parietal lobe (BA 7) from occipital lobe (BA 18/19)."
+    },
+    "314": {
+      "primary": "BA2",
+      "also": [
+        "BA5",
+        "BA40"
+      ],
+      "note": "Boundary sulcus directly posterior to postcentral gyrus (BA 2)."
+    },
+    "315": {
+      "primary": "BA2",
+      "also": [
+        "BA5",
+        "BA40"
+      ],
+      "note": "Boundary sulcus directly posterior to postcentral gyrus (BA 2)."
+    },
+    "319": {
+      "primary": "BA6",
+      "also": [
+        "BA44"
+      ],
+      "note": "Separates ventral premotor / posterior Broca (BA 6/44) from ventral primary motor cortex (BA 4)."
+    },
+    "320": {
+      "primary": "BA6",
+      "also": [
+        "BA44"
+      ],
+      "note": "Separates ventral premotor / posterior Broca (BA 6/44) from ventral primary motor cortex (BA 4)."
+    },
+    "321": {
+      "primary": "BA6",
+      "also": [
+        "BA8"
+      ],
+      "note": "Separates premotor/FEF cortex (BA 6/8) from primary motor cortex (BA 4)."
+    },
+    "322": {
+      "primary": "BA6",
+      "also": [
+        "BA8"
+      ],
+      "note": "Separates premotor/FEF cortex (BA 6/8) from primary motor cortex (BA 4)."
+    },
+    "335": {
+      "primary": "BA11",
+      "also": [
+        "BA12",
+        "BA25"
+      ],
+      "note": "Medial orbital gyrus; BA 12 nomenclature differs between Brodmann 1909 and modern Walker 47/12."
+    },
+    "336": {
+      "primary": "BA11",
+      "also": [
+        "BA12",
+        "BA25"
+      ],
+      "note": "Medial orbital gyrus; BA 12 nomenclature differs between Brodmann 1909 and modern Walker 47/12."
+    },
+    "342": {
+      "primary": "BA31",
+      "also": [
+        "BA7"
+      ],
+      "note": "Boundary sulcus between precuneus (BA 7) and dorsal posterior cingulate (BA 31)."
+    },
+    "343": {
+      "primary": "BA31",
+      "also": [
+        "BA7"
+      ],
+      "note": "Boundary sulcus between precuneus (BA 7) and dorsal posterior cingulate (BA 31)."
+    },
+    "348": {
+      "primary": "BA39",
+      "also": [
+        "BA40"
+      ],
+      "note": "Small sulcus separating supramarginal (BA 40) and angular (BA 39) gyri."
+    },
+    "349": {
+      "primary": "BA39",
+      "also": [
+        "BA40"
+      ],
+      "note": "Small sulcus separating supramarginal (BA 40) and angular (BA 39) gyri."
+    },
+    "359": {
+      "primary": "BA6",
+      "also": [
+        "BA8",
+        "BA9"
+      ],
+      "note": "Posterior/medial wall houses SMA (BA 6); middle/anterior spans BA 8 (FEF margin) and medial BA 9."
+    },
+    "360": {
+      "primary": "BA6",
+      "also": [
+        "BA8",
+        "BA9"
+      ],
+      "note": "Posterior/medial wall houses SMA (BA 6); middle/anterior spans BA 8 (FEF margin) and medial BA 9."
+    },
+    "361": {
+      "primary": "BA8",
+      "also": [
+        "BA9",
+        "BA6"
+      ],
+      "note": "Boundary sulcus; junction with superior precentral sulcus marks human frontal eye field (BA 8)."
+    },
+    "362": {
+      "primary": "BA8",
+      "also": [
+        "BA9",
+        "BA6"
+      ],
+      "note": "Boundary sulcus; junction with superior precentral sulcus marks human frontal eye field (BA 8)."
+    },
+    "369": {
+      "primary": "BA19",
+      "also": [
+        "BA18"
+      ]
+    },
+    "370": {
+      "primary": "BA19",
+      "also": [
+        "BA18"
+      ]
+    },
+    "371": {
+      "primary": "BA7",
+      "also": [
+        "BA5"
+      ],
+      "note": "Anterior edge is BA 5 (somatosensory association); main/posterior lobule is BA 7 (visuospatial)."
+    },
+    "372": {
+      "primary": "BA7",
+      "also": [
+        "BA5"
+      ],
+      "note": "Anterior edge is BA 5 (somatosensory association); main/posterior lobule is BA 7 (visuospatial)."
+    },
+    "380": {
+      "primary": "BA22",
+      "also": [
+        "BA42"
+      ],
+      "note": "Dominant posterior STG = Wernicke receptive language area."
+    },
+    "381": {
+      "primary": "BA22",
+      "also": [
+        "BA42"
+      ],
+      "note": "Dominant posterior STG = Wernicke receptive language area."
+    },
+    "382": {
+      "primary": "BA22",
+      "also": [
+        "BA21"
+      ],
+      "note": "Boundary sulcus between STG (BA 22) and MTG (BA 21); social/gaze/audiovisual integration."
+    },
+    "383": {
+      "primary": "BA22",
+      "also": [
+        "BA21"
+      ],
+      "note": "Boundary sulcus between STG (BA 22) and MTG (BA 21); social/gaze/audiovisual integration."
+    },
+    "386": {
+      "primary": "BA40",
+      "also": [
+        "BA39"
+      ]
+    },
+    "387": {
+      "primary": "BA40",
+      "also": [
+        "BA39"
+      ]
+    },
+    "390": {
+      "primary": "BA42",
+      "also": [
+        "BA22",
+        "BA52"
+      ],
+      "note": "Planum temporale behind Heschl gyrus; typically larger on the left (Wernicke network)."
+    },
+    "391": {
+      "primary": "BA42",
+      "also": [
+        "BA22",
+        "BA52"
+      ],
+      "note": "Planum temporale behind Heschl gyrus; typically larger on the left (Wernicke network)."
+    },
+    "392": {
+      "primary": "BA38",
+      "also": [
+        "BA20",
+        "BA21"
+      ]
+    },
+    "393": {
+      "primary": "BA38",
+      "also": [
+        "BA20",
+        "BA21"
+      ]
+    },
+    "399": {
+      "primary": "BA10",
+      "also": [
+        "BA9"
+      ]
+    },
+    "400": {
+      "primary": "BA10",
+      "also": [
+        "BA9"
+      ]
+    },
+    "401": {
+      "primary": "BA19",
+      "also": [
+        "BA18"
+      ]
+    },
+    "402": {
+      "primary": "BA19",
+      "also": [
+        "BA18"
+      ]
+    },
+    "405": {
+      "primary": "BA41",
+      "also": [
+        "BA42",
+        "BA52"
+      ],
+      "note": "Heschl gyri buried in Sylvian fissure: anterior = BA 41 (A1, schematic marker ba41); posterior = BA 42; medial junction = BA 52."
+    },
+    "406": {
+      "primary": "BA41",
+      "also": [
+        "BA42",
+        "BA52"
+      ],
+      "note": "Heschl gyri buried in Sylvian fissure: anterior = BA 41 (A1, schematic marker ba41); posterior = BA 42; medial junction = BA 52."
+    },
+    "407": {
+      "primary": "BA45",
+      "also": [
+        "BA44",
+        "BA47"
+      ],
+      "note": "Left hemisphere = anterior Broca area."
+    },
+    "408": {
+      "primary": "BA45",
+      "also": [
+        "BA44",
+        "BA47"
+      ],
+      "note": "Left hemisphere = anterior Broca area."
+    }
+  }
+}

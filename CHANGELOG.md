@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased — Brodmann Areas mode (52 areas, grouped colouring & hover card)
+
+### Added
+- **Data & mapping:** `public/data/brain-atlas/broadmann.json` (canonical 1–52 catalogue with plain + resident functions, cytoarchitecture, connections, clinical pearls, exam traps, sourceIds, `presentInHuman: false` notes, and approximate flags), `scripts/build-broadmann-mapping.mjs` generator, and `public/data/brain-atlas/broadmann-mapping.json` (all 128 cortex manifest nodes mapped many-to-many with 3 boundary sulci left `primary: null`).
+- **Viewer colour mode (`src/viewer.js`):** `BRODMANN_GROUP_COLORS` (11 colourblind-safer functional groups), `setBrodmannColorMode` / `isBroadmannColorMode` / `highlightBroadmannGroup` mutually exclusive with Lobe and Function colour modes, graceful `Promise.allSettled` degradation on fetch failure, `anat.broadmann` attachment (left `null` on fallback meshes), and exact BA search tokens (`BA4`, `BA 4`, `Brodmann 4`, `area 17`).
+- **Schematic sulcus pins (`public/data/content/markers.json`):** added `ba17`, `ba3`, and `ba41` pins badged as schematic markers, visible when Brodmann mode or Labels is on.
+- **Hover card & Inspector (`src/structure-medical.js`, `src/app.js`, `src/styles/atlas.css`):** Brodmann-first hover card top block (shown **only** when Brodmann colour mode is ON; unchanged when OFF; works automatically with Hand Point), depth-aware hover cache key, `#inspector-brodmann-slot` detailing every BA sharing a gyrus with evidence badges/sources and the honesty line (`"approximate — gyrus ≠ Brodmann boundary"`).
+- **UI & navigation (`index.html`, `src/app.js`):** `#btn-broadmann-colors` + interactive `#ba-legend` group filter inside View & Model, `Brodmann (52)` dock tab (`#panel-brodmann`) with searchable lobe-grouped browse list (non-human areas disabled), search auto-enabling Brodmann mode, and `#ba=<id>` deep-link hash support.
+
 ## Unreleased — Slim, translucent bottom dock (no longer covers the brain)
 
 ### Changed

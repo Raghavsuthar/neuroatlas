@@ -10,6 +10,8 @@ const MODEL_URL = `${ASSET_BASE}data/brain-atlas/models/brain.glb`;
 const MANIFEST_URL = `${ASSET_BASE}data/brain-atlas/models/manifest.json`;
 const FUNCTIONS_URL = `${ASSET_BASE}data/brain-atlas/functions.json`;
 const FUNC_SYS_URL = `${ASSET_BASE}data/brain-atlas/function-systems.json`;
+const BROADMANN_URL = `${ASSET_BASE}data/brain-atlas/broadmann.json`;
+const BROADMANN_MAP_URL = `${ASSET_BASE}data/brain-atlas/broadmann-mapping.json`;
 const MARKERS_URL = `${ASSET_BASE}data/content/markers.json`;
 const FALLBACK_URL = `${ASSET_BASE}data/brain-atlas/procedural-fallback.json`;
 const DRACO_PATH = `${ASSET_BASE}vendor/draco/`;
@@ -36,6 +38,34 @@ export const LOBE_COLORS = {
   'Occipital lobe': 0x9a6ac9,
   'Limbic lobe': 0xe0b341,
   Insula: 0x14b8a6,
+};
+
+export const BRODMANN_GROUP_COLORS = {
+  motor: 0xcc4e32,
+  premotor_fef: 0xd9891e,
+  prefrontal: 0xdfbd3e,
+  somatosensory: 0x2b8c6b,
+  parietal: 0x3d76b8,
+  visual: 0x6b4ea8,
+  auditory: 0x2ea0bd,
+  language: 0xc2467c,
+  temporal: 0x6e993a,
+  limbic: 0x8f5e3e,
+  insular: 0x556b7d,
+};
+
+export const BRODMANN_GROUP_LABELS = {
+  motor: 'Motor (BA 4, 6)',
+  premotor_fef: 'Eye Fields (BA 8)',
+  prefrontal: 'Prefrontal / Executive (BA 9–12, 46, 47)',
+  somatosensory: 'Somatosensory & Taste (BA 1–3, 5, 43)',
+  parietal: 'Parietal Association (BA 7)',
+  visual: 'Visual (BA 17–19)',
+  auditory: 'Auditory (BA 41, 42, 52)',
+  language: 'Language (BA 22, 39, 40, 44, 45)',
+  temporal: 'Temporal Association (BA 20, 21, 37, 38)',
+  limbic: 'Limbic & Cingulate (BA 23–25, 27–36, 48)',
+  insular: 'Insular & Transitional (BA 13–16, 26)',
 };
 
 function detectSoftwareGl() {
@@ -151,6 +181,9 @@ export function createBrainViewer({ mountEl, labelsLayerEl, onSelectStructure, o
   let manifest = null;
   let functionsMap = {};
   let funcSystems = null;
+  let broadmannData = null;
+  let broadmannById = new Map();
+  let broadmannMapping = null;
   let markerDefs = [];
   let anatomyMeshes = [];
   let searchEntries = [];
@@ -170,6 +203,7 @@ export function createBrainViewer({ mountEl, labelsLayerEl, onSelectStructure, o
   let hemisphereMode = 'both';
   let lobeColorMode = false;
   let funcColorMode = false;
+  let broadmannColorMode = false;
   let labelsVisible = false;
   let explodeTarget = 0;
   let explodeCurrent = 0;
@@ -190,6 +224,7 @@ export function createBrainViewer({ mountEl, labelsLayerEl, onSelectStructure, o
   const baseMats = new Map();
   const lobeMats = new Map();
   const funcMats = new Map();
+  const broadmannMats = new Map();
   const backCapMats = new Map();
   const dynamicMats = new Set();
 
@@ -249,6 +284,15 @@ export function createBrainViewer({ mountEl, labelsLayerEl, onSelectStructure, o
       funcMats.set(sysId, makeTissueMaterial(col, 0.48, 0.92, false));
     }
     return funcMats.get(sysId);
+  }
+
+  function getBroadmannMat(group) {
+    if (!broadmannMats.has(group)) {
+      const col = BRODMANN_GROUP_COLORS[group] || 0x8a7f6d;
+      const op = systemState.cortex ? systemState.cortex.opacity : 0.88;
+      broadmannMats.set(group, makeTissueMaterial(col, 0.48, op, true));
+    }
+    return broadmannMats.get(group);
   }
 
   const selectMat = makeTissueMaterial(0xb45309, 0.3, 1.0, false);
@@ -356,6 +400,16 @@ export function createBrainViewer({ mountEl, labelsLayerEl, onSelectStructure, o
       } else if (funcColorMode && anat.funcSystem) {
         mesh.material = getFuncMat(anat.funcSystem);
         mesh.renderOrder = 3;
+      } else if (broadmannColorMode && anat.broadmann?.primary) {
+        const baArea = broadmannById.get(anat.broadmann.primary);
+        const grp = baArea?.group;
+        if (grp && BRODMANN_GROUP_COLORS[grp]) {
+          mesh.material = getBroadmannMat(grp);
+          mesh.renderOrder = 4;
+        } else {
+          mesh.material = getBaseMat(anat.cat);
+          mesh.renderOrder = anat.cat === 'cortex' || anat.cat === 'meninges_dura' ? 5 : 3;
+        }
       } else if (lobeColorMode && anat.cat === 'cortex' && LOBE_COLORS[anat.region]) {
         mesh.material = getLobeMat(anat.region);
         mesh.renderOrder = 4;
@@ -492,6 +546,7 @@ export function createBrainViewer({ mountEl, labelsLayerEl, onSelectStructure, o
         ta2: ['Brain', 'Cerebrum', 'Telencephalon'],
         summary: 'Procedural translucent cortical shell fallback.',
         inManifest: true,
+        broadmann: null,
       };
       modelRoot.add(mesh);
       anatomyMeshes.push(mesh);
@@ -540,6 +595,21 @@ export function createBrainViewer({ mountEl, labelsLayerEl, onSelectStructure, o
     searchEntries = anatomyMeshes.map((mesh) => {
       const a = mesh.userData.anat;
       const catLabel = (CATEGORY_META[a.cat] || {}).label || a.cat;
+      let baText = '';
+      let baPrimary = null;
+      let baAllIds = [];
+      if (a.broadmann) {
+        const ids = [a.broadmann.primary, ...(a.broadmann.also || [])].filter(Boolean);
+        baAllIds = ids.map((id) => String(id).toLowerCase());
+        if (a.broadmann.primary) baPrimary = String(a.broadmann.primary).toLowerCase();
+        baText = ids
+          .map((id) => {
+            const area = broadmannById.get(id);
+            const num = area ? area.number : String(id).replace(/^BA/i, '');
+            return `${id} ba ${num} brodmann ${num} area ${num} ${area?.name || ''}`;
+          })
+          .join(' ');
+      }
       return {
         mesh,
         id: String(a.id),
@@ -548,8 +618,10 @@ export function createBrainViewer({ mountEl, labelsLayerEl, onSelectStructure, o
         cat: a.cat,
         catLabel,
         region: a.region || '',
+        baPrimary,
+        baAllIds,
         labelFold: foldText(a.label),
-        hayFold: foldText(`${a.label} ${a.abbr || ''} ${a.region || ''} ${a.parent || ''} ${catLabel} ${a.side || ''}`),
+        hayFold: foldText(`${a.label} ${a.abbr || ''} ${a.region || ''} ${a.parent || ''} ${catLabel} ${a.side || ''} ${baText}`),
       };
     });
   }
@@ -559,17 +631,31 @@ export function createBrainViewer({ mountEl, labelsLayerEl, onSelectStructure, o
      ======================================================================= */
 
   async function loadPrimaryAtlas(onProgress) {
-    const [mRes, fRes, fsRes, mkRes] = await Promise.allSettled([
+    const [mRes, fRes, fsRes, mkRes, baRes, bamRes] = await Promise.allSettled([
       fetch(MANIFEST_URL).then((r) => (r.ok ? r.json() : null)),
       fetch(FUNCTIONS_URL).then((r) => (r.ok ? r.json() : {})),
       fetch(FUNC_SYS_URL).then((r) => (r.ok ? r.json() : null)),
       fetch(MARKERS_URL).then((r) => (r.ok ? r.json() : { markers: [] })),
+      fetch(BROADMANN_URL).then((r) => (r.ok ? r.json() : null)),
+      fetch(BROADMANN_MAP_URL).then((r) => (r.ok ? r.json() : null)),
     ]);
 
     manifest = mRes.status === 'fulfilled' ? mRes.value : null;
     functionsMap = fRes.status === 'fulfilled' && fRes.value ? fRes.value : {};
     funcSystems = fsRes.status === 'fulfilled' ? fsRes.value : null;
     markerDefs = mkRes.status === 'fulfilled' && mkRes.value ? mkRes.value.markers || [] : [];
+
+    broadmannData = baRes.status === 'fulfilled' && baRes.value ? baRes.value : null;
+    broadmannMapping = bamRes.status === 'fulfilled' && bamRes.value ? bamRes.value : null;
+    broadmannById = new Map();
+    if (broadmannData?.areas) {
+      for (const area of broadmannData.areas) broadmannById.set(area.id, area);
+    } else {
+      console.warn('Brodmann data (broadmann.json) unavailable — Brodmann mode degraded silently.');
+    }
+    if (!broadmannMapping?.meshIdToAreas) {
+      console.warn('Brodmann mapping (broadmann-mapping.json) unavailable — Brodmann mode degraded silently.');
+    }
 
     const manifestById = new Map();
     if (manifest?.nodes) {
@@ -633,6 +719,7 @@ export function createBrainViewer({ mountEl, labelsLayerEl, onSelectStructure, o
         };
         anat.funcSystem = resolveFunctionSystem(anat);
         anat.summary = functionsMap[String(id)] || null;
+        anat.broadmann = cat === 'cortex' ? broadmannMapping?.meshIdToAreas?.[String(id)] || null : null;
 
         obj.material = getBaseMat(cat);
         obj.userData.anat = anat;
@@ -1077,6 +1164,44 @@ export function createBrainViewer({ mountEl, labelsLayerEl, onSelectStructure, o
     rebuildLabelsDom();
   }
 
+  const baMarkerIds = ['ba17', 'ba3', 'ba41'];
+  const baMarkerGroup = new THREE.Group();
+  baMarkerGroup.name = 'brodmann-schematic-markers';
+  scene.add(baMarkerGroup);
+  let baMarkerScreenItems = [];
+
+  function syncBrodmannMarkers() {
+    while (baMarkerGroup.children.length) {
+      const child = baMarkerGroup.children.pop();
+      child.geometry?.dispose?.();
+      child.material?.dispose?.();
+    }
+    baMarkerScreenItems = [];
+    const show = (broadmannColorMode || labelsVisible) && !isProceduralFallback && Boolean(broadmannData);
+    if (!show) return;
+    const radius = Math.max(0.004, modelSize * 0.017);
+    for (const mid of baMarkerIds) {
+      const def = markerDefs.find((m) => m.id === mid);
+      if (!def) continue;
+      const pos = resolveMarkerPosition(def);
+      const areaId = mid.toUpperCase();
+      const grp = broadmannById.get(areaId)?.group;
+      const colorHex = (grp && BRODMANN_GROUP_COLORS[grp]) || 0xd97706;
+      const geo = new THREE.OctahedronGeometry(radius, 1);
+      const mat = new THREE.MeshStandardMaterial({
+        color: colorHex,
+        emissive: colorHex,
+        emissiveIntensity: 0.72,
+        roughness: 0.28,
+      });
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.position.copy(pos);
+      mesh.renderOrder = 10;
+      baMarkerGroup.add(mesh);
+      baMarkerScreenItems.push({ id: def.id, areaId, label: def.label, pos, note: def.note, anchorLabel: def.anchorAtlasLabel });
+    }
+  }
+
   function rebuildLabelsDom() {
     labelsLayerEl.innerHTML = '';
     labelDomEntries.length = 0;
@@ -1088,6 +1213,22 @@ export function createBrainViewer({ mountEl, labelsLayerEl, onSelectStructure, o
       btn.className = 'pin-label is-schematic';
       btn.textContent = mk.label;
       btn.title = mk.note;
+      labelsLayerEl.appendChild(btn);
+      labelDomEntries.push({ el: btn, pos: mk.pos, always: true });
+    }
+
+    // Brodmann schematic marker pins (ba17, ba3, ba41) — shown only when Brodmann mode or Labels is ON
+    for (const mk of baMarkerScreenItems) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pin-label is-schematic is-ba-schematic';
+      btn.textContent = mk.label;
+      btn.title = `${mk.note} (click to inspect ${mk.anchorLabel})`;
+      btn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        const meshes = findMeshesByLabels([mk.anchorLabel]);
+        if (meshes.length) selectMesh(meshes[0], { focus: true, pushHash: true });
+      });
       labelsLayerEl.appendChild(btn);
       labelDomEntries.push({ el: btn, pos: mk.pos, always: true });
     }
@@ -1354,14 +1495,66 @@ export function createBrainViewer({ mountEl, labelsLayerEl, onSelectStructure, o
       refreshMaterialsAndVisibility();
     },
     setLobeColorMode(on) {
-      lobeColorMode = on;
-      if (on) funcColorMode = false;
+      lobeColorMode = Boolean(on);
+      if (lobeColorMode) {
+        funcColorMode = false;
+        broadmannColorMode = false;
+      }
+      syncBrodmannMarkers();
       refreshMaterialsAndVisibility();
+      rebuildLabelsDom();
     },
     setFuncColorMode(on) {
-      funcColorMode = on;
-      if (on) lobeColorMode = false;
+      funcColorMode = Boolean(on);
+      if (funcColorMode) {
+        lobeColorMode = false;
+        broadmannColorMode = false;
+      }
+      syncBrodmannMarkers();
       refreshMaterialsAndVisibility();
+      rebuildLabelsDom();
+    },
+    setBrodmannColorMode(on) {
+      const canEnable = Boolean(broadmannData && broadmannMapping && !isProceduralFallback);
+      broadmannColorMode = Boolean(on) && canEnable;
+      if (broadmannColorMode) {
+        lobeColorMode = false;
+        funcColorMode = false;
+      }
+      syncBrodmannMarkers();
+      refreshMaterialsAndVisibility();
+      rebuildLabelsDom();
+      return broadmannColorMode;
+    },
+    isBroadmannColorMode: () => broadmannColorMode,
+    getBroadmannData: () => broadmannData,
+    getBroadmannMap: () => broadmannMapping,
+    getBroadmannById: () => broadmannById,
+    hasBroadmannSupport: () => Boolean(broadmannData && broadmannMapping && !isProceduralFallback),
+    highlightBroadmannGroup(groupId) {
+      highlightMap.clear();
+      circuitFocusSet = null;
+      isolatedSet = null;
+      if (!groupId || !broadmannData) {
+        refreshMaterialsAndVisibility();
+        return 0;
+      }
+      const colHex = BRODMANN_GROUP_COLORS[groupId] ? `#${BRODMANN_GROUP_COLORS[groupId].toString(16).padStart(6, '0')}` : '#0f766e';
+      const set = new Set();
+      let count = 0;
+      for (const mesh of anatomyMeshes) {
+        const primary = mesh.userData.anat?.broadmann?.primary;
+        if (!primary) continue;
+        const area = broadmannById.get(primary);
+        if (area?.group === groupId) {
+          set.add(mesh);
+          highlightMap.set(mesh, { colorHex: colHex });
+          count++;
+        }
+      }
+      circuitFocusSet = set;
+      refreshMaterialsAndVisibility();
+      return count;
     },
     setExplode(t) {
       explodeTarget = t;
@@ -1376,6 +1569,7 @@ export function createBrainViewer({ mountEl, labelsLayerEl, onSelectStructure, o
     },
     setLabelsVisible(on) {
       labelsVisible = Boolean(on);
+      syncBrodmannMarkers();
       rebuildLabelsDom();
     },
     setFocusMode(on) {
@@ -1404,13 +1598,19 @@ export function createBrainViewer({ mountEl, labelsLayerEl, onSelectStructure, o
     searchStructures(query, limit = 18) {
       const q = foldText(query);
       if (!q) return [];
+      const baQuery = q.match(/^(?:ba|brodmann(?:\s+area)?|area)\s*(\d{1,2})$/i);
+      const wantedBa = baQuery ? `ba${baQuery[1]}` : null;
+      const baPrimaryHits = [];
+      const baSecondaryHits = [];
       const exactPrefix = [];
       const contains = [];
       for (const e of searchEntries) {
-        if (e.labelFold.startsWith(q)) exactPrefix.push(e);
+        if (wantedBa && e.baPrimary === wantedBa) baPrimaryHits.push(e);
+        else if (wantedBa && e.baAllIds?.includes(wantedBa)) baSecondaryHits.push(e);
+        else if (e.labelFold.startsWith(q)) exactPrefix.push(e);
         else if (e.hayFold.includes(q)) contains.push(e);
       }
-      return [...exactPrefix, ...contains].slice(0, limit);
+      return [...baPrimaryHits, ...baSecondaryHits, ...exactPrefix, ...contains].slice(0, limit);
     },
     findMeshesByLabels,
     pickAt: (clientX, clientY) => pickAt(clientX, clientY),
