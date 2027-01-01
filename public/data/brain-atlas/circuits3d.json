@@ -1,5 +1,5 @@
 {
-  "_note": "Psychiatric & neuroanatomical pathways overlaid on the sourced 437-structure atlas. Every match substring corresponds to real labels in public/data/brain-atlas/models/manifest.json. Nuclei absent from the source model (e.g., VTA, dorsal/median raphe, locus coeruleus, NBM, RMTg, adrenal cortex) are transparently disclosed under omitted rather than approximated.",
+  "_note": "Psychiatric & neuroanatomical pathways overlaid on the sourced 437-structure atlas. Generated deterministically by scripts/build-circuits3d.mjs from public/data/clinical/circuits.json (single source of truth for route hops, transmitters, signs, teaching notes, and sourceIds). Edges are schematic directed curves between structure centroids — NOT tractography; real white-matter fibres curve through subcortical bundles. Nuclei absent from the source model are shown via existing schematic markers (vta, raphe-drn, lc) or transparently disclosed under omitted. Sign enum: excitatory | inhibitory | modulatory | unspecified.",
   "circuits": [
     {
       "id": "cstc_loop",
@@ -9,12 +9,154 @@
       "color": "#0284c7",
       "function": "Motor gating, executive filtering, obsessions and worry modulation.",
       "nodes": [
-        { "key": "dlpfc", "match": ["Middle frontal gyrus"] },
-        { "key": "ofc", "match": ["Orbital gyri", "Orbital part of inferior frontal gyrus"] },
-        { "key": "caudate_putamen", "match": ["Caudate nucleus", "Putamen"] },
-        { "key": "pallidum", "match": ["Globus pallidus external", "Globus pallidus internal"] },
-        { "key": "thalamus", "match": ["Anterior nuclei of thalamus", "Mediodorsal nucleus", "Ventral anterior nucleus", "Ventral laterodorsal nucleus", "Ventral lateroventral nucleus", "Intralaminar and lateral posterior nuclei"] },
-        { "key": "snc", "match": ["Substantia nigra"] }
+        {
+          "key": "dlpfc",
+          "match": [
+            "Middle frontal gyrus"
+          ],
+          "role": "hub"
+        },
+        {
+          "key": "ofc",
+          "match": [
+            "Orbital gyri",
+            "Orbital part of inferior frontal gyrus"
+          ],
+          "role": "origin"
+        },
+        {
+          "key": "caudate_putamen",
+          "match": [
+            "Caudate nucleus",
+            "Putamen"
+          ],
+          "role": "gate"
+        },
+        {
+          "key": "pallidum",
+          "match": [
+            "Globus pallidus external",
+            "Globus pallidus internal"
+          ],
+          "role": "brake"
+        },
+        {
+          "key": "thalamus",
+          "match": [
+            "Anterior nuclei of thalamus",
+            "Mediodorsal nucleus",
+            "Ventral anterior nucleus",
+            "Ventral laterodorsal nucleus",
+            "Ventral lateroventral nucleus",
+            "Intralaminar and lateral posterior nuclei"
+          ],
+          "role": "relay"
+        },
+        {
+          "key": "snc",
+          "match": [
+            "Substantia nigra"
+          ],
+          "role": "modulator"
+        }
+      ],
+      "edges": [
+        {
+          "from": "ofc",
+          "to": "caudate_putamen",
+          "transmitter": "Glutamate",
+          "sign": "excitatory",
+          "via": "Corticostriatal projection",
+          "routeStep": 1,
+          "teaching": "Initiates cognitive plans, error detection, or motor intention.",
+          "evidence": "established",
+          "sourceIds": [
+            "ocd-neurocircuit-taxonomy-2021",
+            "ocd-neuroablation-dbs-2019",
+            "ocd-morph-endophenotype-2015",
+            "duus-neuroanatomy"
+          ]
+        },
+        {
+          "from": "caudate_putamen",
+          "to": "pallidum",
+          "transmitter": "GABA",
+          "sign": "inhibitory",
+          "via": "Striatopallidal pathway",
+          "routeStep": 2,
+          "teaching": "Integrates cortical drive with dopaminergic modulation from SNc; gates direct vs indirect pathways.",
+          "evidence": "established",
+          "sourceIds": [
+            "ocd-neurocircuit-taxonomy-2021",
+            "ocd-neuroablation-dbs-2019",
+            "ocd-morph-endophenotype-2015",
+            "duus-neuroanatomy"
+          ]
+        },
+        {
+          "from": "pallidum",
+          "to": "thalamus",
+          "transmitter": "GABA",
+          "sign": "inhibitory",
+          "via": "Pallidothalamic tract (ansa/lenticular fasciculus)",
+          "routeStep": 3,
+          "teaching": "Acts as the basal ganglia brake on the thalamus (tonically active at rest).",
+          "evidence": "established",
+          "sourceIds": [
+            "ocd-neurocircuit-taxonomy-2021",
+            "ocd-neuroablation-dbs-2019",
+            "ocd-morph-endophenotype-2015",
+            "duus-neuroanatomy"
+          ]
+        },
+        {
+          "from": "thalamus",
+          "to": "dlpfc",
+          "transmitter": "Glutamate",
+          "sign": "excitatory",
+          "via": "Thalamocortical projection",
+          "routeStep": 4,
+          "teaching": "Relays gated cognitive, emotional, or motor signal back up to cortex.",
+          "evidence": "established",
+          "sourceIds": [
+            "ocd-neurocircuit-taxonomy-2021",
+            "ocd-neuroablation-dbs-2019",
+            "ocd-morph-endophenotype-2015",
+            "duus-neuroanatomy"
+          ]
+        },
+        {
+          "from": "dlpfc",
+          "to": "caudate_putamen",
+          "transmitter": "Glutamate",
+          "sign": "excitatory",
+          "via": "Feedback corticostriatal loop closure",
+          "routeStep": 5,
+          "teaching": "Closes the reverberating loop to update action selection or extinguish the worry signal.",
+          "evidence": "established",
+          "sourceIds": [
+            "ocd-neurocircuit-taxonomy-2021",
+            "ocd-neuroablation-dbs-2019",
+            "ocd-morph-endophenotype-2015",
+            "duus-neuroanatomy"
+          ]
+        },
+        {
+          "from": "snc",
+          "to": "caudate_putamen",
+          "transmitter": "Dopamine",
+          "sign": "modulatory",
+          "via": "diffuse projection",
+          "routeStep": 2,
+          "teaching": "Nigral SNc dopamine gates direct (D1 Gs) vs indirect (D2 Gi) striatal throughput.",
+          "evidence": "established",
+          "sourceIds": [
+            "ocd-neurocircuit-taxonomy-2021",
+            "ocd-neuroablation-dbs-2019",
+            "ocd-morph-endophenotype-2015",
+            "duus-neuroanatomy"
+          ]
+        }
       ],
       "omitted": []
     },
@@ -26,12 +168,148 @@
       "color": "#1d4ed8",
       "function": "Balances movement facilitation (D1 Go) vs suppression (D2 No-Go).",
       "nodes": [
-        { "key": "striatum", "match": ["Caudate nucleus", "Putamen"] },
-        { "key": "gpe", "match": ["Globus pallidus external"] },
-        { "key": "stn", "match": ["Subthalamic nucleus"] },
-        { "key": "gpi", "match": ["Globus pallidus internal"] },
-        { "key": "thalamus", "match": ["Ventral anterior nucleus", "Ventral lateroventral nucleus"] },
-        { "key": "snc", "match": ["Substantia nigra"] }
+        {
+          "key": "striatum",
+          "match": [
+            "Caudate nucleus",
+            "Putamen"
+          ],
+          "role": "gate"
+        },
+        {
+          "key": "gpe",
+          "match": [
+            "Globus pallidus external"
+          ],
+          "role": "relay"
+        },
+        {
+          "key": "stn",
+          "match": [
+            "Subthalamic nucleus"
+          ],
+          "role": "accelerator"
+        },
+        {
+          "key": "gpi",
+          "match": [
+            "Globus pallidus internal"
+          ],
+          "role": "brake"
+        },
+        {
+          "key": "thalamus",
+          "match": [
+            "Ventral anterior nucleus",
+            "Ventral lateroventral nucleus"
+          ],
+          "role": "output"
+        },
+        {
+          "key": "snc",
+          "match": [
+            "Substantia nigra"
+          ],
+          "role": "modulator"
+        }
+      ],
+      "edges": [
+        {
+          "from": "striatum",
+          "to": "gpi",
+          "transmitter": "GABA",
+          "sign": "inhibitory",
+          "via": "Direct (\"Go\") D1 striatopallidal tract",
+          "routeStep": 1,
+          "teaching": "Excited by nigral DA via D1 (Gs); shuts off the GPi brake so thalamus activates desired action.",
+          "evidence": "established",
+          "sourceIds": [
+            "duus-neuroanatomy",
+            "gray-anatomy-42",
+            "paxinos-human-brain-atlas",
+            "nord-farde-2011"
+          ]
+        },
+        {
+          "from": "striatum",
+          "to": "gpe",
+          "transmitter": "GABA",
+          "sign": "inhibitory",
+          "via": "Indirect (\"No-Go\") D2 striatopallidal tract",
+          "routeStep": 2,
+          "teaching": "Inhibited by nigral DA via D2 (Gi); when DA drops or is blocked, D2 MSNs over-fire and suppress GPe.",
+          "evidence": "established",
+          "sourceIds": [
+            "duus-neuroanatomy",
+            "gray-anatomy-42",
+            "paxinos-human-brain-atlas",
+            "nord-farde-2011"
+          ]
+        },
+        {
+          "from": "gpe",
+          "to": "stn",
+          "transmitter": "GABA",
+          "sign": "inhibitory",
+          "via": "Pallidosubthalamic projection",
+          "routeStep": 3,
+          "teaching": "Loss of GPe restraint lets STN fire strongly (STN lesion causes contralateral hemiballismus).",
+          "evidence": "established",
+          "sourceIds": [
+            "duus-neuroanatomy",
+            "gray-anatomy-42",
+            "paxinos-human-brain-atlas",
+            "nord-farde-2011"
+          ]
+        },
+        {
+          "from": "stn",
+          "to": "gpi",
+          "transmitter": "Glutamate",
+          "sign": "excitatory",
+          "via": "Subthalamopallidal projection",
+          "routeStep": 4,
+          "teaching": "STN excites GPi/SNr (\"brake pedal\") to clamp down thalamic motor output.",
+          "evidence": "established",
+          "sourceIds": [
+            "duus-neuroanatomy",
+            "gray-anatomy-42",
+            "paxinos-human-brain-atlas",
+            "nord-farde-2011"
+          ]
+        },
+        {
+          "from": "gpi",
+          "to": "thalamus",
+          "transmitter": "GABA",
+          "sign": "inhibitory",
+          "via": "Pallidothalamic output (GPi/SNr → VA/VL)",
+          "routeStep": 4,
+          "teaching": "GPi/SNr tonically inhibits VA/VL thalamus; direct D1 disinhibits, indirect D2 strengthens braking.",
+          "evidence": "established",
+          "sourceIds": [
+            "duus-neuroanatomy",
+            "gray-anatomy-42",
+            "paxinos-human-brain-atlas",
+            "nord-farde-2011"
+          ]
+        },
+        {
+          "from": "snc",
+          "to": "striatum",
+          "transmitter": "Dopamine",
+          "sign": "modulatory",
+          "via": "diffuse projection",
+          "routeStep": 1,
+          "teaching": "Nigral DA excites D1 Go MSNs (Gs) and inhibits D2 No-Go MSNs (Gi).",
+          "evidence": "established",
+          "sourceIds": [
+            "duus-neuroanatomy",
+            "gray-anatomy-42",
+            "paxinos-human-brain-atlas",
+            "nord-farde-2011"
+          ]
+        }
       ],
       "omitted": []
     },
@@ -43,11 +321,108 @@
       "color": "#be185d",
       "function": "Reinforcement, reward anticipation, incentive salience; positive psychotic symptoms.",
       "nodes": [
-        { "key": "accumbens", "match": ["Nucleus accumbens"] },
-        { "key": "amygdala", "match": ["Basolateral complex", "Central nucleus", "Lateral nucleus", "Corticomedial group"] },
-        { "key": "hippocampus", "match": ["Hippocampus"] }
+        {
+          "key": "vta",
+          "match": [
+            "Substantia nigra"
+          ],
+          "role": "schematic",
+          "markerId": "vta"
+        },
+        {
+          "key": "accumbens",
+          "match": [
+            "Nucleus accumbens"
+          ],
+          "role": "target"
+        },
+        {
+          "key": "amygdala",
+          "match": [
+            "Basolateral complex",
+            "Central nucleus",
+            "Lateral nucleus",
+            "Corticomedial group"
+          ],
+          "role": "target"
+        },
+        {
+          "key": "hippocampus",
+          "match": [
+            "Hippocampus"
+          ],
+          "role": "context"
+        }
       ],
-      "omitted": ["VTA (not segmented in source model)"]
+      "edges": [
+        {
+          "from": "vta",
+          "to": "accumbens",
+          "transmitter": "Dopamine",
+          "sign": "modulatory",
+          "via": "diffuse projection",
+          "routeStep": 2,
+          "teaching": "Primary target coding 'wanting' and reward prediction error; hyperactive DA signalling underlies delusions and hallucinations.",
+          "evidence": "established",
+          "sourceIds": [
+            "howes-kapur-2009",
+            "howes-2015",
+            "enigma-subcort-mega-2023",
+            "nord-farde-2011"
+          ]
+        },
+        {
+          "from": "vta",
+          "to": "amygdala",
+          "transmitter": "Dopamine",
+          "sign": "modulatory",
+          "via": "diffuse projection",
+          "routeStep": 3,
+          "teaching": "Binds emotional urgency to reward or threat cues, driving craving and affective psychosis.",
+          "evidence": "established",
+          "sourceIds": [
+            "howes-kapur-2009",
+            "howes-2015",
+            "enigma-subcort-mega-2023",
+            "nord-farde-2011"
+          ]
+        },
+        {
+          "from": "vta",
+          "to": "hippocampus",
+          "transmitter": "Dopamine",
+          "sign": "modulatory",
+          "via": "diffuse projection",
+          "routeStep": 4,
+          "teaching": "Associates salient cues with context; hippocampal over-drive in schizophrenia disinhibits VTA dopaminergic tone.",
+          "evidence": "established",
+          "sourceIds": [
+            "howes-kapur-2009",
+            "howes-2015",
+            "enigma-subcort-mega-2023",
+            "nord-farde-2011"
+          ]
+        },
+        {
+          "from": "hippocampus",
+          "to": "vta",
+          "transmitter": "Glutamate",
+          "sign": "unspecified",
+          "via": "Polysynaptic context feedback (schematic)",
+          "routeStep": 4,
+          "teaching": "Clinical route notes hippocampal overdrive can disinhibit VTA DA tone (direct sign/path not drawn as solid arrow from marker).",
+          "evidence": "established",
+          "sourceIds": [
+            "howes-kapur-2009",
+            "howes-2015",
+            "enigma-subcort-mega-2023",
+            "nord-farde-2011"
+          ]
+        }
+      ],
+      "omitted": [
+        "Hop 1: VTA (A10) has no segmented mesh — shown via existing schematic marker \"vta\" offset from Substantia nigra."
+      ]
     },
     {
       "id": "mesocortical_pathway",
@@ -57,10 +432,68 @@
       "color": "#4d7c0f",
       "function": "Working memory, executive drive; negative and cognitive symptoms.",
       "nodes": [
-        { "key": "dlpfc", "match": ["Middle frontal gyrus", "Superior frontal gyrus"] },
-        { "key": "vmpfc", "match": ["Straight gyrus (Gyrus rectus)", "Orbital gyri"] }
+        {
+          "key": "vta",
+          "match": [
+            "Substantia nigra"
+          ],
+          "role": "schematic",
+          "markerId": "vta"
+        },
+        {
+          "key": "dlpfc",
+          "match": [
+            "Middle frontal gyrus",
+            "Superior frontal gyrus"
+          ],
+          "role": "target"
+        },
+        {
+          "key": "vmpfc",
+          "match": [
+            "Straight gyrus (Gyrus rectus)",
+            "Orbital gyri"
+          ],
+          "role": "target"
+        }
       ],
-      "omitted": ["VTA (not segmented in source model)"]
+      "edges": [
+        {
+          "from": "vta",
+          "to": "dlpfc",
+          "transmitter": "Dopamine",
+          "sign": "modulatory",
+          "via": "diffuse projection",
+          "routeStep": 2,
+          "teaching": "Sustains working memory, set-shifting, and executive focus; hypoactivity yields cognitive deficits.",
+          "evidence": "established",
+          "sourceIds": [
+            "howes-kapur-2009",
+            "howes-2015",
+            "pgc3-2022",
+            "enigma-cross-disorder-2020"
+          ]
+        },
+        {
+          "from": "vta",
+          "to": "vmpfc",
+          "transmitter": "Dopamine",
+          "sign": "modulatory",
+          "via": "diffuse projection",
+          "routeStep": 3,
+          "teaching": "Regulates emotional expressiveness, social cognition, and mood; hypoactivity yields negative symptoms (avolition, alogia, flat affect).",
+          "evidence": "established",
+          "sourceIds": [
+            "howes-kapur-2009",
+            "howes-2015",
+            "pgc3-2022",
+            "enigma-cross-disorder-2020"
+          ]
+        }
+      ],
+      "omitted": [
+        "Hop 1: VTA (A10) has no segmented mesh — shown via existing schematic marker \"vta\" offset from Substantia nigra."
+      ]
     },
     {
       "id": "nigrostriatal_pathway",
@@ -70,12 +503,88 @@
       "color": "#0369a1",
       "function": "Extrapyramidal motor regulation and DA–ACh balance; drug-induced EPS.",
       "nodes": [
-        { "key": "snc", "match": ["Substantia nigra"] },
-        { "key": "caudate", "match": ["Caudate nucleus"] },
-        { "key": "putamen", "match": ["Putamen"] },
-        { "key": "gpi", "match": ["Globus pallidus internal"] }
+        {
+          "key": "snc",
+          "match": [
+            "Substantia nigra"
+          ],
+          "role": "origin"
+        },
+        {
+          "key": "caudate",
+          "match": [
+            "Caudate nucleus"
+          ],
+          "role": "target"
+        },
+        {
+          "key": "putamen",
+          "match": [
+            "Putamen"
+          ],
+          "role": "target"
+        },
+        {
+          "key": "gpi",
+          "match": [
+            "Globus pallidus internal"
+          ],
+          "role": "output"
+        }
       ],
-      "omitted": []
+      "edges": [
+        {
+          "from": "snc",
+          "to": "caudate",
+          "transmitter": "Dopamine",
+          "sign": "modulatory",
+          "via": "diffuse projection",
+          "routeStep": 2,
+          "teaching": "Links cortical planning with motor execution and procedural routines.",
+          "evidence": "established",
+          "sourceIds": [
+            "duus-neuroanatomy",
+            "gray-anatomy-42",
+            "paxinos-human-brain-atlas",
+            "nord-farde-2011"
+          ]
+        },
+        {
+          "from": "snc",
+          "to": "putamen",
+          "transmitter": "Dopamine",
+          "sign": "modulatory",
+          "via": "diffuse projection",
+          "routeStep": 3,
+          "teaching": "Excessive D2 occupancy precipitates tremor, rigidity, bradykinesia, and acute dystonia.",
+          "evidence": "established",
+          "sourceIds": [
+            "duus-neuroanatomy",
+            "gray-anatomy-42",
+            "paxinos-human-brain-atlas",
+            "nord-farde-2011"
+          ]
+        },
+        {
+          "from": "putamen",
+          "to": "gpi",
+          "transmitter": "GABA",
+          "sign": "inhibitory",
+          "via": "Striatopallidal output",
+          "routeStep": 4,
+          "teaching": "Relays final motor command suppression/release through VA/VL thalamus.",
+          "evidence": "established",
+          "sourceIds": [
+            "duus-neuroanatomy",
+            "gray-anatomy-42",
+            "paxinos-human-brain-atlas",
+            "nord-farde-2011"
+          ]
+        }
+      ],
+      "omitted": [
+        "Hop 1: SNc (A9) is the origin of nigrostriatal DA (represented by the Substantia nigra mesh)."
+      ]
     },
     {
       "id": "tuberoinfundibular_pathway",
@@ -85,11 +594,63 @@
       "color": "#9f1239",
       "function": "Tonic inhibition of anterior pituitary prolactin release.",
       "nodes": [
-        { "key": "tuberal", "match": ["Tuberal hypothalamus"] },
-        { "key": "neurohypo", "match": ["Neurohypophysis"] },
-        { "key": "adenohypo", "match": ["Adenohypophysis"] }
+        {
+          "key": "tuberal",
+          "match": [
+            "Tuberal hypothalamus"
+          ],
+          "role": "origin"
+        },
+        {
+          "key": "neurohypo",
+          "match": [
+            "Neurohypophysis"
+          ],
+          "role": "relay"
+        },
+        {
+          "key": "adenohypo",
+          "match": [
+            "Adenohypophysis"
+          ],
+          "role": "target"
+        }
       ],
-      "omitted": []
+      "edges": [
+        {
+          "from": "tuberal",
+          "to": "neurohypo",
+          "transmitter": "Dopamine",
+          "sign": "modulatory",
+          "via": "Hypophyseal portal blood transport",
+          "routeStep": 2,
+          "teaching": "Delivers DA across the pituitary stalk directly to lactotrophs outside the BBB.",
+          "evidence": "established",
+          "sourceIds": [
+            "duus-neuroanatomy",
+            "paxinos-human-brain-atlas",
+            "iuphar"
+          ]
+        },
+        {
+          "from": "neurohypo",
+          "to": "adenohypo",
+          "transmitter": "Dopamine",
+          "sign": "inhibitory",
+          "via": "Portal capillary delivery to lactotrophs",
+          "routeStep": 3,
+          "teaching": "D2 blockade removes the brake → hyperprolactinemia → suppresses hypothalamic GnRH → hypogonadism.",
+          "evidence": "established",
+          "sourceIds": [
+            "duus-neuroanatomy",
+            "paxinos-human-brain-atlas",
+            "iuphar"
+          ]
+        }
+      ],
+      "omitted": [
+        "Hop 1: Arcuate nucleus (A12) lies inside the Tuberal hypothalamus mesh."
+      ]
     },
     {
       "id": "serotonergic_raphe_pathway",
@@ -99,15 +660,174 @@
       "color": "#a21caf",
       "function": "Mood, anxiety, OCD, appetite, sleep, and pain/sexual modulation.",
       "nodes": [
-        { "key": "dlpfc", "match": ["Middle frontal gyrus"] },
-        { "key": "ofc", "match": ["Orbital gyri"] },
-        { "key": "striatum", "match": ["Caudate nucleus"] },
-        { "key": "amygdala", "match": ["Basolateral complex"] },
-        { "key": "hippocampus", "match": ["Hippocampus"] },
-        { "key": "insula", "match": ["Insula (Subcentral gyrus and ant. and post. sulci)"] },
-        { "key": "hypothalamus", "match": ["Anterior hypothalamus"] }
+        {
+          "key": "raphe",
+          "match": [
+            "Midbrain"
+          ],
+          "role": "schematic",
+          "markerId": "raphe-drn"
+        },
+        {
+          "key": "dlpfc",
+          "match": [
+            "Middle frontal gyrus"
+          ]
+        },
+        {
+          "key": "ofc",
+          "match": [
+            "Orbital gyri"
+          ]
+        },
+        {
+          "key": "striatum",
+          "match": [
+            "Caudate nucleus"
+          ]
+        },
+        {
+          "key": "amygdala",
+          "match": [
+            "Basolateral complex"
+          ]
+        },
+        {
+          "key": "hippocampus",
+          "match": [
+            "Hippocampus"
+          ]
+        },
+        {
+          "key": "insula",
+          "match": [
+            "Insula (Subcentral gyrus and ant. and post. sulci)"
+          ]
+        },
+        {
+          "key": "hypothalamus",
+          "match": [
+            "Anterior hypothalamus"
+          ]
+        }
       ],
-      "omitted": ["Dorsal & Median Raphe nuclei (not segmented in source model)"]
+      "edges": [
+        {
+          "from": "raphe",
+          "to": "dlpfc",
+          "transmitter": "Serotonin",
+          "sign": "modulatory",
+          "via": "diffuse projection",
+          "routeStep": 2,
+          "teaching": "Therapeutic locus for MDD and GAD; also mediates cortical DA/NE fine-tuning via 5-HT2A/2C.",
+          "evidence": "established",
+          "sourceIds": [
+            "iuphar",
+            "paxinos-human-brain-atlas",
+            "hansen-2022",
+            "wfsbp-anxiety-2023"
+          ]
+        },
+        {
+          "from": "raphe",
+          "to": "ofc",
+          "transmitter": "Serotonin",
+          "sign": "modulatory",
+          "via": "diffuse projection",
+          "routeStep": 2,
+          "teaching": "Therapeutic locus for MDD and GAD; also mediates cortical DA/NE fine-tuning via 5-HT2A/2C.",
+          "evidence": "established",
+          "sourceIds": [
+            "iuphar",
+            "paxinos-human-brain-atlas",
+            "hansen-2022",
+            "wfsbp-anxiety-2023"
+          ]
+        },
+        {
+          "from": "raphe",
+          "to": "striatum",
+          "transmitter": "Serotonin",
+          "sign": "modulatory",
+          "via": "diffuse projection",
+          "routeStep": 3,
+          "teaching": "Dampens compulsive rituals in OCD; excess 5-HT2A tone inhibits DA → SSRI-related akathisia/restlessness or tremor.",
+          "evidence": "established",
+          "sourceIds": [
+            "iuphar",
+            "paxinos-human-brain-atlas",
+            "hansen-2022",
+            "wfsbp-anxiety-2023"
+          ]
+        },
+        {
+          "from": "raphe",
+          "to": "amygdala",
+          "transmitter": "Serotonin",
+          "sign": "modulatory",
+          "via": "diffuse projection",
+          "routeStep": 4,
+          "teaching": "Reduces panic, social anxiety, and fear reactivity; promotes hippocampal BDNF/neurogenesis over weeks.",
+          "evidence": "established",
+          "sourceIds": [
+            "iuphar",
+            "paxinos-human-brain-atlas",
+            "hansen-2022",
+            "wfsbp-anxiety-2023"
+          ]
+        },
+        {
+          "from": "raphe",
+          "to": "hippocampus",
+          "transmitter": "Serotonin",
+          "sign": "modulatory",
+          "via": "diffuse projection",
+          "routeStep": 4,
+          "teaching": "Reduces panic, social anxiety, and fear reactivity; promotes hippocampal BDNF/neurogenesis over weeks.",
+          "evidence": "established",
+          "sourceIds": [
+            "iuphar",
+            "paxinos-human-brain-atlas",
+            "hansen-2022",
+            "wfsbp-anxiety-2023"
+          ]
+        },
+        {
+          "from": "raphe",
+          "to": "insula",
+          "transmitter": "Serotonin",
+          "sign": "modulatory",
+          "via": "diffuse projection",
+          "routeStep": 2,
+          "teaching": "Ascending 5-HT modulates insular interoception and visceral anxiety.",
+          "evidence": "established",
+          "sourceIds": [
+            "iuphar",
+            "paxinos-human-brain-atlas",
+            "hansen-2022",
+            "wfsbp-anxiety-2023"
+          ]
+        },
+        {
+          "from": "raphe",
+          "to": "hypothalamus",
+          "transmitter": "Serotonin",
+          "sign": "modulatory",
+          "via": "diffuse projection",
+          "routeStep": 5,
+          "teaching": "Appetite satiety (2C), sleep fragmentation (2A), descending pain inhibition, and delayed orgasm/anorgasmia (2A in spinal cord).",
+          "evidence": "established",
+          "sourceIds": [
+            "iuphar",
+            "paxinos-human-brain-atlas",
+            "hansen-2022",
+            "wfsbp-anxiety-2023"
+          ]
+        }
+      ],
+      "omitted": [
+        "Hop 1: Dorsal & median raphe nuclei have no segmented mesh — Dorsal raphe is shown via existing schematic marker \"raphe-drn\"."
+      ]
     },
     {
       "id": "noradrenergic_lc_pathway",
@@ -117,14 +837,151 @@
       "color": "#c2410c",
       "function": "Arousal, vigilance, inverted-U focus, PTSD hyperarousal, and pain gating.",
       "nodes": [
-        { "key": "pons", "match": ["Pons"] },
-        { "key": "thalamus", "match": ["Mediodorsal nucleus"] },
-        { "key": "dacc", "match": ["Cingulate gyrus and sulcus (Middle anterior part)"] },
-        { "key": "dlpfc", "match": ["Middle frontal gyrus"] },
-        { "key": "amygdala", "match": ["Basolateral complex"] },
-        { "key": "hippocampus", "match": ["Hippocampus"] }
+        {
+          "key": "lc",
+          "match": [
+            "Pons"
+          ],
+          "role": "schematic",
+          "markerId": "lc"
+        },
+        {
+          "key": "pons",
+          "match": [
+            "Pons"
+          ],
+          "role": "anchor"
+        },
+        {
+          "key": "thalamus",
+          "match": [
+            "Mediodorsal nucleus"
+          ]
+        },
+        {
+          "key": "dacc",
+          "match": [
+            "Cingulate gyrus and sulcus (Middle anterior part)"
+          ]
+        },
+        {
+          "key": "dlpfc",
+          "match": [
+            "Middle frontal gyrus"
+          ]
+        },
+        {
+          "key": "amygdala",
+          "match": [
+            "Basolateral complex"
+          ]
+        },
+        {
+          "key": "hippocampus",
+          "match": [
+            "Hippocampus"
+          ]
+        }
       ],
-      "omitted": ["Locus coeruleus nucleus itself (represented by dorsal Pons)"]
+      "edges": [
+        {
+          "from": "lc",
+          "to": "pons",
+          "transmitter": "Norepinephrine",
+          "sign": "modulatory",
+          "via": "Schematic origin inside dorsal Pons",
+          "routeStep": 1,
+          "teaching": "Fires lowest in sleep, tonic in wakefulness, phasic bursts to novel/salient stimuli (LC nucleus itself unsegmented in source mesh).",
+          "evidence": "established",
+          "sourceIds": [
+            "iuphar",
+            "paxinos-human-brain-atlas",
+            "wfsbp-anxiety-2023",
+            "nice-ng87"
+          ]
+        },
+        {
+          "from": "lc",
+          "to": "dlpfc",
+          "transmitter": "Norepinephrine",
+          "sign": "modulatory",
+          "via": "diffuse projection",
+          "routeStep": 2,
+          "teaching": "Closes HCN channels on dendritic spines to strengthen working memory and filter distractions in ADHD.",
+          "evidence": "established",
+          "sourceIds": [
+            "iuphar",
+            "paxinos-human-brain-atlas",
+            "wfsbp-anxiety-2023",
+            "nice-ng87"
+          ]
+        },
+        {
+          "from": "lc",
+          "to": "amygdala",
+          "transmitter": "Norepinephrine",
+          "sign": "modulatory",
+          "via": "diffuse projection",
+          "routeStep": 3,
+          "teaching": "Drives autonomic hyperarousal, exaggerated startle, and emotional engraving of traumatic memories in PTSD.",
+          "evidence": "established",
+          "sourceIds": [
+            "iuphar",
+            "paxinos-human-brain-atlas",
+            "wfsbp-anxiety-2023",
+            "nice-ng87"
+          ]
+        },
+        {
+          "from": "lc",
+          "to": "hippocampus",
+          "transmitter": "Norepinephrine",
+          "sign": "modulatory",
+          "via": "diffuse projection",
+          "routeStep": 3,
+          "teaching": "Drives autonomic hyperarousal, exaggerated startle, and emotional engraving of traumatic memories in PTSD.",
+          "evidence": "established",
+          "sourceIds": [
+            "iuphar",
+            "paxinos-human-brain-atlas",
+            "wfsbp-anxiety-2023",
+            "nice-ng87"
+          ]
+        },
+        {
+          "from": "lc",
+          "to": "dacc",
+          "transmitter": "Norepinephrine",
+          "sign": "modulatory",
+          "via": "diffuse projection",
+          "routeStep": 4,
+          "teaching": "Shifts Salience Network into alert mode; links with autonomic outflow in panic attacks.",
+          "evidence": "established",
+          "sourceIds": [
+            "iuphar",
+            "paxinos-human-brain-atlas",
+            "wfsbp-anxiety-2023",
+            "nice-ng87"
+          ]
+        },
+        {
+          "from": "lc",
+          "to": "thalamus",
+          "transmitter": "Norepinephrine",
+          "sign": "modulatory",
+          "via": "diffuse projection",
+          "routeStep": 4,
+          "teaching": "Shifts Salience Network into alert mode; links with autonomic outflow in panic attacks.",
+          "evidence": "established",
+          "sourceIds": [
+            "iuphar",
+            "paxinos-human-brain-atlas",
+            "wfsbp-anxiety-2023",
+            "nice-ng87"
+          ]
+        }
+      ],
+      "omitted": []
     },
     {
       "id": "cholinergic_memory_arousal",
@@ -134,14 +991,115 @@
       "color": "#15803d",
       "function": "Cortical arousal, episodic memory theta rhythm, REM sleep, DA–ACh balance.",
       "nodes": [
-        { "key": "septal", "match": ["Septal nuclei"] },
-        { "key": "fornix", "match": ["Fornix"] },
-        { "key": "hippocampus", "match": ["Hippocampus"] },
-        { "key": "thalamus", "match": ["Mediodorsal nucleus"] },
-        { "key": "dlpfc", "match": ["Middle frontal gyrus"] },
-        { "key": "caudate", "match": ["Caudate nucleus"] }
+        {
+          "key": "septal",
+          "match": [
+            "Septal nuclei"
+          ],
+          "role": "origin"
+        },
+        {
+          "key": "fornix",
+          "match": [
+            "Fornix"
+          ],
+          "role": "tract"
+        },
+        {
+          "key": "hippocampus",
+          "match": [
+            "Hippocampus"
+          ],
+          "role": "target"
+        },
+        {
+          "key": "thalamus",
+          "match": [
+            "Mediodorsal nucleus"
+          ],
+          "role": "relay"
+        },
+        {
+          "key": "dlpfc",
+          "match": [
+            "Middle frontal gyrus"
+          ],
+          "role": "target"
+        },
+        {
+          "key": "caudate",
+          "match": [
+            "Caudate nucleus"
+          ],
+          "role": "interneuron"
+        }
       ],
-      "omitted": ["Nucleus Basalis of Meynert & PPT/LDT (not segmented in source model)"]
+      "edges": [
+        {
+          "from": "septal",
+          "to": "fornix",
+          "transmitter": "Acetylcholine",
+          "sign": "modulatory",
+          "via": "Septohippocampal bundle (fornix)",
+          "routeStep": 2,
+          "teaching": "Generates hippocampal theta rhythm essential for encoding new episodic memories via the fornix.",
+          "evidence": "established",
+          "sourceIds": [
+            "iuphar",
+            "paxinos-human-brain-atlas",
+            "duus-neuroanatomy"
+          ]
+        },
+        {
+          "from": "fornix",
+          "to": "hippocampus",
+          "transmitter": "Acetylcholine",
+          "sign": "modulatory",
+          "via": "Fornix → hippocampal theta rhythm",
+          "routeStep": 2,
+          "teaching": "Generates hippocampal theta rhythm essential for encoding new episodic memories via the fornix.",
+          "evidence": "established",
+          "sourceIds": [
+            "iuphar",
+            "paxinos-human-brain-atlas",
+            "duus-neuroanatomy"
+          ]
+        },
+        {
+          "from": "thalamus",
+          "to": "dlpfc",
+          "transmitter": "Acetylcholine",
+          "sign": "modulatory",
+          "via": "diffuse projection",
+          "routeStep": 3,
+          "teaching": "Activates thalamocortical relay neurons to trigger cortical desynchronization during wakefulness and REM sleep.",
+          "evidence": "established",
+          "sourceIds": [
+            "iuphar",
+            "paxinos-human-brain-atlas",
+            "duus-neuroanatomy"
+          ]
+        },
+        {
+          "from": "caudate",
+          "to": "dlpfc",
+          "transmitter": "Acetylcholine",
+          "sign": "unspecified",
+          "via": "Striatal ACh–DA interneuron context (unspecified direction to cortex)",
+          "routeStep": 4,
+          "teaching": "Local striatal cholinergic interneurons oppose nigrostriatal DA (DA–ACh seesaw).",
+          "evidence": "established",
+          "sourceIds": [
+            "iuphar",
+            "paxinos-human-brain-atlas",
+            "duus-neuroanatomy"
+          ]
+        }
+      ],
+      "omitted": [
+        "Nucleus Basalis of Meynert & PPT/LDT (not segmented in source model)",
+        "Hop 1: Nucleus Basalis of Meynert (NBM) is not segmented in the 437-mesh atlas (no schematic marker exists in markers.json)."
+      ]
     },
     {
       "id": "sleep_circadian_pathway",
@@ -151,13 +1109,123 @@
       "color": "#4338ca",
       "function": "VLPO–TMN/Orexin flip-flop switching and SCN–pineal melatonin pacing.",
       "nodes": [
-        { "key": "optic_chiasm", "match": ["Optic chiasm"] },
-        { "key": "preoptic", "match": ["Preoptic hypothalamus", "Anterior hypothalamus"] },
-        { "key": "lateral_h", "match": ["Lateral hypothalamus"] },
-        { "key": "posterior_h", "match": ["Posterior hypothalamus"] },
-        { "key": "pineal", "match": ["Pineal gland"] }
+        {
+          "key": "optic_chiasm",
+          "match": [
+            "Optic chiasm"
+          ],
+          "role": "input"
+        },
+        {
+          "key": "preoptic",
+          "match": [
+            "Preoptic hypothalamus",
+            "Anterior hypothalamus"
+          ],
+          "role": "switch"
+        },
+        {
+          "key": "lateral_h",
+          "match": [
+            "Lateral hypothalamus"
+          ],
+          "role": "stabilizer"
+        },
+        {
+          "key": "posterior_h",
+          "match": [
+            "Posterior hypothalamus"
+          ],
+          "role": "wake_hub"
+        },
+        {
+          "key": "pineal",
+          "match": [
+            "Pineal gland"
+          ],
+          "role": "output"
+        }
       ],
-      "omitted": ["Suprachiasmatic (SCN) & TMN micro-nuclei (shown via hypothalamic subregions)"]
+      "edges": [
+        {
+          "from": "optic_chiasm",
+          "to": "preoptic",
+          "transmitter": "Glutamate",
+          "sign": "excitatory",
+          "via": "Retinohypothalamic tract → SCN",
+          "routeStep": 1,
+          "teaching": "Intrinsically photosensitive retinal ganglion cells carry blue-light cues directly to the SCN master clock.",
+          "evidence": "established",
+          "sourceIds": [
+            "paxinos-human-brain-atlas",
+            "duus-neuroanatomy",
+            "iuphar"
+          ]
+        },
+        {
+          "from": "preoptic",
+          "to": "lateral_h",
+          "transmitter": "GABA",
+          "sign": "inhibitory",
+          "via": "VLPO sleep-ON brake on wake hubs",
+          "routeStep": 2,
+          "teaching": "Turns off wake-promoting monoamine hubs (TMN, LC, Raphe) to initiate and sustain NREM sleep.",
+          "evidence": "established",
+          "sourceIds": [
+            "paxinos-human-brain-atlas",
+            "duus-neuroanatomy",
+            "iuphar"
+          ]
+        },
+        {
+          "from": "lateral_h",
+          "to": "posterior_h",
+          "transmitter": "Orexin",
+          "sign": "excitatory",
+          "via": "Orexin wake-stabilizing drive to TMN",
+          "routeStep": 3,
+          "teaching": "Prevents erratic bouncing between sleep and wake; lost in narcolepsy type 1.",
+          "evidence": "established",
+          "sourceIds": [
+            "paxinos-human-brain-atlas",
+            "duus-neuroanatomy",
+            "iuphar"
+          ]
+        },
+        {
+          "from": "posterior_h",
+          "to": "preoptic",
+          "transmitter": "Histamine",
+          "sign": "modulatory",
+          "via": "TMN histamine mutually inhibits VLPO (flip-flop)",
+          "routeStep": 4,
+          "teaching": "Sole neuronal source of brain histamine; H1 receptor blockade causes potent sedation and appetite/weight gain.",
+          "evidence": "established",
+          "sourceIds": [
+            "paxinos-human-brain-atlas",
+            "duus-neuroanatomy",
+            "iuphar"
+          ]
+        },
+        {
+          "from": "preoptic",
+          "to": "pineal",
+          "transmitter": "Melatonin",
+          "sign": "modulatory",
+          "via": "Multisynaptic SCN → PVN → SCG sympathetic loop",
+          "routeStep": 5,
+          "teaching": "Light inhibits pineal melatonin via SCN; darkness permits nocturnal melatonin rise to cue sleep onset.",
+          "evidence": "established",
+          "sourceIds": [
+            "paxinos-human-brain-atlas",
+            "duus-neuroanatomy",
+            "iuphar"
+          ]
+        }
+      ],
+      "omitted": [
+        "Suprachiasmatic (SCN) & TMN micro-nuclei (shown via hypothalamic subregions)"
+      ]
     },
     {
       "id": "papez_circuit",
@@ -167,12 +1235,147 @@
       "color": "#0e7490",
       "function": "Declarative/episodic memory consolidation and contextual limbic emotion.",
       "nodes": [
-        { "key": "hippocampus", "match": ["Hippocampus"] },
-        { "key": "fornix", "match": ["Fornix"] },
-        { "key": "mamillary", "match": ["Mamillary body"] },
-        { "key": "ant_thalamus", "match": ["Anterior nuclei of thalamus"] },
-        { "key": "cingulate", "match": ["Cingulate gyrus (Posteroventral part)", "Cingulate gyrus and sulcus (Middle anterior part)"] },
-        { "key": "parahipp", "match": ["Medial occipitotemporal gyrus (Parahippocampal)"] }
+        {
+          "key": "hippocampus",
+          "match": [
+            "Hippocampus"
+          ],
+          "role": "hub"
+        },
+        {
+          "key": "fornix",
+          "match": [
+            "Fornix"
+          ],
+          "role": "tract"
+        },
+        {
+          "key": "mamillary",
+          "match": [
+            "Mamillary body"
+          ],
+          "role": "relay"
+        },
+        {
+          "key": "ant_thalamus",
+          "match": [
+            "Anterior nuclei of thalamus"
+          ],
+          "role": "relay"
+        },
+        {
+          "key": "cingulate",
+          "match": [
+            "Cingulate gyrus (Posteroventral part)",
+            "Cingulate gyrus and sulcus (Middle anterior part)"
+          ],
+          "role": "hub"
+        },
+        {
+          "key": "parahipp",
+          "match": [
+            "Medial occipitotemporal gyrus (Parahippocampal)"
+          ],
+          "role": "relay"
+        }
+      ],
+      "edges": [
+        {
+          "from": "hippocampus",
+          "to": "fornix",
+          "transmitter": "Glutamate",
+          "sign": "excitatory",
+          "via": "Alveus / fimbria → fornix",
+          "routeStep": 1,
+          "teaching": "Binds new contextual and episodic events; damaged early in Alzheimer disease, hypoxia, and chronic stress.",
+          "evidence": "established",
+          "sourceIds": [
+            "duus-neuroanatomy",
+            "gray-anatomy-42",
+            "logue-ptsd-2018",
+            "enigma-mdd-subcort-2016"
+          ]
+        },
+        {
+          "from": "fornix",
+          "to": "mamillary",
+          "transmitter": "Glutamate",
+          "sign": "excitatory",
+          "via": "Postcommissural fornix",
+          "routeStep": 2,
+          "teaching": "Carries hippocampal fibers anteriorly and down beneath the corpus callosum to the mamillary bodies.",
+          "evidence": "established",
+          "sourceIds": [
+            "duus-neuroanatomy",
+            "gray-anatomy-42",
+            "logue-ptsd-2018",
+            "enigma-mdd-subcort-2016"
+          ]
+        },
+        {
+          "from": "mamillary",
+          "to": "ant_thalamus",
+          "transmitter": "Glutamate",
+          "sign": "excitatory",
+          "via": "Mamillothalamic tract",
+          "routeStep": 3,
+          "teaching": "Hemorrhagic necrosis here (thiamine deficiency) produces Wernicke–Korsakoff anterograde amnesia & confabulation.",
+          "evidence": "established",
+          "sourceIds": [
+            "duus-neuroanatomy",
+            "gray-anatomy-42",
+            "logue-ptsd-2018",
+            "enigma-mdd-subcort-2016"
+          ]
+        },
+        {
+          "from": "ant_thalamus",
+          "to": "cingulate",
+          "transmitter": "Glutamate",
+          "sign": "excitatory",
+          "via": "Thalamocortical anterior thalamic radiation",
+          "routeStep": 4,
+          "teaching": "Diencephalic amnesia hub receiving mamillary input and projecting to cingulate cortex.",
+          "evidence": "established",
+          "sourceIds": [
+            "duus-neuroanatomy",
+            "gray-anatomy-42",
+            "logue-ptsd-2018",
+            "enigma-mdd-subcort-2016"
+          ]
+        },
+        {
+          "from": "cingulate",
+          "to": "parahipp",
+          "transmitter": "Glutamate",
+          "sign": "excitatory",
+          "via": "Cingulum bundle",
+          "routeStep": 5,
+          "teaching": "Loops emotional and contextual associations back through the cingulum and entorhinal perforant path to the hippocampus.",
+          "evidence": "established",
+          "sourceIds": [
+            "duus-neuroanatomy",
+            "gray-anatomy-42",
+            "logue-ptsd-2018",
+            "enigma-mdd-subcort-2016"
+          ]
+        },
+        {
+          "from": "parahipp",
+          "to": "hippocampus",
+          "transmitter": "Glutamate",
+          "sign": "excitatory",
+          "via": "Perforant path (loop closure)",
+          "routeStep": 5,
+          "teaching": "Closes Papez loop: entorhinal/parahippocampal cortex feeds back to hippocampus via the perforant path.",
+          "evidence": "established",
+          "sourceIds": [
+            "duus-neuroanatomy",
+            "gray-anatomy-42",
+            "logue-ptsd-2018",
+            "enigma-mdd-subcort-2016"
+          ]
+        }
       ],
       "omitted": []
     },
@@ -184,11 +1387,127 @@
       "color": "#b45309",
       "function": "Top-down appraisal and suppression of threat responses, mood stabilization.",
       "nodes": [
-        { "key": "vmpfc_dlpfc", "match": ["Straight gyrus (Gyrus rectus)", "Middle frontal gyrus"] },
-        { "key": "uncinate", "match": ["Uncinate fasciculus"] },
-        { "key": "acc", "match": ["Cingulate gyrus and sulcus (Middle anterior part)"] },
-        { "key": "amygdala", "match": ["Basolateral complex", "Central nucleus", "Lateral nucleus", "Corticomedial group"] },
-        { "key": "hippocampus", "match": ["Hippocampus"] }
+        {
+          "key": "vmpfc_dlpfc",
+          "match": [
+            "Straight gyrus (Gyrus rectus)",
+            "Middle frontal gyrus"
+          ],
+          "role": "hub"
+        },
+        {
+          "key": "uncinate",
+          "match": [
+            "Uncinate fasciculus"
+          ],
+          "role": "tract"
+        },
+        {
+          "key": "acc",
+          "match": [
+            "Cingulate gyrus and sulcus (Middle anterior part)"
+          ],
+          "role": "brake"
+        },
+        {
+          "key": "amygdala",
+          "match": [
+            "Basolateral complex",
+            "Central nucleus",
+            "Lateral nucleus",
+            "Corticomedial group"
+          ],
+          "role": "amplifier"
+        },
+        {
+          "key": "hippocampus",
+          "match": [
+            "Hippocampus"
+          ],
+          "role": "context"
+        }
+      ],
+      "edges": [
+        {
+          "from": "vmpfc_dlpfc",
+          "to": "uncinate",
+          "transmitter": "Glutamate",
+          "sign": "excitatory",
+          "via": "Top-down prefrontal outflow",
+          "routeStep": 1,
+          "teaching": "Deliberately reinterprets threat/distress during CBT; engages vmPFC indirectly since DLPFC lacks strong direct amygdala connections.",
+          "evidence": "established",
+          "sourceIds": [
+            "enigma-mdd-cortical-2017",
+            "enigma-mdd-dti-2020",
+            "sad-neuroimaging-2014",
+            "wfsbp-anxiety-2023"
+          ]
+        },
+        {
+          "from": "uncinate",
+          "to": "acc",
+          "transmitter": "Glutamate",
+          "sign": "excitatory",
+          "via": "Uncinate fasciculus / medial PFC–rACC link",
+          "routeStep": 2,
+          "teaching": "Sends direct uncinate-fasciculus projections to amygdalar intercalated GABA interneurons to extinguish emotional alarm.",
+          "evidence": "established",
+          "sourceIds": [
+            "enigma-mdd-cortical-2017",
+            "enigma-mdd-dti-2020",
+            "sad-neuroimaging-2014",
+            "wfsbp-anxiety-2023"
+          ]
+        },
+        {
+          "from": "acc",
+          "to": "amygdala",
+          "transmitter": "Glutamate",
+          "sign": "inhibitory",
+          "via": "vmPFC/rACC → amygdalar GABAergic ITC brake",
+          "routeStep": 2,
+          "teaching": "Excitatory Glu projection drives inhibitory GABAergic ITC interneurons inside the amygdala (net top-down inhibition).",
+          "evidence": "established",
+          "sourceIds": [
+            "enigma-mdd-cortical-2017",
+            "enigma-mdd-dti-2020",
+            "sad-neuroimaging-2014",
+            "wfsbp-anxiety-2023"
+          ]
+        },
+        {
+          "from": "amygdala",
+          "to": "hippocampus",
+          "transmitter": "Glutamate / GABA",
+          "sign": "modulatory",
+          "via": "Limbic affect-context exchange",
+          "routeStep": 3,
+          "teaching": "Generates negative affect, threat urgency, and autonomic arousal when unrestrained by vmPFC.",
+          "evidence": "established",
+          "sourceIds": [
+            "enigma-mdd-cortical-2017",
+            "enigma-mdd-dti-2020",
+            "sad-neuroimaging-2014",
+            "wfsbp-anxiety-2023"
+          ]
+        },
+        {
+          "from": "hippocampus",
+          "to": "vmpfc_dlpfc",
+          "transmitter": "Glutamate",
+          "sign": "excitatory",
+          "via": "Contextual safety feedback to PFC",
+          "routeStep": 4,
+          "teaching": "Distinguishes safe present environments from past threat memories.",
+          "evidence": "established",
+          "sourceIds": [
+            "enigma-mdd-cortical-2017",
+            "enigma-mdd-dti-2020",
+            "sad-neuroimaging-2014",
+            "wfsbp-anxiety-2023"
+          ]
+        }
       ],
       "omitted": []
     },
@@ -200,13 +1519,128 @@
       "color": "#b91c1c",
       "function": "Acute fear (CeA) vs sustained anxiety (BNST/stria terminalis) and extinction learning.",
       "nodes": [
-        { "key": "bla", "match": ["Basolateral complex", "Lateral nucleus"] },
-        { "key": "cea", "match": ["Central nucleus"] },
-        { "key": "stria_term", "match": ["Stria terminalis"] },
-        { "key": "vmpfc", "match": ["Straight gyrus (Gyrus rectus)"] },
-        { "key": "hippocampus", "match": ["Hippocampus"] }
+        {
+          "key": "bla",
+          "match": [
+            "Basolateral complex",
+            "Lateral nucleus"
+          ],
+          "role": "hub"
+        },
+        {
+          "key": "cea",
+          "match": [
+            "Central nucleus"
+          ],
+          "role": "output"
+        },
+        {
+          "key": "stria_term",
+          "match": [
+            "Stria terminalis"
+          ],
+          "role": "tract"
+        },
+        {
+          "key": "vmpfc",
+          "match": [
+            "Straight gyrus (Gyrus rectus)"
+          ],
+          "role": "brake"
+        },
+        {
+          "key": "hippocampus",
+          "match": [
+            "Hippocampus"
+          ],
+          "role": "context"
+        }
       ],
-      "omitted": ["BNST & PAG micro-nuclei (not separately segmented; represented via stria terminalis)"]
+      "edges": [
+        {
+          "from": "bla",
+          "to": "cea",
+          "transmitter": "Glutamate",
+          "sign": "excitatory",
+          "via": "Intra-amygdaloid NMDA plasticity pathway",
+          "routeStep": 1,
+          "teaching": "Pairs sensory cues (CS) with threat (US) via NMDA-dependent long-term potentiation.",
+          "evidence": "established",
+          "sourceIds": [
+            "logue-ptsd-2018",
+            "vadod-ptsd-2023",
+            "wfsbp-ocd-2023",
+            "sad-neuroimaging-2014"
+          ]
+        },
+        {
+          "from": "cea",
+          "to": "stria_term",
+          "transmitter": "GABA",
+          "sign": "modulatory",
+          "via": "Stria terminalis (extended amygdala output)",
+          "routeStep": 2,
+          "teaching": "Triggers acute freezing, tachycardia, hyperventilation, and startle via PAG, LC, and hypothalamus.",
+          "evidence": "established",
+          "sourceIds": [
+            "logue-ptsd-2018",
+            "vadod-ptsd-2023",
+            "wfsbp-ocd-2023",
+            "sad-neuroimaging-2014"
+          ]
+        },
+        {
+          "from": "vmpfc",
+          "to": "bla",
+          "transmitter": "Glutamate",
+          "sign": "inhibitory",
+          "via": "Extinction recall → amygdalar ITC GABA brake",
+          "routeStep": 4,
+          "teaching": "vmPFC excites GABAergic ITC neurons to suppress acute fear expression (net inhibition).",
+          "evidence": "established",
+          "sourceIds": [
+            "logue-ptsd-2018",
+            "vadod-ptsd-2023",
+            "wfsbp-ocd-2023",
+            "sad-neuroimaging-2014"
+          ]
+        },
+        {
+          "from": "hippocampus",
+          "to": "vmpfc",
+          "transmitter": "Glutamate",
+          "sign": "excitatory",
+          "via": "Context gating for safe extinction recall",
+          "routeStep": 4,
+          "teaching": "Overrides the original fear trace in safe contexts; impaired recall causes PTSD relapse and avoidance.",
+          "evidence": "established",
+          "sourceIds": [
+            "logue-ptsd-2018",
+            "vadod-ptsd-2023",
+            "wfsbp-ocd-2023",
+            "sad-neuroimaging-2014"
+          ]
+        },
+        {
+          "from": "stria_term",
+          "to": "bla",
+          "transmitter": "CRH",
+          "sign": "modulatory",
+          "via": "Sustained anxiety feedback (BNST unsegmented)",
+          "routeStep": 3,
+          "teaching": "Maintains diffuse, long-duration anticipatory dread even when no immediate threat cue is present (GAD, PTSD).",
+          "evidence": "established",
+          "sourceIds": [
+            "logue-ptsd-2018",
+            "vadod-ptsd-2023",
+            "wfsbp-ocd-2023",
+            "sad-neuroimaging-2014"
+          ]
+        }
+      ],
+      "omitted": [
+        "BNST & PAG micro-nuclei (not separately segmented; represented via stria terminalis)"
+      ]
     },
     {
       "id": "hpa_axis",
@@ -216,12 +1650,93 @@
       "color": "#be123c",
       "function": "Neuroendocrine stress response, cortisol feedback, autonomic tone.",
       "nodes": [
-        { "key": "amygdala", "match": ["Central nucleus", "Basolateral complex"] },
-        { "key": "hypothalamus", "match": ["Anterior hypothalamus", "Tuberal hypothalamus"] },
-        { "key": "pituitary", "match": ["Adenohypophysis", "Neurohypophysis"] },
-        { "key": "hippocampus", "match": ["Hippocampus"] }
+        {
+          "key": "amygdala",
+          "match": [
+            "Central nucleus",
+            "Basolateral complex"
+          ],
+          "role": "trigger"
+        },
+        {
+          "key": "hypothalamus",
+          "match": [
+            "Anterior hypothalamus",
+            "Tuberal hypothalamus"
+          ],
+          "role": "command"
+        },
+        {
+          "key": "pituitary",
+          "match": [
+            "Adenohypophysis",
+            "Neurohypophysis"
+          ],
+          "role": "relay"
+        },
+        {
+          "key": "hippocampus",
+          "match": [
+            "Hippocampus"
+          ],
+          "role": "brake"
+        }
       ],
-      "omitted": ["Adrenal cortex (outside the brain model)"]
+      "edges": [
+        {
+          "from": "amygdala",
+          "to": "hypothalamus",
+          "transmitter": "CRH",
+          "sign": "excitatory",
+          "via": "CeA → PVN stress trigger",
+          "routeStep": 1,
+          "teaching": "Central amygdala excites the PVN during threat; hippocampus normally restrains it via glucocorticoid receptors.",
+          "evidence": "established",
+          "sourceIds": [
+            "misiak-2021-inflammation",
+            "enigma-mdd-aging-2021",
+            "enigma-mdd-subcort-2016",
+            "canmat-depression-2023"
+          ]
+        },
+        {
+          "from": "hypothalamus",
+          "to": "pituitary",
+          "transmitter": "CRH",
+          "sign": "excitatory",
+          "via": "Hypophyseal portal circulation (CRH + AVP)",
+          "routeStep": 2,
+          "teaching": "Releases corticotropin-releasing hormone into the hypophyseal portal system.",
+          "evidence": "established",
+          "sourceIds": [
+            "misiak-2021-inflammation",
+            "enigma-mdd-aging-2021",
+            "enigma-mdd-subcort-2016",
+            "canmat-depression-2023"
+          ]
+        },
+        {
+          "from": "hippocampus",
+          "to": "hypothalamus",
+          "transmitter": "Cortisol",
+          "sign": "inhibitory",
+          "via": "Glucocorticoid negative-feedback brake on PVN",
+          "routeStep": 5,
+          "teaching": "Excess chronic cortisol damages CA3 dendritic spines, suppresses BDNF, and weakens the shut-off brake.",
+          "evidence": "established",
+          "sourceIds": [
+            "misiak-2021-inflammation",
+            "enigma-mdd-aging-2021",
+            "enigma-mdd-subcort-2016",
+            "canmat-depression-2023"
+          ]
+        }
+      ],
+      "omitted": [
+        "Adrenal cortex (outside the brain model)",
+        "Hop 3: Adenohypophysis secretes systemic ACTH to the adrenal cortex (outside the brain model).",
+        "Hop 4: Adrenal cortex (cortisol) sits outside the brain 3D model — disclosed in text rather than approximated."
+      ]
     },
     {
       "id": "habenula_aversion_pathway",
@@ -231,12 +1746,90 @@
       "color": "#6d28d9",
       "function": "Encodes disappointment and applies a brake to VTA dopamine and raphe serotonin.",
       "nodes": [
-        { "key": "septal", "match": ["Septal nuclei"] },
-        { "key": "stria_med", "match": ["Stria medullaris thalami"] },
-        { "key": "habenula", "match": ["Habenula"] },
-        { "key": "nacc", "match": ["Nucleus accumbens"] }
+        {
+          "key": "septal",
+          "match": [
+            "Septal nuclei"
+          ],
+          "role": "input"
+        },
+        {
+          "key": "stria_med",
+          "match": [
+            "Stria medullaris thalami"
+          ],
+          "role": "tract"
+        },
+        {
+          "key": "habenula",
+          "match": [
+            "Habenula"
+          ],
+          "role": "hub"
+        },
+        {
+          "key": "nacc",
+          "match": [
+            "Nucleus accumbens"
+          ],
+          "role": "reward_ref"
+        }
       ],
-      "omitted": ["RMTg ('tail of VTA') & VTA (not segmented in source model)"]
+      "edges": [
+        {
+          "from": "septal",
+          "to": "stria_med",
+          "transmitter": "Glutamate / GABA",
+          "sign": "modulatory",
+          "via": "Forebrain → stria medullaris afferent",
+          "routeStep": 1,
+          "teaching": "Conveys stress, pain, and 'worse-than-expected' reward prediction error.",
+          "evidence": "established",
+          "sourceIds": [
+            "paxinos-human-brain-atlas",
+            "duus-neuroanatomy",
+            "iuphar",
+            "canmat-depression-2023"
+          ]
+        },
+        {
+          "from": "stria_med",
+          "to": "habenula",
+          "transmitter": "Glutamate",
+          "sign": "excitatory",
+          "via": "Stria medullaris thalami",
+          "routeStep": 2,
+          "teaching": "Clearly visible epithalamic white-matter bundle streaming straight back to the habenula.",
+          "evidence": "established",
+          "sourceIds": [
+            "paxinos-human-brain-atlas",
+            "duus-neuroanatomy",
+            "iuphar",
+            "canmat-depression-2023"
+          ]
+        },
+        {
+          "from": "nacc",
+          "to": "septal",
+          "transmitter": "GABA",
+          "sign": "modulatory",
+          "via": "Reward-prediction error relay (indirect)",
+          "routeStep": 1,
+          "teaching": "Conveys stress, pain, and 'worse-than-expected' reward prediction error.",
+          "evidence": "established",
+          "sourceIds": [
+            "paxinos-human-brain-atlas",
+            "duus-neuroanatomy",
+            "iuphar",
+            "canmat-depression-2023"
+          ]
+        }
+      ],
+      "omitted": [
+        "RMTg ('tail of VTA') & VTA (not segmented in source model)",
+        "Hop 3: Lateral habenula bursts Glu (+) onto RMTg (\"tail of VTA\"), which is not segmented in the 437-mesh atlas.",
+        "Hop 4: RMTg → VTA & Dorsal Raphe GABAergic brake is omitted (RMTg unsegmented in source mesh)."
+      ]
     },
     {
       "id": "default_mode_network",
@@ -246,10 +1839,104 @@
       "color": "#7e22ce",
       "function": "Self-referential thought, autobiographical memory, rumination.",
       "nodes": [
-        { "key": "vmpfc", "match": ["Straight gyrus (Gyrus rectus)", "Orbital gyri"] },
-        { "key": "pcc_precuneus", "match": ["Cingulate gyrus (Posteroventral part)", "Cingulate gyrus and sulcus (Posterior dorsal part)", "Precuneus"] },
-        { "key": "ag", "match": ["Angular gyrus"] },
-        { "key": "hippocampus", "match": ["Hippocampus", "Medial occipitotemporal gyrus (Parahippocampal)"] }
+        {
+          "key": "vmpfc",
+          "match": [
+            "Straight gyrus (Gyrus rectus)",
+            "Orbital gyri"
+          ],
+          "role": "hub"
+        },
+        {
+          "key": "pcc_precuneus",
+          "match": [
+            "Cingulate gyrus (Posteroventral part)",
+            "Cingulate gyrus and sulcus (Posterior dorsal part)",
+            "Precuneus"
+          ],
+          "role": "core"
+        },
+        {
+          "key": "ag",
+          "match": [
+            "Angular gyrus"
+          ],
+          "role": "hub"
+        },
+        {
+          "key": "hippocampus",
+          "match": [
+            "Hippocampus",
+            "Medial occipitotemporal gyrus (Parahippocampal)"
+          ],
+          "role": "memory"
+        }
+      ],
+      "edges": [
+        {
+          "from": "vmpfc",
+          "to": "pcc_precuneus",
+          "transmitter": "Glutamate / GABA",
+          "sign": "modulatory",
+          "via": "Cingulum / midline core coupling",
+          "routeStep": 1,
+          "teaching": "Generates self-referential judgments and links closely with subgenual ACC affect in MDD.",
+          "evidence": "established",
+          "sourceIds": [
+            "enigma-mdd-cortical-2017",
+            "enigma-mdd-dti-2020",
+            "pgc-depression-2019",
+            "enigma-cross-disorder-2020"
+          ]
+        },
+        {
+          "from": "pcc_precuneus",
+          "to": "ag",
+          "transmitter": "Glutamate / GABA",
+          "sign": "modulatory",
+          "via": "Parietal–PCC association link",
+          "routeStep": 2,
+          "teaching": "Highest resting metabolic hub in the brain; coordinates autobiographical narrative and internal focus.",
+          "evidence": "established",
+          "sourceIds": [
+            "enigma-mdd-cortical-2017",
+            "enigma-mdd-dti-2020",
+            "pgc-depression-2019",
+            "enigma-cross-disorder-2020"
+          ]
+        },
+        {
+          "from": "ag",
+          "to": "hippocampus",
+          "transmitter": "Glutamate",
+          "sign": "excitatory",
+          "via": "Temporoparietal–MTL episodic route",
+          "routeStep": 3,
+          "teaching": "Supports perspective-taking, language meaning, and theory of mind.",
+          "evidence": "established",
+          "sourceIds": [
+            "enigma-mdd-cortical-2017",
+            "enigma-mdd-dti-2020",
+            "pgc-depression-2019",
+            "enigma-cross-disorder-2020"
+          ]
+        },
+        {
+          "from": "hippocampus",
+          "to": "vmpfc",
+          "transmitter": "Glutamate",
+          "sign": "excitatory",
+          "via": "Episodic scene → self-valuation loop closure",
+          "routeStep": 4,
+          "teaching": "Supplies past episodic scenes for mental time travel and rumination.",
+          "evidence": "established",
+          "sourceIds": [
+            "enigma-mdd-cortical-2017",
+            "enigma-mdd-dti-2020",
+            "pgc-depression-2019",
+            "enigma-cross-disorder-2020"
+          ]
+        }
       ],
       "omitted": []
     },
@@ -261,11 +1948,84 @@
       "color": "#0f766e",
       "function": "Detecting salient stimuli; switching between executive and default-mode networks.",
       "nodes": [
-        { "key": "insula", "match": ["Insula (Subcentral gyrus and ant. and post. sulci)", "Circular sulcus of insula"] },
-        { "key": "dacc", "match": ["Cingulate gyrus and sulcus (Middle anterior part)"] },
-        { "key": "thalamus", "match": ["Mediodorsal nucleus", "Intralaminar and lateral posterior nuclei"] }
+        {
+          "key": "insula",
+          "match": [
+            "Insula (Subcentral gyrus and ant. and post. sulci)",
+            "Circular sulcus of insula"
+          ],
+          "role": "hub"
+        },
+        {
+          "key": "dacc",
+          "match": [
+            "Cingulate gyrus and sulcus (Middle anterior part)"
+          ],
+          "role": "hub"
+        },
+        {
+          "key": "thalamus",
+          "match": [
+            "Mediodorsal nucleus",
+            "Intralaminar and lateral posterior nuclei"
+          ],
+          "role": "relay"
+        }
       ],
-      "omitted": ["Locus coeruleus (not segmented in source model)"]
+      "edges": [
+        {
+          "from": "insula",
+          "to": "dacc",
+          "transmitter": "Glutamate",
+          "sign": "modulatory",
+          "via": "Von Economo neuron / frontoinsular link",
+          "routeStep": 1,
+          "teaching": "Reads heartbeat, dyspnea, gut cues, and pain; translates visceral signals into subjective anxiety or disgust.",
+          "evidence": "established",
+          "sourceIds": [
+            "enigma-cross-disorder-2020",
+            "sad-neuroimaging-2014",
+            "wfsbp-anxiety-2023",
+            "howes-2015"
+          ]
+        },
+        {
+          "from": "dacc",
+          "to": "thalamus",
+          "transmitter": "Glutamate",
+          "sign": "modulatory",
+          "via": "Corticothalamic salience relay",
+          "routeStep": 2,
+          "teaching": "Flags errors, resolves competition, and initiates autonomic mobilization.",
+          "evidence": "established",
+          "sourceIds": [
+            "enigma-cross-disorder-2020",
+            "sad-neuroimaging-2014",
+            "wfsbp-anxiety-2023",
+            "howes-2015"
+          ]
+        },
+        {
+          "from": "thalamus",
+          "to": "insula",
+          "transmitter": "Glutamate",
+          "sign": "excitatory",
+          "via": "Thalamo-insular loop closure",
+          "routeStep": 3,
+          "teaching": "Relays salience flags to prefrontal executive cortex and subcortical arousal hubs.",
+          "evidence": "established",
+          "sourceIds": [
+            "enigma-cross-disorder-2020",
+            "sad-neuroimaging-2014",
+            "wfsbp-anxiety-2023",
+            "howes-2015"
+          ]
+        }
+      ],
+      "omitted": [
+        "Locus coeruleus (not segmented in source model)",
+        "Hop 4: Subcortical arousal link (LC / amygdala) uses unsegmented LC — amygdala is noted in clinical text."
+      ]
     },
     {
       "id": "central_executive_network",
@@ -275,9 +2035,80 @@
       "color": "#047857",
       "function": "Goal-directed working memory, executive focus, rTMS target network.",
       "nodes": [
-        { "key": "dlpfc", "match": ["Middle frontal gyrus", "Superior frontal gyrus"] },
-        { "key": "slf", "match": ["Superior longitudinal fasciculus I", "Superior longitudinal fasciculus II"] },
-        { "key": "ppc", "match": ["Superior parietal lobule", "Supramarginal gyrus"] }
+        {
+          "key": "dlpfc",
+          "match": [
+            "Middle frontal gyrus",
+            "Superior frontal gyrus"
+          ],
+          "role": "hub"
+        },
+        {
+          "key": "slf",
+          "match": [
+            "Superior longitudinal fasciculus I",
+            "Superior longitudinal fasciculus II"
+          ],
+          "role": "tract"
+        },
+        {
+          "key": "ppc",
+          "match": [
+            "Superior parietal lobule",
+            "Supramarginal gyrus"
+          ],
+          "role": "hub"
+        }
+      ],
+      "edges": [
+        {
+          "from": "dlpfc",
+          "to": "slf",
+          "transmitter": "Dopamine",
+          "sign": "modulatory",
+          "via": "Frontal origin of SLF I/II",
+          "routeStep": 1,
+          "teaching": "Holds rules online, plans sequences, suppresses impulsive responses, and anchors standard rTMS targets for MDD.",
+          "evidence": "established",
+          "sourceIds": [
+            "hoogman-adhd-cort-2019",
+            "hoogman-adhd-sub-2017",
+            "enigma-mdd-cortical-2017",
+            "duus-neuroanatomy"
+          ]
+        },
+        {
+          "from": "slf",
+          "to": "ppc",
+          "transmitter": "Glutamate",
+          "sign": "excitatory",
+          "via": "Superior longitudinal fasciculus I/II",
+          "routeStep": 2,
+          "teaching": "High-speed white-matter superhighway coupling prefrontal rules with parietal spatial attention.",
+          "evidence": "established",
+          "sourceIds": [
+            "hoogman-adhd-cort-2019",
+            "hoogman-adhd-sub-2017",
+            "enigma-mdd-cortical-2017",
+            "duus-neuroanatomy"
+          ]
+        },
+        {
+          "from": "ppc",
+          "to": "dlpfc",
+          "transmitter": "Glutamate",
+          "sign": "excitatory",
+          "via": "Reciprocal frontoparietal feedback (loop closure)",
+          "routeStep": 3,
+          "teaching": "Tracks task targets and manipulates visuospatial working memory.",
+          "evidence": "established",
+          "sourceIds": [
+            "hoogman-adhd-cort-2019",
+            "hoogman-adhd-sub-2017",
+            "enigma-mdd-cortical-2017",
+            "duus-neuroanatomy"
+          ]
+        }
       ],
       "omitted": []
     },
@@ -289,12 +2120,147 @@
       "color": "#334155",
       "function": "Synchronizes timing and smoothness of thought, emotion, and movement.",
       "nodes": [
-        { "key": "pons", "match": ["Pons"] },
-        { "key": "mcp", "match": ["Middle cerebellar peduncle"] },
-        { "key": "scp", "match": ["Superior cerebellar peduncle"] },
-        { "key": "drtt", "match": ["Dentatorubrothalamic tract", "Red nucleus"] },
-        { "key": "vl_thalamus", "match": ["Ventral lateroventral nucleus"] },
-        { "key": "dlpfc", "match": ["Middle frontal gyrus"] }
+        {
+          "key": "pons",
+          "match": [
+            "Pons"
+          ],
+          "role": "relay"
+        },
+        {
+          "key": "mcp",
+          "match": [
+            "Middle cerebellar peduncle"
+          ],
+          "role": "tract"
+        },
+        {
+          "key": "scp",
+          "match": [
+            "Superior cerebellar peduncle"
+          ],
+          "role": "tract"
+        },
+        {
+          "key": "drtt",
+          "match": [
+            "Dentatorubrothalamic tract",
+            "Red nucleus"
+          ],
+          "role": "tract"
+        },
+        {
+          "key": "vl_thalamus",
+          "match": [
+            "Ventral lateroventral nucleus"
+          ],
+          "role": "relay"
+        },
+        {
+          "key": "dlpfc",
+          "match": [
+            "Middle frontal gyrus"
+          ],
+          "role": "hub"
+        }
+      ],
+      "edges": [
+        {
+          "from": "dlpfc",
+          "to": "pons",
+          "transmitter": "Glutamate",
+          "sign": "excitatory",
+          "via": "Corticopontine projection",
+          "routeStep": 1,
+          "teaching": "Sends a copy of the planned thought/movement to the cerebellum for error-smoothing.",
+          "evidence": "established",
+          "sourceIds": [
+            "enigma-cross-disorder-2020",
+            "enigma-asd-2018",
+            "duus-neuroanatomy",
+            "gray-anatomy-42"
+          ]
+        },
+        {
+          "from": "pons",
+          "to": "mcp",
+          "transmitter": "Glutamate",
+          "sign": "excitatory",
+          "via": "Pontocerebellar fibres (MCP)",
+          "routeStep": 1,
+          "teaching": "Sends a copy of the planned thought/movement to the cerebellum for error-smoothing.",
+          "evidence": "established",
+          "sourceIds": [
+            "enigma-cross-disorder-2020",
+            "enigma-asd-2018",
+            "duus-neuroanatomy",
+            "gray-anatomy-42"
+          ]
+        },
+        {
+          "from": "mcp",
+          "to": "scp",
+          "transmitter": "Glutamate / GABA",
+          "sign": "modulatory",
+          "via": "Cerebellar Purkinje (GABA) → Dentate (Glu) relay",
+          "routeStep": 2,
+          "teaching": "Dentate nucleus outputs the timing-corrected signal through the Superior Cerebellar Peduncle (decussates in midbrain!).",
+          "evidence": "established",
+          "sourceIds": [
+            "enigma-cross-disorder-2020",
+            "enigma-asd-2018",
+            "duus-neuroanatomy",
+            "gray-anatomy-42"
+          ]
+        },
+        {
+          "from": "scp",
+          "to": "drtt",
+          "transmitter": "Glutamate",
+          "sign": "excitatory",
+          "via": "Dentatorubrothalamic tract (decussates)",
+          "routeStep": 3,
+          "teaching": "Directly segmented tract in this 3D brain ascending to the contralateral thalamus.",
+          "evidence": "established",
+          "sourceIds": [
+            "enigma-cross-disorder-2020",
+            "enigma-asd-2018",
+            "duus-neuroanatomy",
+            "gray-anatomy-42"
+          ]
+        },
+        {
+          "from": "drtt",
+          "to": "vl_thalamus",
+          "transmitter": "Glutamate",
+          "sign": "excitatory",
+          "via": "DRTT → contralateral VL thalamus",
+          "routeStep": 3,
+          "teaching": "Directly segmented tract in this 3D brain ascending to the contralateral thalamus.",
+          "evidence": "established",
+          "sourceIds": [
+            "enigma-cross-disorder-2020",
+            "enigma-asd-2018",
+            "duus-neuroanatomy",
+            "gray-anatomy-42"
+          ]
+        },
+        {
+          "from": "vl_thalamus",
+          "to": "dlpfc",
+          "transmitter": "Glutamate",
+          "sign": "excitatory",
+          "via": "Thalamocortical loop closure",
+          "routeStep": 4,
+          "teaching": "Delivers paced, synchronized cognitive and motor throughput back to frontal cortex.",
+          "evidence": "established",
+          "sourceIds": [
+            "enigma-cross-disorder-2020",
+            "enigma-asd-2018",
+            "duus-neuroanatomy",
+            "gray-anatomy-42"
+          ]
+        }
       ],
       "omitted": []
     }

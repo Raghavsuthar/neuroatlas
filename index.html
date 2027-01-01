@@ -239,6 +239,19 @@
             <button type="button" class="ctrl-btn" id="btn-circuit-clear">Reset Overlay</button>
             <span id="pathways-omitted-line" class="metric-key" hidden style="color:var(--amber-ink)"></span>
           </div>
+          <div class="dock-filter-row edge-controls-row">
+            <button type="button" class="ctrl-btn" id="btn-edge-tx-color" aria-pressed="false" title="Recolour circuit edges by transmitter family">Colour by transmitter</button>
+            <button type="button" class="ctrl-btn" id="btn-edge-xray" aria-pressed="false" title="Draw circuit edges through cortex (depthTest off)">X-ray edges</button>
+            <button type="button" class="ctrl-btn is-active" id="btn-edge-labels" aria-pressed="true" title="Show numbered route-step badges in 3D">Edge labels</button>
+            <div class="edge-sign-filters" role="group" aria-label="Filter edges by sign">
+              <button type="button" class="mini-btn active" data-edge-sign="all" aria-pressed="true">All</button>
+              <button type="button" class="mini-btn" data-edge-sign="excitatory" aria-pressed="false">Excitatory +</button>
+              <button type="button" class="mini-btn" data-edge-sign="inhibitory" aria-pressed="false">Inhibitory −</button>
+              <button type="button" class="mini-btn" data-edge-sign="modulatory" aria-pressed="false">Modulatory ~</button>
+            </div>
+            <button type="button" class="ctrl-btn" id="btn-all-circuits" aria-pressed="false" title="Show all 19 circuits simultaneously (edges only)">All circuits</button>
+            <button type="button" class="ctrl-btn" id="btn-compare-circuits" aria-pressed="false" title="Pick two circuits to overlay together (or Ctrl-click any circuit)">Compare 2</button>
+          </div>
         </div>
 
         <!-- Brain Areas & Functions Color-Coded Panel -->

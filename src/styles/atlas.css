@@ -1094,13 +1094,18 @@ label.file-btn:focus-within {
   }
 }
 
+.dock-panel.active > * {
+  flex-shrink: 0;
+}
+
 .dock-strip {
   display: flex;
   flex-wrap: nowrap;
+  flex-shrink: 0;
   overflow-x: auto;
   align-items: center;
   gap: 6px;
-  padding-bottom: 2px;
+  padding-bottom: 4px;
   scrollbar-width: thin;
   scrollbar-color: rgba(120, 99, 75, 0.28) transparent;
 }
@@ -1933,7 +1938,195 @@ code {
   border-radius: 9px;
   background: var(--panel-inset);
   border: 1px solid rgba(120, 99, 75, 0.2);
+  cursor: pointer;
+  transition: border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
 }
+
+.pathway-hop:hover,
+.pathway-hop:focus-visible {
+  border-color: var(--turquoise);
+  background: rgba(255, 253, 247, 0.96);
+}
+
+.pathway-hop.is-active-hop {
+  border-color: #d97706;
+  background: rgba(254, 243, 199, 0.72);
+  box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.24);
+}
+
+.circuit-edge-legend {
+  margin-bottom: 10px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1px solid rgba(120, 99, 75, 0.22);
+  background: rgba(255, 253, 247, 0.88);
+}
+
+.edge-legend-title {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+  margin-bottom: 5px;
+}
+
+.edge-legend-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  font-size: 0.68rem;
+  color: var(--text-primary);
+}
+
+.edge-legend-sample {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 600;
+}
+
+.edge-line {
+  display: inline-block;
+  width: 20px;
+  height: 0;
+  position: relative;
+  border-top: 2.5px solid #0f766e;
+}
+
+.edge-line.is-exc::after {
+  content: '';
+  position: absolute;
+  right: -2px;
+  top: -4.5px;
+  border-left: 5px solid #0f766e;
+  border-top: 3.5px solid transparent;
+  border-bottom: 3.5px solid transparent;
+}
+
+.edge-line.is-inh {
+  border-top-color: #dc2626;
+}
+
+.edge-line.is-inh::after {
+  content: '';
+  position: absolute;
+  right: -1px;
+  top: -5px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  border: 2px solid #dc2626;
+  background: #fffdf7;
+}
+
+.edge-line.is-mod {
+  border-top: 2.5px dashed #7c3aed;
+}
+
+.edge-line.is-unsp {
+  border-top: 1.5px solid #78716c;
+}
+
+.edge-legend-tx {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin-top: 6px;
+}
+
+.edge-tx-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.64rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.edge-tx-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.edge-legend-note {
+  margin: 6px 0 0;
+  font-size: 0.65rem;
+  font-style: italic;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
+/* Projected 3D route-step hop badges */
+.circuit-hop-badges {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.circuit-hop-badge {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 999px;
+  border: 1.5px solid #0f766e;
+  background: rgba(255, 253, 247, 0.94);
+  color: #1f1914;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+  cursor: pointer;
+}
+
+.circuit-hop-badge.sign-excitatory { border-color: #d97706; }
+.circuit-hop-badge.sign-inhibitory { border-color: #dc2626; background: #fef2f2; }
+.circuit-hop-badge.sign-modulatory { border-color: #7c3aed; border-style: dashed; }
+.circuit-hop-badge.sign-unspecified { border-color: #78716c; color: #57534e; }
+
+.circuit-hop-badge:hover {
+  transform: translate(-50%, -50%) scale(1.16);
+}
+
+.edge-controls-row {
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.edge-sign-filters {
+  display: inline-flex;
+  gap: 3px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.conn-sign-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  margin-right: 4px;
+  border-radius: 50%;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.conn-sign-pill.sign-excitatory { background: #fef3c7; color: #92400e; }
+.conn-sign-pill.sign-inhibitory { background: #fee2e2; color: #991b1b; }
+.conn-sign-pill.sign-modulatory { background: #ede9fe; color: #5b21b6; }
+
 
 .hop-num {
   width: 22px;

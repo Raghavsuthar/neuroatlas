@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased — Directed, signed, transmitter-labelled 3D circuit network
+
+### Added
+- **Unified edge model & generator:** `scripts/build-circuits3d.mjs` (deterministic, idempotent, `--check` mode) and `scripts/validate-circuits.mjs` generate 83 directed edges across all 19 circuits in `public/data/brain-atlas/circuits3d.json` directly from `public/data/clinical/circuits.json` (78/78 clinical hops accounted for, 0 dangling edges; closed loops explicitly closed; `vta`, `raphe-drn`, `lc` wired to existing schematic markers; adrenal cortex, RMTg, NBM disclosed under `omitted`).
+- **3D edge renderer (`src/circuits.js`):** exports `TRANSMITTER_COLORS`, renders excitatory (solid + arrowhead), inhibitory (solid + arrowhead + stop torus ring), modulatory/diffuse monoamines (dashed tube, slower pulses, no arrowhead), and unspecified (thin neutral), with staggered loop-phase animation on one shared `InstancedMesh`, clickable DOM route-step hop badges, `pulseEdge`, `focusEdge`, `pulseEdgeSequence` (`hyper`/`hypo`), `setAllCircuitsOverlay`, and `toggleCompareCircuit` (shared nodes ringed). Backwards-compatible with `activateCustomPathway`.
+- **Panel sync, controls & prefs (`src/clinical.js`, `index.html`, `src/app.js`, `src/styles/atlas.css`):** hover/click route hops pulse/focus 3D edges, clicking 3D hop badges scrolls & highlights the panel hop, `Edges in 3D` legend with schematic-not-tractography disclosure, hyper/hypo simulation buttons, `Colour by transmitter`, `X-ray edges`, `Edge labels`, sign filters (`All`/`Excitatory +`/`Inhibitory −`/`Modulatory ~`) persisted in `localStorage.circuitEdgePrefs`, `All circuits` overlay, `Compare 2` / Ctrl-click, and transmitter/structure circuit search.
+- **Unified structure connections (`src/structure-medical.js`, `src/app.js`, `src/circuits.js`):** extracted per-structure 3D drawing into `circuitEngine.showStructureConnections()`, enriched dossier/diagram/hover cards with circuit-edge signs & transmitters (`arrives Glu (+), leaves GABA (−)`), added inhibitory stop rings, and added depth-2 **2-hop neighbourhood** BFS toggle (capped at 18 total edges).
+
 ## Unreleased — Brodmann Areas mode (52 areas, grouped colouring & hover card)
 
 ### Added

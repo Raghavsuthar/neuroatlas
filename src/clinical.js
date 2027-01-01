@@ -8,6 +8,7 @@ import {
   renderResidentNoteBoxHtml,
   bindResidentNoteInputs,
 } from './state.js';
+import { TRANSMITTER_COLORS } from './circuits.js';
 
 const ASSET_BASE = import.meta.env?.BASE_URL || '/';
 const CLINICAL_BASE = `${ASSET_BASE}data/clinical`;
@@ -354,15 +355,37 @@ export function createClinicalLayer({
         ? `<div class="omitted-note"><strong>Omitted — not in source 3D model:</strong> ${escHtml(c3d.omitted.join('; '))}. Disclosed in text rather than approximated.</div>`
         : '';
 
+      const edgePrefs = circuitEngine.getEdgePrefs?.() || {};
+      const txLegendChips = edgePrefs.colorByTransmitter
+        ? `<div class="edge-legend-tx">${['Glutamate', 'GABA', 'Dopamine', 'Serotonin', 'Norepinephrine', 'Acetylcholine']
+            .map((tx) => `<span class="edge-tx-chip"><span class="edge-tx-dot" style="background:${escHtml(TRANSMITTER_COLORS[tx] || '#78716c')}"></span>${escHtml(tx)}</span>`)
+            .join('')}</div>`
+        : '';
+      const edgeLegendHtml = c3d
+        ? `
+          <div class="circuit-edge-legend" role="note" aria-label="3D edge sign and transmitter legend">
+            <div class="edge-legend-title">Edges in 3D</div>
+            <div class="edge-legend-items">
+              <span class="edge-legend-sample"><i class="edge-line is-exc"></i>Excitatory (+)</span>
+              <span class="edge-legend-sample"><i class="edge-line is-inh"></i>Inhibitory (− stop ring)</span>
+              <span class="edge-legend-sample"><i class="edge-line is-mod"></i>Modulatory / diffuse (~ dashed)</span>
+              <span class="edge-legend-sample"><i class="edge-line is-unsp"></i>Direction unspecified</span>
+            </div>
+            ${txLegendChips}
+            <p class="edge-legend-note">Schematic straight-line routes between centroids — not tractography; real fibres curve through white matter (see tract chips).</p>
+          </div>`
+        : '';
+
       const routeHtml = (item.route || []).length
         ? `
           <div class="inspector-section">
             <div class="section-label">Step-by-Step Signal Route (${item.route.length} Hops)</div>
+            ${edgeLegendHtml}
             <ol class="pathway-route">
               ${item.route
                 .map(
                   (hop) => `
-                <li class="pathway-hop">
+                <li class="pathway-hop" data-route-step="${escHtml(hop.step)}" data-circuit-id="${escHtml(item.id)}" tabindex="0" title="Hover to pulse edge ${escHtml(hop.step)} · Click to focus in 3D">
                   <span class="hop-num">${escHtml(hop.step)}</span>
                   <div class="hop-body">
                     <div class="hop-head">
@@ -391,10 +414,12 @@ export function createClinicalLayer({
               <div class="state-card state-hyper">
                 <div class="state-card-head">▲ Hyperactive / Excess</div>
                 <p class="inspector-prose">${escHtml(item.hyperactivityEffect || 'Not specified')}</p>
+                ${c3d ? `<button type="button" class="link-chip amber-chip" data-pulse-seq="hyper" data-circuit-id="${escHtml(item.id)}" style="margin-top:6px">Show hyperactive route</button>` : ''}
               </div>
               <div class="state-card state-hypo">
                 <div class="state-card-head">▼ Hypoactive / Blockade</div>
                 <p class="inspector-prose">${escHtml(item.hypoactivityEffect || 'Not specified')}</p>
+                ${c3d ? `<button type="button" class="link-chip" data-pulse-seq="hypo" data-circuit-id="${escHtml(item.id)}" style="margin-top:6px">Show hypoactive route</button>` : ''}
               </div>
             </div>
           </div>`
@@ -545,6 +570,33 @@ export function createClinicalLayer({
       document.getElementById('btn-open-all-pathways')?.addEventListener('click', () => onOpenPathwayGuide?.(item.id));
       body.querySelectorAll('[data-clin-walk-resume]').forEach((btn) => {
         btn.addEventListener('click', () => onResumeWalkthrough?.());
+      });
+      body.querySelectorAll('.pathway-hop[data-route-step]').forEach((li) => {
+        const cid = li.dataset.circuitId;
+        const step = Number(li.dataset.routeStep);
+        const flashHop = () => {
+          body.querySelectorAll('.pathway-hop.is-active-hop').forEach((el) => el.classList.remove('is-active-hop'));
+          li.classList.add('is-active-hop');
+          setTimeout(() => li.classList.remove('is-active-hop'), 2000);
+        };
+        li.addEventListener('mouseenter', () => {
+          if (c3d) circuitEngine.pulseEdge?.(cid, step);
+        });
+        li.addEventListener('focus', () => {
+          if (c3d) circuitEngine.pulseEdge?.(cid, step);
+        });
+        li.addEventListener('click', (ev) => {
+          flashHop();
+          if (ev.target.closest?.('button')) return;
+          if (c3d) circuitEngine.focusEdge?.(cid, step);
+        });
+      });
+      body.querySelectorAll('[data-pulse-seq]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          circuitEngine.pulseEdgeSequence?.(btn.dataset.circuitId, btn.dataset.pulseSeq);
+          const playBtn = document.getElementById('btn-circuit-play');
+          if (playBtn) playBtn.textContent = 'Pause Pulse';
+        });
       });
     } else if (layer === 'transmitters') {
       kicker.innerHTML = `<span>Neurotransmitter System</span><span aria-hidden="true">·</span><span>${escHtml(item.symbol || '')}</span>`;

@@ -227,6 +227,7 @@ async function ensureEvidenceBundle() {
         regDrugsObj,
         regGenesObj,
         disorderIdx,
+        circuits3dObj,
       ] = await Promise.all([
         Promise.all(systemIds.map((id) => ensureSystem(id))),
         fetchJson(`${CLINICAL_BASE}/circuits.json`, []),
@@ -239,6 +240,7 @@ async function ensureEvidenceBundle() {
         fetchJson(`${CONTENT_BASE}/registries/drugs.json`, { drugs: [] }),
         fetchJson(`${CONTENT_BASE}/registries/genes.json`, { genes: [] }),
         fetchJson(`${CONTENT_BASE}/index.json`, { disorders: [] }),
+        fetchJson(`${ASSET_BASE}data/brain-atlas/circuits3d.json`, { circuits: [] }),
       ]);
 
       const disorderIds = (disorderIdx.disorders || []).map((d) => d.id);
@@ -309,6 +311,7 @@ async function ensureEvidenceBundle() {
         reverseRelated,
         allEntries,
         circuits: Array.isArray(circuits) ? circuits : [],
+        circuits3d: Array.isArray(circuits3dObj?.circuits) ? circuits3dObj.circuits : [],
         sensoryPaths: sensory?.pathways || [],
         syndromes: Array.isArray(syndromes) ? syndromes : [],
         transmitters: Array.isArray(transmitters) ? transmitters : [],
@@ -528,10 +531,72 @@ async function buildStructureDossier(entry, label, anatSummary) {
     }
   }
 
-  /* 2) Psychiatric circuits (full study objects) */
+  /* 2) Psychiatric circuits — unified directed edges from circuits3d.json first */
+  const signShort = (s) => (s === 'excitatory' ? '+' : s === 'inhibitory' ? '−' : s === 'modulatory' ? '~' : '?');
+  const txShort = (tx) => {
+    const t = String(tx || '').trim();
+    if (!t) return '';
+    if (t === 'Glutamate') return 'Glu';
+    if (t === 'Dopamine') return 'DA';
+    if (t === 'Serotonin') return '5-HT';
+    if (t === 'Norepinephrine') return 'NE';
+    if (t === 'Acetylcholine') return 'ACh';
+    return t;
+  };
+
   const entryCircuitIds = new Set(entry?.circuitLinks || []);
   const linkedCircuits = [];
   const seenCircuitIds = new Set();
+  const circuitEdgeSignSummary = new Map(); // circuitId -> { inLabels[], outLabels[] }
+  const firstHopLabels = new Set([...labelSet]);
+
+  for (const c3d of data.circuits3d || []) {
+    const nodeByKey = new Map((c3d.nodes || []).map((n) => [n.key, n]));
+    const matchingKeys = new Set();
+    for (const n of c3d.nodes || []) {
+      if ((n.match || []).some((m) => labelSet.has(String(m).toLowerCase())) || (markerId && n.markerId === markerId)) {
+        matchingKeys.add(n.key);
+      }
+    }
+    if (!matchingKeys.size) continue;
+    const sum = { inLabels: [], outLabels: [] };
+    for (const e of c3d.edges || []) {
+      const isIn = matchingKeys.has(e.to);
+      const isOut = matchingKeys.has(e.from);
+      if (!isIn && !isOut) continue;
+      const otherNode = nodeByKey.get(isIn ? e.from : e.to);
+      const otherLbl = otherNode?.match?.[0] || null;
+      const otherName = otherLbl || otherNode?.key || '';
+      const txPart = e.transmitter ? `${txShort(e.transmitter)} (${signShort(e.sign)})` : signShort(e.sign);
+      const viaText = [c3d.name, txPart, e.via && e.via !== 'diffuse projection' ? e.via : e.via === 'diffuse projection' ? 'diffuse' : '']
+        .filter(Boolean)
+        .join(' · ');
+      const connItem = {
+        name: otherName,
+        atlasLabel: otherLbl,
+        markerId: otherNode?.markerId || null,
+        via: viaText,
+        transmitter: e.transmitter || null,
+        sign: e.sign || 'unspecified',
+        teaching: e.teaching || null,
+        circuitId: c3d.id,
+        routeStep: e.routeStep ?? null,
+        fromCircuitEdge: true,
+      };
+      if (isIn) {
+        push('in', connItem);
+        if (otherLbl) firstHopLabels.add(otherLbl.toLowerCase());
+        if (sum.inLabels.length < 2) sum.inLabels.push(txPart);
+      }
+      if (isOut) {
+        push('out', connItem);
+        if (otherLbl) firstHopLabels.add(otherLbl.toLowerCase());
+        if (sum.outLabels.length < 2) sum.outLabels.push(txPart);
+      }
+    }
+    circuitEdgeSignSummary.set(c3d.id, sum);
+  }
+
   for (const c of data.circuits) {
     const route = c.route || [];
     const idx = route.findIndex(
@@ -540,16 +605,58 @@ async function buildStructureDossier(entry, label, anatSummary) {
         labelSet.has(String(h.structure || '').toLowerCase()),
     );
     const inBrainList = (c.brainStructures || []).some((bs) => labelSet.has(String(bs).toLowerCase()));
-    if (!entryCircuitIds.has(c.id) && idx < 0 && !inBrainList) continue;
+    if (!entryCircuitIds.has(c.id) && idx < 0 && !inBrainList && !circuitEdgeSignSummary.has(c.id)) continue;
     if (!seenCircuitIds.has(c.id)) {
       seenCircuitIds.add(c.id);
       linkedCircuits.push(c);
     }
-    if (idx >= 0) {
+    // Fallback to route neighbours only if no unified circuits3d edge exists for this circuit
+    if (idx >= 0 && !circuitEdgeSignSummary.has(c.id)) {
       const prev = route[idx - 1];
       const next = route[idx + 1];
       if (prev) push('in', { name: prev.structure, atlasLabel: prev.atlasLabel || null, via: `${c.name} · ${prev.action || prev.transmitter || 'previous station'}` });
       if (next) push('out', { name: next.structure, atlasLabel: next.atlasLabel || null, via: `${c.name} · ${next.action || next.transmitter || 'next station'}` });
+    }
+  }
+
+  /* 2b) Two-hop neighbourhood (graph BFS depth 2 over unified circuits3d edges, capped at 12) */
+  const twoHop = [];
+  const seenTwoHop = new Set([...firstHopLabels]);
+  const oneHopEntries = [...inputs, ...outputs].filter((x) => x.atlasLabel).slice(0, 12);
+  for (const h1 of oneHopEntries) {
+    if (twoHop.length >= 12) break;
+    const h1Low = String(h1.atlasLabel).toLowerCase();
+    for (const c3d of data.circuits3d || []) {
+      if (twoHop.length >= 12) break;
+      const nodeByKey = new Map((c3d.nodes || []).map((n) => [n.key, n]));
+      const h1Keys = new Set(
+        (c3d.nodes || [])
+          .filter((n) => (n.match || []).some((m) => m.toLowerCase() === h1Low))
+          .map((n) => n.key),
+      );
+      if (!h1Keys.size) continue;
+      for (const e of c3d.edges || []) {
+        if (twoHop.length >= 12) break;
+        const isOut = h1Keys.has(e.from);
+        const isIn = h1Keys.has(e.to);
+        if (!isOut && !isIn) continue;
+        const n2 = nodeByKey.get(isOut ? e.to : e.from);
+        const n2Lbl = n2?.match?.[0];
+        if (!n2Lbl) continue;
+        const n2Low = n2Lbl.toLowerCase();
+        if (seenTwoHop.has(n2Low)) continue;
+        seenTwoHop.add(n2Low);
+        twoHop.push({
+          name: n2Lbl,
+          atlasLabel: n2Lbl,
+          markerId: n2?.markerId || null,
+          viaAtlasLabel: h1.atlasLabel,
+          via: `via ${h1.name} (${txShort(e.transmitter)} ${signShort(e.sign)})`,
+          dir: isOut ? 'out' : 'in',
+          transmitter: e.transmitter || null,
+          sign: e.sign || 'unspecified',
+        });
+      }
     }
   }
 
@@ -701,9 +808,16 @@ async function buildStructureDossier(entry, label, anatSummary) {
     inputs,
     outputs,
     related,
+    twoHop,
     statementsIn,
     statementsOut,
-    circuitsThrough: linkedCircuits.map((c) => ({ id: c.id, name: c.name })),
+    circuitsThrough: linkedCircuits.map((c) => {
+      const s = circuitEdgeSignSummary.get(c.id);
+      const parts = [];
+      if (s?.inLabels?.length) parts.push(`arrives ${s.inLabels.join(', ')}`);
+      if (s?.outLabels?.length) parts.push(`leaves ${s.outLabels.join(', ')}`);
+      return { id: c.id, name: c.name, signSummary: parts.join(', ') };
+    }),
     pathwaysThrough: pathwayStations.map((ps) => ({ id: ps.pathway.id, name: ps.pathway.shortName || ps.pathway.name })),
     hasAny: Boolean(
       inputs.length || outputs.length || related.length ||
@@ -782,8 +896,17 @@ function recallStripHtml(d) {
   `;
 }
 
+function connSignGlyph(sign) {
+  if (sign === 'excitatory') return '+';
+  if (sign === 'inhibitory') return '−';
+  if (sign === 'modulatory') return '~';
+  return '';
+}
+
 function connChipHtml(c) {
-  const inner = `<span class="conn-chip-name">${escHtml(c.name)}</span>${c.via ? `<span class="conn-chip-via">${escHtml(c.via)}</span>` : ''}`;
+  const sg = connSignGlyph(c.sign);
+  const sgBadge = sg ? `<span class="conn-sign-pill sign-${escHtml(c.sign)}" title="${escHtml(c.sign)}">${sg}</span>` : '';
+  const inner = `<span class="conn-chip-name">${sgBadge}${escHtml(c.name)}</span>${c.via ? `<span class="conn-chip-via">${escHtml(c.via)}</span>` : ''}`;
   if (c.atlasLabel) {
     return `<button type="button" class="link-chip conn-chip" data-structure-label="${escHtml(c.atlasLabel)}" title="Jump to ${escHtml(c.name)} in the brain">${inner}</button>`;
   }
@@ -805,10 +928,11 @@ function connectionsDiagramHtml(conn) {
     const y = 24 + i * rowH;
     const off = (i - (ins.length - 1) / 2) * 22;
     const d = `M ${cx + off} ${y + 38} C ${cx + off} ${y + 58}, ${cx} ${cy - 52}, ${cx} ${cy - 32}`;
-    parts.push(`<path d="${d}" fill="none" stroke="#d97706" stroke-width="1.8" opacity="0.7"/>`);
+    const sg = connSignGlyph(c.sign);
+    parts.push(`<path d="${d}" fill="none" stroke="#d97706" stroke-width="1.8" opacity="0.7"${c.sign === 'modulatory' ? ' stroke-dasharray="4 3"' : ''}/>`);
     if (!reduced) parts.push(`<circle r="3.6" fill="#d97706"><animateMotion dur="${2 + i * 0.3}s" repeatCount="indefinite" path="${d}"/></circle>`);
     parts.push(`<rect x="16" y="${y}" width="328" height="38" rx="7" fill="#fffdf7" stroke="#d97706" stroke-width="1.2"/>`);
-    parts.push(`<text x="26" y="${y + 17}" font-size="12" font-weight="600" fill="#3a2f22">${escHtml(trunc(c.name, 44))}</text>`);
+    parts.push(`<text x="26" y="${y + 17}" font-size="12" font-weight="600" fill="#3a2f22">${sg ? `[${sg}] ` : ''}${escHtml(trunc(c.name, 41))}</text>`);
     if (c.via && !String(c.via).startsWith('Cited anatomical')) parts.push(`<text x="26" y="${y + 31}" font-size="9" fill="#8a7a5f">${escHtml(trunc(c.via, 52))}</text>`);
   });
   parts.push(`<rect x="36" y="${cy - 32}" width="288" height="64" rx="11" fill="#7c3aed"/>`);
@@ -820,10 +944,11 @@ function connectionsDiagramHtml(conn) {
     const y = oy + 10 + i * rowH;
     const off = (i - (outs.length - 1) / 2) * 22;
     const d = `M ${cx} ${cy + 32} C ${cx} ${cy + 52}, ${cx + off} ${y - 22}, ${cx + off} ${y}`;
-    parts.push(`<path d="${d}" fill="none" stroke="#0f766e" stroke-width="1.8" opacity="0.7"/>`);
+    const sg = connSignGlyph(c.sign);
+    parts.push(`<path d="${d}" fill="none" stroke="#0f766e" stroke-width="1.8" opacity="0.7"${c.sign === 'modulatory' ? ' stroke-dasharray="4 3"' : ''}/>`);
     if (!reduced) parts.push(`<circle r="3.6" fill="#0f766e"><animateMotion dur="${2.3 + i * 0.3}s" repeatCount="indefinite" path="${d}"/></circle>`);
     parts.push(`<rect x="16" y="${y}" width="328" height="38" rx="7" fill="#fffdf7" stroke="#0f766e" stroke-width="1.2"/>`);
-    parts.push(`<text x="26" y="${y + 17}" font-size="12" font-weight="600" fill="#3a2f22">${escHtml(trunc(c.name, 44))}</text>`);
+    parts.push(`<text x="26" y="${y + 17}" font-size="12" font-weight="600" fill="#3a2f22">${sg ? `[${sg}] ` : ''}${escHtml(trunc(c.name, 41))}</text>`);
     if (c.via && !String(c.via).startsWith('Cited anatomical')) parts.push(`<text x="26" y="${y + 31}" font-size="9" fill="#5f7a72">${escHtml(trunc(c.via, 52))}</text>`);
   });
   return `<div class="conn-diagram-wrap" role="img" aria-label="Connections diagram for ${escHtml(conn.centerName)}"><svg viewBox="0 0 360 ${H}" class="conn-diagram" preserveAspectRatio="xMidYMid meet">${parts.join('')}</svg></div>`;
@@ -839,6 +964,7 @@ function connectionsSectionHtml(conn) {
     </div>` : '';
   const statements = [...conn.statementsIn.map((s) => ({ ...s, dir: 'in' })), ...conn.statementsOut.map((s) => ({ ...s, dir: 'out' }))];
   const has3d = [...conn.inputs, ...conn.outputs, ...conn.related].some((c) => c.atlasLabel);
+  const twoHop = conn.twoHop || [];
   return `
     <div class="inspector-section connections-section" id="sec-connections">
       <div class="section-label">Signal Flow &amp; Connections — ${escHtml(conn.centerName)}</div>
@@ -854,7 +980,8 @@ function connectionsSectionHtml(conn) {
           ${statements.map((s) => `<div class="medical-claim"><span class="badge ${s.dir === 'in' ? 'ev-moderate' : 'ev-strong'}">${s.dir === 'in' ? 'input →' : '→ output'}</span> ${claimHtml({ ...s.claim, text: s.text })}</div>`).join('')}
         </details>
       ` : ''}
-      ${has3d ? `<div class="chip-bar" style="margin-top:8px"><button type="button" class="link-chip primary-chip" data-connections-3d aria-pressed="false">Show connections in 3D</button><span class="metric-key">Gold pulses in · teal pulses out.</span></div>` : ''}
+      ${has3d ? `<div class="chip-bar" style="margin-top:8px"><button type="button" class="link-chip primary-chip" data-connections-3d aria-pressed="false">Show connections in 3D</button>${twoHop.length ? `<button type="button" class="link-chip" data-connections-2hop aria-pressed="false" title="Expand 2-hop circuit neighbourhood (capped at 18 total edges)">2-hop neighbourhood (${twoHop.length})</button>` : ''}<span class="metric-key">Gold pulses in · teal pulses out.</span></div>` : ''}
+      ${twoHop.length ? `<div class="two-hop-wrap" data-two-hop-list hidden><div class="section-label" style="margin-top:8px">2-hop circuit neighbourhood (capped at 18 total edges in 3D)</div><div class="chip-bar">${twoHop.map(connChipHtml).join('')}</div></div>` : ''}
     </div>
   `;
 }
@@ -1295,7 +1422,7 @@ export async function getStructureHoverData(label, anat, broadmannById = null) {
     caseCount: dossier.linkedCases.length,
     inputs: dossier.connections.inputs.slice(0, 3).map((c) => c.name),
     outputs: dossier.connections.outputs.slice(0, 3).map((c) => c.name),
-    circuitsThrough: (dossier.connections.circuitsThrough || []).slice(0, 3).map((c) => c.name),
+    circuitsThrough: (dossier.connections.circuitsThrough || []).slice(0, 3).map((c) => (c.signSummary ? `${c.name}: ${c.signSummary}` : c.name)),
     pathwaysThrough: (dossier.connections.pathwaysThrough || []).slice(0, 2).map((c) => c.name),
     hasEntry: Boolean(entry),
     sourceLinks: sourceLinks.slice(0, 4),

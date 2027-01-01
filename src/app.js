@@ -76,22 +76,13 @@ function refreshNotePins() {
   viewer.setNotePins(pins);
 }
 
-/* ── Structure connection lines in 3D (inspector "Show connections in 3D") ── */
-let connOverlay = { group: null, hook: null, on: false, btn: null };
+/* ── Structure connection lines in 3D (unified in circuitEngine) ── */
+let connOverlay = { on: false, btn: null, includeTwoHop: false };
 
 function clearStructureConnections3d(restoreHighlights = true) {
-  if (connOverlay.hook) viewer?.removeTickHook?.(connOverlay.hook);
-  if (connOverlay.group) {
-    connOverlay.group.traverse((o) => {
-      o.geometry?.dispose?.();
-      if (Array.isArray(o.material)) o.material.forEach((m) => m.dispose?.());
-      else o.material?.dispose?.();
-    });
-    viewer?.overlayGroup?.remove(connOverlay.group);
-  }
-  const wasOn = connOverlay.on;
-  connOverlay = { group: null, hook: null, on: false, btn: null };
-  void wasOn;
+  circuitEngine?.clearStructureConnections?.();
+  connOverlay = { on: false, btn: null, includeTwoHop: false };
+  void restoreHighlights;
 }
 
 /* ── Deep Dive tour (✌️ two-finger point or pinch-hold on a structure) ──
@@ -179,8 +170,8 @@ function startDeepDive(mesh) {
   });
 }
 
-function toggleStructureConnections3d(anat, btn) {
-  if (connOverlay.on) {
+function toggleStructureConnections3d(anat, btn, forceOn = false) {
+  if (connOverlay.on && !forceOn) {
     clearStructureConnections3d(true);
     btn?.setAttribute('aria-pressed', 'false');
     announceSR('Connection lines hidden.');
@@ -188,72 +179,12 @@ function toggleStructureConnections3d(anat, btn) {
   }
   const conn = getLastStructureConnections();
   if (!conn) return;
-  const centerPos =
-    viewer.getCentroidForLabels?.(conn.atlasLabels || [], conn.markerId || null) ||
-    viewer.getStructureAnchorById?.(anat.id);
-  if (!centerPos) {
-    announceSR('No 3D anchor is available for this structure yet (schematic placement).');
-    return;
-  }
-  const size = viewer.getModelSize?.() || 1;
-  const reduced = viewer.prefersReducedMotion;
-  const group = new THREE.Group();
-  group.name = 'structure-connections';
-  viewer.overlayGroup.add(group);
-  const pulses = [];
-  const addConn = (c, dir) => {
-    if (!c.atlasLabel) return;
-    const target = viewer.getCentroidForLabels?.([c.atlasLabel], c.markerId || null);
-    if (!target) return;
-    const a = dir === 'in' ? target : centerPos;
-    const b = dir === 'in' ? centerPos : target;
-    const mid = a.clone().add(b).multiplyScalar(0.5);
-    mid.y += a.distanceTo(b) * 0.16 + size * 0.02;
-    const curve = new THREE.QuadraticBezierCurve3(a.clone(), mid, b.clone());
-    const color = dir === 'in' ? 0xd97706 : dir === 'out' ? 0x0f766e : 0x8a7f6d;
-    const tube = new THREE.Mesh(
-      new THREE.TubeGeometry(curve, 24, Math.max(0.0012, size * 0.0016), 6, false),
-      new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.85, depthTest: false }),
-    );
-    tube.renderOrder = 50;
-    group.add(tube);
-    const pulse = new THREE.Mesh(
-      new THREE.SphereGeometry(Math.max(0.0026, size * 0.0032), 10, 8),
-      new THREE.MeshBasicMaterial({ color: dir === 'out' ? 0x2dd4bf : dir === 'in' ? 0xffb84d : 0xb8ab94, depthTest: false }),
-    );
-    pulse.renderOrder = 51;
-    group.add(pulse);
-    const dot = new THREE.Mesh(
-      new THREE.SphereGeometry(Math.max(0.0034, size * 0.0042), 10, 8),
-      new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.95, depthTest: false }),
-    );
-    dot.renderOrder = 51;
-    dot.position.copy(target);
-    group.add(dot);
-    pulses.push({ curve, pulse, dir, off: Math.random() });
-  };
-  // Directional lines only (related links stay in the panel lists — drawing
-  // every related entry would bury the brain); capped for legibility.
-  conn.inputs.slice(0, 6).forEach((c) => addConn(c, 'in'));
-  conn.outputs.slice(0, 6).forEach((c) => addConn(c, 'out'));
-  if (!pulses.length) {
-    viewer.overlayGroup.remove(group);
-    announceSR('No connected structures could be located in the 3D atlas for this selection.');
-    return;
-  }
-  const hook = (dt, elapsed) => {
-    for (const p of pulses) {
-      let t;
-      if (reduced) t = p.dir === 'related' ? 0.5 : 0.85;
-      else if (p.dir === 'related') t = 0.5 + 0.5 * Math.sin(elapsed * 1.4 + p.off * 9);
-      else t = (elapsed * 0.22 + p.off) % 1;
-      p.pulse.position.copy(p.curve.getPoint(t));
-    }
-  };
-  viewer.addTickHook(hook);
-  connOverlay = { group, hook, on: true, btn: btn || null };
-  btn?.setAttribute('aria-pressed', 'true');
-  announceSR(`Showing ${pulses.length} connection lines in 3D: gold pulses travel into ${conn.centerName}, teal pulses travel out of it.`);
+  const res = circuitEngine?.showStructureConnections?.(conn, anat, {
+    includeTwoHop: Boolean(connOverlay.includeTwoHop),
+  });
+  if (!res?.count) return;
+  connOverlay = { on: true, btn: btn || connOverlay.btn, includeTwoHop: Boolean(connOverlay.includeTwoHop) };
+  (btn || connOverlay.btn)?.setAttribute('aria-pressed', 'true');
 }
 
 function walkContextBannerHtml(anat) {
@@ -655,6 +586,18 @@ async function renderStructureInspector(anat, mesh) {
   body.querySelector('[data-connections-3d]')?.addEventListener('click', (e) => {
     toggleStructureConnections3d(anat, e.currentTarget);
   });
+  body.querySelector('[data-connections-2hop]')?.addEventListener('click', (e) => {
+    const btn = e.currentTarget;
+    const next = !connOverlay.includeTwoHop;
+    connOverlay.includeTwoHop = next;
+    btn.setAttribute('aria-pressed', String(next));
+    btn.classList.toggle('primary-chip', next);
+    const listWrap = body.querySelector('[data-two-hop-list]');
+    if (listWrap) listWrap.hidden = !next;
+    // Also draw / refresh 3D connections with 2-hop dimmer edges capped at 18
+    const c3dBtn = body.querySelector('[data-connections-3d]');
+    toggleStructureConnections3d(anat, c3dBtn, true);
+  });
 }
 
 /* =========================================================================
@@ -793,6 +736,8 @@ function populateStructureSelect() {
    BOTTOM DOCK TABS
    ========================================================================= */
 
+let circuitCompareMode = false;
+
 function renderPathwaysDock() {
   const strip = document.getElementById('pathways-strip');
   const omittedEl = document.getElementById('pathways-omitted-line');
@@ -802,6 +747,7 @@ function renderPathwaysDock() {
   const clinCircuits = clinicalLayer.getData().circuits || [];
   const clinById = new Map(clinCircuits.map((x) => [x.id, x]));
   const active = circuitEngine.getActiveCircuit();
+  const compareIds = circuitEngine.getCompareIds?.() || [];
   const activeWalk = sensoryExplorer?.getActive?.();
   const walkCircuitId = activeWalk?.kind === 'circuit' ? activeWalk.id : null;
   const q = (document.getElementById('search-pathways')?.value || '').trim().toLowerCase();
@@ -810,7 +756,9 @@ function renderPathwaysDock() {
     const cat = meta?.category || c.category || '';
     if (pathwayCatFilter !== 'all' && cat !== pathwayCatFilter) return false;
     if (!q) return true;
-    const hay = `${c.name} ${meta?.primaryTransmitter || ''} ${meta?.originToTarget || ''} ${c.function || ''} ${(meta?.linkedSyndromes || []).join(' ')}`.toLowerCase();
+    const nodeNames = (c.nodes || []).flatMap((n) => [n.key || '', ...(n.match || [])]).join(' ');
+    const edgeTx = (c.edges || []).map((e) => `${e.transmitter || ''} ${e.sign || ''} ${e.via || ''}`).join(' ');
+    const hay = `${c.name} ${meta?.primaryTransmitter || ''} ${meta?.originToTarget || ''} ${c.function || ''} ${(meta?.linkedSyndromes || []).join(' ')} ${nodeNames} ${edgeTx}`.toLowerCase();
     return hay.includes(q);
   };
 
@@ -824,15 +772,23 @@ function renderPathwaysDock() {
     const btn = document.createElement('button');
     btn.type = 'button';
     const isActiveWalk = walkCircuitId === c.id;
-    btn.className = `ctrl-btn${isActiveWalk || (!walkCircuitId && active?.id === c.id) ? ' is-active' : ''}`;
+    const isCompared = compareIds.includes(c.id);
+    btn.className = `ctrl-btn${isCompared || isActiveWalk || (!walkCircuitId && active?.id === c.id) ? ' is-active' : ''}`;
     const visited = getPathwayProgress(`circuit:${c.id}`);
     const total = (meta?.route || []).length || (c.nodes || []).length;
     const pill = visited.length
       ? `<span class="walk-pill" title="${visited.length}/${total} stations visited">${visited.length}/${total}${visited.length >= total ? ' ✓' : ''}</span>`
       : '';
     btn.innerHTML = `<span class="swatch-tiny" style="background:${escHtml(c.color || '#0f766e')}"></span>${escHtml(c.name)}${pill}`;
-    btn.title = 'Walk this circuit station-by-station inside the 3D brain (sticky pins + notes)';
-    btn.addEventListener('click', async () => {
+    btn.title = 'Click to walk in 3D · Ctrl-click (or Compare 2) to overlay two circuits';
+    btn.addEventListener('click', async (ev) => {
+      if (circuitCompareMode || ev.ctrlKey || ev.metaKey) {
+        circuitEngine.toggleCompareCircuit?.(c.id);
+        renderPathwaysDock();
+        return;
+      }
+      document.getElementById('btn-all-circuits')?.classList.remove('is-active');
+      document.getElementById('btn-all-circuits')?.setAttribute('aria-pressed', 'false');
       if (sensoryExplorer) {
         await sensoryExplorer.openCircuit(c.id);
         return;
@@ -1715,7 +1671,115 @@ async function init() {
   document.getElementById('btn-circuit-clear')?.addEventListener('click', () => {
     circuitEngine.clearCircuit();
     sensoryExplorer?.clear();
+    circuitCompareMode = false;
+    document.getElementById('btn-all-circuits')?.classList.remove('is-active');
+    document.getElementById('btn-all-circuits')?.setAttribute('aria-pressed', 'false');
+    document.getElementById('btn-compare-circuits')?.classList.remove('is-active');
+    document.getElementById('btn-compare-circuits')?.setAttribute('aria-pressed', 'false');
     renderPathwaysDock();
+  });
+
+  // Circuit Edge Visual Prefs (persisted across reloads; Reset Overlay keeps them)
+  const EDGE_PREFS_KEY = 'circuitEdgePrefs';
+  const loadEdgePrefs = () => {
+    try {
+      const raw = JSON.parse(localStorage.getItem(EDGE_PREFS_KEY) || '{}');
+      return {
+        colorByTransmitter: Boolean(raw.colorByTransmitter),
+        xrayEdges: Boolean(raw.xrayEdges),
+        showEdgeLabels: raw.showEdgeLabels !== undefined ? Boolean(raw.showEdgeLabels) : true,
+        signFilter: ['all', 'excitatory', 'inhibitory', 'modulatory'].includes(raw.signFilter) ? raw.signFilter : 'all',
+      };
+    } catch {
+      return { colorByTransmitter: false, xrayEdges: false, showEdgeLabels: true, signFilter: 'all' };
+    }
+  };
+  const saveEdgePrefs = (p) => {
+    try {
+      localStorage.setItem(EDGE_PREFS_KEY, JSON.stringify(p));
+    } catch {
+      /* ignore storage quota */
+    }
+  };
+  const syncEdgePrefButtons = () => {
+    const p = circuitEngine.getEdgePrefs();
+    const txBtn = document.getElementById('btn-edge-tx-color');
+    const xrBtn = document.getElementById('btn-edge-xray');
+    const lbBtn = document.getElementById('btn-edge-labels');
+    if (txBtn) { txBtn.classList.toggle('is-active', p.colorByTransmitter); txBtn.setAttribute('aria-pressed', String(p.colorByTransmitter)); }
+    if (xrBtn) { xrBtn.classList.toggle('is-active', p.xrayEdges); xrBtn.setAttribute('aria-pressed', String(p.xrayEdges)); }
+    if (lbBtn) { lbBtn.classList.toggle('is-active', p.showEdgeLabels); lbBtn.setAttribute('aria-pressed', String(p.showEdgeLabels)); }
+    document.querySelectorAll('[data-edge-sign]').forEach((b) => {
+      const act = b.dataset.edgeSign === p.signFilter;
+      b.classList.toggle('active', act);
+      b.setAttribute('aria-pressed', String(act));
+    });
+  };
+  const applyAndRefreshEdgePrefs = (patch) => {
+    const next = circuitEngine.setEdgePrefs(patch);
+    saveEdgePrefs(next);
+    syncEdgePrefButtons();
+    if (appState.activeClinical?.layer === 'circuits' && appState.activeClinical?.id) {
+      clinicalLayer.renderDetail('circuits', appState.activeClinical.id, { pushHash: false });
+    }
+  };
+
+  circuitEngine.setEdgePrefs(loadEdgePrefs());
+  syncEdgePrefButtons();
+
+  document.getElementById('btn-edge-tx-color')?.addEventListener('click', () => {
+    applyAndRefreshEdgePrefs({ colorByTransmitter: !circuitEngine.getEdgePrefs().colorByTransmitter });
+  });
+  document.getElementById('btn-edge-xray')?.addEventListener('click', () => {
+    applyAndRefreshEdgePrefs({ xrayEdges: !circuitEngine.getEdgePrefs().xrayEdges });
+  });
+  document.getElementById('btn-edge-labels')?.addEventListener('click', () => {
+    applyAndRefreshEdgePrefs({ showEdgeLabels: !circuitEngine.getEdgePrefs().showEdgeLabels });
+  });
+  document.querySelectorAll('[data-edge-sign]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      applyAndRefreshEdgePrefs({ signFilter: btn.dataset.edgeSign || 'all' });
+    });
+  });
+
+  document.getElementById('btn-all-circuits')?.addEventListener('click', (e) => {
+    const next = !circuitEngine.isAllCircuitsOverlay();
+    circuitCompareMode = false;
+    document.getElementById('btn-compare-circuits')?.classList.remove('is-active');
+    document.getElementById('btn-compare-circuits')?.setAttribute('aria-pressed', 'false');
+    sensoryExplorer?.clear();
+    circuitEngine.setAllCircuitsOverlay(next);
+    e.currentTarget.classList.toggle('is-active', next);
+    e.currentTarget.setAttribute('aria-pressed', String(next));
+    renderPathwaysDock();
+  });
+
+  document.getElementById('btn-compare-circuits')?.addEventListener('click', (e) => {
+    circuitCompareMode = !circuitCompareMode;
+    e.currentTarget.classList.toggle('is-active', circuitCompareMode);
+    e.currentTarget.setAttribute('aria-pressed', String(circuitCompareMode));
+    if (circuitCompareMode) {
+      document.getElementById('btn-all-circuits')?.classList.remove('is-active');
+      document.getElementById('btn-all-circuits')?.setAttribute('aria-pressed', 'false');
+      announceSR('Compare mode ON — click two circuits to overlay them together.');
+    }
+  });
+
+  // Reverse sync: clicking a 3D hop badge opens/scrolls the circuit inspector to that hop
+  circuitEngine.onHopBadgeClick(async (circuitId, routeStep) => {
+    await clinicalLayer.ensureLoaded();
+    clinicalLayer.renderDetail('circuits', circuitId, { pushHash: false });
+    document.getElementById('inspector-drawer')?.classList.remove('collapsed');
+    appState.inspectorOpen = true;
+    document.getElementById('btn-toggle-inspector')?.classList.add('active');
+    setTimeout(() => {
+      const hopEl = document.querySelector(`.pathway-hop[data-circuit-id="${circuitId}"][data-route-step="${routeStep}"]`);
+      if (hopEl) {
+        hopEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        hopEl.classList.add('is-active-hop');
+        setTimeout(() => hopEl.classList.remove('is-active-hop'), 2000);
+      }
+    }, 60);
   });
 
   // Drug Class Filter Buttons inside Pharmacology Dock

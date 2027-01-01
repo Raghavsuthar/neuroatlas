@@ -12,10 +12,10 @@ Interactive 3D Brain, Neurocircuitry, Clinical Psychopharmacology, and Disorder 
   - Live **Sagittal / Coronal / Axial** clipping planes with dark interior cut-cap shading and cut-ring indicator.
   - **Lobe Colors**, **Function Colors**, **Brodmann Areas mode** (52-area functional-group palette, Brodmann-first hover card when enabled, inspector section, `BA 17` / `Brodmann 4` search, `#ba=` deep links, compact legend filter, dock browse list, and schematic sulcus pins for `ba17`/`ba3`/`ba41` with approximate gyrus≠Brodmann disclosure), **Hemisphere Isolation** (Both / Left / Right), Cortex Opacity, Explode spread, Auto-Rotate, and Camera Presets.
   - Debounced keyboard-navigable live search (`/`), Click-to-Inspect with TA2 breadcrumbs, laterality, decussation notes, plain-language function (`"No summary — minor structure"` when absent), Isolate toggle, high-DPI watermarked PNG export, and shareable deep-link hashes (`#s=`, `#c=`, `#d=`).
-- **P2 — Animated 3D Psychiatric Circuits**
-  - 7 circuits mapped from `circuits3d.json` with member isolation, glowing `CatmullRomCurve3` tracts, `InstancedMesh` traveling pulses, play/pause/speed controls, and `prefers-reduced-motion` support.
-  - Omitted nuclei (e.g., VTA, Locus Coeruleus, Adrenal Cortex) are explicitly disclosed rather than fabricated.
-  - Bi-directional links between the Structure Inspector and Circuit detail cards.
+- **P2 — Animated Directed 3D Psychiatric Circuits**
+  - All 19 circuits (83 explicit directed, signed, transmitter-labelled edges) generated deterministically from `public/data/clinical/circuits.json` via `node scripts/build-circuits3d.mjs` (validated via `node scripts/validate-circuits.mjs`), with closed loop closures (CSTC, Papez, DMN, Salience, CEN, CTC) and schematic-marker origins (`vta`, `raphe-drn`, `lc`).
+  - Visual channels encode direction & sign: excitatory (solid + arrowhead), inhibitory (solid + arrowhead + stop ring), modulatory/diffuse monoamines (dashed tube, slower pulses, no arrowhead), and unspecified (thin grey). Includes **Colour by transmitter**, **X-ray edges**, **Edge labels** (clickable hop badges), sign filters, **Hyper/Hypo** pulse simulations, **All circuits** edges-only overlay, **Compare 2**, and unified per-structure connections with **2-hop neighbourhood** BFS (capped at 18 edges).
+  - *Schematic routes between structure centroids — not tractography; omitted nuclei (e.g., adrenal cortex, RMTg, NBM) are disclosed rather than fabricated.*
 - **P3 — Clinical Reference Layer**
   - Searchable dock tabs for **Pathways (Circuits)**, **Transmitters (6)**, **Syndromes (15)**, and **Pharmacology (24 drugs)** with cross-linked navigation chips and Further Reading links.
   - **Strict Cite-Only Ki Policy:** Receptor Ki values are never displayed unless backed by a `kiSourceId`; otherwise rendered as `"Not available (cite-only / unsourced)"`.
