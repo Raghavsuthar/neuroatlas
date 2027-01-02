@@ -43,6 +43,7 @@ let lastConnections = null;
 const BLOCKS = [
   { key: 'anatomy', title: 'Anatomy', icon: '◈' },
   { key: 'physiology', title: 'Physiology', icon: '◉' },
+  { key: 'pathology', title: 'Pathology & Neurology', icon: '🩺' },
   { key: 'psychiatry', title: 'Psychiatry', icon: '◆' },
   { key: 'clinical', title: 'Clinical & Lesions', icon: '▲' },
 ];
@@ -1497,3 +1498,59 @@ export async function renderStructureMedicalHtml(label, anatSummary) {
     ${medicalHtml}
   `;
 }
+
+let chaptersCache = null;
+export async function getChaptersData() {
+  if (chaptersCache) return chaptersCache;
+  chaptersCache = await fetchJson(`${CONTENT_BASE}/chapters/chapters.json`, { chapters: [] });
+  return chaptersCache;
+}
+
+export async function getChapterForStructure(structureId, label) {
+  const data = await getChaptersData();
+  const chapters = data.chapters || [];
+  if (structureId) {
+    const byId = chapters.find((ch) => (ch.structureIds || []).includes(structureId));
+    if (byId) return byId;
+  }
+  if (label) {
+    const low = String(label).toLowerCase();
+    const byLbl = chapters.find((ch) => (ch.atlasLabels || []).some((l) => l.toLowerCase() === low));
+    if (byLbl) return byLbl;
+  }
+  return null;
+}
+
+export async function getDisordersAffectingStructure(label) {
+  const bundle = await ensureEvidenceBundle();
+  const low = String(label || '').toLowerCase();
+  if (!low) return [];
+  const results = [];
+  for (const d of bundle.disorders || []) {
+    const hit = (d.brainFindings || []).find((bf) =>
+      (bf.where?.atlasLabels || []).some((l) => l.toLowerCase() === low || low.includes(l.toLowerCase())),
+    );
+    if (hit) {
+      results.push({
+        id: d.id,
+        name: d.name,
+        finding: humanizeFinding(hit.finding),
+        status: d.status || 'full',
+      });
+    }
+  }
+  return results;
+}
+
+export async function getAllStructuresMap() {
+  const bundle = await ensureEvidenceBundle();
+  const map = new Map();
+  for (const e of bundle.allEntries || []) map.set(e.id, e);
+  return map;
+}
+
+export async function getAllLoadedDisorders() {
+  const bundle = await ensureEvidenceBundle();
+  return bundle.disorders || [];
+}
+

@@ -196,7 +196,34 @@
       "circuitLinks": [
         "cstc_loop"
       ],
-      "lastReviewed": "2026-12-19"
+      "lastReviewed": "2026-12-19",
+      "pathology": {
+        "summary": "Progressive caudate head atrophy with frontal-horn enlargement (boxcar ventricles) is the classic imaging hallmark of Huntington disease.",
+        "details": [
+          {
+            "id": "path-caudate-1",
+            "text": "Progressive caudate head atrophy with frontal-horn enlargement (boxcar ventricles) is the classic imaging hallmark of Huntington disease.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "pathology"
+          },
+          {
+            "id": "path-caudate-2",
+            "text": "Acute caudate stroke (Heubner/lenticulostriate artery) causes abulia, apathy, disinhibition, or acute contralateral hemichorea.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "neurology"
+          }
+        ]
+      }
     },
     {
       "id": "putamen",
@@ -355,7 +382,34 @@
       "circuitLinks": [
         "cstc_loop"
       ],
-      "lastReviewed": "2026-12-19"
+      "lastReviewed": "2026-12-19",
+      "pathology": {
+        "summary": "Severe nigrostriatal dopamine depletion in the posterior putamen drives cardinal bradykinesia and rigidity in idiopathic Parkinson disease.",
+        "details": [
+          {
+            "id": "path-putamen-1",
+            "text": "Severe nigrostriatal dopamine depletion in the posterior putamen drives cardinal bradykinesia and rigidity in idiopathic Parkinson disease.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "pathology"
+          },
+          {
+            "id": "path-putamen-2",
+            "text": "Hypertensive lenticulostriate hemorrhage most frequently destroys the putamen and adjacent internal capsule, causing contralateral hemiparesis and gaze preference toward the lesion.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "neurology"
+          }
+        ]
+      }
     },
     {
       "id": "globus-pallidus-external",
@@ -467,7 +521,23 @@
       "circuitLinks": [
         "cstc_loop"
       ],
-      "lastReviewed": "2026-12-19"
+      "lastReviewed": "2026-12-19",
+      "pathology": {
+        "summary": "In Parkinson disease, loss of D2 inhibition causes over-suppression of GPe, disinhibiting STN and driving excessive inhibitory outflow from GPi/SNr.",
+        "details": [
+          {
+            "id": "path-gpe-1",
+            "text": "In Parkinson disease, loss of D2 inhibition causes over-suppression of GPe, disinhibiting STN and driving excessive inhibitory outflow from GPi/SNr.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "pathology"
+          }
+        ]
+      }
     },
     {
       "id": "globus-pallidus-internal",
@@ -595,7 +665,34 @@
       "circuitLinks": [
         "cstc_loop"
       ],
-      "lastReviewed": "2026-12-19"
+      "lastReviewed": "2026-12-19",
+      "pathology": {
+        "summary": "Bilateral globus pallidus necrosis classically occurs after carbon monoxide poisoning or severe hypoxia, producing delayed parkinsonism and apathy.",
+        "details": [
+          {
+            "id": "path-gpi-1",
+            "text": "Bilateral globus pallidus necrosis classically occurs after carbon monoxide poisoning or severe hypoxia, producing delayed parkinsonism and apathy.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "pathology"
+          },
+          {
+            "id": "path-gpi-2",
+            "text": "Functional target for deep brain stimulation (GPi-DBS) in Parkinson disease dyskinesias and refractory dystonia.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "neurology"
+          }
+        ]
+      }
     },
     {
       "id": "nucleus-accumbens",
@@ -748,7 +845,23 @@
         "mesolimbic_pathway",
         "cstc_loop"
       ],
-      "lastReviewed": "2026-12-19"
+      "lastReviewed": "2026-12-19",
+      "pathology": {
+        "summary": "Striatal reward/salience dysregulation here underpins positive psychotic symptoms and substance craving/compulsive reinforcement.",
+        "details": [
+          {
+            "id": "path-nacc-1",
+            "text": "Striatal reward/salience dysregulation here underpins positive psychotic symptoms and substance craving/compulsive reinforcement.",
+            "evidence": "strong",
+            "sourceIds": [
+              "howes-2015",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "pathology"
+          }
+        ]
+      }
     },
     {
       "id": "subthalamic-nucleus",
@@ -885,7 +998,34 @@
       "circuitLinks": [
         "cstc_loop"
       ],
-      "lastReviewed": "2026-12-19"
+      "lastReviewed": "2026-12-19",
+      "pathology": {
+        "summary": "Unilateral STN lacunar infarct or hemorrhage causes sudden contralateral hemiballismus (violent flinging proximal limb movements).",
+        "details": [
+          {
+            "id": "path-stn-1",
+            "text": "Unilateral STN lacunar infarct or hemorrhage causes sudden contralateral hemiballismus (violent flinging proximal limb movements).",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "neurology"
+          },
+          {
+            "id": "path-stn-2",
+            "text": "High-frequency STN-DBS is an established surgical therapy for motor fluctuations and tremor in advanced Parkinson disease.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "neurology"
+          }
+        ]
+      }
     },
     {
       "id": "substantia-nigra",
@@ -1025,7 +1165,34 @@
       "circuitLinks": [
         "cstc_loop"
       ],
-      "lastReviewed": "2026-12-19"
+      "lastReviewed": "2026-12-19",
+      "pathology": {
+        "summary": "Loss of pigmented neuromelanin dopaminergic neurons in SNc with alpha-synuclein Lewy bodies is the pathological hallmark of idiopathic Parkinson disease.",
+        "details": [
+          {
+            "id": "path-sn-1",
+            "text": "Loss of pigmented neuromelanin dopaminergic neurons in SNc with alpha-synuclein Lewy bodies is the pathological hallmark of idiopathic Parkinson disease.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "pathology"
+          },
+          {
+            "id": "path-sn-2",
+            "text": "MPTP toxicity selectively destroys SNc dopaminergic neurons, producing acute levodopa-responsive parkinsonism.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "pathology"
+          }
+        ]
+      }
     },
     {
       "id": "amygdala",
@@ -1194,7 +1361,34 @@
         "frontolimbic_circuit",
         "mesolimbic_pathway"
       ],
-      "lastReviewed": "2026-12-19"
+      "lastReviewed": "2026-12-19",
+      "pathology": {
+        "summary": "Bilateral anterior temporal/amygdala destruction (e.g., herpes encephalitis) causes Klüver–Bucy syndrome: placidity, hyperorality, hypersexuality, and visual agnosia.",
+        "details": [
+          {
+            "id": "path-amyg-1",
+            "text": "Bilateral anterior temporal/amygdala destruction (e.g., herpes encephalitis) causes Klüver–Bucy syndrome: placidity, hyperorality, hypersexuality, and visual agnosia.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "neurology"
+          },
+          {
+            "id": "path-amyg-2",
+            "text": "Hyperreactivity and volume changes appear across anxiety, PTSD, and mood disorders; amygdala sclerosis contributes to drug-resistant TLE.",
+            "evidence": "strong",
+            "sourceIds": [
+              "enigma-mdd-subcort-2016",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "pathology"
+          }
+        ]
+      }
     },
     {
       "id": "septal-nuclei",
@@ -1309,7 +1503,23 @@
       "circuitLinks": [
         "frontolimbic_circuit"
       ],
-      "lastReviewed": "2026-12-19"
+      "lastReviewed": "2026-12-19",
+      "pathology": {
+        "summary": "Lesions (e.g., ACom aneurysm rupture) cause septal rage, emotional lability, and impaired cholinergic drive to hippocampus.",
+        "details": [
+          {
+            "id": "path-septal-1",
+            "text": "Lesions (e.g., ACom aneurysm rupture) cause septal rage, emotional lability, and impaired cholinergic drive to hippocampus.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "neurology"
+          }
+        ]
+      }
     },
     {
       "id": "habenula",
@@ -1445,7 +1655,23 @@
       "circuitLinks": [
         "frontolimbic_circuit"
       ],
-      "lastReviewed": "2026-12-19"
+      "lastReviewed": "2026-12-19",
+      "pathology": {
+        "summary": "Bursting hyperactivity in the lateral habenula inhibits midbrain dopamine and serotonin hubs, linked to anhedonia and treatment-resistant depression.",
+        "details": [
+          {
+            "id": "path-hab-1",
+            "text": "Bursting hyperactivity in the lateral habenula inhibits midbrain dopamine and serotonin hubs, linked to anhedonia and treatment-resistant depression.",
+            "evidence": "moderate",
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "paxinos-human-brain-atlas"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "pathology"
+          }
+        ]
+      }
     }
   ]
 }

@@ -250,9 +250,15 @@ export function createResidentLab({ viewer, circuitEngine, clinicalLayer, disord
      3D ANATOMY PINPOINT DRILL ("SPOT THE STRUCTURE" — LIVE ON 3D CANVAS)
      ======================================================================= */
 
-  function startPinpointDrill(tier = 'all') {
+  function startPinpointDrill(tier = 'all', filterLabels = null) {
     drillTier = tier;
-    drillQueue = tier === 'all' ? [...PINPOINT_PROMPTS] : PINPOINT_PROMPTS.filter((p) => p.tier === tier);
+    let pool = tier === 'all' ? [...PINPOINT_PROMPTS] : PINPOINT_PROMPTS.filter((p) => p.tier === tier);
+    if (Array.isArray(filterLabels) && filterLabels.length) {
+      const want = new Set(filterLabels.map((l) => String(l).toLowerCase()));
+      const filtered = pool.filter((p) => (p.targetLabels || []).some((t) => want.has(t.toLowerCase())));
+      if (filtered.length) pool = filtered;
+    }
+    drillQueue = pool;
     drillIndex = 0;
     drillStreak = 0;
     drillFeedback = null;
@@ -271,7 +277,11 @@ export function createResidentLab({ viewer, circuitEngine, clinicalLayer, disord
     circuitEngine.clearCircuit();
     viewer.clearSelection();
     renderPinpointBanner();
-    announceSR('Started 3D Anatomy Pinpoint Drill. Click the target structure on the 3D brain.');
+    announceSR(
+      Array.isArray(filterLabels) && filterLabels.length
+        ? `Started chapter pinpoint drill (${drillQueue.length} structures). Click the target on the 3D brain.`
+        : 'Started 3D Anatomy Pinpoint Drill. Click the target structure on the 3D brain.',
+    );
   }
 
   function stopPinpointDrill() {
@@ -828,11 +838,17 @@ export function createResidentLab({ viewer, circuitEngine, clinicalLayer, disord
           .join('')}</div>`
       : '<p class="inspector-prose">No starred high-yield bookmarks yet.</p>';
 
+    const chProg = appState.progress.chapterProgress || {};
+    const chVisited = Object.keys(chProg).filter((k) => chProg[k]?.visitedAt).length;
+    const pwKeys = Object.keys(appState.progress.pathwayProgress || {}).length;
+
     return `
       <div class="dash-kpi-grid">
+        <div class="dash-kpi"><span class="metric-key">Chapters Visited</span><span class="dash-kpi-val">${chVisited} / 14</span></div>
         <div class="dash-kpi"><span class="metric-key">Quiz Questions Answered</span><span class="dash-kpi-val">${totalAnswered} <small>(${quizAcc})</small></span></div>
         <div class="dash-kpi"><span class="metric-key">Clinical Case Rounds</span><span class="dash-kpi-val">${appState.progress.completedCases.length} / ${casesData.length}</span></div>
         <div class="dash-kpi"><span class="metric-key">3D Pinpoint Mastered</span><span class="dash-kpi-val">${ps.masteredIds.length} / ${PINPOINT_PROMPTS.length} <small>(${ppAcc})</small></span></div>
+        <div class="dash-kpi"><span class="metric-key">Pathways Started</span><span class="dash-kpi-val">${pwKeys} / 30</span></div>
         <div class="dash-kpi"><span class="metric-key">Flashcards Known / Notes</span><span class="dash-kpi-val">${appState.progress.knownCards.length} · ${noteEntries.length} notes</span></div>
       </div>
 
@@ -848,7 +864,7 @@ export function createResidentLab({ viewer, circuitEngine, clinicalLayer, disord
       </div>
 
       <div>
-        <div class="section-label">Disorder Quiz Mastery (11 ICD-11 Modules)</div>
+        <div class="section-label">Disorder Quiz Mastery (${disIndex.length} ICD-11 Modules)</div>
         <div class="matrix-scroll">
           <table class="compare-table">
             <tbody>${disorderRows}</tbody>

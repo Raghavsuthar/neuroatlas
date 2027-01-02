@@ -1,0 +1,74 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://raghavsuthar.github.io/neuroatlas/content/schema/chapter.schema.json",
+  "title": "NeuroCircuitry Atlas curriculum chapters",
+  "description": "Ordered region and synthesis chapters connecting the 236 content structures, 437 manifest meshes, function systems, circuits, disorders, and vasculature. Generated deterministically by scripts/build-chapters.mjs.",
+  "type": "object",
+  "required": ["version", "lastReviewed", "chapters"],
+  "properties": {
+    "version": { "type": "string" },
+    "lastReviewed": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "chapters": {
+      "type": "array",
+      "minItems": 14,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "number",
+          "title",
+          "color",
+          "oneLiner",
+          "overviewClaim",
+          "structureIds",
+          "atlasLabels",
+          "functionSystemIds",
+          "circuitIds",
+          "disorderIds",
+          "tractIds",
+          "camera"
+        ],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "number": { "type": "integer", "minimum": 0 },
+          "title": { "type": "string", "minLength": 1 },
+          "icon": { "type": "string" },
+          "color": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+          "kind": { "enum": ["foundations", "region", "system", "synthesis"] },
+          "lobeRegion": { "type": ["string", "null"] },
+          "oneLiner": { "type": "string", "minLength": 1 },
+          "overviewClaim": {
+            "type": "object",
+            "required": ["id", "text", "evidence", "sourceIds", "lastReviewed"],
+            "properties": {
+              "id": { "type": "string" },
+              "text": { "type": "string", "minLength": 1 },
+              "evidence": { "enum": ["established", "strong", "moderate", "emerging", "hypothesis", "anatomy-textbook"] },
+              "sourceIds": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+              "lastReviewed": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" }
+            }
+          },
+          "structureIds": { "type": "array", "items": { "type": "string" } },
+          "crossRefStructureIds": { "type": "array", "items": { "type": "string" } },
+          "atlasLabels": { "type": "array", "items": { "type": "string" } },
+          "functionSystemIds": { "type": "array", "items": { "type": "string" } },
+          "circuitIds": { "type": "array", "items": { "type": "string" } },
+          "disorderIds": { "type": "array", "items": { "type": "string" } },
+          "tractIds": { "type": "array", "items": { "type": "string" } },
+          "vascularNote": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "text": { "type": "string" },
+              "evidence": { "type": "string" },
+              "sourceIds": { "type": "array", "items": { "type": "string" } },
+              "lastReviewed": { "type": "string" }
+            }
+          },
+          "camera": { "type": "string" },
+          "tourRef": { "type": ["string", "null"] }
+        }
+      }
+    }
+  }
+}

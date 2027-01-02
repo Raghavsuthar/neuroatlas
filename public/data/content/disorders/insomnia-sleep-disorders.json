@@ -1,0 +1,97 @@
+{
+  "id": "insomnia-sleep-disorders",
+  "name": "Insomnia & Sleep–Wake Disorders",
+  "templateVersion": 2,
+  "status": "stub",
+  "omitted": [
+    "Full 15-question quiz, 6-step guided tour, gene registry links, and quantitative effect sizes are not yet authored for this module.",
+    "Stub provides verified atlas anchor, neuropathology, course, differentials, and cross-links without fabricating numbers."
+  ],
+  "linkedSyndromeIds": [
+    "insomnia"
+  ],
+  "icd11": {
+    "code": "7A00",
+    "url": "https://icd.who.int/browse11/l-m/en"
+  },
+  "block": "Sleep–wake disorders (stub)",
+  "overview": [
+    {
+      "id": "insomnia-sleep-disorders-ov",
+      "text": "Persistent difficulty initiating or maintaining sleep with daytime impairment despite adequate opportunity; driven by hyperarousal across VLPO–orexin–TMN flip-flop networks.",
+      "evidence": "established",
+      "sourceIds": [
+        "duus-neuroanatomy",
+        "icd11-browser"
+      ],
+      "lastReviewed": "2027-01-01"
+    }
+  ],
+  "symptomDomains": [],
+  "brainFindings": [
+    {
+      "id": "insomnia-sleep-disorders-bf1",
+      "where": {
+        "atlasLabels": [
+          "Preoptic hypothalamus"
+        ],
+        "precision": "proxy"
+      },
+      "finding": "other",
+      "stage": "any",
+      "claim": {
+        "id": "insomnia-sleep-disorders-bfc1",
+        "text": "Functional flip-flop imbalance (reduced VLPO GABAergic brake vs persistent orexin/monoamine arousal) rather than focal structural loss.",
+        "evidence": "established",
+        "sourceIds": [
+          "duus-neuroanatomy",
+          "gray-anatomy-42"
+        ],
+        "lastReviewed": "2027-01-01"
+      }
+    }
+  ],
+  "circuits": [],
+  "neurochemistry": [],
+  "genetics": {
+    "geneSymbols": [],
+    "architecture": []
+  },
+  "biomarkers": [],
+  "neuropathology": [
+    {
+      "id": "insomnia-sleep-disorders-np",
+      "text": "Functional flip-flop imbalance (reduced VLPO GABAergic brake vs persistent orexin/monoamine arousal) rather than focal structural loss.",
+      "evidence": "established",
+      "sourceIds": [
+        "duus-neuroanatomy",
+        "gray-anatomy-42"
+      ],
+      "lastReviewed": "2027-01-01"
+    }
+  ],
+  "coursePrognosis": [
+    {
+      "id": "insomnia-sleep-disorders-cp",
+      "text": "Frequently bidirectional with MDD, GAD, PTSD, and bipolar relapse; CBT-I is first-line chronic therapy.",
+      "evidence": "established",
+      "sourceIds": [
+        "duus-neuroanatomy",
+        "dsm5tr-overview"
+      ],
+      "lastReviewed": "2027-01-01"
+    }
+  ],
+  "differentials": [
+    {
+      "id": "d1",
+      "name": "Obstructive sleep apnea",
+      "keyDistinction": "Snoring, witnessed apneas, daytime hypersomnolence — diagnosed via polysomnography."
+    }
+  ],
+  "treatments": [],
+  "pathway": [],
+  "tour": [],
+  "quiz": [],
+  "related": []
+}

@@ -371,7 +371,8 @@
         "name": "WHO ICD-11 browser",
         "url": "https://icd.who.int/browse11/l-m/en"
       }
-    ]
+    ],
+    "linkedDisorderId": "borderline-personality-disorder"
   },
   {
     "id": "trd",
@@ -451,7 +452,8 @@
         "name": "WHO ICD-11 browser",
         "url": "https://icd.who.int/browse11/l-m/en"
       }
-    ]
+    ],
+    "linkedDisorderId": "insomnia-sleep-disorders"
   },
   {
     "id": "aud",
@@ -488,7 +490,8 @@
         "name": "WHO ICD-11 browser",
         "url": "https://icd.who.int/browse11/l-m/en"
       }
-    ]
+    ],
+    "linkedDisorderId": "alcohol-use-disorder"
   },
   {
     "id": "social_anxiety",
@@ -593,6 +596,7 @@
         "url": "https://icd.who.int/browse11/l-m/en"
       }
     ],
-    "legacyMigrated": true
+    "legacyMigrated": true,
+    "linkedDisorderId": "parkinsons-disease"
   }
 ]

@@ -32,6 +32,10 @@ function loadProgress() {
     pinpointStats: { attempts: 0, correct: 0, masteredIds: [] },
     pathwayProgress: {}, // pathwayKey -> visited station numbers
     lastPathwayKey: null,
+    chapterProgress: {}, // chapterId -> { visitedAt, structuresSeen: [] }
+    lastChapterId: null,
+    lastDisorderId: null,
+    disorderLastTab: null,
   };
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
@@ -44,6 +48,15 @@ function loadProgress() {
       if (!Array.isArray(v)) continue;
       const clean = [...new Set(v.map(Number).filter(Number.isFinite))];
       if (clean.length) pathwayProgress[k] = clean;
+    }
+    const cpRaw = parsed.chapterProgress && typeof parsed.chapterProgress === 'object' ? parsed.chapterProgress : {};
+    const chapterProgress = {};
+    for (const [cid, entry] of Object.entries(cpRaw)) {
+      if (!entry || typeof entry !== 'object') continue;
+      chapterProgress[cid] = {
+        visitedAt: typeof entry.visitedAt === 'string' ? entry.visitedAt : null,
+        structuresSeen: Array.isArray(entry.structuresSeen) ? [...new Set(entry.structuresSeen.filter(Boolean))] : [],
+      };
     }
     return {
       depth: parsed.depth === 'quick' ? 'quick' : 'resident',
@@ -59,6 +72,10 @@ function loadProgress() {
       },
       pathwayProgress,
       lastPathwayKey: typeof parsed.lastPathwayKey === 'string' ? parsed.lastPathwayKey : null,
+      chapterProgress,
+      lastChapterId: typeof parsed.lastChapterId === 'string' ? parsed.lastChapterId : null,
+      lastDisorderId: typeof parsed.lastDisorderId === 'string' ? parsed.lastDisorderId : null,
+      disorderLastTab: typeof parsed.disorderLastTab === 'string' ? parsed.disorderLastTab : null,
     };
   } catch {
     return fallback;
@@ -250,6 +267,47 @@ export function recordPinpointAttempt(promptId, isCorrect) {
   notifyState('pinpoint');
 }
 
+export function recordChapterVisit(chapterId) {
+  if (!chapterId) return;
+  if (!appState.progress.chapterProgress || typeof appState.progress.chapterProgress !== 'object') {
+    appState.progress.chapterProgress = {};
+  }
+  const cur = appState.progress.chapterProgress[chapterId] || { visitedAt: null, structuresSeen: [] };
+  cur.visitedAt = new Date().toISOString();
+  appState.progress.chapterProgress[chapterId] = cur;
+  appState.progress.lastChapterId = chapterId;
+  persistProgress(appState.progress);
+  notifyState('chapter');
+}
+
+export function recordChapterStructureSeen(chapterId, structureId) {
+  if (!chapterId || !structureId) return;
+  if (!appState.progress.chapterProgress || typeof appState.progress.chapterProgress !== 'object') {
+    appState.progress.chapterProgress = {};
+  }
+  const cur = appState.progress.chapterProgress[chapterId] || { visitedAt: new Date().toISOString(), structuresSeen: [] };
+  if (!Array.isArray(cur.structuresSeen)) cur.structuresSeen = [];
+  if (!cur.structuresSeen.includes(structureId)) {
+    cur.structuresSeen.push(structureId);
+  }
+  appState.progress.chapterProgress[chapterId] = cur;
+  persistProgress(appState.progress);
+  notifyState('chapter');
+}
+
+export function getChapterProgress(chapterId) {
+  const entry = appState.progress.chapterProgress?.[chapterId];
+  if (!entry) return { visitedAt: null, structuresSeen: [] };
+  return { visitedAt: entry.visitedAt || null, structuresSeen: Array.isArray(entry.structuresSeen) ? entry.structuresSeen.slice() : [] };
+}
+
+export function recordLastDisorder(disorderId, tab = 'overview') {
+  if (!disorderId) return;
+  appState.progress.lastDisorderId = disorderId;
+  appState.progress.disorderLastTab = tab || 'overview';
+  persistProgress(appState.progress);
+}
+
 export function exportStudyProgressJson() {
   return JSON.stringify(
     {
@@ -290,6 +348,20 @@ export function importStudyProgressJson(rawText) {
     appState.progress.pathwayProgress = clean;
   }
   if (typeof src.lastPathwayKey === 'string') appState.progress.lastPathwayKey = src.lastPathwayKey;
+  if (src.chapterProgress && typeof src.chapterProgress === 'object') {
+    const cp = {};
+    for (const [cid, entry] of Object.entries(src.chapterProgress)) {
+      if (!entry || typeof entry !== 'object') continue;
+      cp[cid] = {
+        visitedAt: typeof entry.visitedAt === 'string' ? entry.visitedAt : null,
+        structuresSeen: Array.isArray(entry.structuresSeen) ? [...new Set(entry.structuresSeen.filter(Boolean))] : [],
+      };
+    }
+    appState.progress.chapterProgress = cp;
+  }
+  if (typeof src.lastChapterId === 'string') appState.progress.lastChapterId = src.lastChapterId;
+  if (typeof src.lastDisorderId === 'string') appState.progress.lastDisorderId = src.lastDisorderId;
+  if (typeof src.disorderLastTab === 'string') appState.progress.disorderLastTab = src.disorderLastTab;
   persistProgress(appState.progress);
   notifyState('all');
 }
@@ -409,10 +481,26 @@ export function parseDeepHash(rawHash = window.location.hash) {
     };
   }
 
-  if (params.has('d')) {
+  if (params.has('chapter')) {
+    return {
+      kind: 'chapter',
+      chapterId: params.get('chapter'),
+      cam: parseCameraParam(params.get('cam')),
+    };
+  }
+
+  if (params.has('study')) {
+    return {
+      kind: 'study',
+      view: params.get('study') || 'home',
+      cam: parseCameraParam(params.get('cam')),
+    };
+  }
+
+  if (params.has('d') || params.has('disorder')) {
     return {
       kind: 'disorder',
-      disorderId: params.get('d'),
+      disorderId: params.get('disorder') || params.get('d'),
       lens: params.get('lens') || null,
       lensTarget: params.get('id') || null,
       tab: params.get('tab') || 'overview',

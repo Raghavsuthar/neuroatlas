@@ -1,0 +1,97 @@
+{
+  "id": "tourettes-disorder",
+  "name": "Tourette's Disorder",
+  "templateVersion": 2,
+  "status": "stub",
+  "omitted": [
+    "Full 15-question quiz, 6-step guided tour, gene registry links, and quantitative effect sizes are not yet authored for this module.",
+    "Stub provides verified atlas anchor, neuropathology, course, differentials, and cross-links without fabricating numbers."
+  ],
+  "linkedSyndromeIds": [],
+  "icd11": {
+    "code": "8A05.00",
+    "url": "https://icd.who.int/browse11/l-m/en"
+  },
+  "block": "Neurodevelopmental & tic disorders (stub)",
+  "overview": [
+    {
+      "id": "tourettes-disorder-ov",
+      "text": "Childhood-onset disorder with multiple motor tics and at least one vocal tic lasting >1 year; frequently comorbid with OCD and ADHD via shared CSTC loop dysfunction.",
+      "evidence": "established",
+      "sourceIds": [
+        "duus-neuroanatomy",
+        "icd11-browser"
+      ],
+      "lastReviewed": "2027-01-01"
+    }
+  ],
+  "symptomDomains": [],
+  "brainFindings": [
+    {
+      "id": "tourettes-disorder-bf1",
+      "where": {
+        "atlasLabels": [
+          "Putamen"
+        ],
+        "precision": "proxy"
+      },
+      "finding": "other",
+      "stage": "any",
+      "claim": {
+        "id": "tourettes-disorder-bfc1",
+        "text": "No gross structural lesion; functional CSTC sensorimotor loop disinhibition and striatal interneuron imbalance are implicated.",
+        "evidence": "established",
+        "sourceIds": [
+          "duus-neuroanatomy",
+          "gray-anatomy-42"
+        ],
+        "lastReviewed": "2027-01-01"
+      }
+    }
+  ],
+  "circuits": [],
+  "neurochemistry": [],
+  "genetics": {
+    "geneSymbols": [],
+    "architecture": []
+  },
+  "biomarkers": [],
+  "neuropathology": [
+    {
+      "id": "tourettes-disorder-np",
+      "text": "No gross structural lesion; functional CSTC sensorimotor loop disinhibition and striatal interneuron imbalance are implicated.",
+      "evidence": "established",
+      "sourceIds": [
+        "duus-neuroanatomy",
+        "gray-anatomy-42"
+      ],
+      "lastReviewed": "2027-01-01"
+    }
+  ],
+  "coursePrognosis": [
+    {
+      "id": "tourettes-disorder-cp",
+      "text": "Tics typically peak in early adolescence and attenuate in many adults.",
+      "evidence": "established",
+      "sourceIds": [
+        "duus-neuroanatomy",
+        "dsm5tr-overview"
+      ],
+      "lastReviewed": "2027-01-01"
+    }
+  ],
+  "differentials": [
+    {
+      "id": "d1",
+      "name": "Compulsions in OCD",
+      "keyDistinction": "Goal-directed rituals relieving obsessional anxiety rather than premonitory sensory urge.",
+      "linkedId": "ocd",
+      "linkedType": "disorder"
+    }
+  ],
+  "treatments": [],
+  "pathway": [],
+  "tour": [],
+  "quiz": [],
+  "related": []
+}

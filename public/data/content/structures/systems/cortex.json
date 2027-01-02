@@ -143,7 +143,34 @@
         "default_mode_network",
         "frontolimbic_circuit"
       ],
-      "lastReviewed": "2026-12-19"
+      "lastReviewed": "2026-12-19",
+      "pathology": {
+        "summary": "Bilateral or dominant DLPFC damage (stroke, FTD, trauma) yields dysexecutive syndrome: impaired working memory, planning, set-shifting, and perseveration.",
+        "details": [
+          {
+            "id": "path-mfg-1",
+            "text": "Bilateral or dominant DLPFC damage (stroke, FTD, trauma) yields dysexecutive syndrome: impaired working memory, planning, set-shifting, and perseveration.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "neurology"
+          },
+          {
+            "id": "path-mfg-2",
+            "text": "Focal cortical thinning and frontoparietal dysconnectivity in DLPFC are replicated across schizophrenia, MDD, and ADHD cohorts.",
+            "evidence": "strong",
+            "sourceIds": [
+              "enigma-mdd-cortical-2017",
+              "enigma-cross-disorder-2020"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "pathology"
+          }
+        ]
+      }
     },
     {
       "id": "superior-frontal-gyrus",
@@ -245,7 +272,23 @@
       "circuitLinks": [
         "default_mode_network"
       ],
-      "lastReviewed": "2026-12-19"
+      "lastReviewed": "2026-12-19",
+      "pathology": {
+        "summary": "Medial SMA/SFG infarction (ACA territory) causes transient mutism/akinesia (SMA syndrome) and impaired bimanual motor sequencing.",
+        "details": [
+          {
+            "id": "path-sfg-1",
+            "text": "Medial SMA/SFG infarction (ACA territory) causes transient mutism/akinesia (SMA syndrome) and impaired bimanual motor sequencing.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "neurology"
+          }
+        ]
+      }
     },
     {
       "id": "precentral-gyrus",
@@ -362,7 +405,34 @@
       "circuitLinks": [
         "cstc_loop"
       ],
-      "lastReviewed": "2026-12-19"
+      "lastReviewed": "2026-12-19",
+      "pathology": {
+        "summary": "MCA superior-division stroke produces contralateral face/arm upper motor neuron weakness with spasticity; ACA stroke produces contralateral leg/foot weakness.",
+        "details": [
+          {
+            "id": "path-precentral-1",
+            "text": "MCA superior-division stroke produces contralateral face/arm upper motor neuron weakness with spasticity; ACA stroke produces contralateral leg/foot weakness.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "neurology"
+          },
+          {
+            "id": "path-precentral-2",
+            "text": "Irritative lesions (tumour, meningioma, scar) trigger focal motor Jacksonian seizures starting in hand or face and marching somatotopically.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "pathology"
+          }
+        ]
+      }
     },
     {
       "id": "postcentral-gyrus",
@@ -474,7 +544,34 @@
         "ptsd"
       ],
       "circuitLinks": [],
-      "lastReviewed": "2026-12-19"
+      "lastReviewed": "2026-12-19",
+      "pathology": {
+        "summary": "Contralateral cortical sensory loss (impaired two-point discrimination, stereognosis, graphesthesia) with relatively spared crude pain and temperature.",
+        "details": [
+          {
+            "id": "path-postcentral-1",
+            "text": "Contralateral cortical sensory loss (impaired two-point discrimination, stereognosis, graphesthesia) with relatively spared crude pain and temperature.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "neurology"
+          },
+          {
+            "id": "path-postcentral-2",
+            "text": "Focal seizure focus causes contralateral paresthesia march along the sensory homunculus.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "pathology"
+          }
+        ]
+      }
     },
     {
       "id": "inferior-frontal-gyrus-opercular",
@@ -574,7 +671,23 @@
         "adhd"
       ],
       "circuitLinks": [],
-      "lastReviewed": "2026-12-19"
+      "lastReviewed": "2026-12-19",
+      "pathology": {
+        "summary": "Dominant pars opercularis (BA 44) infarction (MCA superior division) causes Broca non-fluent aphasia with effortful speech, agrammatism, and preserved comprehension.",
+        "details": [
+          {
+            "id": "path-ifg-op-1",
+            "text": "Dominant pars opercularis (BA 44) infarction (MCA superior division) causes Broca non-fluent aphasia with effortful speech, agrammatism, and preserved comprehension.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "neurology"
+          }
+        ]
+      }
     },
     {
       "id": "inferior-frontal-gyrus-triangular",
@@ -672,7 +785,23 @@
         "schizophrenia"
       ],
       "circuitLinks": [],
-      "lastReviewed": "2026-12-19"
+      "lastReviewed": "2026-12-19",
+      "pathology": {
+        "summary": "Damage to dominant pars triangularis (BA 45) impairs syntactic formulation and verbal fluency, contributing to classic Broca aphasia.",
+        "details": [
+          {
+            "id": "path-ifg-tr-1",
+            "text": "Damage to dominant pars triangularis (BA 45) impairs syntactic formulation and verbal fluency, contributing to classic Broca aphasia.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "neurology"
+          }
+        ]
+      }
     },
     {
       "id": "orbital-part-inferior-frontal-gyrus",
@@ -775,7 +904,22 @@
         "frontolimbic_circuit",
         "cstc_loop"
       ],
-      "lastReviewed": "2026-12-19"
+      "lastReviewed": "2026-12-19",
+      "pathology": {
+        "summary": "Ventrolateral PFC lesions impair response inhibition and semantic retrieval; implicated in impulsive and affective disinhibition syndromes.",
+        "details": [
+          {
+            "id": "path-ifg-orb-1",
+            "text": "Ventrolateral PFC lesions impair response inhibition and semantic retrieval; implicated in impulsive and affective disinhibition syndromes.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "pathology"
+          }
+        ]
+      }
     },
     {
       "id": "orbital-gyri",
@@ -879,7 +1023,23 @@
         "frontolimbic_circuit",
         "cstc_loop"
       ],
-      "lastReviewed": "2026-12-19"
+      "lastReviewed": "2026-12-19",
+      "pathology": {
+        "summary": "Trauma (contrecoup), olfactory-groove meningioma, or behavioural-variant FTD causes disinhibition, loss of social tact, and altered reward valuation.",
+        "details": [
+          {
+            "id": "path-orb-1",
+            "text": "Trauma (contrecoup), olfactory-groove meningioma, or behavioural-variant FTD causes disinhibition, loss of social tact, and altered reward valuation.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "pathology"
+          }
+        ]
+      }
     },
     {
       "id": "straight-gyrus",
@@ -983,7 +1143,23 @@
       "circuitLinks": [
         "frontolimbic_circuit"
       ],
-      "lastReviewed": "2026-12-19"
+      "lastReviewed": "2026-12-19",
+      "pathology": {
+        "summary": "Subcallosal/gyrus rectus pathology (ACA aneurysm bleed, tumour, FTD) produces abulia, impulsivity, and blunted affective appraisal.",
+        "details": [
+          {
+            "id": "path-rectus-1",
+            "text": "Subcallosal/gyrus rectus pathology (ACA aneurysm bleed, tumour, FTD) produces abulia, impulsivity, and blunted affective appraisal.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "neurology"
+          }
+        ]
+      }
     },
     {
       "id": "cingulate-gyrus-anterior",
@@ -1090,7 +1266,23 @@
         "default_mode_network",
         "cstc_loop"
       ],
-      "lastReviewed": "2026-12-19"
+      "lastReviewed": "2026-12-19",
+      "pathology": {
+        "summary": "Anterior cingulate (BA 24/32) damage yields akinetic mutism when bilateral, apathy, impaired conflict monitoring, and blunted pain affect.",
+        "details": [
+          {
+            "id": "path-acc-1",
+            "text": "Anterior cingulate (BA 24/32) damage yields akinetic mutism when bilateral, apathy, impaired conflict monitoring, and blunted pain affect.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "neurology"
+          }
+        ]
+      }
     },
     {
       "id": "cingulate-gyrus-posterior",
@@ -1192,7 +1384,23 @@
       "circuitLinks": [
         "default_mode_network"
       ],
-      "lastReviewed": "2026-12-19"
+      "lastReviewed": "2026-12-19",
+      "pathology": {
+        "summary": "Early hypometabolism and amyloid/tau deposition in PCC (BA 23/31) are hallmark imaging features of prodromal Alzheimer disease.",
+        "details": [
+          {
+            "id": "path-pcc-1",
+            "text": "Early hypometabolism and amyloid/tau deposition in PCC (BA 23/31) are hallmark imaging features of prodromal Alzheimer disease.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "paxinos-human-brain-atlas"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "pathology"
+          }
+        ]
+      }
     },
     {
       "id": "cingulate-posterodorsal",
@@ -1294,7 +1502,22 @@
       "circuitLinks": [
         "default_mode_network"
       ],
-      "lastReviewed": "2026-12-19"
+      "lastReviewed": "2026-12-19",
+      "pathology": {
+        "summary": "Involved in default-mode network disconnection in neurodegenerative dementias and chronic depressive rumination.",
+        "details": [
+          {
+            "id": "path-pdcc-1",
+            "text": "Involved in default-mode network disconnection in neurodegenerative dementias and chronic depressive rumination.",
+            "evidence": "strong",
+            "sourceIds": [
+              "enigma-mdd-cortical-2017"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "pathology"
+          }
+        ]
+      }
     },
     {
       "id": "precuneus",
@@ -1398,7 +1621,23 @@
       "circuitLinks": [
         "default_mode_network"
       ],
-      "lastReviewed": "2026-12-19"
+      "lastReviewed": "2026-12-19",
+      "pathology": {
+        "summary": "Precuneus atrophy and hypometabolism correlate with impaired visuospatial self-orientation and early Alzheimer disease progression.",
+        "details": [
+          {
+            "id": "path-precuneus-1",
+            "text": "Precuneus atrophy and hypometabolism correlate with impaired visuospatial self-orientation and early Alzheimer disease progression.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "paxinos-human-brain-atlas"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "pathology"
+          }
+        ]
+      }
     },
     {
       "id": "insula",
@@ -1528,7 +1767,23 @@
       "circuitLinks": [
         "frontolimbic_circuit"
       ],
-      "lastReviewed": "2026-12-19"
+      "lastReviewed": "2026-12-19",
+      "pathology": {
+        "summary": "Dominant insular infarct causes apraxia of speech and dysphagia; insular epilepsy yields visceral/epigastric rising aura, autonomic surges, and gustatory hallucinations.",
+        "details": [
+          {
+            "id": "path-insula-1",
+            "text": "Dominant insular infarct causes apraxia of speech and dysphagia; insular epilepsy yields visceral/epigastric rising aura, autonomic surges, and gustatory hallucinations.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "neurology"
+          }
+        ]
+      }
     },
     {
       "id": "superior-temporal-gyrus",
@@ -1627,7 +1882,23 @@
         "schizophrenia"
       ],
       "circuitLinks": [],
-      "lastReviewed": "2026-12-19"
+      "lastReviewed": "2026-12-19",
+      "pathology": {
+        "summary": "Dominant posterior STG (Wernicke area, BA 22) infarct (MCA inferior division) causes fluent, meaningless speech with impaired comprehension and poor repetition.",
+        "details": [
+          {
+            "id": "path-stg-1",
+            "text": "Dominant posterior STG (Wernicke area, BA 22) infarct (MCA inferior division) causes fluent, meaningless speech with impaired comprehension and poor repetition.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "neurology"
+          }
+        ]
+      }
     },
     {
       "id": "middle-temporal-gyrus",
@@ -1727,7 +1998,23 @@
         "schizophrenia"
       ],
       "circuitLinks": [],
-      "lastReviewed": "2026-12-19"
+      "lastReviewed": "2026-12-19",
+      "pathology": {
+        "summary": "Dominant MTG damage disrupts semantic naming (anomia) and lexical retrieval; bilateral anterior/mid-temporal atrophy occurs in semantic-variant PPA.",
+        "details": [
+          {
+            "id": "path-mtg-1",
+            "text": "Dominant MTG damage disrupts semantic naming (anomia) and lexical retrieval; bilateral anterior/mid-temporal atrophy occurs in semantic-variant PPA.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "pathology"
+          }
+        ]
+      }
     },
     {
       "id": "inferior-temporal-gyrus",
@@ -1827,7 +2114,23 @@
         "sad"
       ],
       "circuitLinks": [],
-      "lastReviewed": "2026-12-19"
+      "lastReviewed": "2026-12-19",
+      "pathology": {
+        "summary": "Ventral visual stream damage impairs object recognition (visual agnosia) and naming; early tau accumulation spreads from entorhinal to inferior temporal cortex.",
+        "details": [
+          {
+            "id": "path-itg-1",
+            "text": "Ventral visual stream damage impairs object recognition (visual agnosia) and naming; early tau accumulation spreads from entorhinal to inferior temporal cortex.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "pathology"
+          }
+        ]
+      }
     },
     {
       "id": "transverse-temporal-gyri",
@@ -1925,7 +2228,23 @@
         "schizophrenia"
       ],
       "circuitLinks": [],
-      "lastReviewed": "2026-12-19"
+      "lastReviewed": "2026-12-19",
+      "pathology": {
+        "summary": "Bilateral Heschl gyrus (BA 41/42) infarction causes pure cortical deafness; unilateral lesions spare gross hearing due to bilateral ascending redundancy.",
+        "details": [
+          {
+            "id": "path-heschl-1",
+            "text": "Bilateral Heschl gyrus (BA 41/42) infarction causes pure cortical deafness; unilateral lesions spare gross hearing due to bilateral ascending redundancy.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "neurology"
+          }
+        ]
+      }
     },
     {
       "id": "angular-gyrus",
@@ -2025,7 +2344,23 @@
         "schizophrenia"
       ],
       "circuitLinks": [],
-      "lastReviewed": "2026-12-19"
+      "lastReviewed": "2026-12-19",
+      "pathology": {
+        "summary": "Dominant angular gyrus (BA 39) lesion yields Gerstmann syndrome: finger agnosia, right–left disorientation, acalculia, and agraphia.",
+        "details": [
+          {
+            "id": "path-ag-1",
+            "text": "Dominant angular gyrus (BA 39) lesion yields Gerstmann syndrome: finger agnosia, right–left disorientation, acalculia, and agraphia.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "neurology"
+          }
+        ]
+      }
     },
     {
       "id": "supramarginal-gyrus",
@@ -2125,7 +2460,23 @@
         "schizophrenia"
       ],
       "circuitLinks": [],
-      "lastReviewed": "2026-12-19"
+      "lastReviewed": "2026-12-19",
+      "pathology": {
+        "summary": "Dominant supramarginal gyrus (BA 40) damage causes conduction aphasia (impaired repetition) and ideomotor apraxia; non-dominant lesions worsen hemispatial neglect.",
+        "details": [
+          {
+            "id": "path-smg-1",
+            "text": "Dominant supramarginal gyrus (BA 40) damage causes conduction aphasia (impaired repetition) and ideomotor apraxia; non-dominant lesions worsen hemispatial neglect.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "neurology"
+          }
+        ]
+      }
     },
     {
       "id": "superior-parietal-lobule",
@@ -2226,7 +2577,23 @@
         "schizophrenia"
       ],
       "circuitLinks": [],
-      "lastReviewed": "2026-12-19"
+      "lastReviewed": "2026-12-19",
+      "pathology": {
+        "summary": "Bilateral posterior parietal (SPL/BA 7) watershed infarcts cause Balint syndrome: simultanagnosia, optic ataxia, and oculomotor apraxia.",
+        "details": [
+          {
+            "id": "path-spl-1",
+            "text": "Bilateral posterior parietal (SPL/BA 7) watershed infarcts cause Balint syndrome: simultanagnosia, optic ataxia, and oculomotor apraxia.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "neurology"
+          }
+        ]
+      }
     },
     {
       "id": "cuneus",
@@ -2327,7 +2694,23 @@
         "ptsd"
       ],
       "circuitLinks": [],
-      "lastReviewed": "2026-12-19"
+      "lastReviewed": "2026-12-19",
+      "pathology": {
+        "summary": "Upper bank calcarine/cuneus lesion causes contralateral inferior quadrantanopia (pie on the floor).",
+        "details": [
+          {
+            "id": "path-cuneus-1",
+            "text": "Upper bank calcarine/cuneus lesion causes contralateral inferior quadrantanopia (pie on the floor).",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "neurology"
+          }
+        ]
+      }
     },
     {
       "id": "lingual-gyrus",
@@ -2428,7 +2811,23 @@
         "ptsd"
       ],
       "circuitLinks": [],
-      "lastReviewed": "2026-12-19"
+      "lastReviewed": "2026-12-19",
+      "pathology": {
+        "summary": "Lower bank calcarine/lingual lesion causes contralateral superior quadrantanopia (pie in the sky) and central achromatopsia when ventral V4 is involved.",
+        "details": [
+          {
+            "id": "path-lingual-1",
+            "text": "Lower bank calcarine/lingual lesion causes contralateral superior quadrantanopia (pie in the sky) and central achromatopsia when ventral V4 is involved.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "neurology"
+          }
+        ]
+      }
     },
     {
       "id": "occipital-pole",
@@ -2523,7 +2922,23 @@
       ],
       "disorderLinks": [],
       "circuitLinks": [],
-      "lastReviewed": "2026-12-19"
+      "lastReviewed": "2026-12-19",
+      "pathology": {
+        "summary": "Head trauma or watershed hypoperfusion affecting the occipital pole disrupts central macular vision (central homonymous scotoma).",
+        "details": [
+          {
+            "id": "path-opole-1",
+            "text": "Head trauma or watershed hypoperfusion affecting the occipital pole disrupts central macular vision (central homonymous scotoma).",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "neurology"
+          }
+        ]
+      }
     },
     {
       "id": "temporal-pole",
@@ -2621,7 +3036,23 @@
       ],
       "disorderLinks": [],
       "circuitLinks": [],
-      "lastReviewed": "2026-12-19"
+      "lastReviewed": "2026-12-19",
+      "pathology": {
+        "summary": "Marked anterior temporal atrophy characterizes semantic dementia (svPPA); herpes simplex encephalitis classically destroys temporal poles and limbic cortex.",
+        "details": [
+          {
+            "id": "path-tp-1",
+            "text": "Marked anterior temporal atrophy characterizes semantic dementia (svPPA); herpes simplex encephalitis classically destroys temporal poles and limbic cortex.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "pathology"
+          }
+        ]
+      }
     },
     {
       "id": "medial-occipitotemporal-gyrus",
@@ -2738,7 +3169,23 @@
       "circuitLinks": [
         "default_mode_network"
       ],
-      "lastReviewed": "2026-12-19"
+      "lastReviewed": "2026-12-19",
+      "pathology": {
+        "summary": "Parahippocampal/entorhinal cortex shows the earliest neurofibrillary tangle pathology (Braak I–II) in Alzheimer disease, disrupting episodic memory encoding.",
+        "details": [
+          {
+            "id": "path-phg-1",
+            "text": "Parahippocampal/entorhinal cortex shows the earliest neurofibrillary tangle pathology (Braak I–II) in Alzheimer disease, disrupting episodic memory encoding.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "pathology"
+          }
+        ]
+      }
     },
     {
       "id": "hippocampus",
@@ -2888,7 +3335,34 @@
       "circuitLinks": [
         "default_mode_network"
       ],
-      "lastReviewed": "2026-12-19"
+      "lastReviewed": "2026-12-19",
+      "pathology": {
+        "summary": "CA1 (Sommer sector) is exquisitely vulnerable to global hypoxia/ischemia; bilateral loss causes dense anterograde amnesia (preserved procedural memory).",
+        "details": [
+          {
+            "id": "path-hipp-1",
+            "text": "CA1 (Sommer sector) is exquisitely vulnerable to global hypoxia/ischemia; bilateral loss causes dense anterograde amnesia (preserved procedural memory).",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "pathology"
+          },
+          {
+            "id": "path-hipp-2",
+            "text": "Mesial temporal sclerosis (hippocampal atrophy + gliosis) is the classic pathology of temporal lobe epilepsy; early neurofibrillary tangle burden marks Alzheimer disease.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "pathology"
+          }
+        ]
+      }
     },
     {
       "id": "lateral-occipitotemporal-gyrus",
@@ -2989,7 +3463,23 @@
         "sad"
       ],
       "circuitLinks": [],
-      "lastReviewed": "2026-12-19"
+      "lastReviewed": "2026-12-19",
+      "pathology": {
+        "summary": "Bilateral or right-dominant fusiform gyrus (FFA/BA 37) stroke produces prosopagnosia (inability to recognize familiar faces); left fusiform lesions cause pure alexia without agraphia.",
+        "details": [
+          {
+            "id": "path-fusiform-1",
+            "text": "Bilateral or right-dominant fusiform gyrus (FFA/BA 37) stroke produces prosopagnosia (inability to recognize familiar faces); left fusiform lesions cause pure alexia without agraphia.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "neurology"
+          }
+        ]
+      }
     },
     {
       "id": "calcarine-sulcus",
@@ -3088,7 +3578,23 @@
         "ptsd"
       ],
       "circuitLinks": [],
-      "lastReviewed": "2026-12-19"
+      "lastReviewed": "2026-12-19",
+      "pathology": {
+        "summary": "Unilateral PCA occlusion of calcarine cortex (V1/BA 17) produces contralateral homonymous hemianopia with macular sparing; bilateral loss causes cortical blindness with denial (Anton syndrome).",
+        "details": [
+          {
+            "id": "path-calc-1",
+            "text": "Unilateral PCA occlusion of calcarine cortex (V1/BA 17) produces contralateral homonymous hemianopia with macular sparing; bilateral loss causes cortical blindness with denial (Anton syndrome).",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "neurology"
+          }
+        ]
+      }
     },
     {
       "id": "central-sulcus",
@@ -3186,7 +3692,23 @@
         "mdd"
       ],
       "circuitLinks": [],
-      "lastReviewed": "2026-12-19"
+      "lastReviewed": "2026-12-19",
+      "pathology": {
+        "summary": "Focal cortical lesion (infarct, mass, or epileptogenic dysplasia) involving Central sulcus disrupts local gyral/sulcal microcircuits and adjacent Brodmann borders; localize via neighbouring primary cortex and vascular territory (ACA/MCA/PCA).",
+        "details": [
+          {
+            "id": "path-central-sulcus-1",
+            "text": "Focal cortical lesion (infarct, mass, or epileptogenic dysplasia) involving Central sulcus disrupts local gyral/sulcal microcircuits and adjacent Brodmann borders; localize via neighbouring primary cortex and vascular territory (ACA/MCA/PCA).",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "neurology"
+          }
+        ]
+      }
     },
     {
       "id": "lateral-sulcus-sylvian",
@@ -3282,7 +3804,23 @@
         "schizophrenia"
       ],
       "circuitLinks": [],
-      "lastReviewed": "2026-12-19"
+      "lastReviewed": "2026-12-19",
+      "pathology": {
+        "summary": "Focal cortical lesion (infarct, mass, or epileptogenic dysplasia) involving Sylvian (lateral) fissure disrupts local gyral/sulcal microcircuits and adjacent Brodmann borders; localize via neighbouring primary cortex and vascular territory (ACA/MCA/PCA).",
+        "details": [
+          {
+            "id": "path-lateral-sulcus-sylvian-1",
+            "text": "Focal cortical lesion (infarct, mass, or epileptogenic dysplasia) involving Sylvian (lateral) fissure disrupts local gyral/sulcal microcircuits and adjacent Brodmann borders; localize via neighbouring primary cortex and vascular territory (ACA/MCA/PCA).",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "neurology"
+          }
+        ]
+      }
     },
     {
       "id": "collateral-sulcus",
@@ -3384,7 +3922,23 @@
       "circuitLinks": [
         "default_mode_network"
       ],
-      "lastReviewed": "2026-12-19"
+      "lastReviewed": "2026-12-19",
+      "pathology": {
+        "summary": "Focal cortical lesion (infarct, mass, or epileptogenic dysplasia) involving Collateral sulcus disrupts local gyral/sulcal microcircuits and adjacent Brodmann borders; localize via neighbouring primary cortex and vascular territory (ACA/MCA/PCA).",
+        "details": [
+          {
+            "id": "path-collateral-sulcus-1",
+            "text": "Focal cortical lesion (infarct, mass, or epileptogenic dysplasia) involving Collateral sulcus disrupts local gyral/sulcal microcircuits and adjacent Brodmann borders; localize via neighbouring primary cortex and vascular territory (ACA/MCA/PCA).",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "neurology"
+          }
+        ]
+      }
     },
     {
       "id": "circular-sulcus-insula",
@@ -3482,7 +4036,22 @@
       "circuitLinks": [
         "frontolimbic_circuit"
       ],
-      "lastReviewed": "2026-12-19"
+      "lastReviewed": "2026-12-19",
+      "pathology": {
+        "summary": "Surgical/radiologic boundary of the insular lobe; M2 MCA branches and insular gliomas respect this sulcus during early growth.",
+        "details": [
+          {
+            "id": "path-csi-1",
+            "text": "Surgical/radiologic boundary of the insular lobe; M2 MCA branches and insular gliomas respect this sulcus during early growth.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "pathology"
+          }
+        ]
+      }
     },
     {
       "id": "paracentral-gyrus-sulcus",
@@ -3583,7 +4152,23 @@
         "mdd"
       ],
       "circuitLinks": [],
-      "lastReviewed": "2026-12-19"
+      "lastReviewed": "2026-12-19",
+      "pathology": {
+        "summary": "Parasagittal meningioma or bilateral ACA infarct causes bilateral lower-limb UMN paresis plus cortical urinary/bowel incontinence (uninhibited neurogenic bladder).",
+        "details": [
+          {
+            "id": "path-paracentral-1",
+            "text": "Parasagittal meningioma or bilateral ACA infarct causes bilateral lower-limb UMN paresis plus cortical urinary/bowel incontinence (uninhibited neurogenic bladder).",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "neurology"
+          }
+        ]
+      }
     },
     {
       "id": "paracentral-sulcus",
@@ -3678,7 +4263,23 @@
       ],
       "disorderLinks": [],
       "circuitLinks": [],
-      "lastReviewed": "2026-12-19"
+      "lastReviewed": "2026-12-19",
+      "pathology": {
+        "summary": "Focal cortical lesion (infarct, mass, or epileptogenic dysplasia) involving Paracentral sulcus disrupts local gyral/sulcal microcircuits and adjacent Brodmann borders; localize via neighbouring primary cortex and vascular territory (ACA/MCA/PCA).",
+        "details": [
+          {
+            "id": "path-paracentral-sulcus-1",
+            "text": "Focal cortical lesion (infarct, mass, or epileptogenic dysplasia) involving Paracentral sulcus disrupts local gyral/sulcal microcircuits and adjacent Brodmann borders; localize via neighbouring primary cortex and vascular territory (ACA/MCA/PCA).",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "neurology"
+          }
+        ]
+      }
     },
     {
       "id": "parieto-occipital-sulcus",
@@ -3773,7 +4374,23 @@
       ],
       "disorderLinks": [],
       "circuitLinks": [],
-      "lastReviewed": "2026-12-19"
+      "lastReviewed": "2026-12-19",
+      "pathology": {
+        "summary": "Focal cortical lesion (infarct, mass, or epileptogenic dysplasia) involving Parieto-occipital sulcus disrupts local gyral/sulcal microcircuits and adjacent Brodmann borders; localize via neighbouring primary cortex and vascular territory (ACA/MCA/PCA).",
+        "details": [
+          {
+            "id": "path-parieto-occipital-sulcus-1",
+            "text": "Focal cortical lesion (infarct, mass, or epileptogenic dysplasia) involving Parieto-occipital sulcus disrupts local gyral/sulcal microcircuits and adjacent Brodmann borders; localize via neighbouring primary cortex and vascular territory (ACA/MCA/PCA).",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "neurology"
+          }
+        ]
+      }
     },
     {
       "id": "inferior-frontal-sulcus",
@@ -3872,7 +4489,23 @@
         "adhd"
       ],
       "circuitLinks": [],
-      "lastReviewed": "2026-12-19"
+      "lastReviewed": "2026-12-19",
+      "pathology": {
+        "summary": "Focal cortical lesion (infarct, mass, or epileptogenic dysplasia) involving Inferior frontal sulcus disrupts local gyral/sulcal microcircuits and adjacent Brodmann borders; localize via neighbouring primary cortex and vascular territory (ACA/MCA/PCA).",
+        "details": [
+          {
+            "id": "path-inferior-frontal-sulcus-1",
+            "text": "Focal cortical lesion (infarct, mass, or epileptogenic dysplasia) involving Inferior frontal sulcus disrupts local gyral/sulcal microcircuits and adjacent Brodmann borders; localize via neighbouring primary cortex and vascular territory (ACA/MCA/PCA).",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "neurology"
+          }
+        ]
+      }
     },
     {
       "id": "superior-frontal-sulcus",
@@ -3970,7 +4603,23 @@
         "adhd"
       ],
       "circuitLinks": [],
-      "lastReviewed": "2026-12-19"
+      "lastReviewed": "2026-12-19",
+      "pathology": {
+        "summary": "Focal cortical lesion (infarct, mass, or epileptogenic dysplasia) involving Superior frontal sulcus disrupts local gyral/sulcal microcircuits and adjacent Brodmann borders; localize via neighbouring primary cortex and vascular territory (ACA/MCA/PCA).",
+        "details": [
+          {
+            "id": "path-superior-frontal-sulcus-1",
+            "text": "Focal cortical lesion (infarct, mass, or epileptogenic dysplasia) involving Superior frontal sulcus disrupts local gyral/sulcal microcircuits and adjacent Brodmann borders; localize via neighbouring primary cortex and vascular territory (ACA/MCA/PCA).",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "neurology"
+          }
+        ]
+      }
     },
     {
       "id": "inferior-temporal-sulcus",
@@ -4068,7 +4717,23 @@
         "sad"
       ],
       "circuitLinks": [],
-      "lastReviewed": "2026-12-19"
+      "lastReviewed": "2026-12-19",
+      "pathology": {
+        "summary": "Focal cortical lesion (infarct, mass, or epileptogenic dysplasia) involving Inferior temporal sulcus disrupts local gyral/sulcal microcircuits and adjacent Brodmann borders; localize via neighbouring primary cortex and vascular territory (ACA/MCA/PCA).",
+        "details": [
+          {
+            "id": "path-inferior-temporal-sulcus-1",
+            "text": "Focal cortical lesion (infarct, mass, or epileptogenic dysplasia) involving Inferior temporal sulcus disrupts local gyral/sulcal microcircuits and adjacent Brodmann borders; localize via neighbouring primary cortex and vascular territory (ACA/MCA/PCA).",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "neurology"
+          }
+        ]
+      }
     },
     {
       "id": "intraparietal-sulcus",
@@ -4166,7 +4831,23 @@
         "schizophrenia"
       ],
       "circuitLinks": [],
-      "lastReviewed": "2026-12-19"
+      "lastReviewed": "2026-12-19",
+      "pathology": {
+        "summary": "Focal cortical lesion (infarct, mass, or epileptogenic dysplasia) involving Intraparietal sulcus disrupts local gyral/sulcal microcircuits and adjacent Brodmann borders; localize via neighbouring primary cortex and vascular territory (ACA/MCA/PCA).",
+        "details": [
+          {
+            "id": "path-intraparietal-sulcus-1",
+            "text": "Focal cortical lesion (infarct, mass, or epileptogenic dysplasia) involving Intraparietal sulcus disrupts local gyral/sulcal microcircuits and adjacent Brodmann borders; localize via neighbouring primary cortex and vascular territory (ACA/MCA/PCA).",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "neurology"
+          }
+        ]
+      }
     },
     {
       "id": "subparietal-sulcus",
@@ -4260,7 +4941,23 @@
       ],
       "disorderLinks": [],
       "circuitLinks": [],
-      "lastReviewed": "2026-12-19"
+      "lastReviewed": "2026-12-19",
+      "pathology": {
+        "summary": "Focal cortical lesion (infarct, mass, or epileptogenic dysplasia) involving Subparietal sulcus disrupts local gyral/sulcal microcircuits and adjacent Brodmann borders; localize via neighbouring primary cortex and vascular territory (ACA/MCA/PCA).",
+        "details": [
+          {
+            "id": "path-subparietal-sulcus-1",
+            "text": "Focal cortical lesion (infarct, mass, or epileptogenic dysplasia) involving Subparietal sulcus disrupts local gyral/sulcal microcircuits and adjacent Brodmann borders; localize via neighbouring primary cortex and vascular territory (ACA/MCA/PCA).",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "neurology"
+          }
+        ]
+      }
     },
     {
       "id": "olfactory-sulcus",
@@ -4358,7 +5055,23 @@
         "schizophrenia"
       ],
       "circuitLinks": [],
-      "lastReviewed": "2026-12-19"
+      "lastReviewed": "2026-12-19",
+      "pathology": {
+        "summary": "Focal cortical lesion (infarct, mass, or epileptogenic dysplasia) involving Olfactory sulcus disrupts local gyral/sulcal microcircuits and adjacent Brodmann borders; localize via neighbouring primary cortex and vascular territory (ACA/MCA/PCA).",
+        "details": [
+          {
+            "id": "path-olfactory-sulcus-1",
+            "text": "Focal cortical lesion (infarct, mass, or epileptogenic dysplasia) involving Olfactory sulcus disrupts local gyral/sulcal microcircuits and adjacent Brodmann borders; localize via neighbouring primary cortex and vascular territory (ACA/MCA/PCA).",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "neurology"
+          }
+        ]
+      }
     },
     {
       "id": "orbital-sulci",
@@ -4461,7 +5174,23 @@
         "frontolimbic_circuit",
         "cstc_loop"
       ],
-      "lastReviewed": "2026-12-19"
+      "lastReviewed": "2026-12-19",
+      "pathology": {
+        "summary": "Focal cortical lesion (infarct, mass, or epileptogenic dysplasia) involving Orbital sulci (H-shaped / lateral orbital sulcus) disrupts local gyral/sulcal microcircuits and adjacent Brodmann borders; localize via neighbouring primary cortex and vascular territory (ACA/MCA/PCA).",
+        "details": [
+          {
+            "id": "path-orbital-sulci-1",
+            "text": "Focal cortical lesion (infarct, mass, or epileptogenic dysplasia) involving Orbital sulci (H-shaped / lateral orbital sulcus) disrupts local gyral/sulcal microcircuits and adjacent Brodmann borders; localize via neighbouring primary cortex and vascular territory (ACA/MCA/PCA).",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "neurology"
+          }
+        ]
+      }
     },
     {
       "id": "transverse-frontopolar-gyrus-sulcus",
@@ -4562,7 +5291,23 @@
       "circuitLinks": [
         "default_mode_network"
       ],
-      "lastReviewed": "2026-12-19"
+      "lastReviewed": "2026-12-19",
+      "pathology": {
+        "summary": "Focal cortical lesion (infarct, mass, or epileptogenic dysplasia) involving Transverse frontopolar gyrus and sulcus disrupts local gyral/sulcal microcircuits and adjacent Brodmann borders; localize via neighbouring primary cortex and vascular territory (ACA/MCA/PCA).",
+        "details": [
+          {
+            "id": "path-transverse-frontopolar-gyrus-sulcus-1",
+            "text": "Focal cortical lesion (infarct, mass, or epileptogenic dysplasia) involving Transverse frontopolar gyrus and sulcus disrupts local gyral/sulcal microcircuits and adjacent Brodmann borders; localize via neighbouring primary cortex and vascular territory (ACA/MCA/PCA).",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "neurology"
+          }
+        ]
+      }
     },
     {
       "id": "lunate-sulcus",
@@ -4656,7 +5401,23 @@
       ],
       "disorderLinks": [],
       "circuitLinks": [],
-      "lastReviewed": "2026-12-19"
+      "lastReviewed": "2026-12-19",
+      "pathology": {
+        "summary": "Focal cortical lesion (infarct, mass, or epileptogenic dysplasia) involving Lunate sulcus disrupts local gyral/sulcal microcircuits and adjacent Brodmann borders; localize via neighbouring primary cortex and vascular territory (ACA/MCA/PCA).",
+        "details": [
+          {
+            "id": "path-lunate-sulcus-1",
+            "text": "Focal cortical lesion (infarct, mass, or epileptogenic dysplasia) involving Lunate sulcus disrupts local gyral/sulcal microcircuits and adjacent Brodmann borders; localize via neighbouring primary cortex and vascular territory (ACA/MCA/PCA).",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "neurology"
+          }
+        ]
+      }
     },
     {
       "id": "superior-occipital-gyri",
@@ -4755,7 +5516,23 @@
         "ptsd"
       ],
       "circuitLinks": [],
-      "lastReviewed": "2026-12-19"
+      "lastReviewed": "2026-12-19",
+      "pathology": {
+        "summary": "Focal cortical lesion (infarct, mass, or epileptogenic dysplasia) involving Superior occipital gyri disrupts local gyral/sulcal microcircuits and adjacent Brodmann borders; localize via neighbouring primary cortex and vascular territory (ACA/MCA/PCA).",
+        "details": [
+          {
+            "id": "path-superior-occipital-gyri-1",
+            "text": "Focal cortical lesion (infarct, mass, or epileptogenic dysplasia) involving Superior occipital gyri disrupts local gyral/sulcal microcircuits and adjacent Brodmann borders; localize via neighbouring primary cortex and vascular territory (ACA/MCA/PCA).",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "neurology"
+          }
+        ]
+      }
     },
     {
       "id": "inferior-occipital-gyrus-sulcus",
@@ -4853,7 +5630,23 @@
         "sad"
       ],
       "circuitLinks": [],
-      "lastReviewed": "2026-12-19"
+      "lastReviewed": "2026-12-19",
+      "pathology": {
+        "summary": "Focal cortical lesion (infarct, mass, or epileptogenic dysplasia) involving Inferior occipital gyrus and sulcus disrupts local gyral/sulcal microcircuits and adjacent Brodmann borders; localize via neighbouring primary cortex and vascular territory (ACA/MCA/PCA).",
+        "details": [
+          {
+            "id": "path-inferior-occipital-gyrus-sulcus-1",
+            "text": "Focal cortical lesion (infarct, mass, or epileptogenic dysplasia) involving Inferior occipital gyrus and sulcus disrupts local gyral/sulcal microcircuits and adjacent Brodmann borders; localize via neighbouring primary cortex and vascular territory (ACA/MCA/PCA).",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "neurology"
+          }
+        ]
+      }
     },
     {
       "id": "occipitotemporal-sulcus-lateral",
@@ -4952,7 +5745,23 @@
         "sad"
       ],
       "circuitLinks": [],
-      "lastReviewed": "2026-12-19"
+      "lastReviewed": "2026-12-19",
+      "pathology": {
+        "summary": "Focal cortical lesion (infarct, mass, or epileptogenic dysplasia) involving Occipitotemporal sulcus (Lateral part) disrupts local gyral/sulcal microcircuits and adjacent Brodmann borders; localize via neighbouring primary cortex and vascular territory (ACA/MCA/PCA).",
+        "details": [
+          {
+            "id": "path-occipitotemporal-sulcus-lateral-1",
+            "text": "Focal cortical lesion (infarct, mass, or epileptogenic dysplasia) involving Occipitotemporal sulcus (Lateral part) disrupts local gyral/sulcal microcircuits and adjacent Brodmann borders; localize via neighbouring primary cortex and vascular territory (ACA/MCA/PCA).",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "neurology"
+          }
+        ]
+      }
     },
     {
       "id": "sulcus-interm-prim-Jensen",
@@ -5048,7 +5857,23 @@
         "schizophrenia"
       ],
       "circuitLinks": [],
-      "lastReviewed": "2026-12-19"
+      "lastReviewed": "2026-12-19",
+      "pathology": {
+        "summary": "Focal cortical lesion (infarct, mass, or epileptogenic dysplasia) involving Sulcus interm prim-Jensen disrupts local gyral/sulcal microcircuits and adjacent Brodmann borders; localize via neighbouring primary cortex and vascular territory (ACA/MCA/PCA).",
+        "details": [
+          {
+            "id": "path-sulcus-interm-prim-Jensen-1",
+            "text": "Focal cortical lesion (infarct, mass, or epileptogenic dysplasia) involving Sulcus interm prim-Jensen disrupts local gyral/sulcal microcircuits and adjacent Brodmann borders; localize via neighbouring primary cortex and vascular territory (ACA/MCA/PCA).",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "neurology"
+          }
+        ]
+      }
     },
     {
       "id": "posterior-transverse-collateral-sulcus",
@@ -5143,7 +5968,23 @@
       ],
       "disorderLinks": [],
       "circuitLinks": [],
-      "lastReviewed": "2026-12-19"
+      "lastReviewed": "2026-12-19",
+      "pathology": {
+        "summary": "Focal cortical lesion (infarct, mass, or epileptogenic dysplasia) involving Posterior transverse collateral sulcus disrupts local gyral/sulcal microcircuits and adjacent Brodmann borders; localize via neighbouring primary cortex and vascular territory (ACA/MCA/PCA).",
+        "details": [
+          {
+            "id": "path-posterior-transverse-collateral-sulcus-1",
+            "text": "Focal cortical lesion (infarct, mass, or epileptogenic dysplasia) involving Posterior transverse collateral sulcus disrupts local gyral/sulcal microcircuits and adjacent Brodmann borders; localize via neighbouring primary cortex and vascular territory (ACA/MCA/PCA).",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "neurology"
+          }
+        ]
+      }
     },
     {
       "id": "anterior-occipital-sulcus",
@@ -5240,7 +6081,23 @@
         "ptsd"
       ],
       "circuitLinks": [],
-      "lastReviewed": "2026-12-19"
+      "lastReviewed": "2026-12-19",
+      "pathology": {
+        "summary": "Focal cortical lesion (infarct, mass, or epileptogenic dysplasia) involving Anterior occipital sulcus disrupts local gyral/sulcal microcircuits and adjacent Brodmann borders; localize via neighbouring primary cortex and vascular territory (ACA/MCA/PCA).",
+        "details": [
+          {
+            "id": "path-anterior-occipital-sulcus-1",
+            "text": "Focal cortical lesion (infarct, mass, or epileptogenic dysplasia) involving Anterior occipital sulcus disrupts local gyral/sulcal microcircuits and adjacent Brodmann borders; localize via neighbouring primary cortex and vascular territory (ACA/MCA/PCA).",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "neurology"
+          }
+        ]
+      }
     },
     {
       "id": "transverse-occipital-sulcus",
@@ -5337,7 +6194,23 @@
         "ptsd"
       ],
       "circuitLinks": [],
-      "lastReviewed": "2026-12-19"
+      "lastReviewed": "2026-12-19",
+      "pathology": {
+        "summary": "Focal cortical lesion (infarct, mass, or epileptogenic dysplasia) involving Transverse occipital sulcus disrupts local gyral/sulcal microcircuits and adjacent Brodmann borders; localize via neighbouring primary cortex and vascular territory (ACA/MCA/PCA).",
+        "details": [
+          {
+            "id": "path-transverse-occipital-sulcus-1",
+            "text": "Focal cortical lesion (infarct, mass, or epileptogenic dysplasia) involving Transverse occipital sulcus disrupts local gyral/sulcal microcircuits and adjacent Brodmann borders; localize via neighbouring primary cortex and vascular territory (ACA/MCA/PCA).",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "neurology"
+          }
+        ]
+      }
     },
     {
       "id": "cingulate-gyrus-posteroventral",
@@ -5447,7 +6320,23 @@
       "circuitLinks": [
         "default_mode_network"
       ],
-      "lastReviewed": "2026-12-30"
+      "lastReviewed": "2026-12-30",
+      "pathology": {
+        "summary": "Retrosplenial/posteroventral cingulate lesions produce topographical disorientation and anterograde episodic memory deficits.",
+        "details": [
+          {
+            "id": "path-pvcc-1",
+            "text": "Retrosplenial/posteroventral cingulate lesions produce topographical disorientation and anterograde episodic memory deficits.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "neurology"
+          }
+        ]
+      }
     },
     {
       "id": "cingulate-sulcus-marginal",
@@ -5550,7 +6439,23 @@
       ],
       "disorderLinks": [],
       "circuitLinks": [],
-      "lastReviewed": "2026-12-30"
+      "lastReviewed": "2026-12-30",
+      "pathology": {
+        "summary": "Borderzone landmark between paracentral lobule and precuneus; parasagittal compression here disrupts medial motor/attention coordination.",
+        "details": [
+          {
+            "id": "path-csm-1",
+            "text": "Borderzone landmark between paracentral lobule and precuneus; parasagittal compression here disrupts medial motor/attention coordination.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "neurology"
+          }
+        ]
+      }
     },
     {
       "id": "lat-fis-ant-horizont",
@@ -5651,7 +6556,23 @@
       ],
       "disorderLinks": [],
       "circuitLinks": [],
-      "lastReviewed": "2026-12-30"
+      "lastReviewed": "2026-12-30",
+      "pathology": {
+        "summary": "Focal cortical lesion (infarct, mass, or epileptogenic dysplasia) involving Lat Fis-ant-Horizont disrupts local gyral/sulcal microcircuits and adjacent Brodmann borders; localize via neighbouring primary cortex and vascular territory (ACA/MCA/PCA).",
+        "details": [
+          {
+            "id": "path-lat-fis-ant-horizont-1",
+            "text": "Focal cortical lesion (infarct, mass, or epileptogenic dysplasia) involving Lat Fis-ant-Horizont disrupts local gyral/sulcal microcircuits and adjacent Brodmann borders; localize via neighbouring primary cortex and vascular territory (ACA/MCA/PCA).",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "neurology"
+          }
+        ]
+      }
     },
     {
       "id": "lat-fis-ant-vertical",
@@ -5752,7 +6673,23 @@
       ],
       "disorderLinks": [],
       "circuitLinks": [],
-      "lastReviewed": "2026-12-30"
+      "lastReviewed": "2026-12-30",
+      "pathology": {
+        "summary": "Focal cortical lesion (infarct, mass, or epileptogenic dysplasia) involving Lat Fis-ant-Vertical disrupts local gyral/sulcal microcircuits and adjacent Brodmann borders; localize via neighbouring primary cortex and vascular territory (ACA/MCA/PCA).",
+        "details": [
+          {
+            "id": "path-lat-fis-ant-vertical-1",
+            "text": "Focal cortical lesion (infarct, mass, or epileptogenic dysplasia) involving Lat Fis-ant-Vertical disrupts local gyral/sulcal microcircuits and adjacent Brodmann borders; localize via neighbouring primary cortex and vascular territory (ACA/MCA/PCA).",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "neurology"
+          }
+        ]
+      }
     },
     {
       "id": "lat-fis-post",
@@ -5854,7 +6791,23 @@
       ],
       "disorderLinks": [],
       "circuitLinks": [],
-      "lastReviewed": "2026-12-30"
+      "lastReviewed": "2026-12-30",
+      "pathology": {
+        "summary": "Focal cortical lesion (infarct, mass, or epileptogenic dysplasia) involving Lat Fis-post disrupts local gyral/sulcal microcircuits and adjacent Brodmann borders; localize via neighbouring primary cortex and vascular territory (ACA/MCA/PCA).",
+        "details": [
+          {
+            "id": "path-lat-fis-post-1",
+            "text": "Focal cortical lesion (infarct, mass, or epileptogenic dysplasia) involving Lat Fis-post disrupts local gyral/sulcal microcircuits and adjacent Brodmann borders; localize via neighbouring primary cortex and vascular territory (ACA/MCA/PCA).",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "neurology"
+          }
+        ]
+      }
     },
     {
       "id": "lateral-occipital-gyrus",
@@ -5957,7 +6910,23 @@
       ],
       "disorderLinks": [],
       "circuitLinks": [],
-      "lastReviewed": "2026-12-30"
+      "lastReviewed": "2026-12-30",
+      "pathology": {
+        "summary": "Lateral occipital complex (BA 19) damage impairs object shape perception and motion processing (akinetopsia when bilateral V5/MT involved).",
+        "details": [
+          {
+            "id": "path-log-1",
+            "text": "Lateral occipital complex (BA 19) damage impairs object shape perception and motion processing (akinetopsia when bilateral V5/MT involved).",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "duus-neuroanatomy",
+              "gray-anatomy-42"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "neurology"
+          }
+        ]
+      }
     },
     {
       "id": "orbital-gyri-frontomarginal",
@@ -6064,7 +7033,23 @@
       "circuitLinks": [
         "cstc_loop"
       ],
-      "lastReviewed": "2026-12-30"
+      "lastReviewed": "2026-12-30",
+      "pathology": {
+        "summary": "Focal cortical lesion (infarct, mass, or epileptogenic dysplasia) involving Orbital gyri (Frontomarginal gyrus and sulcus) disrupts local gyral/sulcal microcircuits and adjacent Brodmann borders; localize via neighbouring primary cortex and vascular territory (ACA/MCA/PCA).",
+        "details": [
+          {
+            "id": "path-orbital-gyri-frontomarginal-1",
+            "text": "Focal cortical lesion (infarct, mass, or epileptogenic dysplasia) involving Orbital gyri (Frontomarginal gyrus and sulcus) disrupts local gyral/sulcal microcircuits and adjacent Brodmann borders; localize via neighbouring primary cortex and vascular territory (ACA/MCA/PCA).",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "neurology"
+          }
+        ]
+      }
     },
     {
       "id": "postcentral-sulcus",
@@ -6164,7 +7149,23 @@
       ],
       "disorderLinks": [],
       "circuitLinks": [],
-      "lastReviewed": "2026-12-30"
+      "lastReviewed": "2026-12-30",
+      "pathology": {
+        "summary": "Focal cortical lesion (infarct, mass, or epileptogenic dysplasia) involving Postcentral sulcus disrupts local gyral/sulcal microcircuits and adjacent Brodmann borders; localize via neighbouring primary cortex and vascular territory (ACA/MCA/PCA).",
+        "details": [
+          {
+            "id": "path-postcentral-sulcus-1",
+            "text": "Focal cortical lesion (infarct, mass, or epileptogenic dysplasia) involving Postcentral sulcus disrupts local gyral/sulcal microcircuits and adjacent Brodmann borders; localize via neighbouring primary cortex and vascular territory (ACA/MCA/PCA).",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "neurology"
+          }
+        ]
+      }
     },
     {
       "id": "precentral-sulcus-superior",
@@ -6266,7 +7267,23 @@
       ],
       "disorderLinks": [],
       "circuitLinks": [],
-      "lastReviewed": "2026-12-30"
+      "lastReviewed": "2026-12-30",
+      "pathology": {
+        "summary": "Focal cortical lesion (infarct, mass, or epileptogenic dysplasia) involving Precentral sulcus (Superior part) disrupts local gyral/sulcal microcircuits and adjacent Brodmann borders; localize via neighbouring primary cortex and vascular territory (ACA/MCA/PCA).",
+        "details": [
+          {
+            "id": "path-precentral-sulcus-superior-1",
+            "text": "Focal cortical lesion (infarct, mass, or epileptogenic dysplasia) involving Precentral sulcus (Superior part) disrupts local gyral/sulcal microcircuits and adjacent Brodmann borders; localize via neighbouring primary cortex and vascular territory (ACA/MCA/PCA).",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "neurology"
+          }
+        ]
+      }
     },
     {
       "id": "precentral-sulcus-inferior",
@@ -6368,7 +7385,23 @@
       ],
       "disorderLinks": [],
       "circuitLinks": [],
-      "lastReviewed": "2026-12-30"
+      "lastReviewed": "2026-12-30",
+      "pathology": {
+        "summary": "Focal cortical lesion (infarct, mass, or epileptogenic dysplasia) involving Precentral sulcus (inferior part) disrupts local gyral/sulcal microcircuits and adjacent Brodmann borders; localize via neighbouring primary cortex and vascular territory (ACA/MCA/PCA).",
+        "details": [
+          {
+            "id": "path-precentral-sulcus-inferior-1",
+            "text": "Focal cortical lesion (infarct, mass, or epileptogenic dysplasia) involving Precentral sulcus (inferior part) disrupts local gyral/sulcal microcircuits and adjacent Brodmann borders; localize via neighbouring primary cortex and vascular territory (ACA/MCA/PCA).",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "neurology"
+          }
+        ]
+      }
     },
     {
       "id": "superior-temporal-sulcus",
@@ -6473,7 +7506,23 @@
         "schizophrenia"
       ],
       "circuitLinks": [],
-      "lastReviewed": "2026-12-30"
+      "lastReviewed": "2026-12-30",
+      "pathology": {
+        "summary": "Focal cortical lesion (infarct, mass, or epileptogenic dysplasia) involving Superior temporal sulcus disrupts local gyral/sulcal microcircuits and adjacent Brodmann borders; localize via neighbouring primary cortex and vascular territory (ACA/MCA/PCA).",
+        "details": [
+          {
+            "id": "path-superior-temporal-sulcus-1",
+            "text": "Focal cortical lesion (infarct, mass, or epileptogenic dysplasia) involving Superior temporal sulcus disrupts local gyral/sulcal microcircuits and adjacent Brodmann borders; localize via neighbouring primary cortex and vascular territory (ACA/MCA/PCA).",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "gray-anatomy-42",
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "neurology"
+          }
+        ]
+      }
     },
     {
       "id": "temporal-plane",
@@ -6580,7 +7629,22 @@
         "schizophrenia"
       ],
       "circuitLinks": [],
-      "lastReviewed": "2026-12-30"
+      "lastReviewed": "2026-12-30",
+      "pathology": {
+        "summary": "Reduced leftward planum temporale asymmetry has been studied in language-related neurodevelopmental conditions and schizophrenia.",
+        "details": [
+          {
+            "id": "path-pt-1",
+            "text": "Reduced leftward planum temporale asymmetry has been studied in language-related neurodevelopmental conditions and schizophrenia.",
+            "evidence": "anatomy-textbook",
+            "sourceIds": [
+              "duus-neuroanatomy"
+            ],
+            "lastReviewed": "2027-01-01",
+            "domain": "pathology"
+          }
+        ]
+      }
     }
   ]
 }

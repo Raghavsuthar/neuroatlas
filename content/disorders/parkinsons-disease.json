@@ -1,0 +1,943 @@
+{
+  "id": "parkinsons-disease",
+  "name": "Parkinson's Disease (Idiopathic)",
+  "templateVersion": 2,
+  "status": "full",
+  "omitted": [
+    "Disease-specific genes SNCA, LRRK2, GBA1, and PINK1 are noted in text but not yet indexed in content/registries/genes.json (only PARK2 is currently registered).",
+    "Quantitative effect sizes for neuroimaging atrophy are omitted rather than invented; qualitative textbook/review findings are used."
+  ],
+  "linkedSyndromeIds": [
+    "parkinsonism"
+  ],
+  "icd11": {
+    "code": "8A00.0",
+    "url": "https://icd.who.int/browse11/l-m/en"
+  },
+  "dsm5tr": {
+    "code": "332.0",
+    "url": "https://www.psychiatry.org/psychiatrists/practice/dsm"
+  },
+  "block": "Movement disorders & neurodegeneration",
+  "overview": [
+    {
+      "id": "pd-ov-1",
+      "text": "Idiopathic Parkinson's disease is a progressive neurodegenerative disorder defined clinically by bradykinesia plus rest tremor and/or rigidity, alongside prominent non-motor neuropsychiatric and autonomic features.",
+      "evidence": "established",
+      "sourceIds": [
+        "duus-neuroanatomy",
+        "gray-anatomy-42",
+        "icd11-browser"
+      ],
+      "lastReviewed": "2027-01-01"
+    },
+    {
+      "id": "pd-ov-2",
+      "text": "Cardinal motor symptoms emerge once substantial nigrostriatal dopaminergic neuron loss occurs in the substantia nigra pars compacta, unmasking excessive indirect-pathway braking of the thalamus.",
+      "evidence": "established",
+      "sourceIds": [
+        "duus-neuroanatomy",
+        "paxinos-human-brain-atlas"
+      ],
+      "lastReviewed": "2027-01-01"
+    }
+  ],
+  "symptomDomains": [
+    {
+      "id": "pd-motor",
+      "name": "Cardinal motor features (bradykinesia, rigidity, rest tremor)",
+      "description": {
+        "id": "pd-sd-1",
+        "text": "Asymmetric 4–6 Hz pill-rolling rest tremor, cogwheel/lead-pipe rigidity, bradykinesia/akinesia, and later postural instability with festinating gait.",
+        "evidence": "established",
+        "sourceIds": [
+          "duus-neuroanatomy",
+          "gray-anatomy-42"
+        ],
+        "lastReviewed": "2027-01-01"
+      },
+      "circuitIds": [
+        "pd-nigrostriatal",
+        "pd-bg-loop"
+      ],
+      "brainFindingIds": [
+        "pd-bf-snc",
+        "pd-bf-putamen",
+        "pd-bf-gpi"
+      ]
+    },
+    {
+      "id": "pd-nonmotor",
+      "name": "Neuropsychiatric & cognitive non-motor features",
+      "description": {
+        "id": "pd-sd-2",
+        "text": "Depression, apathy, anxiety, REM sleep behaviour disorder (often prodromal), visual hallucinations, impulse-control disorders (dopamine agonist-linked), and later Parkinson disease dementia.",
+        "evidence": "established",
+        "sourceIds": [
+          "duus-neuroanatomy",
+          "dsm5tr-overview"
+        ],
+        "lastReviewed": "2027-01-01"
+      },
+      "circuitIds": [
+        "pd-nigrostriatal"
+      ],
+      "brainFindingIds": [
+        "pd-bf-caudate",
+        "pd-bf-dlpfc"
+      ]
+    },
+    {
+      "id": "pd-fluct",
+      "name": "Motor fluctuations & levodopa-induced dyskinesias",
+      "description": {
+        "id": "pd-sd-3",
+        "text": "With chronic disease and pulsatile levodopa therapy, patients develop wearing-off, unpredictable on/off states, and peak-dose choreiform dyskinesias.",
+        "evidence": "established",
+        "sourceIds": [
+          "duus-neuroanatomy",
+          "iuphar"
+        ],
+        "lastReviewed": "2027-01-01"
+      },
+      "circuitIds": [
+        "pd-bg-loop"
+      ],
+      "brainFindingIds": [
+        "pd-bf-stn",
+        "pd-bf-gpe"
+      ]
+    }
+  ],
+  "brainFindings": [
+    {
+      "id": "pd-bf-snc",
+      "where": {
+        "atlasLabels": [
+          "Substantia nigra"
+        ],
+        "precision": "exact"
+      },
+      "finding": "volume-reduction",
+      "stage": "any",
+      "claim": {
+        "id": "pd-bf-snc-c",
+        "text": "Depigmentation and loss of neuromelanin-containing dopaminergic neurons in the ventrolateral substantia nigra pars compacta (SNc) with alpha-synuclein Lewy bodies.",
+        "evidence": "established",
+        "sourceIds": [
+          "gray-anatomy-42",
+          "duus-neuroanatomy"
+        ],
+        "lastReviewed": "2027-01-01"
+      }
+    },
+    {
+      "id": "pd-bf-putamen",
+      "where": {
+        "atlasLabels": [
+          "Putamen"
+        ],
+        "precision": "exact"
+      },
+      "finding": "altered-receptor",
+      "stage": "any",
+      "claim": {
+        "id": "pd-bf-put-c",
+        "text": "Marked asymmetric loss of presynaptic dopamine transporter (DAT) binding earliest in the posterior sensorimotor putamen (comma-to-dot sign on DaTscan).",
+        "evidence": "established",
+        "sourceIds": [
+          "duus-neuroanatomy",
+          "paxinos-human-brain-atlas"
+        ],
+        "lastReviewed": "2027-01-01"
+      }
+    },
+    {
+      "id": "pd-bf-caudate",
+      "where": {
+        "atlasLabels": [
+          "Caudate nucleus"
+        ],
+        "precision": "proxy"
+      },
+      "finding": "altered-receptor",
+      "stage": "chronic",
+      "claim": {
+        "id": "pd-bf-cau-c",
+        "text": "Progressive associative-striatal dopamine loss tracks executive slowing and cognitive decline in later stages.",
+        "evidence": "moderate",
+        "sourceIds": [
+          "duus-neuroanatomy"
+        ],
+        "lastReviewed": "2027-01-01"
+      }
+    },
+    {
+      "id": "pd-bf-gpe",
+      "where": {
+        "atlasLabels": [
+          "Globus pallidus external"
+        ],
+        "precision": "exact"
+      },
+      "finding": "hypoactivity",
+      "stage": "chronic",
+      "claim": {
+        "id": "pd-bf-gpe-c",
+        "text": "Loss of inhibitory D2 striatal modulation causes excessive suppression of GPe, releasing the subthalamic nucleus from tonic braking.",
+        "evidence": "established",
+        "sourceIds": [
+          "duus-neuroanatomy"
+        ],
+        "lastReviewed": "2027-01-01"
+      }
+    },
+    {
+      "id": "pd-bf-stn",
+      "where": {
+        "atlasLabels": [
+          "Subthalamic nucleus"
+        ],
+        "precision": "exact"
+      },
+      "finding": "hyperactivity",
+      "stage": "chronic",
+      "claim": {
+        "id": "pd-bf-stn-c",
+        "text": "Pathological beta-band bursting hyperactivity in STN drives excessive GPi/SNr output and serves as a primary target for high-frequency DBS.",
+        "evidence": "established",
+        "sourceIds": [
+          "duus-neuroanatomy",
+          "paxinos-human-brain-atlas"
+        ],
+        "lastReviewed": "2027-01-01"
+      }
+    },
+    {
+      "id": "pd-bf-gpi",
+      "where": {
+        "atlasLabels": [
+          "Globus pallidus internal"
+        ],
+        "precision": "exact"
+      },
+      "finding": "hyperactivity",
+      "stage": "chronic",
+      "claim": {
+        "id": "pd-bf-gpi-c",
+        "text": "Overactive GABAergic GPi/SNr output excessively clamps VA/VL thalamus, suppressing thalamocortical movement initiation.",
+        "evidence": "established",
+        "sourceIds": [
+          "duus-neuroanatomy"
+        ],
+        "lastReviewed": "2027-01-01"
+      }
+    },
+    {
+      "id": "pd-bf-dlpfc",
+      "where": {
+        "atlasLabels": [
+          "Middle frontal gyrus"
+        ],
+        "precision": "proxy"
+      },
+      "finding": "hypoactivity",
+      "stage": "chronic",
+      "claim": {
+        "id": "pd-bf-dlpfc-c",
+        "text": "Reduced frontostriatal dopamine and thalamocortical drive contribute to set-shifting deficits, bradyphrenia, and apathy.",
+        "evidence": "moderate",
+        "sourceIds": [
+          "duus-neuroanatomy"
+        ],
+        "lastReviewed": "2027-01-01"
+      }
+    }
+  ],
+  "circuits": [
+    {
+      "id": "pd-nigrostriatal",
+      "name": "Nigrostriatal Dopamine Pathway",
+      "nodes": [
+        {
+          "atlasLabels": [
+            "Substantia nigra"
+          ],
+          "precision": "exact"
+        },
+        {
+          "atlasLabels": [
+            "Putamen"
+          ],
+          "precision": "exact"
+        },
+        {
+          "atlasLabels": [
+            "Caudate nucleus"
+          ],
+          "precision": "exact"
+        }
+      ],
+      "edges": [
+        {
+          "from": "Substantia nigra",
+          "to": "Putamen",
+          "type": "modulatory",
+          "transmitter": "dopamine"
+        },
+        {
+          "from": "Substantia nigra",
+          "to": "Caudate nucleus",
+          "type": "modulatory",
+          "transmitter": "dopamine"
+        }
+      ],
+      "function": {
+        "id": "pd-c1",
+        "text": "SNc dopamine normally stimulates D1 direct (Go) neurons and inhibits D2 indirect (No-Go) neurons; loss tilts the striatum toward excessive braking.",
+        "evidence": "established",
+        "sourceIds": [
+          "duus-neuroanatomy"
+        ],
+        "lastReviewed": "2027-01-01"
+      }
+    },
+    {
+      "id": "pd-bg-loop",
+      "name": "Direct / Indirect Basal Ganglia Output Loop",
+      "nodes": [
+        {
+          "atlasLabels": [
+            "Putamen"
+          ],
+          "precision": "exact"
+        },
+        {
+          "atlasLabels": [
+            "Globus pallidus external"
+          ],
+          "precision": "exact"
+        },
+        {
+          "atlasLabels": [
+            "Subthalamic nucleus"
+          ],
+          "precision": "exact"
+        },
+        {
+          "atlasLabels": [
+            "Globus pallidus internal"
+          ],
+          "precision": "exact"
+        },
+        {
+          "atlasLabels": [
+            "Ventral anterior nucleus"
+          ],
+          "precision": "exact"
+        }
+      ],
+      "edges": [
+        {
+          "from": "Putamen",
+          "to": "Globus pallidus internal",
+          "type": "inhibitory",
+          "transmitter": "gaba"
+        },
+        {
+          "from": "Putamen",
+          "to": "Globus pallidus external",
+          "type": "inhibitory",
+          "transmitter": "gaba"
+        },
+        {
+          "from": "Globus pallidus external",
+          "to": "Subthalamic nucleus",
+          "type": "inhibitory",
+          "transmitter": "gaba"
+        },
+        {
+          "from": "Subthalamic nucleus",
+          "to": "Globus pallidus internal",
+          "type": "excitatory",
+          "transmitter": "glutamate"
+        },
+        {
+          "from": "Globus pallidus internal",
+          "to": "Ventral anterior nucleus",
+          "type": "inhibitory",
+          "transmitter": "gaba"
+        }
+      ],
+      "function": {
+        "id": "pd-c2",
+        "text": "Dopamine depletion weakens direct D1 disinhibition and disinhibits STN via GPe, producing heightened GPi GABAergic clamping of VA/VL thalamus.",
+        "evidence": "established",
+        "sourceIds": [
+          "duus-neuroanatomy"
+        ],
+        "lastReviewed": "2027-01-01"
+      }
+    }
+  ],
+  "neurochemistry": [
+    {
+      "transmitter": "dopamine",
+      "alteration": "Severe presynaptic loss in dorsal nigrostriatal pathway (posterior putamen > caudate)",
+      "where": [
+        {
+          "atlasLabels": [
+            "Substantia nigra",
+            "Putamen"
+          ],
+          "precision": "exact"
+        }
+      ],
+      "claim": {
+        "id": "pd-nc-da",
+        "text": "Loss of SNc A9 neurons creates relative striatal dopamine deficiency, disrupting the dopamine–acetylcholine balance and producing bradykinesia and rigidity.",
+        "evidence": "established",
+        "sourceIds": [
+          "duus-neuroanatomy",
+          "iuphar"
+        ],
+        "lastReviewed": "2027-01-01"
+      }
+    },
+    {
+      "transmitter": "acetylcholine",
+      "alteration": "Relative striatal cholinergic excess due to loss of D2 inhibitory brake on interneurons",
+      "where": [
+        {
+          "atlasLabels": [
+            "Putamen",
+            "Caudate nucleus"
+          ],
+          "precision": "proxy"
+        }
+      ],
+      "claim": {
+        "id": "pd-nc-ach",
+        "text": "Unopposed muscarinic cholinergic tone contributes to rest tremor and explains why antimuscarinics help tremor in younger patients (though worsening cognition in older adults).",
+        "evidence": "established",
+        "sourceIds": [
+          "iuphar",
+          "duus-neuroanatomy"
+        ],
+        "lastReviewed": "2027-01-01"
+      }
+    }
+  ],
+  "genetics": {
+    "geneSymbols": [
+      "PARK2"
+    ],
+    "architecture": [
+      {
+        "id": "pd-gen-1",
+        "text": "Most cases are idiopathic/multifactorial; monogenic causes (e.g., autosomal-recessive PARK2/PRKN early-onset PD, plus SNCA, LRRK2, PINK1, and GBA1 risk) account for a smaller fraction.",
+        "evidence": "established",
+        "sourceIds": [
+          "gnomad-browser",
+          "duus-neuroanatomy"
+        ],
+        "lastReviewed": "2027-01-01"
+      }
+    ]
+  },
+  "biomarkers": [
+    {
+      "name": "DaTscan (123I-ioflupane SPECT)",
+      "finding": {
+        "id": "pd-bm-1",
+        "text": "Reduced asymmetric presynaptic dopamine transporter uptake in posterior putamen distinguishes degenerative parkinsonism from essential tremor and drug-induced parkinsonism.",
+        "evidence": "strong",
+        "sourceIds": [
+          "duus-neuroanatomy"
+        ],
+        "lastReviewed": "2027-01-01"
+      }
+    },
+    {
+      "name": "Levodopa challenge response",
+      "finding": {
+        "id": "pd-bm-2",
+        "text": "Sustained, clear improvement in bradykinesia and rigidity with levodopa strongly supports idiopathic PD over atypical parkinsonisms (MSA, PSP).",
+        "evidence": "established",
+        "sourceIds": [
+          "duus-neuroanatomy"
+        ],
+        "lastReviewed": "2027-01-01"
+      }
+    }
+  ],
+  "neuropathology": [
+    {
+      "id": "pd-np-1",
+      "text": "Macroscopic pallor of the substantia nigra and locus coeruleus reflects loss of neuromelanin-pigmented catecholaminergic neurons.",
+      "evidence": "established",
+      "sourceIds": [
+        "gray-anatomy-42",
+        "duus-neuroanatomy"
+      ],
+      "lastReviewed": "2027-01-01"
+    },
+    {
+      "id": "pd-np-2",
+      "text": "Microscopically characterized by eosinophilic intracytoplasmic alpha-synuclein inclusions (Lewy bodies and Lewy neurites) ascending from brainstem to limbic and neocortical regions (Braak staging).",
+      "evidence": "established",
+      "sourceIds": [
+        "duus-neuroanatomy"
+      ],
+      "lastReviewed": "2027-01-01"
+    }
+  ],
+  "coursePrognosis": [
+    {
+      "id": "pd-cp-1",
+      "text": "Prodromal phase (hyposmia, constipation, REM sleep behaviour disorder, depression) can precede motor diagnosis by years to a decade.",
+      "evidence": "strong",
+      "sourceIds": [
+        "duus-neuroanatomy"
+      ],
+      "lastReviewed": "2027-01-01"
+    },
+    {
+      "id": "pd-cp-2",
+      "text": "Slowly progressive chronic course; early postural instability, rapid progression, early autonomic failure, or early falls are red flags suggesting atypical parkinsonism.",
+      "evidence": "established",
+      "sourceIds": [
+        "duus-neuroanatomy"
+      ],
+      "lastReviewed": "2027-01-01"
+    }
+  ],
+  "differentials": [
+    {
+      "id": "diff-dip",
+      "name": "Drug-Induced Parkinsonism / EPS (ICD-11 8A00.2)",
+      "keyDistinction": "Usually symmetric, subacute after D2 antagonist exposure (antipsychotics/metoclopramide), normal DaTscan, improves after drug withdrawal/switch.",
+      "linkedId": "parkinsonism",
+      "linkedType": "syndrome"
+    },
+    {
+      "id": "diff-msa",
+      "name": "Multiple System Atrophy (MSA)",
+      "keyDistinction": "Early prominent autonomic failure (orthostatic hypotension, urinary retention), cerebellar or pyramidal signs, poor/transient levodopa response."
+    },
+    {
+      "id": "diff-psp",
+      "name": "Progressive Supranuclear Palsy (PSP)",
+      "keyDistinction": "Early backward falls, vertical supranuclear gaze palsy (downward gaze), symmetric axial rigidity, midbrain atrophy (hummingbird sign)."
+    },
+    {
+      "id": "diff-et",
+      "name": "Essential Tremor",
+      "keyDistinction": "Bilateral 6–12 Hz action/postural tremor (improves briefly with alcohol), no bradykinesia/rigidity, normal DaTscan."
+    },
+    {
+      "id": "diff-vp",
+      "name": "Vascular Parkinsonism",
+      "keyDistinction": "Stepwise lower-body parkinsonism with freezing gait, subcortical white-matter/lacunar lesions on MRI, poor levodopa response.",
+      "linkedId": "vascular-cognitive-stroke",
+      "linkedType": "disorder"
+    },
+    {
+      "id": "diff-dlb",
+      "name": "Dementia with Lewy Bodies (DLB)",
+      "keyDistinction": "Dementia starts before or within 1 year of parkinsonism, fluctuating cognition, well-formed visual hallucinations, extreme antipsychotic sensitivity."
+    }
+  ],
+  "treatments": [],
+  "pathway": [
+    {
+      "step": "First-line symptomatic dopaminergic therapy",
+      "options": [
+        "Levodopa/carbidopa",
+        "Dopamine agonists (pramipexole/ropinirole)",
+        "MAO-B inhibitors (rasagiline/selegiline)"
+      ],
+      "claim": {
+        "id": "pd-pw-1",
+        "text": "Levodopa/carbidopa remains the most effective motor therapy (carbidopa blocks peripheral AADC to reduce nausea); younger patients sometimes start agonists/MAO-B inhibitors to delay dyskinesias, weighing impulse-control risks.",
+        "evidence": "established",
+        "sourceIds": [
+          "iuphar",
+          "duus-neuroanatomy"
+        ],
+        "lastReviewed": "2027-01-01"
+      }
+    },
+    {
+      "step": "Adjunctive therapy for fluctuations & tremor",
+      "options": [
+        "COMT inhibitors (entacapone)",
+        "Amantadine (dyskinesias)",
+        "Antimuscarinics (young tremor-dominant)"
+      ],
+      "claim": {
+        "id": "pd-pw-2",
+        "text": "COMT and MAO-B inhibitors extend levodopa ON time; amantadine helps peak-dose dyskinesias via NMDA antagonism; avoid anticholinergics in older/cognitively impaired patients.",
+        "evidence": "strong",
+        "sourceIds": [
+          "iuphar",
+          "duus-neuroanatomy"
+        ],
+        "lastReviewed": "2027-01-01"
+      }
+    },
+    {
+      "step": "Advanced device-aided therapy",
+      "options": [
+        "STN-DBS",
+        "GPi-DBS"
+      ],
+      "claim": {
+        "id": "pd-pw-3",
+        "text": "High-frequency deep brain stimulation targeting STN or GPi improves motor fluctuations and tremor in levodopa-responsive patients without dementia.",
+        "evidence": "established",
+        "sourceIds": [
+          "duus-neuroanatomy"
+        ],
+        "lastReviewed": "2027-01-01"
+      }
+    },
+    {
+      "step": "Managing PD psychosis (psychiatric pearl)",
+      "options": [
+        "Reduce offending PD meds",
+        "Pimavanserin / low-dose quetiapine / clozapine"
+      ],
+      "claim": {
+        "id": "pd-pw-4",
+        "text": "Avoid potent D2 antagonists (haloperidol, risperidone) in PD psychosis because they precipitate severe motor worsening; treat after ruling out delirium/infection and reducing anticholinergics/agonists.",
+        "evidence": "established",
+        "sourceIds": [
+          "ips-cpg",
+          "iuphar"
+        ],
+        "lastReviewed": "2027-01-01"
+      }
+    }
+  ],
+  "tour": [
+    {
+      "title": "Substantia nigra pars compacta",
+      "text": "Site of pigmented dopaminergic neuron loss and Lewy bodies in idiopathic PD.",
+      "lens": "brainFindings",
+      "camera": "front",
+      "focusAtlasLabels": [
+        "Substantia nigra"
+      ]
+    },
+    {
+      "title": "Posterior putamen",
+      "text": "Earliest and sharpest presynaptic dopamine transporter loss (asymmetric on DaTscan).",
+      "lens": "brainFindings",
+      "camera": "side",
+      "focusAtlasLabels": [
+        "Putamen"
+      ]
+    },
+    {
+      "title": "Direct vs indirect loop",
+      "text": "Dopamine loss tilts basal ganglia output toward excessive indirect-pathway braking.",
+      "lens": "circuits",
+      "lensTarget": "pd-bg-loop",
+      "camera": "side",
+      "focusAtlasLabels": [
+        "Putamen",
+        "Globus pallidus external",
+        "Subthalamic nucleus",
+        "Globus pallidus internal"
+      ]
+    },
+    {
+      "title": "Subthalamic nucleus (DBS target)",
+      "text": "Disinhibited STN fires in beta bursts, over-driving GPi/SNr — a classic DBS target.",
+      "lens": "brainFindings",
+      "camera": "side",
+      "focusAtlasLabels": [
+        "Subthalamic nucleus"
+      ]
+    },
+    {
+      "title": "Globus pallidus internal",
+      "text": "Excessive GABAergic inhibition clamps the VA/VL thalamus, causing bradykinesia.",
+      "lens": "brainFindings",
+      "camera": "side",
+      "focusAtlasLabels": [
+        "Globus pallidus internal",
+        "Ventral anterior nucleus"
+      ]
+    },
+    {
+      "title": "Prefrontal cognitive loop",
+      "text": "Frontostriatal dopamine reduction underlies bradyphrenia, apathy, and set-shifting loss.",
+      "lens": "brainFindings",
+      "camera": "top",
+      "focusAtlasLabels": [
+        "Middle frontal gyrus"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "pd-q1",
+      "topic": "Pathology",
+      "question": "Which pathological inclusion is the hallmark of idiopathic Parkinson disease?",
+      "choices": [
+        "Neurofibrillary tangles",
+        "Alpha-synuclein Lewy bodies",
+        "Hirano bodies",
+        "Pick bodies"
+      ],
+      "answer": 1,
+      "explanation": "Idiopathic PD features eosinophilic intracytoplasmic alpha-synuclein inclusions (Lewy bodies) and depigmentation in SNc.",
+      "sourceIds": [
+        "duus-neuroanatomy",
+        "gray-anatomy-42"
+      ]
+    },
+    {
+      "id": "pd-q2",
+      "topic": "Anatomy",
+      "question": "Which brain nucleus loses neuromelanin-pigmented dopaminergic neurons in PD?",
+      "choices": [
+        "Substantia nigra pars compacta",
+        "Subthalamic nucleus",
+        "Red nucleus",
+        "Superior colliculus"
+      ],
+      "answer": 0,
+      "explanation": "SNc (A9) projects dopamine to the dorsal striatum.",
+      "sourceIds": [
+        "duus-neuroanatomy",
+        "gray-anatomy-42"
+      ]
+    },
+    {
+      "id": "pd-q3",
+      "topic": "Imaging",
+      "question": "Which striatal region shows the earliest loss of DaTscan uptake in PD?",
+      "choices": [
+        "Head of caudate",
+        "Posterior putamen",
+        "Nucleus accumbens",
+        "Ventral pallidum"
+      ],
+      "answer": 1,
+      "explanation": "Sensorimotor posterior putamen loses presynaptic DAT binding first, asymmetrically.",
+      "sourceIds": [
+        "duus-neuroanatomy",
+        "gray-anatomy-42"
+      ]
+    },
+    {
+      "id": "pd-q4",
+      "topic": "Circuitry",
+      "question": "In PD, reduced D2 inhibition onto the indirect pathway leads to which change in GPe and STN?",
+      "choices": [
+        "Increased GPe, decreased STN",
+        "Decreased GPe, increased STN",
+        "Increased GPe, increased STN",
+        "No change in STN"
+      ],
+      "answer": 1,
+      "explanation": "Striatal D2 over-firing suppresses GPe, disinhibiting STN.",
+      "sourceIds": [
+        "duus-neuroanatomy",
+        "gray-anatomy-42"
+      ]
+    },
+    {
+      "id": "pd-q5",
+      "topic": "Circuitry",
+      "question": "What is the net effect of overactive GPi/SNr output on VA/VL thalamus in PD?",
+      "choices": [
+        "Excitation",
+        "Excessive GABAergic inhibition",
+        "Direct cholinergic activation",
+        "Dopaminergic surge"
+      ],
+      "answer": 1,
+      "explanation": "GPi/SNr tonically inhibits VA/VL thalamus with GABA; excess clamping produces bradykinesia.",
+      "sourceIds": [
+        "duus-neuroanatomy",
+        "gray-anatomy-42"
+      ]
+    },
+    {
+      "id": "pd-q6",
+      "topic": "Differentials",
+      "question": "Which feature most strongly favours drug-induced parkinsonism over idiopathic PD?",
+      "choices": [
+        "Asymmetric rest tremor",
+        "Hyposmia 8 years prior",
+        "Symmetric subacute onset after haloperidol with normal DaTscan",
+        "Marked levodopa response"
+      ],
+      "answer": 2,
+      "explanation": "Drug-induced parkinsonism is typically symmetric, linked to D2 blockade, and shows normal DaTscan.",
+      "sourceIds": [
+        "duus-neuroanatomy",
+        "gray-anatomy-42"
+      ]
+    },
+    {
+      "id": "pd-q7",
+      "topic": "Neurochemistry",
+      "question": "Why is carbidopa co-administered with levodopa?",
+      "choices": [
+        "Crosses BBB to agonize D2",
+        "Inhibits peripheral AADC so more levodopa reaches brain",
+        "Blocks COMT centrally",
+        "Inhibits MAO-B"
+      ],
+      "answer": 1,
+      "explanation": "Carbidopa cannot cross the BBB and prevents peripheral conversion of levodopa to dopamine.",
+      "sourceIds": [
+        "iuphar"
+      ]
+    },
+    {
+      "id": "pd-q8",
+      "topic": "Pharmacology",
+      "question": "Which adverse effect is classically associated with dopamine agonists (e.g., pramipexole)?",
+      "choices": [
+        "Impulse-control disorders (gambling, hypersexuality)",
+        "Agranulocytosis",
+        "Thyroid storm",
+        "Nephrogenic diabetes insipidus"
+      ],
+      "answer": 0,
+      "explanation": "Dopamine agonists selectively stimulate mesolimbic D3/D2 receptors, driving impulse-control disorders.",
+      "sourceIds": [
+        "iuphar"
+      ]
+    },
+    {
+      "id": "pd-q9",
+      "topic": "Psychiatry",
+      "question": "Which antipsychotic choice is safest/avoided in PD psychosis?",
+      "choices": [
+        "Give haloperidol first-line",
+        "Avoid potent D2 blockers like haloperidol/risperidone",
+        "Start high-dose metoclopramide",
+        "Double antimuscarinic dose"
+      ],
+      "answer": 1,
+      "explanation": "Potent D2 blockers severely worsen parkinsonian motor symptoms.",
+      "sourceIds": [
+        "ips-cpg",
+        "iuphar"
+      ]
+    },
+    {
+      "id": "pd-q10",
+      "topic": "Surgery",
+      "question": "Which two nuclei are the primary established targets for deep brain stimulation in PD?",
+      "choices": [
+        "Hippocampus and amygdala",
+        "STN and GPi",
+        "Caudate and accumbens",
+        "Thalamic pulvinar and habenula"
+      ],
+      "answer": 1,
+      "explanation": "High-frequency STN-DBS and GPi-DBS reduce motor fluctuations and tremor.",
+      "sourceIds": [
+        "duus-neuroanatomy",
+        "gray-anatomy-42"
+      ]
+    },
+    {
+      "id": "pd-q11",
+      "topic": "Prodrome",
+      "question": "Which sleep disorder is one of the strongest prodromal markers of synucleinopathy/PD?",
+      "choices": [
+        "Central sleep apnea",
+        "REM sleep behaviour disorder (RBD)",
+        "Restless legs syndrome alone",
+        "Narcolepsy type 1"
+      ],
+      "answer": 1,
+      "explanation": "Loss of REM atonia (acting out dreams) precedes PD or DLB by years.",
+      "sourceIds": [
+        "duus-neuroanatomy",
+        "gray-anatomy-42"
+      ]
+    },
+    {
+      "id": "pd-q12",
+      "topic": "Differentials",
+      "question": "Early backward falls and vertical downward gaze palsy point toward which atypical parkinsonism?",
+      "choices": [
+        "MSA",
+        "PSP (Progressive Supranuclear Palsy)",
+        "Essential tremor",
+        "Idiopathic PD"
+      ],
+      "answer": 1,
+      "explanation": "PSP classically presents with early vertical gaze palsy, axial rigidity, and falls.",
+      "sourceIds": [
+        "duus-neuroanatomy",
+        "gray-anatomy-42"
+      ]
+    },
+    {
+      "id": "pd-q13",
+      "topic": "Genetics",
+      "question": "Which gene currently registered in NeuroAtlas is linked to autosomal-recessive early-onset PD?",
+      "choices": [
+        "C4A",
+        "PARK2",
+        "CHD8",
+        "SLC6A4"
+      ],
+      "answer": 1,
+      "explanation": "PARK2 (PRKN / parkin) causes autosomal-recessive early-onset Parkinson disease.",
+      "sourceIds": [
+        "gnomad-browser"
+      ]
+    },
+    {
+      "id": "pd-q14",
+      "topic": "Clinical",
+      "question": "Unilateral lacunar infarction of the subthalamic nucleus causes which movement disorder?",
+      "choices": [
+        "Contralateral hemiballismus",
+        "Resting pill-rolling tremor",
+        "Asterixis",
+        "Mirror movements"
+      ],
+      "answer": 0,
+      "explanation": "Loss of STN excitation reduces GPi braking, causing violent flinging contralateral hemiballismus.",
+      "sourceIds": [
+        "duus-neuroanatomy",
+        "gray-anatomy-42"
+      ]
+    },
+    {
+      "id": "pd-q15",
+      "topic": "Pharmacology",
+      "question": "Which drug class helps peak-dose levodopa-induced dyskinesias via NMDA antagonism?",
+      "choices": [
+        "Amantadine",
+        "Trihexyphenidyl",
+        "Haloperidol",
+        "Donepezil"
+      ],
+      "answer": 0,
+      "explanation": "Amantadine attenuates levodopa-induced dyskinesias through NMDA modulation.",
+      "sourceIds": [
+        "iuphar"
+      ]
+    }
+  ],
+  "related": [
+    "mdd",
+    "vascular-cognitive-stroke",
+    "alzheimers-dementia",
+    "schizophrenia"
+  ]
+}

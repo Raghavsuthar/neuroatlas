@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased — Complete Study System (14 chapters, 21 disorders, global search & print)
+
+### Added
+- **14 Curriculum Chapters (`content/chapters/chapters.json` + mirrored `public/data/content/chapters/chapters.json`):** generated deterministically by `scripts/build-chapters.mjs` (`content/schema/chapter.schema.json`), mapping **236/236** structures to exactly one primary chapter (0 orphans, 0 duplicates, 11 documented sulcus/limbic overrides).
+- **Additive Pathology & Neurology blocks:** enriched **64/64 cortex** and **10/10 deep-grey** structures with cited `pathology` blocks (rendered automatically inside the Inspector via `BLOCKS`).
+- **Disorder template v2 & 10 new chapters:** upgraded `disorder.schema.json`, `TEMPLATE.json`, and `validate-disorders.mjs` (`templateVersion`, `status`, `omitted`, `neuropathology`, `coursePrognosis`, `differentials`, legacy warnings). Added **3 full** modules (`parkinsons-disease`, `alzheimers-dementia`, `vascular-cognitive-stroke`, 15 sourced quiz Qs + 6-step tour each) + **7 honest stub** modules (`epilepsy`, `multiple-sclerosis`, `huntingtons-disease`, `tourettes-disorder`, `insomnia-sleep-disorders`, `alcohol-use-disorder`, `borderline-personality-disorder`), registered in `index.json` (**21 total disorders**; bidirectional cross-link `parkinsons-disease` ↔ `parkinsonism`).
+- **Study Hub, Chapter View, Global Search & Deep Links (`src/app.js`, `src/state.js`, `src/disorder.js`, `src/resident-lab.js`, `index.html`, `src/styles/atlas.css`):** expanded `Study` dock tab with Global Search aggregator, Continue CTA, 14-chapter strip with completion %, disorder shelf, 3D-visible 7-section Chapter View, Inspector chapter kicker link & auto-derived Disorders-affecting chips, `Differentials` tab, `Copy Link` buttons, chapter-filtered pinpoint drill, DNB Readiness chapter/pathway KPIs, backward-compatible `chapterProgress` + import/export migration, `#chapter=` / `#disorder=` / `#study=home` routes, and `@media print` chapter/disorder sheets.
+
 ## Unreleased — Directed, signed, transmitter-labelled 3D circuit network
 
 ### Added

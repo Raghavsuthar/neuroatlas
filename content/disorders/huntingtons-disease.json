@@ -1,0 +1,95 @@
+{
+  "id": "huntingtons-disease",
+  "name": "Huntington's Disease",
+  "templateVersion": 2,
+  "status": "stub",
+  "omitted": [
+    "Full 15-question quiz, 6-step guided tour, gene registry links, and quantitative effect sizes are not yet authored for this module.",
+    "Stub provides verified atlas anchor, neuropathology, course, differentials, and cross-links without fabricating numbers."
+  ],
+  "linkedSyndromeIds": [],
+  "icd11": {
+    "code": "8A01.10",
+    "url": "https://icd.who.int/browse11/l-m/en"
+  },
+  "block": "Movement disorders & neurodegeneration (stub)",
+  "overview": [
+    {
+      "id": "huntingtons-disease-ov",
+      "text": "Autosomal-dominant CAG trinucleotide repeat expansion (HTT gene, anticipation) causing progressive chorea, executive/psychiatric decline (depression, irritability, psychosis), and severe caudate head atrophy.",
+      "evidence": "established",
+      "sourceIds": [
+        "duus-neuroanatomy",
+        "icd11-browser"
+      ],
+      "lastReviewed": "2027-01-01"
+    }
+  ],
+  "symptomDomains": [],
+  "brainFindings": [
+    {
+      "id": "huntingtons-disease-bf1",
+      "where": {
+        "atlasLabels": [
+          "Caudate nucleus"
+        ],
+        "precision": "proxy"
+      },
+      "finding": "other",
+      "stage": "any",
+      "claim": {
+        "id": "huntingtons-disease-bfc1",
+        "text": "Selective early degeneration of striatal indirect-pathway (D2/enkephalin) medium spiny neurons causes caudate head atrophy (\"boxcar ventricles\").",
+        "evidence": "established",
+        "sourceIds": [
+          "duus-neuroanatomy",
+          "gray-anatomy-42"
+        ],
+        "lastReviewed": "2027-01-01"
+      }
+    }
+  ],
+  "circuits": [],
+  "neurochemistry": [],
+  "genetics": {
+    "geneSymbols": [],
+    "architecture": []
+  },
+  "biomarkers": [],
+  "neuropathology": [
+    {
+      "id": "huntingtons-disease-np",
+      "text": "Selective early degeneration of striatal indirect-pathway (D2/enkephalin) medium spiny neurons causes caudate head atrophy (\"boxcar ventricles\").",
+      "evidence": "established",
+      "sourceIds": [
+        "duus-neuroanatomy",
+        "gray-anatomy-42"
+      ],
+      "lastReviewed": "2027-01-01"
+    }
+  ],
+  "coursePrognosis": [
+    {
+      "id": "huntingtons-disease-cp",
+      "text": "Adult-onset progressive fatal course (15–20 years); suicide risk is elevated and requires active psychiatric care.",
+      "evidence": "established",
+      "sourceIds": [
+        "duus-neuroanatomy",
+        "dsm5tr-overview"
+      ],
+      "lastReviewed": "2027-01-01"
+    }
+  ],
+  "differentials": [
+    {
+      "id": "d1",
+      "name": "Sydenham chorea / tardive dyskinesia",
+      "keyDistinction": "Non-progressive autoimmune or antipsychotic-exposed history without HTT CAG expansion."
+    }
+  ],
+  "treatments": [],
+  "pathway": [],
+  "tour": [],
+  "quiz": [],
+  "related": []
+}

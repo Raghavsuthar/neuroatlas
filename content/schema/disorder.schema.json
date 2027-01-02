@@ -167,6 +167,26 @@
         }
       }
     },
+    "templateVersion": { "type": "integer", "minimum": 1 },
+    "status": { "enum": ["full", "stub"] },
+    "omitted": { "type": "array", "items": { "type": "string" } },
+    "linkedSyndromeIds": { "type": "array", "items": { "type": "string" } },
+    "neuropathology": { "$ref": "#/$defs/claimList" },
+    "coursePrognosis": { "$ref": "#/$defs/claimList" },
+    "differentials": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "keyDistinction"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "keyDistinction": { "type": "string" },
+          "linkedId": { "type": "string" },
+          "linkedType": { "enum": ["disorder", "syndrome"] }
+        }
+      }
+    },
     "related": { "type": "array", "items": { "type": "string" } }
   },
   "$defs": {

@@ -206,8 +206,8 @@ export function createRevisionTools({ disorderEngine, clinicalLayer }) {
 
     const loadAllBtn = `
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-        <span class="metric-key">Tip: Open any disorder or click "Load All 11 Disorders" to include every DNB quiz question.</span>
-        <button type="button" class="mini-btn" id="btn-rev-load-all">Load All 11 Disorders</button>
+        <span class="metric-key">Tip: Open any disorder or click "Load All Disorders" to include every DNB quiz question.</span>
+        <button type="button" class="mini-btn" id="btn-rev-load-all">Load All Disorders</button>
       </div>
     `;
 
@@ -275,7 +275,7 @@ export function createRevisionTools({ disorderEngine, clinicalLayer }) {
     document.getElementById('btn-rev-load-all')?.addEventListener('click', async (ev) => {
       const btn = ev.currentTarget;
       btn.disabled = true;
-      btn.textContent = 'Loading all 11 disorders…';
+      btn.textContent = 'Loading all disorders…';
       const idx = await disorderEngine.ensureIndex();
       await Promise.allSettled(idx.map((item) => disorderEngine.loadDisorderData(item.id)));
       deckLoadedDisorders = true;

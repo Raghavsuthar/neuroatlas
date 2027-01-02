@@ -10,6 +10,7 @@ import {
   announceSR,
   renderResidentNoteBoxHtml,
   bindResidentNoteInputs,
+  recordLastDisorder,
 } from './state.js';
 
 const CONTENT_BASE = `${import.meta.env?.BASE_URL || '/'}data/content`;
@@ -21,6 +22,7 @@ const DISORDER_TABS = [
   { id: 'neurochemistry', label: 'Neurochemistry' },
   { id: 'genetics', label: 'Genetics' },
   { id: 'treatment', label: 'Treatment' },
+  { id: 'differentials', label: 'Differentials' },
   { id: 'evidence', label: 'Evidence' },
   { id: 'quiz', label: 'Quiz' },
   { id: 'tour', label: 'Tour' },
@@ -130,8 +132,10 @@ export function createDisorderEngine({ viewer, circuitEngine, clinicalLayer, onO
      3D LENSES (FINDINGS / CIRCUIT / CHEMISTRY / TREATMENT / GENE)
      ======================================================================= */
 
-  function applyLens(lens, targetId = null, { pushHash = true } = {}) {
+  function applyLens(rawLens, targetId = null, { pushHash = true } = {}) {
     if (!currentDisorder) return;
+    const lensAlias = { brainFindings: 'findings', circuits: 'circuit', neurochemistry: 'chemistry', treatments: 'treatment', genetics: 'gene' };
+    const lens = lensAlias[rawLens] || rawLens;
     appState.activeLens = lens;
     appState.activeLensTarget = targetId;
 
@@ -369,8 +373,19 @@ export function createDisorderEngine({ viewer, circuitEngine, clinicalLayer, onO
 
     let tabContentHtml = '';
 
+    recordLastDisorder(d.id, currentTab);
+
+    const stubBannerHtml = d.status === 'stub' || (d.omitted || []).length
+      ? `<div class="omitted-note" style="margin-bottom:8px"><strong>${d.status === 'stub' ? 'Stub chapter (in progress):' : 'Scope / omitted items:'}</strong> ${escHtml((d.omitted || []).join(' · '))}</div>`
+      : '';
+
+    const linkedSynHtml = (d.linkedSyndromeIds || []).length
+      ? `<div class="chip-bar" style="margin-top:8px">${d.linkedSyndromeIds.map((sid) => `<button type="button" class="link-chip amber-chip" data-open-syndrome="${escHtml(sid)}">Linked syndrome: ${escHtml(sid)} ↗</button>`).join('')}</div>`
+      : '';
+
     if (currentTab === 'overview') {
       tabContentHtml = `
+        ${stubBannerHtml}
         <div class="inspector-section">
           <div class="metric-row">
             <div class="metric-cell">
@@ -385,12 +400,30 @@ export function createDisorderEngine({ viewer, circuitEngine, clinicalLayer, onO
           <div class="chip-bar" style="margin-top:10px">
             <button type="button" class="link-chip primary-chip" id="btn-start-tour-inline">Start Guided Tour (${(d.tour || []).length} steps)</button>
             <button type="button" class="link-chip" id="btn-jump-quiz-inline">Practice Quiz (${(d.quiz || []).length} Qs)</button>
+            <button type="button" class="link-chip" id="btn-copy-disorder-link">Copy Link</button>
           </div>
+          ${linkedSynHtml}
         </div>
         <div class="inspector-section">
           <div class="section-label">Clinical Overview</div>
           ${(d.overview || []).map((c) => `<div class="claim-block">${claimHtml(c)}</div>`).join('')}
         </div>
+        ${
+          (d.neuropathology || []).length
+            ? `<div class="inspector-section">
+                 <div class="section-label">Neuropathology</div>
+                 ${d.neuropathology.map((c) => `<div class="claim-block">${claimHtml(c)}</div>`).join('')}
+               </div>`
+            : ''
+        }
+        ${
+          (d.coursePrognosis || []).length
+            ? `<div class="inspector-section">
+                 <div class="section-label">Course &amp; Prognosis</div>
+                 ${d.coursePrognosis.map((c) => `<div class="claim-block">${claimHtml(c)}</div>`).join('')}
+               </div>`
+            : ''
+        }
         ${
           d.pathway?.length
             ? `<div class="inspector-section">
@@ -404,6 +437,26 @@ export function createDisorderEngine({ viewer, circuitEngine, clinicalLayer, onO
             : ''
         }
       `;
+    } else if (currentTab === 'differentials') {
+      const diffs = d.differentials || [];
+      tabContentHtml = diffs.length
+        ? `<div class="inspector-section">
+             <div class="section-label">Differential Diagnoses (${diffs.length})</div>
+             ${diffs
+               .map(
+                 (df) => `<div class="claim-block">
+                   <div class="claim-title">${escHtml(df.name)}</div>
+                   <p class="inspector-prose">${escHtml(df.keyDistinction)}</p>
+                   ${
+                     df.linkedId
+                       ? `<div class="chip-bar" style="margin-top:6px"><button type="button" class="link-chip" data-diff-link="${escHtml(df.linkedType || 'disorder')}:${escHtml(df.linkedId)}">Open ${escHtml(df.name)} ↗</button></div>`
+                       : ''
+                   }
+                 </div>`,
+               )
+               .join('')}
+           </div>`
+        : `<div class="inspector-section"><p class="inspector-prose">Structured differentials have not yet been authored for this legacy disorder module.</p></div>`;
     } else if (currentTab === 'psychopathology') {
       tabContentHtml = (d.symptomDomains || [])
         .map(
@@ -678,6 +731,33 @@ export function createDisorderEngine({ viewer, circuitEngine, clinicalLayer, onO
     });
     document.getElementById('btn-start-tour-inline')?.addEventListener('click', () => startTour(0));
     document.getElementById('btn-start-tour-tab')?.addEventListener('click', () => startTour(0));
+    document.getElementById('btn-copy-disorder-link')?.addEventListener('click', async (ev) => {
+      const url = `${window.location.origin}${window.location.pathname}#disorder=${encodeURIComponent(d.id)}&tab=${encodeURIComponent(currentTab)}`;
+      try {
+        await navigator.clipboard.writeText(url);
+        ev.currentTarget.textContent = 'Copied!';
+        setTimeout(() => { if (ev.currentTarget) ev.currentTarget.textContent = 'Copy Link'; }, 1400);
+      } catch {
+        announceSR(`Share link: ${url}`);
+      }
+    });
+    body.querySelectorAll('[data-open-syndrome]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        await clinicalLayer.ensureLoaded();
+        clinicalLayer.renderDetail('syndromes', btn.dataset.openSyndrome, { pushHash: true });
+      });
+    });
+    body.querySelectorAll('[data-diff-link]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const [kind, id] = String(btn.dataset.diffLink || '').split(':');
+        if (kind === 'syndrome') {
+          await clinicalLayer.ensureLoaded();
+          clinicalLayer.renderDetail('syndromes', id, { pushHash: true });
+        } else if (id) {
+          await openDisorder(id, { tab: 'overview', pushHash: true });
+        }
+      });
+    });
     document.getElementById('btn-jump-quiz-inline')?.addEventListener('click', () => {
       currentTab = 'quiz';
       renderDisorderInspector();

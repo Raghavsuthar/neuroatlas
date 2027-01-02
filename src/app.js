@@ -1,12 +1,12 @@
 import * as THREE from 'three';
-import { appState, escHtml, debounce, setDepth, toggleStar, isStarred, parseDeepHash, isHashSuppressed, announceSR, subscribeState, renderResidentNoteBoxHtml, bindResidentNoteInputs, getPathwayProgress } from './state.js';
+import { appState, escHtml, debounce, setDepth, toggleStar, isStarred, parseDeepHash, isHashSuppressed, setDeepHash, announceSR, subscribeState, renderResidentNoteBoxHtml, bindResidentNoteInputs, getPathwayProgress, getLastPathwayKey, recordChapterVisit, recordChapterStructureSeen, getChapterProgress } from './state.js';
 import { createBrainViewer, CATEGORY_META, BRODMANN_GROUP_COLORS, BRODMANN_GROUP_LABELS } from './viewer.js';
 import { createCircuitEngine } from './circuits.js';
 import { createClinicalLayer } from './clinical.js';
 import { createDisorderEngine } from './disorder.js';
 import { createRevisionTools } from './revision.js';
 import { createResidentLab } from './resident-lab.js';
-import { renderStructureMedicalHtml, renderBrodmannInspectorHtml, getLastStructureConnections, warmConnectionData, getStructureHoverData } from './structure-medical.js';
+import { renderStructureMedicalHtml, renderBrodmannInspectorHtml, getLastStructureConnections, warmConnectionData, getStructureHoverData, getChaptersData, getChapterForStructure, getDisordersAffectingStructure, getAllStructuresMap, getAllLoadedDisorders } from './structure-medical.js';
 import { createHandPointer } from './hand-pointer.js';
 import { createSensoryPathwayExplorer } from './sensory-pathways.js';
 import { createScaleLab } from './scale-lab.js';
@@ -462,6 +462,45 @@ async function renderStructureInspector(anat, mesh) {
     }
   }
 
+  // Chapter kicker link + auto-derived "Disorders affecting this structure" chips
+  Promise.all([getChapterForStructure(null, anat.label), getDisordersAffectingStructure(anat.label)])
+    .then(([ch, disList]) => {
+      if (lastInspectedAnat?.id !== anat.id) return;
+      if (ch) {
+        const matchSid = (ch.structureIds || []).find((sid) => sid.replace(/-/g, ' ') === anat.label.toLowerCase()) || anat.label.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+        recordChapterStructureSeen(ch.id, matchSid);
+        if (kicker && !kicker.querySelector('[data-open-chapter]')) {
+          const span = document.createElement('button');
+          span.type = 'button';
+          span.className = 'kicker-chapter-link';
+          span.dataset.openChapter = ch.id;
+          span.textContent = `Chapter ${ch.number}: ${ch.title} ↗`;
+          span.addEventListener('click', () => openChapterView(ch.id, { pushHash: true }));
+          kicker.appendChild(span);
+        }
+      }
+      if (disList.length && body && !body.querySelector('#sec-struct-disorders')) {
+        const sec = document.createElement('div');
+        sec.id = 'sec-struct-disorders';
+        sec.className = 'inspector-section';
+        sec.innerHTML = `
+          <div class="section-label">Disorders Affecting This Structure (${disList.length})</div>
+          <div class="chip-bar">
+            ${disList.map((d) => `<button type="button" class="link-chip${d.status === 'stub' ? '' : ' primary-chip'}" data-struct-open-dis="${escHtml(d.id)}" title="${escHtml(d.finding)}">${escHtml(d.name)}${d.status === 'stub' ? ' (stub)' : ''}</button>`).join('')}
+          </div>`;
+        sec.querySelectorAll('[data-struct-open-dis]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            await disorderEngine.openDisorder(btn.dataset.structOpenDis, { tab: 'overview', pushHash: true });
+            await switchDockTab('disorders');
+          });
+        });
+        const recallAnchor = body.querySelector('.recall-card') || body.querySelector('#inspector-medical');
+        if (recallAnchor) recallAnchor.before(sec);
+        else body.appendChild(sec);
+      }
+    })
+    .catch(() => {});
+
   // Unified evidence dossier: shown in BOTH Quick Revision (concise memory hooks)
   // and Resident (full cited claims, effect sizes, Ki values, genetics & sources).
   const medicalEl = document.getElementById('inspector-medical');
@@ -611,7 +650,10 @@ async function jumpToEntityKey(rawKey) {
   const prefix = rawKey.slice(0, sep);
   const id = rawKey.slice(sep + 1);
 
-  if (prefix === 'structure') {
+  if (prefix === 'chapter') {
+    await openChapterView(id, { pushHash: true });
+    await switchDockTab('study');
+  } else if (prefix === 'structure') {
     viewer.selectById(id, { focus: true, isolate: false, pushHash: true });
   } else if (prefix === 'disorder') {
     await disorderEngine.openDisorder(id, { tab: 'overview', pushHash: true });
@@ -1038,6 +1080,422 @@ function renderBrodmannBrowseList() {
   });
 }
 
+/* =========================================================================
+   STUDY HUB, 14 REGION CHAPTERS & GLOBAL SEARCH AGGREGATOR
+   ========================================================================= */
+
+let activeChapterId = null;
+let fnSystemsCache = null;
+
+async function ensureFnSystems() {
+  if (fnSystemsCache) return fnSystemsCache;
+  try {
+    const r = await fetch(`${import.meta.env?.BASE_URL || '/'}data/brain-atlas/function-systems.json`);
+    const j = r.ok ? await r.json() : { systems: [] };
+    fnSystemsCache = new Map((j.systems || j || []).map((s) => [s.id, s]));
+  } catch {
+    fnSystemsCache = new Map();
+  }
+  return fnSystemsCache;
+}
+
+function chapterPct(ch) {
+  const prog = getChapterProgress(ch.id);
+  const total = (ch.structureIds || []).length;
+  if (!total) return prog.visitedAt ? 100 : 0;
+  return Math.min(100, Math.round((prog.structuresSeen.length / total) * 100));
+}
+
+function printChapterHtml(ch, structs, fnList, disList, circList) {
+  const sheet = document.getElementById('print-summary-sheet');
+  if (!sheet) return;
+  const rows = structs
+    .map((s) => `<tr><td><strong>${escHtml(s.label)}</strong></td><td>${escHtml(s.side || 'bilateral')}</td><td>${escHtml((s.pathology?.summary || s.anatomy?.summary || '').slice(0, 160))}</td></tr>`)
+    .join('');
+  const disRows = disList
+    .map((d) => `<tr><td>${escHtml(d.name)}</td><td>${escHtml(d.icd11?.code || 'N/A')}</td><td>${escHtml(d.block || '')}</td></tr>`)
+    .join('');
+  sheet.innerHTML = `
+    <h1>Chapter ${escHtml(ch.number)}: ${escHtml(ch.title)}</h1>
+    <p><em>${escHtml(ch.oneLiner)}</em></p>
+    <h2>1. Overview &amp; Blood Supply</h2>
+    <p>${escHtml(ch.overviewClaim?.text || '')} <small>[${escHtml(ch.overviewClaim?.evidence || '')}]</small></p>
+    ${ch.vascularNote?.text ? `<p><strong>Blood supply:</strong> ${escHtml(ch.vascularNote.text)}</p>` : ''}
+    ${rows ? `<h2>2. Structures (${structs.length})</h2><table><thead><tr><th>Structure</th><th>Side</th><th>Pathology / Anatomy Summary</th></tr></thead><tbody>${rows}</tbody></table>` : ''}
+    ${fnList.length ? `<h2>3. Functions &amp; Lesion Hooks</h2><ul>${fnList.map((f) => `<li><strong>${escHtml(f.name || f.id)}:</strong> ${escHtml(f.coreFunction || '')} — <em>Lesion:</em> ${escHtml(f.lesionHook || '')}</li>`).join('')}</ul>` : ''}
+    ${disRows ? `<h2>4. Disorders Affecting This Region (${disList.length})</h2><table><thead><tr><th>Disorder</th><th>ICD-11</th><th>Block</th></tr></thead><tbody>${disRows}</tbody></table>` : ''}
+    ${circList.length ? `<h2>5. Circuits Through Here</h2><ul>${circList.map((c) => `<li>${escHtml(c.name)}</li>`).join('')}</ul>` : ''}
+    <footer>Educational reference — schematic/approximate placements (~7 mm MNI tolerance). ${escHtml(window.location.origin + window.location.pathname)}#chapter=${escHtml(ch.id)}</footer>
+  `;
+  document.body.classList.add('printing-sheet');
+  window.print();
+  setTimeout(() => document.body.classList.remove('printing-sheet'), 500);
+}
+
+async function openChapterView(chapterId, { pushHash = true } = {}) {
+  const chaptersData = await getChaptersData();
+  const ch = (chaptersData.chapters || []).find((x) => x.id === chapterId);
+  if (!ch) return false;
+
+  activeChapterId = ch.id;
+  appState.inspectorMode = 'chapter';
+  appState.inspectorOpen = true;
+  recordChapterVisit(ch.id);
+
+  if (pushHash) setDeepHash(`#chapter=${encodeURIComponent(ch.id)}`);
+
+  document.getElementById('inspector-drawer')?.classList.remove('collapsed');
+  document.getElementById('btn-toggle-inspector')?.classList.add('active');
+
+  const kicker = document.getElementById('inspector-kicker');
+  const title = document.getElementById('inspector-title');
+  const body = document.getElementById('inspector-body');
+  const starBtn = document.getElementById('btn-star-inspector');
+  const printBtn = document.getElementById('btn-print-inspector');
+
+  const starKey = `chapter:${ch.id}`;
+  if (starBtn) {
+    starBtn.hidden = false;
+    starBtn.dataset.starKey = starKey;
+    starBtn.classList.toggle('starred', isStarred(starKey));
+  }
+  if (printBtn) printBtn.hidden = true;
+
+  if (kicker) kicker.innerHTML = `<span>Chapter ${escHtml(ch.number)}</span><span aria-hidden="true">·</span><span>${escHtml(ch.kind || 'region')}</span>`;
+  if (title) title.textContent = ch.title;
+
+  const [structMap, allDisorders, fnMap] = await Promise.all([
+    getAllStructuresMap(),
+    getAllLoadedDisorders(),
+    ensureFnSystems(),
+  ]);
+  await clinicalLayer.ensureLoaded();
+  const clinCircuits = clinicalLayer.getData().circuits || [];
+  const clinCircMap = new Map(clinCircuits.map((c) => [c.id, c]));
+
+  const isQuick = appState.depth === 'quick';
+  const prog = getChapterProgress(ch.id);
+  const seenSet = new Set(prog.structuresSeen || []);
+
+  const structs = (ch.structureIds || []).map((id) => structMap.get(id)).filter(Boolean);
+  const fnList = (ch.functionSystemIds || []).map((id) => fnMap.get(id)).filter(Boolean);
+  const circList = (ch.circuitIds || []).map((id) => clinCircMap.get(id)).filter(Boolean);
+
+  // Runtime auto-derivation of disorders whose brainFindings intersect chapter atlasLabels
+  const chLabelLow = new Set((ch.atlasLabels || []).map((l) => l.toLowerCase()));
+  const disList = allDisorders.filter((d) =>
+    (d.brainFindings || []).some((bf) =>
+      (bf.where?.atlasLabels || []).some((l) => chLabelLow.has(l.toLowerCase())),
+    ),
+  );
+
+  // Show chapter in 3D without breaking picking or hiding the brain
+  const showChapterIn3d = () => {
+    viewer.setAutoRotate?.(false);
+    document.getElementById('btn-autorotate')?.classList.remove('is-active');
+    if (ch.lobeRegion) {
+      viewer.setLobeColorMode(true);
+      document.getElementById('btn-lobe-colors')?.classList.add('is-active');
+      document.getElementById('btn-func-colors')?.classList.remove('is-active');
+      syncBrodmannUi();
+    } else if ((ch.atlasLabels || []).length) {
+      viewer.applyHighlightSet({ labels: ch.atlasLabels, colorHex: ch.color || '#0f766e', focus: true, ghost: 0.1 });
+    }
+    if (ch.camera) viewer.setCameraPreset?.(ch.camera);
+  };
+  showChapterIn3d();
+
+  const structCards = structs.length
+    ? structs
+        .map((s) => {
+          const seen = seenSet.has(s.id);
+          const oneLine = s.anatomy?.summary || s.physiology?.summary || '';
+          const firstLbl = s.atlasLabels?.[0] || s.label;
+          return `
+            <button type="button" class="chapter-struct-row${seen ? ' is-seen' : ''}" data-ch-struct-id="${escHtml(s.id)}" data-ch-struct-label="${escHtml(firstLbl)}">
+              <span class="chapter-struct-head">
+                <strong>${seen ? '✓ ' : ''}${escHtml(s.label)}</strong>
+                <span class="metric-key">${escHtml(s.side || 'bilateral')}</span>
+              </span>
+              ${!isQuick && oneLine ? `<span class="chapter-struct-sub">${escHtml(oneLine.slice(0, 120))}${oneLine.length > 120 ? '…' : ''}</span>` : ''}
+            </button>`;
+        })
+        .join('')
+    : `<p class="inspector-prose">Synthesis chapter — explore cross-referenced tools below (3D circuits, Brain → Ion Scale Lab, or transmitter registries).</p>`;
+
+  const fnHtml = fnList.length
+    ? fnList
+        .map(
+          (f) => `
+          <div class="claim-block">
+            <div class="claim-title">${escHtml(f.name || f.id)} ${f.yeoNetwork ? `<span class="metric-key">· ${escHtml(f.yeoNetwork)}</span>` : ''}</div>
+            <p class="inspector-prose">${escHtml(f.coreFunction || '')}</p>
+            ${!isQuick && f.lesionHook ? `<p class="metric-key" style="margin-top:4px"><strong>Lesion:</strong> ${escHtml(f.lesionHook)}</p>` : ''}
+            ${f.mnemonic ? `<p class="metric-key" style="margin-top:3px"><strong>Mnemonic:</strong> ${escHtml(f.mnemonic)}</p>` : ''}
+          </div>`,
+        )
+        .join('')
+    : '<p class="inspector-prose">No linked functional systems.</p>';
+
+  const pathItems = [];
+  for (const s of structs) {
+    const pDetails = s.pathology?.details || [];
+    const cDetails = s.clinical?.details || [];
+    const pick = pDetails[0] || cDetails[0];
+    if (pick) pathItems.push({ label: s.label, claim: pick });
+  }
+  const pathShown = isQuick ? pathItems.slice(0, 6) : pathItems;
+  const pathHtml = pathShown.length
+    ? pathShown
+        .map(
+          (x) => `<div class="claim-block"><div class="claim-title">${escHtml(x.label)} <span class="badge ev-${escHtml(x.claim.evidence || 'anatomy-textbook')}">${escHtml(x.claim.evidence || 'anatomy-textbook')}</span></div><p class="inspector-prose">${escHtml(x.claim.text)}</p></div>`,
+        )
+        .join('')
+    : '<p class="inspector-prose">See linked circuits and disorders below for clinical pathology.</p>';
+
+  const disHtml = disList.length
+    ? `<div class="chip-bar">${disList.map((d) => `<button type="button" class="link-chip${d.status === 'stub' ? '' : ' primary-chip'}" data-ch-open-dis="${escHtml(d.id)}">${escHtml(d.name)}${d.status === 'stub' ? ' (stub)' : ''}</button>`).join('')}</div>`
+    : '<p class="inspector-prose">No disorder brain findings directly anchored to this chapter\'s meshes.</p>';
+
+  const circHtml = circList.length
+    ? `<div class="chip-bar">${circList.map((c) => `<button type="button" class="link-chip" data-ch-open-circ="${escHtml(c.id)}">${escHtml(c.name)} ↗</button>`).join('')}</div>`
+    : '<p class="inspector-prose">No primary clinical circuits traverse this chapter.</p>';
+
+  const pct = chapterPct(ch);
+  const vivaHooks = fnList.filter((f) => f.mnemonic || f.lesionHook);
+
+  body.innerHTML = `
+    <div class="inspector-section chapter-hero" style="border-left:4px solid ${escHtml(ch.color)}">
+      <p class="inspector-prose" style="font-weight:600">${escHtml(ch.oneLiner)}</p>
+      <div class="metric-row" style="margin-top:8px">
+        <div class="metric-cell"><span class="metric-key">Structures</span><span class="metric-val">${structs.length}</span></div>
+        <div class="metric-cell"><span class="metric-key">Completion</span><span class="metric-val">${pct}%</span></div>
+        <div class="metric-cell"><span class="metric-key">Disorders</span><span class="metric-val">${disList.length}</span></div>
+      </div>
+      <div class="chip-bar" style="margin-top:10px">
+        <button type="button" class="link-chip primary-chip" id="btn-ch-show-3d">Show in 3D</button>
+        ${ch.atlasLabels?.length ? `<button type="button" class="link-chip amber-chip" id="btn-ch-drill">Chapter Pinpoint Drill</button>` : ''}
+        <button type="button" class="link-chip" id="btn-ch-print">Print Chapter</button>
+        <button type="button" class="link-chip" id="btn-ch-copy-link">Copy Link</button>
+      </div>
+    </div>
+
+    <div class="inspector-section">
+      <div class="section-label">1. Map &amp; Neighbours (Boundaries · Blood Supply)</div>
+      <p class="inspector-prose">${escHtml(ch.overviewClaim?.text || '')}</p>
+      <div class="badge-row" style="margin-top:4px"><span class="badge ev-${escHtml(ch.overviewClaim?.evidence || 'anatomy-textbook')}">${escHtml(ch.overviewClaim?.evidence || 'anatomy-textbook')}</span></div>
+      ${ch.vascularNote?.text ? `<div class="claim-block" style="margin-top:8px"><div class="claim-title">Blood Supply &amp; Vascular Territory</div><p class="inspector-prose">${escHtml(ch.vascularNote.text)}</p></div>` : ''}
+    </div>
+
+    <div class="inspector-section">
+      <div class="section-label">2. Structures in This Chapter (${structs.length})</div>
+      <div class="chapter-struct-list">${structCards}</div>
+    </div>
+
+    <div class="inspector-section">
+      <div class="section-label">3. Functions &amp; Connections</div>
+      ${fnHtml}
+    </div>
+
+    <div class="inspector-section">
+      <div class="section-label">4. Pathology &amp; Neurology (${pathItems.length})</div>
+      ${pathHtml}
+    </div>
+
+    <div class="inspector-section">
+      <div class="section-label">5. Psychiatry &amp; Disorders Affecting This Region (${disList.length})</div>
+      ${disHtml}
+    </div>
+
+    <div class="inspector-section">
+      <div class="section-label">6. Circuits Through Here (${circList.length})</div>
+      ${circHtml}
+    </div>
+
+    <div class="inspector-section">
+      <div class="section-label">7. Viva &amp; Recall</div>
+      ${vivaHooks.length ? vivaHooks.map((f) => `<div class="claim-block"><div class="claim-title">${escHtml(f.name || f.id)}</div><p class="inspector-prose">${escHtml(f.mnemonic || f.lesionHook || '')}</p></div>`).join('') : '<p class="inspector-prose">Use the Chapter Pinpoint Drill above or Resident Notes below to lock recall.</p>'}
+    </div>
+    ${renderResidentNoteBoxHtml(`chapter:${ch.id}`, ch.title)}
+  `;
+
+  bindResidentNoteInputs(body);
+  document.getElementById('btn-ch-show-3d')?.addEventListener('click', showChapterIn3d);
+  document.getElementById('btn-ch-drill')?.addEventListener('click', () => {
+    residentLab.startPinpointDrill('all', ch.atlasLabels || []);
+  });
+  document.getElementById('btn-ch-print')?.addEventListener('click', () => {
+    printChapterHtml(ch, structs, fnList, disList, circList);
+  });
+  document.getElementById('btn-ch-copy-link')?.addEventListener('click', async (ev) => {
+    const url = `${window.location.origin}${window.location.pathname}#chapter=${encodeURIComponent(ch.id)}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      ev.currentTarget.textContent = 'Copied!';
+      setTimeout(() => { if (ev.currentTarget) ev.currentTarget.textContent = 'Copy Link'; }, 1400);
+    } catch {
+      announceSR(`Share link: ${url}`);
+    }
+  });
+  body.querySelectorAll('[data-ch-struct-label]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      recordChapterStructureSeen(ch.id, btn.dataset.chStructId);
+      const hits = viewer.findMeshesByLabels([btn.dataset.chStructLabel]);
+      if (hits?.length) viewer.selectMesh(hits[0], { focus: true, pushHash: true });
+      else announceSR(`${btn.dataset.chStructLabel} is not segmented as an individual mesh in this atlas.`);
+    });
+  });
+  body.querySelectorAll('[data-ch-open-dis]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      await disorderEngine.openDisorder(btn.dataset.chOpenDis, { tab: 'overview', pushHash: true });
+      await switchDockTab('disorders');
+    });
+  });
+  body.querySelectorAll('[data-ch-open-circ]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const cid = btn.dataset.chOpenCirc;
+      circuitEngine.activateCircuitById(cid);
+      await clinicalLayer.ensureLoaded();
+      clinicalLayer.renderDetail('circuits', cid, { pushHash: true });
+      await switchDockTab('pathways');
+    });
+  });
+
+  renderStudyHub();
+  announceSR(`Opened chapter ${ch.number}: ${ch.title} (${structs.length} structures, ${disList.length} disorders).`);
+  return true;
+}
+
+async function renderStudyHub() {
+  const chStrip = document.getElementById('study-chapters-strip');
+  const disShelf = document.getElementById('study-disorders-shelf');
+  const contBtn = document.getElementById('btn-study-continue');
+  if (!chStrip && !disShelf) return;
+
+  const [chaptersData, disIdx] = await Promise.all([
+    getChaptersData(),
+    disorderEngine.ensureIndex(),
+  ]);
+  const chapters = chaptersData.chapters || [];
+
+  if (chStrip) {
+    chStrip.innerHTML = chapters
+      .map((ch) => {
+        const pct = chapterPct(ch);
+        return `<button type="button" class="ctrl-btn chapter-hub-btn${activeChapterId === ch.id ? ' is-active' : ''}" data-hub-chapter="${escHtml(ch.id)}" title="${escHtml(ch.oneLiner)}"><span class="swatch-tiny" style="background:${escHtml(ch.color)}"></span><span>${escHtml(ch.number)}. ${escHtml(ch.title)}</span><span class="walk-pill">${pct}%</span></button>`;
+      })
+      .join('');
+    chStrip.querySelectorAll('[data-hub-chapter]').forEach((btn) => {
+      btn.addEventListener('click', () => openChapterView(btn.dataset.hubChapter, { pushHash: true }));
+    });
+  }
+
+  if (disShelf) {
+    disShelf.innerHTML = (disIdx || [])
+      .map((d) => `<button type="button" class="ctrl-btn" data-hub-disorder="${escHtml(d.id)}" title="${escHtml(d.block || '')}">${escHtml(d.name)}${d.status === 'stub' ? ' <span class="walk-pill">stub</span>' : ''}</button>`)
+      .join('');
+    disShelf.querySelectorAll('[data-hub-disorder]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        await disorderEngine.openDisorder(btn.dataset.hubDisorder, { tab: 'overview', pushHash: true });
+        await switchDockTab('disorders');
+      });
+    });
+  }
+
+  if (contBtn) {
+    const lastCh = appState.progress.lastChapterId;
+    const lastDis = appState.progress.lastDisorderId;
+    const lastPw = getLastPathwayKey();
+    if (lastCh) {
+      const ch = chapters.find((c) => c.id === lastCh);
+      contBtn.hidden = false;
+      contBtn.textContent = `Continue: Ch ${ch?.number ?? ''} ${ch?.title || lastCh} →`;
+      contBtn.onclick = () => openChapterView(lastCh, { pushHash: true });
+    } else if (lastDis) {
+      const d = (disIdx || []).find((x) => x.id === lastDis);
+      contBtn.hidden = false;
+      contBtn.textContent = `Continue: ${d?.name || lastDis} →`;
+      contBtn.onclick = () => disorderEngine.openDisorder(lastDis, { tab: appState.progress.disorderLastTab || 'overview', pushHash: true });
+    } else if (lastPw) {
+      contBtn.hidden = false;
+      contBtn.textContent = 'Continue Pathway →';
+      contBtn.onclick = () => sensoryExplorer?.resumeActive?.();
+    } else {
+      contBtn.hidden = true;
+    }
+  }
+}
+
+function wireGlobalStudySearch() {
+  const input = document.getElementById('search-global-study');
+  const box = document.getElementById('study-global-results');
+  if (!input || !box) return;
+
+  const runSearch = debounce(async () => {
+    const q = (input.value || '').trim().toLowerCase();
+    if (!q || q.length < 2) {
+      box.hidden = true;
+      box.innerHTML = '';
+      return;
+    }
+    const [chaptersData, disIdx] = await Promise.all([getChaptersData(), disorderEngine.ensureIndex()]);
+    await clinicalLayer.ensureLoaded();
+    const clin = clinicalLayer.getData();
+
+    const chHits = (chaptersData.chapters || [])
+      .filter((c) => `${c.title} ${c.oneLiner}`.toLowerCase().includes(q))
+      .slice(0, 8);
+    const structHits = (viewer.searchStructures?.(q, 8) || []).slice(0, 8);
+    const disHits = (disIdx || [])
+      .filter((d) => `${d.name} ${d.block || ''} ${d.id}`.toLowerCase().includes(q))
+      .slice(0, 8);
+    const circHits = (circuitEngine.getCircuits?.() || [])
+      .filter((c) => `${c.name} ${c.function || ''} ${(c.edges || []).map((e) => e.transmitter).join(' ')}`.toLowerCase().includes(q))
+      .slice(0, 8);
+    const drugHits = (clin.drugs || [])
+      .filter((d) => `${d.genericName || d.name} ${d.class || ''} ${d.mechanism || ''} ${d.clinicalPearls || ''} ${(d.receptorTargets || []).map((t) => t.target).join(' ')}`.toLowerCase().includes(q))
+      .slice(0, 8);
+    const synHits = (clin.syndromes || [])
+      .filter((s) => `${s.name || ''} ${s.summary || ''} ${s.clinicalDefinition || ''} ${(s.linkedTransmitters || []).join(' ')}`.toLowerCase().includes(q))
+      .slice(0, 8);
+    const txHits = (clin.transmitters || [])
+      .filter((t) => `${t.name} ${t.symbol || ''}`.toLowerCase().includes(q))
+      .slice(0, 8);
+
+    const groupHtml = (title, items, btnFn) =>
+      items.length ? `<div class="gs-group"><span class="gs-label">${escHtml(title)}</span><div class="chip-bar">${items.map(btnFn).join('')}</div></div>` : '';
+
+    const html =
+      groupHtml('Chapters', chHits, (c) => `<button type="button" class="link-chip primary-chip" data-gs="chapter:${escHtml(c.id)}">Ch ${escHtml(c.number)}: ${escHtml(c.title)}</button>`) +
+      groupHtml('Structures', structHits, (s) => `<button type="button" class="link-chip" data-gs="struct:${escHtml(s.id)}">${escHtml(s.label)}</button>`) +
+      groupHtml('Disorders', disHits, (d) => `<button type="button" class="link-chip amber-chip" data-gs="disorder:${escHtml(d.id)}">${escHtml(d.name)}</button>`) +
+      groupHtml('Syndromes', synHits, (s) => `<button type="button" class="link-chip" data-gs="syndrome:${escHtml(s.id)}">${escHtml(s.name)}</button>`) +
+      groupHtml('Circuits', circHits, (c) => `<button type="button" class="link-chip" data-gs="circuit:${escHtml(c.id)}">${escHtml(c.name)}</button>`) +
+      groupHtml('Drugs', drugHits, (d) => `<button type="button" class="link-chip" data-gs="drug:${escHtml(d.id)}">${escHtml(d.genericName || d.name)}</button>`) +
+      groupHtml('Transmitters', txHits, (t) => `<button type="button" class="link-chip" data-gs="tx:${escHtml(t.id)}">${escHtml(t.name)}</button>`);
+
+    box.hidden = false;
+    box.innerHTML = html || `<p class="metric-key" style="padding:4px">No matches for “${escHtml(q)}”.</p>`;
+    box.querySelectorAll('[data-gs]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const [kind, id] = btn.dataset.gs.split(':');
+        if (kind === 'chapter') await openChapterView(id, { pushHash: true });
+        else if (kind === 'struct') viewer.selectById(id, { focus: true, pushHash: true });
+        else if (kind === 'disorder') await disorderEngine.openDisorder(id, { tab: 'overview', pushHash: true });
+        else if (kind === 'syndrome') clinicalLayer.renderDetail('syndromes', id, { pushHash: true });
+        else if (kind === 'circuit') {
+          circuitEngine.activateCircuitById(id);
+          await clinicalLayer.ensureLoaded();
+          clinicalLayer.renderDetail('circuits', id, { pushHash: true });
+        } else if (kind === 'drug') clinicalLayer.renderDetail('drugs', id, { pushHash: true });
+        else if (kind === 'tx') clinicalLayer.renderDetail('transmitters', id, { pushHash: true });
+      });
+    });
+  }, 140);
+
+  input.addEventListener('input', runSearch);
+}
+
 async function switchDockTab(tabId) {
   appState.dockTab = tabId;
   document.querySelectorAll('.dock-tab').forEach((b) => {
@@ -1071,6 +1529,8 @@ async function switchDockTab(tabId) {
   } else if (tabId === 'brodmann') {
     renderBrodmannBrowseList();
     syncBrodmannUi();
+  } else if (tabId === 'study') {
+    await renderStudyHub();
   }
 }
 
@@ -1201,7 +1661,14 @@ async function applyCurrentHash() {
   const parsed = parseDeepHash(window.location.hash);
   if (!parsed) return;
 
-  if (parsed.kind === 'structure' && parsed.structureId) {
+  if (parsed.kind === 'chapter' && parsed.chapterId) {
+    await switchDockTab('study');
+    await openChapterView(parsed.chapterId, { pushHash: false });
+    if (parsed.cam) viewer.restoreCamera(parsed.cam);
+  } else if (parsed.kind === 'study') {
+    await switchDockTab('study');
+    if (parsed.cam) viewer.restoreCamera(parsed.cam);
+  } else if (parsed.kind === 'structure' && parsed.structureId) {
     viewer.selectById(parsed.structureId, { focus: !parsed.cam, isolate: parsed.isolated, pushHash: false });
     if (parsed.cam) viewer.restoreCamera(parsed.cam);
   } else if (parsed.kind === 'clinical' && parsed.layer && parsed.id) {
@@ -1944,6 +2411,7 @@ async function init() {
   });
 
   wireTopSearch();
+  wireGlobalStudySearch();
   wireModalsAndShortcuts();
 
   subscribeState((topic) => {
@@ -1958,6 +2426,7 @@ async function init() {
         if (listEl) disorderEngine.renderDisorderPicker(listEl, q);
       }
     }
+    if (topic === 'chapter' || topic === 'all') renderStudyHub();
     if (topic === 'notes' || topic === 'all') refreshNotePins();
     if (topic === 'all') {
       sensoryExplorer?.renderStrip();

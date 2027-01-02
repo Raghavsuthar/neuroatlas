@@ -1,0 +1,99 @@
+{
+  "id": "borderline-personality-disorder",
+  "name": "Borderline Personality Disorder",
+  "templateVersion": 2,
+  "status": "stub",
+  "omitted": [
+    "Full 15-question quiz, 6-step guided tour, gene registry links, and quantitative effect sizes are not yet authored for this module.",
+    "Stub provides verified atlas anchor, neuropathology, course, differentials, and cross-links without fabricating numbers."
+  ],
+  "linkedSyndromeIds": [
+    "bpd"
+  ],
+  "icd11": {
+    "code": "6D11.5",
+    "url": "https://icd.who.int/browse11/l-m/en"
+  },
+  "block": "Personality disorders (stub)",
+  "overview": [
+    {
+      "id": "borderline-personality-disorder-ov",
+      "text": "Pervasive instability of affect, identity, interpersonal relationships, and impulsivity linked to frontolimbic emotion-regulation imbalance (hyperreactive amygdala vs hypoactive vmPFC/rACC regulation).",
+      "evidence": "established",
+      "sourceIds": [
+        "duus-neuroanatomy",
+        "icd11-browser"
+      ],
+      "lastReviewed": "2027-01-01"
+    }
+  ],
+  "symptomDomains": [],
+  "brainFindings": [
+    {
+      "id": "borderline-personality-disorder-bf1",
+      "where": {
+        "atlasLabels": [
+          "Basolateral complex"
+        ],
+        "precision": "proxy"
+      },
+      "finding": "other",
+      "stage": "any",
+      "claim": {
+        "id": "borderline-personality-disorder-bfc1",
+        "text": "No gross structural lesion; neuroimaging studies report altered frontolimbic connectivity and stress-axis reactivity.",
+        "evidence": "established",
+        "sourceIds": [
+          "duus-neuroanatomy",
+          "gray-anatomy-42"
+        ],
+        "lastReviewed": "2027-01-01"
+      }
+    }
+  ],
+  "circuits": [],
+  "neurochemistry": [],
+  "genetics": {
+    "geneSymbols": [],
+    "architecture": []
+  },
+  "biomarkers": [],
+  "neuropathology": [
+    {
+      "id": "borderline-personality-disorder-np",
+      "text": "No gross structural lesion; neuroimaging studies report altered frontolimbic connectivity and stress-axis reactivity.",
+      "evidence": "established",
+      "sourceIds": [
+        "duus-neuroanatomy",
+        "gray-anatomy-42"
+      ],
+      "lastReviewed": "2027-01-01"
+    }
+  ],
+  "coursePrognosis": [
+    {
+      "id": "borderline-personality-disorder-cp",
+      "text": "Symptomatic remission is common over long-term follow-up with structured psychotherapies (DBT, MBT).",
+      "evidence": "established",
+      "sourceIds": [
+        "duus-neuroanatomy",
+        "dsm5tr-overview"
+      ],
+      "lastReviewed": "2027-01-01"
+    }
+  ],
+  "differentials": [
+    {
+      "id": "d1",
+      "name": "Bipolar II disorder",
+      "keyDistinction": "Discrete multi-day hypomanic/depressive episodes rather than rapid reactive affective shifts.",
+      "linkedId": "bipolar-2",
+      "linkedType": "disorder"
+    }
+  ],
+  "treatments": [],
+  "pathway": [],
+  "tour": [],
+  "quiz": [],
+  "related": []
+}

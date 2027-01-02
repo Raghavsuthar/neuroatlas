@@ -182,12 +182,31 @@ for (const f of disorderFiles) {
     for (const [j, w] of (n.where || []).entries()) checkAtlasRef(w, `${W}.neurochem[${i}].where[${j}]`);
     checkClaim(n.claim, `${W}.neurochem[${i}].claim`);
   }
-  if (!d.genetics?.geneSymbols?.length) err(`${W}: genetics.geneSymbols empty`);
+  const isStub = d.status === 'stub';
+  const isV2 = Number(d.templateVersion) >= 2;
+  if (!d.genetics?.geneSymbols?.length && !isStub) err(`${W}: genetics.geneSymbols empty`);
+  else if (!d.genetics?.geneSymbols?.length && isStub) warn(`${W}: stub has no geneSymbols registered yet`);
   for (const g of d.genetics?.geneSymbols || []) if (!GENE_SYMS.has(g)) err(`${W}: unknown gene ${g}`);
   for (const [i, a] of (d.genetics?.architecture || []).entries()) checkClaim(a, `${W}.genetics.arch[${i}]`);
   for (const [i, b] of (d.biomarkers || []).entries()) checkClaim(b.finding, `${W}.biomarkers[${i}]`);
   for (const t of d.treatments || []) if (!TREAT_IDS.has(t)) err(`${W}: unknown treatment ${t}`);
   for (const [i, p] of (d.pathway || []).entries()) checkClaim(p.claim, `${W}.pathway[${i}]`);
+  for (const [i, c] of (d.neuropathology || []).entries()) checkClaim(c, `${W}.neuropathology[${i}]`);
+  for (const [i, c] of (d.coursePrognosis || []).entries()) checkClaim(c, `${W}.coursePrognosis[${i}]`);
+  for (const [i, df] of (d.differentials || []).entries()) {
+    if (!df.name || !df.keyDistinction) err(`${W}.differentials[${i}]: missing name/keyDistinction`);
+  }
+  if (isV2) {
+    if (!(d.neuropathology || []).length) err(`${W}: templateVersion>=2 requires neuropathology[]`);
+    if (!(d.coursePrognosis || []).length) err(`${W}: templateVersion>=2 requires coursePrognosis[]`);
+    if (!(d.differentials || []).length) err(`${W}: templateVersion>=2 requires differentials[]`);
+  } else {
+    const miss = [];
+    if (!(d.neuropathology || []).length) miss.push('neuropathology');
+    if (!(d.coursePrognosis || []).length) miss.push('coursePrognosis');
+    if (!(d.differentials || []).length) miss.push('differentials');
+    if (miss.length) warn(`${W}: legacy template (missing ${miss.join(', ')})`);
+  }
   for (const [i, q] of (d.quiz || []).entries()) {
     if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer >= (q.choices || []).length) err(`${W}.quiz[${i}]: bad answer index`);
     if (!q.question || !q.explanation) err(`${W}.quiz[${i}]: missing question/explanation`);
@@ -195,8 +214,8 @@ for (const f of disorderFiles) {
     if (!(q.sourceIds || []).length) err(`${W}.quiz[${i}]: no sources`);
   }
   if (strict) {
-    if ((d.quiz || []).length < 15) err(`${W}: quiz has ${(d.quiz || []).length} items, need >= 15`);
-    if ((d.tour || []).length < 6 || (d.tour || []).length > 10) err(`${W}: tour has ${(d.tour || []).length} steps, need 6-10`);
+    if ((d.quiz || []).length < 15) (isStub ? warn : err)(`${W}: ${isStub ? 'stub ' : ''}quiz has ${(d.quiz || []).length} items, need >= 15`);
+    if ((d.tour || []).length < 6 || (d.tour || []).length > 10) (isStub ? warn : err)(`${W}: ${isStub ? 'stub ' : ''}tour has ${(d.tour || []).length} steps, need 6-10`);
   }
   for (const r of d.related || []) if (!knownDisorders.has(r)) warn(`${W}: related disorder not yet implemented: ${r}`);
 }

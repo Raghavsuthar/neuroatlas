@@ -1,0 +1,97 @@
+{
+  "id": "alcohol-use-disorder",
+  "name": "Alcohol Use Disorder",
+  "templateVersion": 2,
+  "status": "stub",
+  "omitted": [
+    "Full 15-question quiz, 6-step guided tour, gene registry links, and quantitative effect sizes are not yet authored for this module.",
+    "Stub provides verified atlas anchor, neuropathology, course, differentials, and cross-links without fabricating numbers."
+  ],
+  "linkedSyndromeIds": [
+    "aud"
+  ],
+  "icd11": {
+    "code": "6C40",
+    "url": "https://icd.who.int/browse11/l-m/en"
+  },
+  "block": "Substance use disorders (stub)",
+  "overview": [
+    {
+      "id": "alcohol-use-disorder-ov",
+      "text": "Loss of control over alcohol use with tolerance and withdrawal (GABA-A downregulation + NMDA upregulation); risk of Wernicke encephalopathy (mamillary bodies) and Korsakoff psychosis.",
+      "evidence": "established",
+      "sourceIds": [
+        "duus-neuroanatomy",
+        "icd11-browser"
+      ],
+      "lastReviewed": "2027-01-01"
+    }
+  ],
+  "symptomDomains": [],
+  "brainFindings": [
+    {
+      "id": "alcohol-use-disorder-bf1",
+      "where": {
+        "atlasLabels": [
+          "Nucleus accumbens"
+        ],
+        "precision": "proxy"
+      },
+      "finding": "other",
+      "stage": "any",
+      "claim": {
+        "id": "alcohol-use-disorder-bfc1",
+        "text": "Chronic heavy alcohol causes cerebellar vermis atrophy, cortical thinning, and thiamine-deficiency hemorrhagic necrosis of mamillary bodies.",
+        "evidence": "established",
+        "sourceIds": [
+          "duus-neuroanatomy",
+          "gray-anatomy-42"
+        ],
+        "lastReviewed": "2027-01-01"
+      }
+    }
+  ],
+  "circuits": [],
+  "neurochemistry": [],
+  "genetics": {
+    "geneSymbols": [],
+    "architecture": []
+  },
+  "biomarkers": [],
+  "neuropathology": [
+    {
+      "id": "alcohol-use-disorder-np",
+      "text": "Chronic heavy alcohol causes cerebellar vermis atrophy, cortical thinning, and thiamine-deficiency hemorrhagic necrosis of mamillary bodies.",
+      "evidence": "established",
+      "sourceIds": [
+        "duus-neuroanatomy",
+        "gray-anatomy-42"
+      ],
+      "lastReviewed": "2027-01-01"
+    }
+  ],
+  "coursePrognosis": [
+    {
+      "id": "alcohol-use-disorder-cp",
+      "text": "Relapsing-remitting chronic course; acute withdrawal carries seizure and delirium tremens risk requiring monitored benzodiazepines + thiamine.",
+      "evidence": "established",
+      "sourceIds": [
+        "duus-neuroanatomy",
+        "dsm5tr-overview"
+      ],
+      "lastReviewed": "2027-01-01"
+    }
+  ],
+  "differentials": [
+    {
+      "id": "d1",
+      "name": "Wernicke encephalopathy",
+      "keyDistinction": "Triad of confusion, ophthalmoplegia, and ataxia — emergency high-dose IV thiamine."
+    }
+  ],
+  "treatments": [],
+  "pathway": [],
+  "tour": [],
+  "quiz": [],
+  "related": []
+}

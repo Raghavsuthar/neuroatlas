@@ -1,0 +1,95 @@
+{
+  "id": "multiple-sclerosis",
+  "name": "Multiple Sclerosis (Demyelination)",
+  "templateVersion": 2,
+  "status": "stub",
+  "omitted": [
+    "Full 15-question quiz, 6-step guided tour, gene registry links, and quantitative effect sizes are not yet authored for this module.",
+    "Stub provides verified atlas anchor, neuropathology, course, differentials, and cross-links without fabricating numbers."
+  ],
+  "linkedSyndromeIds": [],
+  "icd11": {
+    "code": "8A40",
+    "url": "https://icd.who.int/browse11/l-m/en"
+  },
+  "block": "Neurological disorders (stub)",
+  "overview": [
+    {
+      "id": "multiple-sclerosis-ov",
+      "text": "Immune-mediated CNS demyelinating disease characterized by lesions disseminated in space and time (periventricular/callosal plaques, optic neuritis, brainstem/spinal lesions) with high rates of depression and fatigue.",
+      "evidence": "established",
+      "sourceIds": [
+        "duus-neuroanatomy",
+        "icd11-browser"
+      ],
+      "lastReviewed": "2027-01-01"
+    }
+  ],
+  "symptomDomains": [],
+  "brainFindings": [
+    {
+      "id": "multiple-sclerosis-bf1",
+      "where": {
+        "atlasLabels": [
+          "Corpus callosum"
+        ],
+        "precision": "proxy"
+      },
+      "finding": "other",
+      "stage": "any",
+      "claim": {
+        "id": "multiple-sclerosis-bfc1",
+        "text": "Perivenular inflammatory demyelination with relative early axonal sparing (Dawson fingers perpendicular to callosal surface).",
+        "evidence": "established",
+        "sourceIds": [
+          "duus-neuroanatomy",
+          "gray-anatomy-42"
+        ],
+        "lastReviewed": "2027-01-01"
+      }
+    }
+  ],
+  "circuits": [],
+  "neurochemistry": [],
+  "genetics": {
+    "geneSymbols": [],
+    "architecture": []
+  },
+  "biomarkers": [],
+  "neuropathology": [
+    {
+      "id": "multiple-sclerosis-np",
+      "text": "Perivenular inflammatory demyelination with relative early axonal sparing (Dawson fingers perpendicular to callosal surface).",
+      "evidence": "established",
+      "sourceIds": [
+        "duus-neuroanatomy",
+        "gray-anatomy-42"
+      ],
+      "lastReviewed": "2027-01-01"
+    }
+  ],
+  "coursePrognosis": [
+    {
+      "id": "multiple-sclerosis-cp",
+      "text": "Most commonly begins relapsing-remitting (RRMS) and may transition to secondary progressive MS (SPMS).",
+      "evidence": "established",
+      "sourceIds": [
+        "duus-neuroanatomy",
+        "dsm5tr-overview"
+      ],
+      "lastReviewed": "2027-01-01"
+    }
+  ],
+  "differentials": [
+    {
+      "id": "d1",
+      "name": "NMOSD",
+      "keyDistinction": "Longitudinal extensive transverse myelitis, severe bilateral optic neuritis, AQP4-IgG positive."
+    }
+  ],
+  "treatments": [],
+  "pathway": [],
+  "tour": [],
+  "quiz": [],
+  "related": []
+}

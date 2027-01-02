@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T06:49:38.891Z",
+  "generatedAt": "2027-01-01T19:56:15.710Z",
   "strict": true,
   "summary": {
     "sources": 102,
@@ -10,13 +10,13 @@
     "withUrl": 102,
     "withYear": 80,
     "recentSources": 46,
-    "claims": 1869,
-    "citations": 2170,
+    "claims": 2050,
+    "citations": 2396,
     "uniqueSourcesCited": 102,
     "unresolved": 0,
-    "disorders": 11,
-    "quizItems": 176,
-    "quizSourced": 176,
+    "disorders": 21,
+    "quizItems": 221,
+    "quizSourced": 221,
     "effectSizes": 24,
     "circuits": 19,
     "circuitHops": 78,
@@ -24,7 +24,7 @@
     "sensoryStations": 60,
     "structureSystems": 11,
     "structureEntries": 236,
-    "structureClaims": 1042,
+    "structureClaims": 1126,
     "transmitters": 6,
     "syndromes": 15,
     "drugs": 24,
@@ -39,15 +39,15 @@
   "evidenceLevels": [
     {
       "level": "established",
-      "count": 290
+      "count": 375
     },
     {
       "level": "strong",
-      "count": 681
+      "count": 693
     },
     {
       "level": "moderate",
-      "count": 434
+      "count": 439
     },
     {
       "level": "emerging",
@@ -59,7 +59,7 @@
     },
     {
       "level": "anatomy-textbook",
-      "count": 377
+      "count": 456
     },
     {
       "level": "schematic",
@@ -68,9 +68,9 @@
   ],
   "levelByScope": {
     "disorder": {
-      "established": 64,
-      "strong": 200,
-      "moderate": 71,
+      "established": 149,
+      "strong": 208,
+      "moderate": 75,
       "emerging": 15
     },
     "circuit": {},
@@ -81,9 +81,9 @@
       "anatomy-textbook": 12
     },
     "structure": {
-      "anatomy-textbook": 362,
-      "strong": 218,
-      "moderate": 248,
+      "anatomy-textbook": 441,
+      "strong": 222,
+      "moderate": 249,
       "established": 147,
       "hypothesis": 58,
       "schematic": 4,
@@ -153,7 +153,7 @@
     }
   ],
   "references": {
-    "total": 2170,
+    "total": 2396,
     "uniqueResolved": 102,
     "unresolvedCount": 0,
     "unresolved": [],
@@ -166,7 +166,7 @@
     "problems": []
   },
   "disorders": {
-    "count": 11,
+    "count": 21,
     "rows": [
       {
         "id": "adhd",
@@ -221,6 +221,57 @@
             "sourceId": "hoogman-adhd-cort-2019"
           }
         ],
+        "unresolved": []
+      },
+      {
+        "id": "alcohol-use-disorder",
+        "name": "Alcohol Use Disorder",
+        "block": "Substance use disorders (stub)",
+        "claims": 4,
+        "refs": 4,
+        "sourceIds": [
+          "duus-neuroanatomy",
+          "icd11-browser",
+          "gray-anatomy-42",
+          "dsm5tr-overview"
+        ],
+        "evidence": {
+          "established": 4
+        },
+        "quizItems": 0,
+        "quizSourced": 0,
+        "treatments": 0,
+        "guidelines": 0,
+        "effectSizes": [],
+        "unresolved": []
+      },
+      {
+        "id": "alzheimers-dementia",
+        "name": "Alzheimer's Disease & Dementia",
+        "block": "Neurocognitive & neurodegenerative disorders",
+        "claims": 22,
+        "refs": 37,
+        "sourceIds": [
+          "duus-neuroanatomy",
+          "gray-anatomy-42",
+          "icd11-browser",
+          "dsm5tr-overview",
+          "ips-cpg",
+          "paxinos-human-brain-atlas",
+          "iuphar",
+          "gnomad-browser",
+          "nice-ng222"
+        ],
+        "evidence": {
+          "established": 15,
+          "strong": 5,
+          "moderate": 2
+        },
+        "quizItems": 15,
+        "quizSourced": 15,
+        "treatments": 0,
+        "guidelines": 0,
+        "effectSizes": [],
         "unresolved": []
       },
       {
@@ -381,6 +432,50 @@
         "unresolved": []
       },
       {
+        "id": "borderline-personality-disorder",
+        "name": "Borderline Personality Disorder",
+        "block": "Personality disorders (stub)",
+        "claims": 4,
+        "refs": 4,
+        "sourceIds": [
+          "duus-neuroanatomy",
+          "icd11-browser",
+          "gray-anatomy-42",
+          "dsm5tr-overview"
+        ],
+        "evidence": {
+          "established": 4
+        },
+        "quizItems": 0,
+        "quizSourced": 0,
+        "treatments": 0,
+        "guidelines": 0,
+        "effectSizes": [],
+        "unresolved": []
+      },
+      {
+        "id": "epilepsy",
+        "name": "Epilepsy & Mesial Temporal Sclerosis",
+        "block": "Neurological disorders (stub)",
+        "claims": 4,
+        "refs": 4,
+        "sourceIds": [
+          "duus-neuroanatomy",
+          "icd11-browser",
+          "gray-anatomy-42",
+          "dsm5tr-overview"
+        ],
+        "evidence": {
+          "established": 4
+        },
+        "quizItems": 0,
+        "quizSourced": 0,
+        "treatments": 0,
+        "guidelines": 0,
+        "effectSizes": [],
+        "unresolved": []
+      },
+      {
         "id": "gad",
         "name": "Generalized anxiety disorder",
         "block": "Anxiety or fear-related disorders",
@@ -406,6 +501,50 @@
         "quizItems": 16,
         "quizSourced": 16,
         "treatments": 7,
+        "guidelines": 0,
+        "effectSizes": [],
+        "unresolved": []
+      },
+      {
+        "id": "huntingtons-disease",
+        "name": "Huntington's Disease",
+        "block": "Movement disorders & neurodegeneration (stub)",
+        "claims": 4,
+        "refs": 4,
+        "sourceIds": [
+          "duus-neuroanatomy",
+          "icd11-browser",
+          "gray-anatomy-42",
+          "dsm5tr-overview"
+        ],
+        "evidence": {
+          "established": 4
+        },
+        "quizItems": 0,
+        "quizSourced": 0,
+        "treatments": 0,
+        "guidelines": 0,
+        "effectSizes": [],
+        "unresolved": []
+      },
+      {
+        "id": "insomnia-sleep-disorders",
+        "name": "Insomnia & Sleep–Wake Disorders",
+        "block": "Sleep–wake disorders (stub)",
+        "claims": 4,
+        "refs": 4,
+        "sourceIds": [
+          "duus-neuroanatomy",
+          "icd11-browser",
+          "gray-anatomy-42",
+          "dsm5tr-overview"
+        ],
+        "evidence": {
+          "established": 4
+        },
+        "quizItems": 0,
+        "quizSourced": 0,
+        "treatments": 0,
         "guidelines": 0,
         "effectSizes": [],
         "unresolved": []
@@ -478,6 +617,28 @@
         "unresolved": []
       },
       {
+        "id": "multiple-sclerosis",
+        "name": "Multiple Sclerosis (Demyelination)",
+        "block": "Neurological disorders (stub)",
+        "claims": 4,
+        "refs": 4,
+        "sourceIds": [
+          "duus-neuroanatomy",
+          "icd11-browser",
+          "gray-anatomy-42",
+          "dsm5tr-overview"
+        ],
+        "evidence": {
+          "established": 4
+        },
+        "quizItems": 0,
+        "quizSourced": 0,
+        "treatments": 0,
+        "guidelines": 0,
+        "effectSizes": [],
+        "unresolved": []
+      },
+      {
         "id": "ocd",
         "name": "Obsessive-compulsive disorder",
         "block": "Obsessive-compulsive or related disorders",
@@ -543,6 +704,34 @@
         "quizItems": 16,
         "quizSourced": 16,
         "treatments": 4,
+        "guidelines": 0,
+        "effectSizes": [],
+        "unresolved": []
+      },
+      {
+        "id": "parkinsons-disease",
+        "name": "Parkinson's Disease (Idiopathic)",
+        "block": "Movement disorders & neurodegeneration",
+        "claims": 27,
+        "refs": 42,
+        "sourceIds": [
+          "duus-neuroanatomy",
+          "gray-anatomy-42",
+          "icd11-browser",
+          "paxinos-human-brain-atlas",
+          "dsm5tr-overview",
+          "iuphar",
+          "gnomad-browser",
+          "ips-cpg"
+        ],
+        "evidence": {
+          "established": 22,
+          "moderate": 2,
+          "strong": 3
+        },
+        "quizItems": 15,
+        "quizSourced": 15,
+        "treatments": 0,
         "guidelines": 0,
         "effectSizes": [],
         "unresolved": []
@@ -655,6 +844,52 @@
         "quizItems": 16,
         "quizSourced": 16,
         "treatments": 16,
+        "guidelines": 0,
+        "effectSizes": [],
+        "unresolved": []
+      },
+      {
+        "id": "tourettes-disorder",
+        "name": "Tourette's Disorder",
+        "block": "Neurodevelopmental & tic disorders (stub)",
+        "claims": 4,
+        "refs": 4,
+        "sourceIds": [
+          "duus-neuroanatomy",
+          "icd11-browser",
+          "gray-anatomy-42",
+          "dsm5tr-overview"
+        ],
+        "evidence": {
+          "established": 4
+        },
+        "quizItems": 0,
+        "quizSourced": 0,
+        "treatments": 0,
+        "guidelines": 0,
+        "effectSizes": [],
+        "unresolved": []
+      },
+      {
+        "id": "vascular-cognitive-stroke",
+        "name": "Vascular Cognitive Impairment & Stroke",
+        "block": "Neurocognitive & cerebrovascular disorders",
+        "claims": 20,
+        "refs": 35,
+        "sourceIds": [
+          "gray-anatomy-42",
+          "duus-neuroanatomy",
+          "icd11-browser",
+          "openstax-a-p",
+          "gnomad-browser",
+          "canmat-depression-2023"
+        ],
+        "evidence": {
+          "established": 20
+        },
+        "quizItems": 15,
+        "quizSourced": 15,
+        "treatments": 0,
         "guidelines": 0,
         "effectSizes": [],
         "unresolved": []
@@ -1372,8 +1607,8 @@
       "label": "Cortex – gyri, sulci & lobes",
       "lastReviewed": "2026-12-19",
       "entries": 64,
-      "claims": 268,
-      "refs": 268,
+      "claims": 336,
+      "refs": 336,
       "sourceIds": [
         "gray-anatomy-42",
         "openstax-a-p",
@@ -1398,8 +1633,8 @@
         "enigma-mdd-subcort-2016"
       ],
       "evidence": {
-        "anatomy-textbook": 106,
-        "strong": 57,
+        "anatomy-textbook": 172,
+        "strong": 59,
         "established": 44,
         "moderate": 52,
         "hypothesis": 9
@@ -1444,8 +1679,8 @@
       "label": "Deep grey / basal ganglia",
       "lastReviewed": "2026-12-19",
       "entries": 10,
-      "claims": 75,
-      "refs": 75,
+      "claims": 91,
+      "refs": 91,
       "sourceIds": [
         "gray-anatomy-42",
         "openstax-a-p",
@@ -1468,6 +1703,7 @@
         "canmat-depression-2023",
         "enigma-mdd-subcort-2016",
         "pgc3-2022",
+        "howes-2015",
         "sad-neuroimaging-2014",
         "logue-ptsd-2018",
         "enigma-cross-disorder-2020",
@@ -1475,9 +1711,9 @@
         "ketamine-dep-2026"
       ],
       "evidence": {
-        "anatomy-textbook": 20,
-        "moderate": 21,
-        "strong": 21,
+        "anatomy-textbook": 33,
+        "moderate": 22,
+        "strong": 23,
         "established": 9,
         "emerging": 3,
         "hypothesis": 1

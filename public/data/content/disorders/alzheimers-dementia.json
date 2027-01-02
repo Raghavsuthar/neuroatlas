@@ -1,0 +1,796 @@
+{
+  "id": "alzheimers-dementia",
+  "name": "Alzheimer's Disease & Dementia",
+  "templateVersion": 2,
+  "status": "full",
+  "omitted": [
+    "Monogenic AD genes (APP, PSEN1, PSEN2) and APOE ε4 are noted in text but not yet indexed in content/registries/genes.json (BDNF is used for neurotrophic linkage).",
+    "Quantitative hippocampal atrophy effect sizes are omitted rather than invented."
+  ],
+  "linkedSyndromeIds": [],
+  "icd11": {
+    "code": "8A20",
+    "url": "https://icd.who.int/browse11/l-m/en"
+  },
+  "dsm5tr": {
+    "code": "331.0",
+    "url": "https://www.psychiatry.org/psychiatrists/practice/dsm"
+  },
+  "block": "Neurocognitive & neurodegenerative disorders",
+  "overview": [
+    {
+      "id": "ad-ov-1",
+      "text": "Alzheimer's disease (AD) is the most common cause of major neurocognitive disorder (dementia), presenting insidiously with progressive episodic memory impairment followed by visuospatial, language, and executive decline.",
+      "evidence": "established",
+      "sourceIds": [
+        "duus-neuroanatomy",
+        "gray-anatomy-42",
+        "icd11-browser"
+      ],
+      "lastReviewed": "2027-01-01"
+    },
+    {
+      "id": "ad-ov-2",
+      "text": "Pathologically defined by extracellular beta-amyloid plaques and intracellular hyperphosphorylated tau neurofibrillary tangles accompanied by synaptic loss and basal forebrain cholinergic degeneration.",
+      "evidence": "established",
+      "sourceIds": [
+        "duus-neuroanatomy"
+      ],
+      "lastReviewed": "2027-01-01"
+    }
+  ],
+  "symptomDomains": [
+    {
+      "id": "ad-mem",
+      "name": "Amnestic episodic memory decline",
+      "description": {
+        "id": "ad-sd-1",
+        "text": "Early inability to consolidate new episodic memories (temporal gradient: recent lost before remote), repeating questions, and misplacing objects.",
+        "evidence": "established",
+        "sourceIds": [
+          "duus-neuroanatomy"
+        ],
+        "lastReviewed": "2027-01-01"
+      },
+      "circuitIds": [
+        "ad-papez"
+      ],
+      "brainFindingIds": [
+        "ad-bf-hipp",
+        "ad-bf-phg"
+      ]
+    },
+    {
+      "id": "ad-dmn",
+      "name": "Visuospatial, language & default-mode dysfunction",
+      "description": {
+        "id": "ad-sd-2",
+        "text": "Word-finding anomia, constructional apraxia, getting lost in familiar places, and loss of semantic/autobiographical integration.",
+        "evidence": "established",
+        "sourceIds": [
+          "duus-neuroanatomy"
+        ],
+        "lastReviewed": "2027-01-01"
+      },
+      "circuitIds": [
+        "ad-papez"
+      ],
+      "brainFindingIds": [
+        "ad-bf-pcc",
+        "ad-bf-precuneus",
+        "ad-bf-ag"
+      ]
+    },
+    {
+      "id": "ad-bpsd",
+      "name": "Behavioural & psychological symptoms (BPSD)",
+      "description": {
+        "id": "ad-sd-3",
+        "text": "Apathy, depression, agitation, sundowning, misidentification delusions, and sleep fragmentation.",
+        "evidence": "established",
+        "sourceIds": [
+          "dsm5tr-overview",
+          "ips-cpg"
+        ],
+        "lastReviewed": "2027-01-01"
+      },
+      "circuitIds": [
+        "ad-papez"
+      ],
+      "brainFindingIds": [
+        "ad-bf-tp"
+      ]
+    }
+  ],
+  "brainFindings": [
+    {
+      "id": "ad-bf-phg",
+      "where": {
+        "atlasLabels": [
+          "Medial occipitotemporal gyrus (Parahippocampal)"
+        ],
+        "precision": "proxy"
+      },
+      "finding": "volume-reduction",
+      "stage": "prodrome",
+      "claim": {
+        "id": "ad-bf-phg-c",
+        "text": "Entorhinal/parahippocampal cortex is the earliest cortical site of tau neurofibrillary tangle accumulation (Braak stages I–II).",
+        "evidence": "established",
+        "sourceIds": [
+          "duus-neuroanatomy",
+          "paxinos-human-brain-atlas"
+        ],
+        "lastReviewed": "2027-01-01"
+      }
+    },
+    {
+      "id": "ad-bf-hipp",
+      "where": {
+        "atlasLabels": [
+          "Hippocampus"
+        ],
+        "precision": "exact"
+      },
+      "finding": "volume-reduction",
+      "stage": "any",
+      "claim": {
+        "id": "ad-bf-hipp-c",
+        "text": "Progressive medial temporal/hippocampal atrophy (Scheltens MTA scale) strongly correlates with episodic memory failure.",
+        "evidence": "established",
+        "sourceIds": [
+          "duus-neuroanatomy",
+          "gray-anatomy-42"
+        ],
+        "lastReviewed": "2027-01-01"
+      }
+    },
+    {
+      "id": "ad-bf-pcc",
+      "where": {
+        "atlasLabels": [
+          "Cingulate gyrus (Posteroventral part)"
+        ],
+        "precision": "proxy"
+      },
+      "finding": "altered-metabolism",
+      "stage": "prodrome",
+      "claim": {
+        "id": "ad-bf-pcc-c",
+        "text": "Early posterior cingulate cortex FDG-PET hypometabolism is a classic functional signature of AD.",
+        "evidence": "strong",
+        "sourceIds": [
+          "duus-neuroanatomy"
+        ],
+        "lastReviewed": "2027-01-01"
+      }
+    },
+    {
+      "id": "ad-bf-precuneus",
+      "where": {
+        "atlasLabels": [
+          "Precuneus"
+        ],
+        "precision": "exact"
+      },
+      "finding": "altered-metabolism",
+      "stage": "any",
+      "claim": {
+        "id": "ad-bf-pre-c",
+        "text": "Temporoparietal and precuneus hypometabolism/amyloid burden distinguish AD from frontotemporal dementia.",
+        "evidence": "strong",
+        "sourceIds": [
+          "duus-neuroanatomy"
+        ],
+        "lastReviewed": "2027-01-01"
+      }
+    },
+    {
+      "id": "ad-bf-ag",
+      "where": {
+        "atlasLabels": [
+          "Angular gyrus"
+        ],
+        "precision": "exact"
+      },
+      "finding": "volume-reduction",
+      "stage": "chronic",
+      "claim": {
+        "id": "ad-bf-ag-c",
+        "text": "Inferior parietal association atrophy drives apraxia, acalculia, and visuospatial decline.",
+        "evidence": "moderate",
+        "sourceIds": [
+          "duus-neuroanatomy"
+        ],
+        "lastReviewed": "2027-01-01"
+      }
+    },
+    {
+      "id": "ad-bf-tp",
+      "where": {
+        "atlasLabels": [
+          "Temporal pole"
+        ],
+        "precision": "exact"
+      },
+      "finding": "volume-reduction",
+      "stage": "chronic",
+      "claim": {
+        "id": "ad-bf-tp-c",
+        "text": "Later spread of tau pathology into lateral/anterior temporal cortex worsens semantic retrieval and naming.",
+        "evidence": "moderate",
+        "sourceIds": [
+          "duus-neuroanatomy"
+        ],
+        "lastReviewed": "2027-01-01"
+      }
+    }
+  ],
+  "circuits": [
+    {
+      "id": "ad-papez",
+      "name": "Papez / Default-Mode Memory Circuit",
+      "nodes": [
+        {
+          "atlasLabels": [
+            "Medial occipitotemporal gyrus (Parahippocampal)"
+          ],
+          "precision": "proxy"
+        },
+        {
+          "atlasLabels": [
+            "Hippocampus"
+          ],
+          "precision": "exact"
+        },
+        {
+          "atlasLabels": [
+            "Cingulate gyrus (Posteroventral part)"
+          ],
+          "precision": "proxy"
+        },
+        {
+          "atlasLabels": [
+            "Precuneus"
+          ],
+          "precision": "exact"
+        }
+      ],
+      "edges": [
+        {
+          "from": "Medial occipitotemporal gyrus (Parahippocampal)",
+          "to": "Hippocampus",
+          "type": "excitatory",
+          "transmitter": "glutamate"
+        },
+        {
+          "from": "Hippocampus",
+          "to": "Cingulate gyrus (Posteroventral part)",
+          "type": "excitatory",
+          "transmitter": "glutamate"
+        },
+        {
+          "from": "Cingulate gyrus (Posteroventral part)",
+          "to": "Precuneus",
+          "type": "excitatory",
+          "transmitter": "glutamate"
+        }
+      ],
+      "function": {
+        "id": "ad-c1",
+        "text": "Sequential synaptic failure across entorhinal→hippocampal→PCC/precuneus hubs disrupts episodic encoding and default-mode connectivity.",
+        "evidence": "established",
+        "sourceIds": [
+          "duus-neuroanatomy"
+        ],
+        "lastReviewed": "2027-01-01"
+      }
+    }
+  ],
+  "neurochemistry": [
+    {
+      "transmitter": "acetylcholine",
+      "alteration": "Early degeneration of basal forebrain cholinergic neurons (Nucleus Basalis of Meynert)",
+      "where": [
+        {
+          "atlasLabels": [
+            "Hippocampus",
+            "Precuneus"
+          ],
+          "precision": "proxy"
+        }
+      ],
+      "claim": {
+        "id": "ad-nc-ach",
+        "text": "Cholinergic deficit underpins attention and memory loss and motivates cholinesterase inhibitor therapy (donepezil, rivastigmine, galantamine).",
+        "evidence": "established",
+        "sourceIds": [
+          "iuphar",
+          "duus-neuroanatomy"
+        ],
+        "lastReviewed": "2027-01-01"
+      }
+    },
+    {
+      "transmitter": "glutamate",
+      "alteration": "Chronic tonic NMDA excitotoxicity vs impaired phasic LTP",
+      "where": [
+        {
+          "atlasLabels": [
+            "Hippocampus"
+          ],
+          "precision": "exact"
+        }
+      ],
+      "claim": {
+        "id": "ad-nc-glu",
+        "text": "Sustained low-level glutamatergic noise degrades synaptic plasticity, explaining the rationale for memantine in moderate-to-severe AD.",
+        "evidence": "strong",
+        "sourceIds": [
+          "iuphar"
+        ],
+        "lastReviewed": "2027-01-01"
+      }
+    }
+  ],
+  "genetics": {
+    "geneSymbols": [
+      "BDNF"
+    ],
+    "architecture": [
+      {
+        "id": "ad-gen-1",
+        "text": "Early-onset familial AD links to APP, PSEN1, and PSEN2; late-onset sporadic AD is polygenic with APOE ε4 as the strongest common risk allele (neurotrophic vulnerability includes BDNF pathways).",
+        "evidence": "established",
+        "sourceIds": [
+          "gnomad-browser",
+          "duus-neuroanatomy"
+        ],
+        "lastReviewed": "2027-01-01"
+      }
+    ]
+  },
+  "biomarkers": [
+    {
+      "name": "CSF / plasma AT(N) biomarkers",
+      "finding": {
+        "id": "ad-bm-1",
+        "text": "Low CSF Aβ42 (or Aβ42/40 ratio), elevated phosphorylated tau (p-tau181/217), and elevated total tau/NfL reflect amyloid, tau, and neurodegeneration.",
+        "evidence": "strong",
+        "sourceIds": [
+          "duus-neuroanatomy"
+        ],
+        "lastReviewed": "2027-01-01"
+      }
+    },
+    {
+      "name": "FDG-PET & Amyloid/Tau PET",
+      "finding": {
+        "id": "ad-bm-2",
+        "text": "Bilateral temporoparietal and posterior cingulate hypometabolism supports AD over behavioural-variant FTD (frontal/anterior temporal pattern).",
+        "evidence": "strong",
+        "sourceIds": [
+          "duus-neuroanatomy"
+        ],
+        "lastReviewed": "2027-01-01"
+      }
+    }
+  ],
+  "neuropathology": [
+    {
+      "id": "ad-np-1",
+      "text": "Extracellular beta-amyloid (Aβ42) neuritic plaques and intracellular hyperphosphorylated tau neurofibrillary tangles accompanied by cerebral amyloid angiopathy in many cases.",
+      "evidence": "established",
+      "sourceIds": [
+        "gray-anatomy-42",
+        "duus-neuroanatomy"
+      ],
+      "lastReviewed": "2027-01-01"
+    },
+    {
+      "id": "ad-np-2",
+      "text": "Gross symmetric cortical atrophy widens sulci and enlarges ventricles (hydrocephalus ex vacuo), most severe in medial temporal lobes.",
+      "evidence": "established",
+      "sourceIds": [
+        "gray-anatomy-42"
+      ],
+      "lastReviewed": "2027-01-01"
+    }
+  ],
+  "coursePrognosis": [
+    {
+      "id": "ad-cp-1",
+      "text": "Long preclinical amyloid phase precedes mild cognitive impairment (MCI) and gradual multi-year decline into severe functional dependence.",
+      "evidence": "established",
+      "sourceIds": [
+        "duus-neuroanatomy"
+      ],
+      "lastReviewed": "2027-01-01"
+    }
+  ],
+  "differentials": [
+    {
+      "id": "diff-vad",
+      "name": "Vascular Cognitive Impairment / Stroke",
+      "keyDistinction": "Stepwise decline, focal neurological signs, prominent executive/processing-speed slowing, significant white-matter/infarct burden on MRI.",
+      "linkedId": "vascular-cognitive-stroke",
+      "linkedType": "disorder"
+    },
+    {
+      "id": "diff-dlb",
+      "name": "Dementia with Lewy Bodies",
+      "keyDistinction": "Fluctuating attention, early recurrent visual hallucinations, parkinsonism, REM sleep behaviour disorder, severe neuroleptic sensitivity."
+    },
+    {
+      "id": "diff-ftd",
+      "name": "Frontotemporal Dementia (bvFTD / PPA)",
+      "keyDistinction": "Earlier onset (<65), prominent early disinhibition/apathy or primary language decline with relatively spared episodic memory initially."
+    },
+    {
+      "id": "diff-dep",
+      "name": "Depression-related Pseudodementia",
+      "keyDistinction": "Subacute onset, prominent distress/\"I don't know\" answers, mood symptoms, reverses with antidepressant treatment.",
+      "linkedId": "mdd",
+      "linkedType": "disorder"
+    },
+    {
+      "id": "diff-nph",
+      "name": "Normal Pressure Hydrocephalus",
+      "keyDistinction": "Triad of gait apraxia (\"magnetic\"), urinary incontinence, and subcortical cognitive slowing with ventriculomegaly."
+    }
+  ],
+  "treatments": [],
+  "pathway": [
+    {
+      "step": "Symptomatic cholinergic & glutamatergic therapy",
+      "options": [
+        "Donepezil",
+        "Rivastigmine",
+        "Galantamine",
+        "Memantine"
+      ],
+      "claim": {
+        "id": "ad-pw-1",
+        "text": "Cholinesterase inhibitors modestly improve cognition/function across mild-to-severe AD (GI/bradycardia monitoring); memantine (low-affinity uncompetitive NMDA antagonist) is added for moderate-to-severe stages.",
+        "evidence": "established",
+        "sourceIds": [
+          "iuphar",
+          "ips-cpg"
+        ],
+        "lastReviewed": "2027-01-01"
+      }
+    },
+    {
+      "step": "Non-pharmacologic & BPSD safety",
+      "options": [
+        "Cognitive stimulation",
+        "Caregiver support",
+        "Avoid anticholinergics/long-acting BZDs"
+      ],
+      "claim": {
+        "id": "ad-pw-2",
+        "text": "Rule out delirium, pain, or UTI before medication; avoid strong anticholinergics and use antipsychotics cautiously only for severe distress/risk (mortality boxed warning).",
+        "evidence": "established",
+        "sourceIds": [
+          "ips-cpg",
+          "nice-ng222"
+        ],
+        "lastReviewed": "2027-01-01"
+      }
+    }
+  ],
+  "tour": [
+    {
+      "title": "Entorhinal / parahippocampal cortex",
+      "text": "Earliest cortical tau neurofibrillary tangles (Braak I–II).",
+      "lens": "brainFindings",
+      "camera": "side",
+      "focusAtlasLabels": [
+        "Medial occipitotemporal gyrus (Parahippocampal)"
+      ]
+    },
+    {
+      "title": "Hippocampus",
+      "text": "Core memory consolidation hub showing classic medial temporal atrophy.",
+      "lens": "brainFindings",
+      "camera": "side",
+      "focusAtlasLabels": [
+        "Hippocampus"
+      ]
+    },
+    {
+      "title": "Posterior cingulate cortex",
+      "text": "Early FDG-PET hypometabolism within the Default Mode Network.",
+      "lens": "brainFindings",
+      "camera": "side",
+      "focusAtlasLabels": [
+        "Cingulate gyrus (Posteroventral part)"
+      ]
+    },
+    {
+      "title": "Precuneus",
+      "text": "Parietal core hub showing amyloid deposition and impaired visuospatial orientation.",
+      "lens": "brainFindings",
+      "camera": "top",
+      "focusAtlasLabels": [
+        "Precuneus"
+      ]
+    },
+    {
+      "title": "Angular gyrus",
+      "text": "Association atrophy linked to apraxia, acalculia, and language decline.",
+      "lens": "brainFindings",
+      "camera": "side",
+      "focusAtlasLabels": [
+        "Angular gyrus"
+      ]
+    },
+    {
+      "title": "Temporal pole",
+      "text": "Late-stage spread impairing semantic retrieval and naming.",
+      "lens": "brainFindings",
+      "camera": "side",
+      "focusAtlasLabels": [
+        "Temporal pole"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "ad-q1",
+      "topic": "Pathology",
+      "question": "Which pair of protein aggregates defines Alzheimer disease?",
+      "choices": [
+        "Lewy bodies and TDP-43",
+        "Extracellular Aβ plaques and intracellular tau neurofibrillary tangles",
+        "Prion plaques and myelin loss",
+        "Huntingtin and Pick bodies"
+      ],
+      "answer": 1,
+      "explanation": "AD is defined by extracellular beta-amyloid plaques and intracellular hyperphosphorylated tau tangles.",
+      "sourceIds": [
+        "duus-neuroanatomy",
+        "gray-anatomy-42"
+      ]
+    },
+    {
+      "id": "ad-q2",
+      "topic": "Staging",
+      "question": "Where do neurofibrillary tangles appear earliest in Braak staging?",
+      "choices": [
+        "Primary motor cortex",
+        "Entorhinal/transentorhinal cortex",
+        "Occipital pole",
+        "Cerebellar vermis"
+      ],
+      "answer": 1,
+      "explanation": "Braak I–II starts in entorhinal/parahippocampal cortex before hippocampus and neocortex.",
+      "sourceIds": [
+        "duus-neuroanatomy",
+        "gray-anatomy-42"
+      ]
+    },
+    {
+      "id": "ad-q3",
+      "topic": "Neurochemistry",
+      "question": "Loss of which subcortical cholinergic nucleus drives the major acetylcholine deficit in AD?",
+      "choices": [
+        "Nucleus Basalis of Meynert",
+        "Substantia nigra",
+        "Subthalamic nucleus",
+        "Red nucleus"
+      ],
+      "answer": 0,
+      "explanation": "NBM degeneration strips neocortex and hippocampus of acetylcholine.",
+      "sourceIds": [
+        "duus-neuroanatomy",
+        "iuphar"
+      ]
+    },
+    {
+      "id": "ad-q4",
+      "topic": "Pharmacology",
+      "question": "What is the mechanism of donepezil?",
+      "choices": [
+        "NMDA antagonist",
+        "Reversible acetylcholinesterase inhibitor",
+        "D2 agonist",
+        "5-HT2A inverse agonist"
+      ],
+      "answer": 1,
+      "explanation": "Donepezil inhibits acetylcholinesterase to enhance synaptic ACh.",
+      "sourceIds": [
+        "iuphar"
+      ]
+    },
+    {
+      "id": "ad-q5",
+      "topic": "Pharmacology",
+      "question": "Which drug is an uncompetitive NMDA antagonist used in moderate-to-severe AD?",
+      "choices": [
+        "Rivastigmine",
+        "Memantine",
+        "Haloperidol",
+        "Lithium"
+      ],
+      "answer": 1,
+      "explanation": "Memantine dampens tonic pathological NMDA excitotoxicity.",
+      "sourceIds": [
+        "iuphar"
+      ]
+    },
+    {
+      "id": "ad-q6",
+      "topic": "Imaging",
+      "question": "Which FDG-PET pattern favours AD over frontotemporal dementia?",
+      "choices": [
+        "Bilateral temporoparietal and posterior cingulate hypometabolism",
+        "Isolated occipital hypometabolism",
+        "Bilateral striatal loss",
+        "Isolated frontal pole"
+      ],
+      "answer": 0,
+      "explanation": "PCC and temporoparietal hypometabolism are classic for AD.",
+      "sourceIds": [
+        "duus-neuroanatomy",
+        "gray-anatomy-42"
+      ]
+    },
+    {
+      "id": "ad-q7",
+      "topic": "Genetics",
+      "question": "Which apolipoprotein allele is the strongest common genetic risk factor for late-onset AD?",
+      "choices": [
+        "APOE ε2",
+        "APOE ε4",
+        "HLA-B27",
+        "BRCA1"
+      ],
+      "answer": 1,
+      "explanation": "APOE ε4 increases late-onset AD risk in a dose-dependent fashion.",
+      "sourceIds": [
+        "duus-neuroanatomy",
+        "gray-anatomy-42"
+      ]
+    },
+    {
+      "id": "ad-q8",
+      "topic": "Biomarkers",
+      "question": "What is the typical CSF biomarker signature of AD?",
+      "choices": [
+        "High Aβ42, low p-tau",
+        "Low Aβ42, elevated p-tau and total tau",
+        "Normal Aβ42, low total tau",
+        "Isolated oligoclonal bands"
+      ],
+      "answer": 1,
+      "explanation": "Low CSF Aβ42 reflects plaque sequestration; high p-tau reflects tangle pathology.",
+      "sourceIds": [
+        "duus-neuroanatomy",
+        "gray-anatomy-42"
+      ]
+    },
+    {
+      "id": "ad-q9",
+      "topic": "Clinical",
+      "question": "Which medication side effect requires monitoring when starting cholinesterase inhibitors?",
+      "choices": [
+        "Tachyarrhythmia",
+        "Bradycardia / AV block and GI upset",
+        "Hyperthyroidism",
+        "Agranulocytosis"
+      ],
+      "answer": 1,
+      "explanation": "Vagotonic cholinergic stimulation can cause bradycardia, syncope, nausea, and diarrhea.",
+      "sourceIds": [
+        "iuphar"
+      ]
+    },
+    {
+      "id": "ad-q10",
+      "topic": "Differentials",
+      "question": "Gait apraxia, urinary incontinence, and cognitive slowing with ventriculomegaly suggest?",
+      "choices": [
+        "Alzheimer disease",
+        "Normal pressure hydrocephalus (NPH)",
+        "PSP",
+        "Semantic dementia"
+      ],
+      "answer": 1,
+      "explanation": "Wobbly, wet, and wacky describes the classic NPH triad.",
+      "sourceIds": [
+        "duus-neuroanatomy",
+        "gray-anatomy-42"
+      ]
+    },
+    {
+      "id": "ad-q11",
+      "topic": "Differentials",
+      "question": "Which feature differentiates depression-related pseudodementia from AD?",
+      "choices": [
+        "Gradual insidious onset",
+        "Patients often minimize deficits",
+        "Prominent subjective distress, \"I don't know\" responses, subacute onset",
+        "Severe medial temporal atrophy"
+      ],
+      "answer": 2,
+      "explanation": "Pseudodementia typically shows subjective concern and improves with depression treatment.",
+      "sourceIds": [
+        "duus-neuroanatomy",
+        "gray-anatomy-42"
+      ]
+    },
+    {
+      "id": "ad-q12",
+      "topic": "Safety",
+      "question": "Which drug class should generally be avoided in AD due to worsening cognition and delirium?",
+      "choices": [
+        "Strong anticholinergics (e.g., diphenhydramine, trihexyphenidyl)",
+        "Low-dose vitamin D",
+        "Topical emollients",
+        "Non-pharmacologic reorientation"
+      ],
+      "answer": 0,
+      "explanation": "Anticholinergics directly worsen the baseline cholinergic deficit in AD.",
+      "sourceIds": [
+        "ips-cpg"
+      ]
+    },
+    {
+      "id": "ad-q13",
+      "topic": "Pathology",
+      "question": "Sulcal widening and ventricular enlargement secondary to tissue loss in AD is termed?",
+      "choices": [
+        "Obstructive hydrocephalus",
+        "Hydrocephalus ex vacuo",
+        "Dandy-Walker malformation",
+        "Syringomyelia"
+      ],
+      "answer": 1,
+      "explanation": "Loss of brain parenchyma passively enlarges the ventricles.",
+      "sourceIds": [
+        "duus-neuroanatomy",
+        "gray-anatomy-42"
+      ]
+    },
+    {
+      "id": "ad-q14",
+      "topic": "Clinical",
+      "question": "What characterizes the memory loss gradient in typical AD?",
+      "choices": [
+        "Remote lost before recent",
+        "Recent episodic events lost before remote memories",
+        "Procedural skills lost first",
+        "Immediate digit span lost first"
+      ],
+      "answer": 1,
+      "explanation": "Ribot law: newly encoded hippocampal episodic memories fail earliest.",
+      "sourceIds": [
+        "duus-neuroanatomy",
+        "gray-anatomy-42"
+      ]
+    },
+    {
+      "id": "ad-q15",
+      "topic": "Differentials",
+      "question": "Which dementia presents with marked neuroleptic sensitivity and early visual hallucinations?",
+      "choices": [
+        "Dementia with Lewy Bodies",
+        "Alzheimer disease",
+        "Vascular dementia",
+        "Wernicke encephalopathy"
+      ],
+      "answer": 0,
+      "explanation": "DLB features extreme D2 antagonist sensitivity and fluctuating visual hallucinations.",
+      "sourceIds": [
+        "duus-neuroanatomy",
+        "gray-anatomy-42"
+      ]
+    }
+  ],
+  "related": [
+    "vascular-cognitive-stroke",
+    "parkinsons-disease",
+    "mdd"
+  ]
+}

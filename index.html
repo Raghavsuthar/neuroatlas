@@ -204,7 +204,7 @@
             <button type="button" class="dock-tab" role="tab" aria-selected="false" data-tab="transmitters"><span class="tab-ico" aria-hidden="true">🧪</span>Transmitters</button>
             <button type="button" class="dock-tab" role="tab" aria-selected="false" data-tab="syndromes"><span class="tab-ico" aria-hidden="true">🩺</span>Syndromes</button>
             <button type="button" class="dock-tab" role="tab" aria-selected="false" data-tab="drugs"><span class="tab-ico" aria-hidden="true">💊</span>Drugs (39)</button>
-            <button type="button" class="dock-tab" role="tab" aria-selected="false" data-tab="disorders"><span class="tab-ico" aria-hidden="true">🧠</span>Disorders (11)</button>
+            <button type="button" class="dock-tab" role="tab" aria-selected="false" data-tab="disorders" id="tab-btn-disorders"><span class="tab-ico" aria-hidden="true">🧠</span>Disorders (21)</button>
             <button type="button" class="dock-tab" role="tab" aria-selected="false" data-tab="evidence" title="Evidence &amp; sources audit: every cited source, coverage by disorder, and evidence levels"><span class="tab-ico" aria-hidden="true">🔬</span>Evidence (102)</button>
             <button type="button" class="dock-tab" role="tab" aria-selected="false" data-tab="study"><span class="tab-ico" aria-hidden="true">📚</span>Study</button>
             <button type="button" class="dock-tab" role="tab" aria-selected="false" data-tab="view"><span class="tab-ico" aria-hidden="true">👁️</span>View</button>
@@ -336,7 +336,16 @@
         </div>
 
         <!-- Resident Study Hub Panel -->
-        <div id="panel-study" class="dock-panel" role="tabpanel">
+        <div id="panel-study" class="dock-panel" role="tabpanel" aria-label="Study System Hub">
+          <div class="dock-filter-row study-hub-toolbar">
+            <input type="search" id="search-global-study" class="dock-search" placeholder="Global search: chapter, structure, BA, disorder, circuit, drug…" aria-label="Global study search" />
+            <button type="button" class="ctrl-btn is-amber" id="btn-study-continue" hidden>Continue →</button>
+          </div>
+          <div id="study-global-results" class="study-global-results" hidden></div>
+          <div class="sensory-strip-label">14 curriculum chapters (anatomy + pathology + neurology + psychiatry) — click any chapter to study alongside 3D</div>
+          <div id="study-chapters-strip" class="dock-strip study-chapters-strip"></div>
+          <div class="sensory-strip-label">Disorder chapters (by ICD-11 block — full + stub modules)</div>
+          <div id="study-disorders-shelf" class="dock-strip"></div>
           <div class="dock-strip">
             <button type="button" class="ctrl-btn is-active" id="btn-dock-pathways-guide">All 19 Pathways Guide</button>
             <button type="button" class="ctrl-btn is-active" id="btn-dock-cases">Clinical Case Rounds (10)</button>

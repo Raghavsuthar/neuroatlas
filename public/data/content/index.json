@@ -54,6 +54,66 @@
       "id": "asd",
       "name": "Autism spectrum disorder",
       "block": "Neurodevelopmental disorders"
+    },
+    {
+      "id": "parkinsons-disease",
+      "name": "Parkinson's Disease (Idiopathic)",
+      "block": "Movement disorders & neurodegeneration",
+      "status": "full"
+    },
+    {
+      "id": "alzheimers-dementia",
+      "name": "Alzheimer's Disease & Dementia",
+      "block": "Neurocognitive & neurodegenerative disorders",
+      "status": "full"
+    },
+    {
+      "id": "vascular-cognitive-stroke",
+      "name": "Vascular Cognitive Impairment & Stroke",
+      "block": "Neurocognitive & cerebrovascular disorders",
+      "status": "full"
+    },
+    {
+      "id": "epilepsy",
+      "name": "Epilepsy & Mesial Temporal Sclerosis",
+      "block": "Neurological disorders (stub)",
+      "status": "stub"
+    },
+    {
+      "id": "multiple-sclerosis",
+      "name": "Multiple Sclerosis (Demyelination)",
+      "block": "Neurological disorders (stub)",
+      "status": "stub"
+    },
+    {
+      "id": "huntingtons-disease",
+      "name": "Huntington's Disease",
+      "block": "Movement disorders & neurodegeneration (stub)",
+      "status": "stub"
+    },
+    {
+      "id": "tourettes-disorder",
+      "name": "Tourette's Disorder",
+      "block": "Neurodevelopmental & tic disorders (stub)",
+      "status": "stub"
+    },
+    {
+      "id": "insomnia-sleep-disorders",
+      "name": "Insomnia & Sleep–Wake Disorders",
+      "block": "Sleep–wake disorders (stub)",
+      "status": "stub"
+    },
+    {
+      "id": "alcohol-use-disorder",
+      "name": "Alcohol Use Disorder",
+      "block": "Substance use disorders (stub)",
+      "status": "stub"
+    },
+    {
+      "id": "borderline-personality-disorder",
+      "name": "Borderline Personality Disorder",
+      "block": "Personality disorders (stub)",
+      "status": "stub"
     }
   ]
 }

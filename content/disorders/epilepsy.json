@@ -1,0 +1,100 @@
+{
+  "id": "epilepsy",
+  "name": "Epilepsy & Mesial Temporal Sclerosis",
+  "templateVersion": 2,
+  "status": "stub",
+  "omitted": [
+    "Full 15-question quiz, 6-step guided tour, gene registry links, and quantitative effect sizes are not yet authored for this module.",
+    "Stub provides verified atlas anchor, neuropathology, course, differentials, and cross-links without fabricating numbers."
+  ],
+  "linkedSyndromeIds": [],
+  "icd11": {
+    "code": "8A60",
+    "url": "https://icd.who.int/browse11/l-m/en"
+  },
+  "block": "Neurological disorders (stub)",
+  "overview": [
+    {
+      "id": "epilepsy-ov",
+      "text": "Recurrent unprovoked seizures arising from hypersynchronous cortical networks; mesial temporal lobe epilepsy (hippocampal sclerosis) is the classic focal epilepsy relevant to psychiatry (interictal/postictal psychosis, depression).",
+      "evidence": "established",
+      "sourceIds": [
+        "duus-neuroanatomy",
+        "icd11-browser"
+      ],
+      "lastReviewed": "2027-01-01"
+    }
+  ],
+  "symptomDomains": [],
+  "brainFindings": [
+    {
+      "id": "epilepsy-bf1",
+      "where": {
+        "atlasLabels": [
+          "Hippocampus"
+        ],
+        "precision": "proxy"
+      },
+      "finding": "other",
+      "stage": "any",
+      "claim": {
+        "id": "epilepsy-bfc1",
+        "text": "Mesial temporal sclerosis features CA1/CA3 neuronal loss, gliosis, and mossy fibre sprouting in the dentate gyrus.",
+        "evidence": "established",
+        "sourceIds": [
+          "duus-neuroanatomy",
+          "gray-anatomy-42"
+        ],
+        "lastReviewed": "2027-01-01"
+      }
+    }
+  ],
+  "circuits": [],
+  "neurochemistry": [],
+  "genetics": {
+    "geneSymbols": [],
+    "architecture": []
+  },
+  "biomarkers": [],
+  "neuropathology": [
+    {
+      "id": "epilepsy-np",
+      "text": "Mesial temporal sclerosis features CA1/CA3 neuronal loss, gliosis, and mossy fibre sprouting in the dentate gyrus.",
+      "evidence": "established",
+      "sourceIds": [
+        "duus-neuroanatomy",
+        "gray-anatomy-42"
+      ],
+      "lastReviewed": "2027-01-01"
+    }
+  ],
+  "coursePrognosis": [
+    {
+      "id": "epilepsy-cp",
+      "text": "Focal seizures may progress to bilateral tonic-clonic activity; antiseizure drugs achieve control in most patients, while drug-resistant focal cases are evaluated for resection.",
+      "evidence": "established",
+      "sourceIds": [
+        "duus-neuroanatomy",
+        "dsm5tr-overview"
+      ],
+      "lastReviewed": "2027-01-01"
+    }
+  ],
+  "differentials": [
+    {
+      "id": "d1",
+      "name": "Psychogenic non-epileptic seizures (PNES)",
+      "keyDistinction": "Normal ictal video-EEG, waxing/waning motor activity, closed eyes, pelvic thrusting."
+    },
+    {
+      "id": "d2",
+      "name": "Syncope",
+      "keyDistinction": "Brief prodrome (lightheadedness, pallor), rapid full orientation, minimal postictal confusion."
+    }
+  ],
+  "treatments": [],
+  "pathway": [],
+  "tour": [],
+  "quiz": [],
+  "related": []
+}

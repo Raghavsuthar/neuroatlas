@@ -1,0 +1,738 @@
+{
+  "id": "vascular-cognitive-stroke",
+  "name": "Vascular Cognitive Impairment & Stroke",
+  "templateVersion": 2,
+  "status": "full",
+  "omitted": [
+    "Monogenic small-vessel genes (e.g., NOTCH3 for CADASIL) are not yet indexed in content/registries/genes.json.",
+    "Quantitative lesion-volume effect sizes are omitted rather than invented."
+  ],
+  "linkedSyndromeIds": [],
+  "icd11": {
+    "code": "6D71",
+    "url": "https://icd.who.int/browse11/l-m/en"
+  },
+  "dsm5tr": {
+    "code": "290.40",
+    "url": "https://www.psychiatry.org/psychiatrists/practice/dsm"
+  },
+  "block": "Neurocognitive & cerebrovascular disorders",
+  "overview": [
+    {
+      "id": "vc-ov-1",
+      "text": "Cerebrovascular disease causes acute focal neurological deficits matching arterial territories (ACA, MCA, PCA, vertebrobasilar) as well as progressive or stepwise vascular cognitive impairment (VCI).",
+      "evidence": "established",
+      "sourceIds": [
+        "gray-anatomy-42",
+        "duus-neuroanatomy",
+        "icd11-browser"
+      ],
+      "lastReviewed": "2027-01-01"
+    },
+    {
+      "id": "vc-ov-2",
+      "text": "Small-vessel ischemic white-matter disease, lacunar infarcts, strategic single infarcts (thalamus, caudate, genu), and multi-infarct burden disrupt frontosubcortical executive circuits.",
+      "evidence": "established",
+      "sourceIds": [
+        "duus-neuroanatomy"
+      ],
+      "lastReviewed": "2027-01-01"
+    }
+  ],
+  "symptomDomains": [
+    {
+      "id": "vc-mca",
+      "name": "MCA / ACA / PCA focal territorial syndromes",
+      "description": {
+        "id": "vc-sd-1",
+        "text": "MCA: contralateral face/arm weakness + aphasia (dominant) or neglect (non-dominant). ACA: contralateral leg weakness + abulia. PCA: contralateral homonymous hemianopia with macular sparing.",
+        "evidence": "established",
+        "sourceIds": [
+          "gray-anatomy-42",
+          "duus-neuroanatomy"
+        ],
+        "lastReviewed": "2027-01-01"
+      },
+      "circuitIds": [
+        "vc-frontosub"
+      ],
+      "brainFindingIds": [
+        "vc-bf-precentral",
+        "vc-bf-stg",
+        "vc-bf-calc",
+        "vc-bf-mca"
+      ]
+    },
+    {
+      "id": "vc-exec",
+      "name": "Subcortical executive & mood dysfunction",
+      "description": {
+        "id": "vc-sd-2",
+        "text": "Slowed processing speed, impaired executive planning, apathy, emotional lability (pseudobulbar affect), and vascular depression.",
+        "evidence": "established",
+        "sourceIds": [
+          "duus-neuroanatomy"
+        ],
+        "lastReviewed": "2027-01-01"
+      },
+      "circuitIds": [
+        "vc-frontosub"
+      ],
+      "brainFindingIds": [
+        "vc-bf-putamen",
+        "vc-bf-pca"
+      ]
+    }
+  ],
+  "brainFindings": [
+    {
+      "id": "vc-bf-mca",
+      "where": {
+        "atlasLabels": [
+          "Middle cerebral artery (M1-segment)"
+        ],
+        "precision": "exact"
+      },
+      "finding": "other",
+      "stage": "any",
+      "claim": {
+        "id": "vc-bf-mca-c",
+        "text": "Most common site of large-vessel ischemic stroke, compromising lateral frontal/parietal/temporal cortex and lenticulostriate perforators.",
+        "evidence": "established",
+        "sourceIds": [
+          "gray-anatomy-42",
+          "duus-neuroanatomy"
+        ],
+        "lastReviewed": "2027-01-01"
+      }
+    },
+    {
+      "id": "vc-bf-precentral",
+      "where": {
+        "atlasLabels": [
+          "Precentral gyrus"
+        ],
+        "precision": "exact"
+      },
+      "finding": "other",
+      "stage": "any",
+      "claim": {
+        "id": "vc-bf-pre-c",
+        "text": "Infarction of lateral precentral strip produces contralateral face/arm UMN paresis; medial paracentral (ACA) affects leg/foot.",
+        "evidence": "established",
+        "sourceIds": [
+          "gray-anatomy-42"
+        ],
+        "lastReviewed": "2027-01-01"
+      }
+    },
+    {
+      "id": "vc-bf-stg",
+      "where": {
+        "atlasLabels": [
+          "Superior temporal gyrus (Lateral part)"
+        ],
+        "precision": "exact"
+      },
+      "finding": "other",
+      "stage": "any",
+      "claim": {
+        "id": "vc-bf-stg-c",
+        "text": "Dominant MCA inferior-division stroke causes Wernicke fluent aphasia with impaired comprehension.",
+        "evidence": "established",
+        "sourceIds": [
+          "duus-neuroanatomy"
+        ],
+        "lastReviewed": "2027-01-01"
+      }
+    },
+    {
+      "id": "vc-bf-calc",
+      "where": {
+        "atlasLabels": [
+          "Calcarine sulcus"
+        ],
+        "precision": "exact"
+      },
+      "finding": "other",
+      "stage": "any",
+      "claim": {
+        "id": "vc-bf-calc-c",
+        "text": "Unilateral PCA occlusion produces contralateral homonymous hemianopia with macular sparing due to dual MCA/PCA pole perfusion.",
+        "evidence": "established",
+        "sourceIds": [
+          "gray-anatomy-42",
+          "duus-neuroanatomy"
+        ],
+        "lastReviewed": "2027-01-01"
+      }
+    },
+    {
+      "id": "vc-bf-pca",
+      "where": {
+        "atlasLabels": [
+          "Posterior cerebral artery"
+        ],
+        "precision": "exact"
+      },
+      "finding": "other",
+      "stage": "any",
+      "claim": {
+        "id": "vc-bf-pca-c",
+        "text": "PCA supplies occipital cortex, inferior temporal/hippocampal cortex, and thalamoperforators (risk of acute thalamic amnesia/pain).",
+        "evidence": "established",
+        "sourceIds": [
+          "gray-anatomy-42"
+        ],
+        "lastReviewed": "2027-01-01"
+      }
+    },
+    {
+      "id": "vc-bf-putamen",
+      "where": {
+        "atlasLabels": [
+          "Putamen"
+        ],
+        "precision": "exact"
+      },
+      "finding": "other",
+      "stage": "any",
+      "claim": {
+        "id": "vc-bf-put-c",
+        "text": "Classic site of hypertensive lenticulostriate hemorrhage and lacunar infarction disrupting motor/capsule fibres.",
+        "evidence": "established",
+        "sourceIds": [
+          "gray-anatomy-42",
+          "duus-neuroanatomy"
+        ],
+        "lastReviewed": "2027-01-01"
+      }
+    }
+  ],
+  "circuits": [
+    {
+      "id": "vc-frontosub",
+      "name": "Frontosubcortical Vascular Loop",
+      "nodes": [
+        {
+          "atlasLabels": [
+            "Middle frontal gyrus"
+          ],
+          "precision": "proxy"
+        },
+        {
+          "atlasLabels": [
+            "Putamen"
+          ],
+          "precision": "exact"
+        },
+        {
+          "atlasLabels": [
+            "Ventral anterior nucleus"
+          ],
+          "precision": "exact"
+        }
+      ],
+      "edges": [
+        {
+          "from": "Middle frontal gyrus",
+          "to": "Putamen",
+          "type": "excitatory",
+          "transmitter": "glutamate"
+        },
+        {
+          "from": "Putamen",
+          "to": "Ventral anterior nucleus",
+          "type": "inhibitory",
+          "transmitter": "gaba"
+        }
+      ],
+      "function": {
+        "id": "vc-c1",
+        "text": "Deep white-matter ischemia or lacunar infarcts interrupt corticostriatal–thalamocortical throughput, driving executive slowing and vascular depression.",
+        "evidence": "established",
+        "sourceIds": [
+          "duus-neuroanatomy"
+        ],
+        "lastReviewed": "2027-01-01"
+      }
+    }
+  ],
+  "neurochemistry": [
+    {
+      "transmitter": "glutamate",
+      "alteration": "Acute excitotoxic calcium overload during ischemia",
+      "where": [
+        {
+          "atlasLabels": [
+            "Precentral gyrus",
+            "Putamen"
+          ],
+          "precision": "proxy"
+        }
+      ],
+      "claim": {
+        "id": "vc-nc-glu",
+        "text": "Energy failure collapses ionic gradients, releasing massive glutamate and causing necrotic core surrounded by salvageable penumbra.",
+        "evidence": "established",
+        "sourceIds": [
+          "openstax-a-p"
+        ],
+        "lastReviewed": "2027-01-01"
+      }
+    }
+  ],
+  "genetics": {
+    "geneSymbols": [
+      "BDNF"
+    ],
+    "architecture": [
+      {
+        "id": "vc-gen-1",
+        "text": "Most cerebrovascular risk is modifiable/polygenic (hypertension, diabetes, atrial fibrillation, smoking); rare monogenic forms include CADASIL (NOTCH3, not yet indexed in genes.json).",
+        "evidence": "established",
+        "sourceIds": [
+          "gnomad-browser",
+          "duus-neuroanatomy"
+        ],
+        "lastReviewed": "2027-01-01"
+      }
+    ]
+  },
+  "biomarkers": [
+    {
+      "name": "Diffusion-weighted MRI (DWI) & FLAIR",
+      "finding": {
+        "id": "vc-bm-1",
+        "text": "DWI detects cytotoxic edema within minutes; FLAIR white-matter hyperintensities (Fazekas grading) quantify chronic small-vessel burden.",
+        "evidence": "established",
+        "sourceIds": [
+          "duus-neuroanatomy"
+        ],
+        "lastReviewed": "2027-01-01"
+      }
+    },
+    {
+      "name": "Non-contrast CT head",
+      "finding": {
+        "id": "vc-bm-2",
+        "text": "First-line acute emergency scan to exclude intracranial hemorrhage before thrombolysis/reperfusion decisions.",
+        "evidence": "established",
+        "sourceIds": [
+          "gray-anatomy-42"
+        ],
+        "lastReviewed": "2027-01-01"
+      }
+    }
+  ],
+  "neuropathology": [
+    {
+      "id": "vc-np-1",
+      "text": "Large-vessel thromboembolism causes territorial wedge-shaped liquefaction necrosis; chronic hypertension causes arteriolosclerosis/lipohyalinosis, lacunes, and Charcot–Bouchard microaneurysms.",
+      "evidence": "established",
+      "sourceIds": [
+        "gray-anatomy-42",
+        "duus-neuroanatomy"
+      ],
+      "lastReviewed": "2027-01-01"
+    },
+    {
+      "id": "vc-np-2",
+      "text": "Watershed infarcts occur along ACA–MCA and MCA–PCA borderzones during severe systemic hypotension.",
+      "evidence": "established",
+      "sourceIds": [
+        "duus-neuroanatomy"
+      ],
+      "lastReviewed": "2027-01-01"
+    }
+  ],
+  "coursePrognosis": [
+    {
+      "id": "vc-cp-1",
+      "text": "VCI classically shows stepwise deterioration with focal plateaus, unlike the smooth insidious slope typical of AD; post-stroke depression is common and treatable.",
+      "evidence": "established",
+      "sourceIds": [
+        "duus-neuroanatomy",
+        "canmat-depression-2023"
+      ],
+      "lastReviewed": "2027-01-01"
+    }
+  ],
+  "differentials": [
+    {
+      "id": "diff-ad",
+      "name": "Alzheimer's Disease",
+      "keyDistinction": "Insidious memory-first decline with medial temporal atrophy and absent acute focal vascular steps.",
+      "linkedId": "alzheimers-dementia",
+      "linkedType": "disorder"
+    },
+    {
+      "id": "diff-mdd",
+      "name": "Post-stroke / Major Depression",
+      "keyDistinction": "Treatable affective syndrome occurring after stroke; may mimic or worsen executive cognitive deficits.",
+      "linkedId": "mdd",
+      "linkedType": "disorder"
+    },
+    {
+      "id": "diff-tumour",
+      "name": "Intracranial Space-Occupying Lesion",
+      "keyDistinction": "Subacute progressive deficit with mass effect/edema rather than abrupt territorial onset."
+    }
+  ],
+  "treatments": [],
+  "pathway": [
+    {
+      "step": "Acute emergency stabilization",
+      "options": [
+        "Non-contrast CT",
+        "BP/glucose management",
+        "Stroke-unit reperfusion pathway"
+      ],
+      "claim": {
+        "id": "vc-pw-1",
+        "text": "Follow institutional acute stroke protocols: rapid CT to exclude hemorrhage, time-critical reperfusion assessment, and airway/hemodynamic stabilization.",
+        "evidence": "established",
+        "sourceIds": [
+          "openstax-a-p"
+        ],
+        "lastReviewed": "2027-01-01"
+      }
+    },
+    {
+      "step": "Secondary vascular prevention & rehab",
+      "options": [
+        "Antihypertensives",
+        "Antiplatelets/anticoagulants per etiology",
+        "Statins",
+        "Rehab & depression screening"
+      ],
+      "claim": {
+        "id": "vc-pw-2",
+        "text": "Controlling hypertension and vascular risk factors is the strongest intervention to slow vascular cognitive impairment progression.",
+        "evidence": "established",
+        "sourceIds": [
+          "canmat-depression-2023"
+        ],
+        "lastReviewed": "2027-01-01"
+      }
+    }
+  ],
+  "tour": [
+    {
+      "title": "Middle cerebral artery (M1)",
+      "text": "Supplies lateral cortex and deep lenticulostriate perforators — most common ischemic stroke site.",
+      "lens": "brainFindings",
+      "camera": "side",
+      "focusAtlasLabels": [
+        "Middle cerebral artery (M1-segment)"
+      ]
+    },
+    {
+      "title": "Precentral motor strip",
+      "text": "Face/arm (MCA) vs leg/foot (ACA) localization of UMN weakness.",
+      "lens": "brainFindings",
+      "camera": "side",
+      "focusAtlasLabels": [
+        "Precentral gyrus"
+      ]
+    },
+    {
+      "title": "Wernicke superior temporal gyrus",
+      "text": "Dominant MCA inferior-division infarct produces fluent receptive aphasia.",
+      "lens": "brainFindings",
+      "camera": "side",
+      "focusAtlasLabels": [
+        "Superior temporal gyrus (Lateral part)"
+      ]
+    },
+    {
+      "title": "Putamen & lenticulostriate zone",
+      "text": "Most frequent site of hypertensive intracerebral hemorrhage and lacunar strokes.",
+      "lens": "brainFindings",
+      "camera": "front",
+      "focusAtlasLabels": [
+        "Putamen"
+      ]
+    },
+    {
+      "title": "Posterior cerebral artery",
+      "text": "Supplies occipital visual cortex and deep thalamic nuclei.",
+      "lens": "brainFindings",
+      "camera": "side",
+      "focusAtlasLabels": [
+        "Posterior cerebral artery"
+      ]
+    },
+    {
+      "title": "Calcarine visual cortex",
+      "text": "Unilateral PCA stroke causes homonymous hemianopia with macular sparing.",
+      "lens": "brainFindings",
+      "camera": "side",
+      "focusAtlasLabels": [
+        "Calcarine sulcus"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "vc-q1",
+      "topic": "Territories",
+      "question": "Occlusion of which artery classically causes contralateral leg weakness and abulia?",
+      "choices": [
+        "MCA superior division",
+        "Anterior cerebral artery (ACA)",
+        "PCA",
+        "PICA"
+      ],
+      "answer": 1,
+      "explanation": "ACA supplies the medial frontal paracentral leg strip and medial PFC.",
+      "sourceIds": [
+        "duus-neuroanatomy",
+        "gray-anatomy-42"
+      ]
+    },
+    {
+      "id": "vc-q2",
+      "topic": "Territories",
+      "question": "MCA superior-division stroke on the dominant side produces?",
+      "choices": [
+        "Wernicke aphasia",
+        "Broca non-fluent aphasia + face/arm weakness",
+        "Cortical blindness",
+        "Wallenberg syndrome"
+      ],
+      "answer": 1,
+      "explanation": "Superior division supplies Broca area and lateral face/arm motor cortex.",
+      "sourceIds": [
+        "duus-neuroanatomy",
+        "gray-anatomy-42"
+      ]
+    },
+    {
+      "id": "vc-q3",
+      "topic": "Territories",
+      "question": "Unilateral PCA occlusion causes contralateral homonymous hemianopia with?",
+      "choices": [
+        "Optic disc edema",
+        "Macular sparing",
+        "Central scotoma only",
+        "Bitemporal hemianopia"
+      ],
+      "answer": 1,
+      "explanation": "Dual MCA/PCA collateral supply spares the occipital pole/macula.",
+      "sourceIds": [
+        "duus-neuroanatomy",
+        "gray-anatomy-42"
+      ]
+    },
+    {
+      "id": "vc-q4",
+      "topic": "Pathology",
+      "question": "Which structure is the single most common site of hypertensive intracerebral hemorrhage?",
+      "choices": [
+        "Putamen",
+        "Corpus callosum",
+        "Pineal gland",
+        "Lateral ventricle"
+      ],
+      "answer": 0,
+      "explanation": "Lenticulostriate perforators supplying the putamen rupture most frequently.",
+      "sourceIds": [
+        "duus-neuroanatomy",
+        "gray-anatomy-42"
+      ]
+    },
+    {
+      "id": "vc-q5",
+      "topic": "Clinical",
+      "question": "Which longitudinal pattern distinguishes classic vascular dementia from Alzheimer disease?",
+      "choices": [
+        "Smooth linear slope",
+        "Stepwise deterioration with focal plateaus",
+        "Pure morning improvement",
+        "Complete reversal within 1 week"
+      ],
+      "answer": 1,
+      "explanation": "Accumulated infarcts create stepwise declines alongside focal signs.",
+      "sourceIds": [
+        "duus-neuroanatomy",
+        "gray-anatomy-42"
+      ]
+    },
+    {
+      "id": "vc-q6",
+      "topic": "Imaging",
+      "question": "What is the mandatory first-line acute imaging study before stroke thrombolysis?",
+      "choices": [
+        "FDG-PET",
+        "Non-contrast CT head",
+        "DaTscan",
+        "EEG"
+      ],
+      "answer": 1,
+      "explanation": "Non-contrast CT rapidly rules out hemorrhage.",
+      "sourceIds": [
+        "duus-neuroanatomy",
+        "gray-anatomy-42"
+      ]
+    },
+    {
+      "id": "vc-q7",
+      "topic": "Imaging",
+      "question": "Which MRI sequence shows acute cytotoxic edema within minutes of ischemia?",
+      "choices": [
+        "Diffusion-weighted imaging (DWI)",
+        "T1 alone",
+        "SWI alone",
+        "X-ray"
+      ],
+      "answer": 0,
+      "explanation": "Restricted diffusion highlights acute ischemic core within minutes.",
+      "sourceIds": [
+        "duus-neuroanatomy",
+        "gray-anatomy-42"
+      ]
+    },
+    {
+      "id": "vc-q8",
+      "topic": "Brainstem",
+      "question": "Crossing deficits (ipsilateral cranial nerve + contralateral body) localize to?",
+      "choices": [
+        "Cerebral cortex",
+        "Brainstem",
+        "Basal ganglia",
+        "Peripheral nerve"
+      ],
+      "answer": 1,
+      "explanation": "Cranial nerve nuclei lie ipsilaterally while long tracts cross lower/higher.",
+      "sourceIds": [
+        "duus-neuroanatomy",
+        "gray-anatomy-42"
+      ]
+    },
+    {
+      "id": "vc-q9",
+      "topic": "Pathology",
+      "question": "Hypotension classically produces infarcts in which zones?",
+      "choices": [
+        "Watershed borderzones (ACA–MCA, MCA–PCA)",
+        "Calcarine fissure alone",
+        "Dural venous sinuses",
+        "Cerebellar tonsils"
+      ],
+      "answer": 0,
+      "explanation": "Distal overlapping arterial end-zones fail first during low perfusion.",
+      "sourceIds": [
+        "duus-neuroanatomy",
+        "gray-anatomy-42"
+      ]
+    },
+    {
+      "id": "vc-q10",
+      "topic": "Pathology",
+      "question": "Lipohyalinosis and Charcot–Bouchard microaneurysms result primarily from?",
+      "choices": [
+        "Chronic hypertension",
+        "Vitamin B12 deficiency",
+        "Multiple sclerosis",
+        "Huntingtin repeat"
+      ],
+      "answer": 0,
+      "explanation": "Sustained hypertension damages small deep penetrating arterioles.",
+      "sourceIds": [
+        "duus-neuroanatomy",
+        "gray-anatomy-42"
+      ]
+    },
+    {
+      "id": "vc-q11",
+      "topic": "Circuitry",
+      "question": "Disruption of which loop drives slowed processing speed and apathy in subcortical VCI?",
+      "choices": [
+        "Frontosubcortical (CSTC) loops",
+        "Retinohypothalamic tract",
+        "Acoustic reflex",
+        "Vestibulospinal tract"
+      ],
+      "answer": 0,
+      "explanation": "White-matter lesions disconnect DLPFC/ACC from striatum and thalamus.",
+      "sourceIds": [
+        "duus-neuroanatomy",
+        "gray-anatomy-42"
+      ]
+    },
+    {
+      "id": "vc-q12",
+      "topic": "Psychiatry",
+      "question": "Which psychiatric complication frequently follows left frontal/basal ganglia stroke?",
+      "choices": [
+        "Post-stroke depression",
+        "Acute mania always",
+        "Narcolepsy",
+        "Bulimia"
+      ],
+      "answer": 0,
+      "explanation": "Post-stroke depression impairs rehab recovery and should be screened routinely.",
+      "sourceIds": [
+        "duus-neuroanatomy",
+        "gray-anatomy-42"
+      ]
+    },
+    {
+      "id": "vc-q13",
+      "topic": "Territories",
+      "question": "Dominant MCA inferior-division stroke causes?",
+      "choices": [
+        "Broca aphasia",
+        "Wernicke fluent aphasia",
+        "Pure leg paresis",
+        "Vertical gaze palsy"
+      ],
+      "answer": 1,
+      "explanation": "Inferior division perfuses superior temporal Wernicke area.",
+      "sourceIds": [
+        "duus-neuroanatomy",
+        "gray-anatomy-42"
+      ]
+    },
+    {
+      "id": "vc-q14",
+      "topic": "Prevention",
+      "question": "Which modifiable risk factor gives the largest reduction in recurrent stroke and VCI?",
+      "choices": [
+        "Hypertension control",
+        "High-dose caffeine",
+        "Bed rest alone",
+        "High sodium diet"
+      ],
+      "answer": 0,
+      "explanation": "Blood pressure control strongly lowers both ischemic and hemorrhagic stroke risk.",
+      "sourceIds": [
+        "duus-neuroanatomy",
+        "gray-anatomy-42"
+      ]
+    },
+    {
+      "id": "vc-q15",
+      "topic": "Neurochemistry",
+      "question": "Acute neuronal death in the ischemic core is triggered primarily by?",
+      "choices": [
+        "Glutamate excitotoxicity & calcium overload",
+        "Excess melatonin",
+        "Histamine blockade",
+        "Serotonin depletion"
+      ],
+      "answer": 0,
+      "explanation": "ATP depletion triggers massive glutamate release and Ca2+-mediated cell injury.",
+      "sourceIds": [
+        "duus-neuroanatomy",
+        "gray-anatomy-42"
+      ]
+    }
+  ],
+  "related": [
+    "alzheimers-dementia",
+    "parkinsons-disease",
+    "mdd"
+  ]
+}

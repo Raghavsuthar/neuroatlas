@@ -656,8 +656,12 @@ export function createClinicalLayer({
         ptsd: 'ptsd',
         adhd: 'adhd',
         social_anxiety: 'sad',
+        parkinsonism: 'parkinsons-disease',
+        insomnia: 'insomnia-sleep-disorders',
+        aud: 'alcohol-use-disorder',
+        bpd: 'borderline-personality-disorder',
       };
-      const deepDisorderId = disorderMap[item.id] || null;
+      const deepDisorderId = item.linkedDisorderId || disorderMap[item.id] || null;
       const sourcesHtml = (item.sources || [])
         .map((s) => `<li><a href="${escHtml(s.url)}" target="_blank" rel="noopener noreferrer">${escHtml(s.name)}</a></li>`)
         .join('');

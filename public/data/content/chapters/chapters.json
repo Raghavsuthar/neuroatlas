@@ -1,0 +1,1324 @@
+{
+  "version": "1.0.0",
+  "lastReviewed": "2027-01-01",
+  "_note": "Generated deterministically by scripts/build-chapters.mjs. Every one of the 236 content structures belongs to exactly one primary chapter (zero orphans, zero duplicates). Note: disorderIds are initial build-time index snapshots; the UI also derives disorders dynamically from loaded brainFindings.",
+  "chapters": [
+    {
+      "id": "foundations-neuron",
+      "number": 0,
+      "title": "Foundations & Cellular Neuroanatomy",
+      "icon": "⚛️",
+      "color": "#57534e",
+      "kind": "foundations",
+      "lobeRegion": null,
+      "oneLiner": "From cortical layers, pyramidal neurons, and synapses down to membrane channels and ion flow.",
+      "overviewClaim": {
+        "id": "ch0-ov",
+        "text": "Clinical localization relies on understanding how cortical cytoarchitecture (six-layer neocortex vs three-layer allocortex), glial support, action-potential propagation, and chemical neurotransmission assemble into large-scale brain networks.",
+        "evidence": "anatomy-textbook",
+        "sourceIds": [
+          "openstax-a-p",
+          "duus-neuroanatomy"
+        ],
+        "lastReviewed": "2027-01-01"
+      },
+      "structureIds": [],
+      "crossRefStructureIds": [],
+      "atlasLabels": [],
+      "functionSystemIds": [
+        "other",
+        "tracts"
+      ],
+      "circuitIds": [
+        "cstc_loop",
+        "papez_circuit"
+      ],
+      "disorderIds": [],
+      "tractIds": [],
+      "vascularNote": {
+        "id": "ch0-vasc",
+        "text": "The brain consumes roughly 20% of resting cardiac output and oxygen despite representing ~2% of body mass, making neurons exquisitely vulnerable to hypoperfusion within minutes.",
+        "evidence": "anatomy-textbook",
+        "sourceIds": [
+          "openstax-a-p"
+        ],
+        "lastReviewed": "2027-01-01"
+      },
+      "camera": "reset",
+      "tourRef": "scale-lab"
+    },
+    {
+      "id": "frontal-lobe",
+      "number": 1,
+      "title": "Frontal Lobe",
+      "icon": "🧭",
+      "color": "#d97941",
+      "kind": "region",
+      "lobeRegion": "Frontal lobe",
+      "oneLiner": "Motor execution, speech production (Broca), working memory, executive gating, and orbitofrontal value.",
+      "overviewClaim": {
+        "id": "ch1-ov",
+        "text": "The frontal lobe encompasses primary motor (BA 4), premotor/SMA (BA 6), frontal eye fields (BA 8), dorsolateral prefrontal (BA 9/46), Broca area (BA 44/45), and orbitofrontal/frontopolar cortex (BA 10–11, 47). It drives voluntary action, language output, cognitive control, and reward-guided inhibition.",
+        "evidence": "anatomy-textbook",
+        "sourceIds": [
+          "gray-anatomy-42",
+          "duus-neuroanatomy",
+          "openstax-a-p"
+        ],
+        "lastReviewed": "2027-01-01"
+      },
+      "structureIds": [
+        "central-sulcus",
+        "inferior-frontal-gyrus-opercular",
+        "inferior-frontal-gyrus-triangular",
+        "inferior-frontal-sulcus",
+        "lat-fis-ant-horizont",
+        "lat-fis-ant-vertical",
+        "middle-frontal-gyrus",
+        "olfactory-sulcus",
+        "orbital-gyri",
+        "orbital-gyri-frontomarginal",
+        "orbital-part-inferior-frontal-gyrus",
+        "orbital-sulci",
+        "paracentral-gyrus-sulcus",
+        "paracentral-sulcus",
+        "precentral-gyrus",
+        "precentral-sulcus-inferior",
+        "precentral-sulcus-superior",
+        "straight-gyrus",
+        "superior-frontal-gyrus",
+        "superior-frontal-sulcus",
+        "transverse-frontopolar-gyrus-sulcus"
+      ],
+      "crossRefStructureIds": [
+        "corpus-callosum",
+        "anterior-cerebral-artery"
+      ],
+      "atlasLabels": [
+        "Central sulcus",
+        "Inferior frontal sulcus",
+        "Lat Fis-ant-Horizont",
+        "Lat Fis-ant-Vertical",
+        "Middle frontal gyrus",
+        "Olfactory sulcus",
+        "Opercular part of inferior frontal gyrus",
+        "Orbital gyri",
+        "Orbital gyri (Frontomarginal gyrus and sulcus)",
+        "Orbital part of inferior frontal gyrus",
+        "Orbital sulci (H-shaped orbital sulci)",
+        "Orbital sulci (Lateral Orbital sulcus)",
+        "Paracentral gyrus and sulcus",
+        "Paracentral sulcus",
+        "Precentral gyrus",
+        "Precentral sulcus (Superior part)",
+        "Precentral sulcus (inferior part)",
+        "Straight gyrus (Gyrus rectus)",
+        "Superior frontal gyrus",
+        "Superior frontal sulcus",
+        "Transverse frontopolar gyrus and sulcus",
+        "Triangular part of inferior frontal gyrus"
+      ],
+      "functionSystemIds": [
+        "motor",
+        "executive",
+        "language"
+      ],
+      "circuitIds": [
+        "cstc_loop",
+        "mesocortical_pathway",
+        "frontolimbic_circuit",
+        "central_executive_network",
+        "cerebello_thalamo_cortical"
+      ],
+      "disorderIds": [
+        "schizophrenia",
+        "mdd",
+        "bipolar-1",
+        "bipolar-2",
+        "gad",
+        "sad",
+        "ocd",
+        "adhd",
+        "asd",
+        "parkinsons-disease",
+        "vascular-cognitive-stroke"
+      ],
+      "tractIds": [
+        "superior-longitudinal-fasciculus-i",
+        "superior-longitudinal-fasciculus-ii",
+        "uncinate-fasciculus",
+        "corpus-callosum"
+      ],
+      "vascularNote": {
+        "id": "ch1-vasc",
+        "text": "ACA supplies medial frontal cortex (leg/foot motor strip, SMA, medial PFC); MCA superior division supplies lateral frontal cortex (face/arm motor strip, DLPFC, Broca area).",
+        "evidence": "anatomy-textbook",
+        "sourceIds": [
+          "gray-anatomy-42",
+          "duus-neuroanatomy"
+        ],
+        "lastReviewed": "2027-01-01"
+      },
+      "camera": "lateral",
+      "tourRef": null
+    },
+    {
+      "id": "parietal-lobe",
+      "number": 2,
+      "title": "Parietal Lobe",
+      "icon": "✋",
+      "color": "#4a90c9",
+      "kind": "region",
+      "lobeRegion": "Parietal lobe",
+      "oneLiner": "Somatosensory perception, body schema, visuospatial attention, calculation, and phonological integration.",
+      "overviewClaim": {
+        "id": "ch2-ov",
+        "text": "Posterior to the central sulcus, the parietal lobe houses primary somatosensory cortex (BA 3,1,2), superior parietal visuospatial association (BA 5/7), precuneus (core DMN hub), supramarginal gyrus (BA 40), and angular gyrus (BA 39).",
+        "evidence": "anatomy-textbook",
+        "sourceIds": [
+          "gray-anatomy-42",
+          "duus-neuroanatomy",
+          "openstax-a-p"
+        ],
+        "lastReviewed": "2027-01-01"
+      },
+      "structureIds": [
+        "angular-gyrus",
+        "intraparietal-sulcus",
+        "lat-fis-post",
+        "parieto-occipital-sulcus",
+        "postcentral-gyrus",
+        "postcentral-sulcus",
+        "precuneus",
+        "subparietal-sulcus",
+        "sulcus-interm-prim-Jensen",
+        "superior-parietal-lobule",
+        "supramarginal-gyrus"
+      ],
+      "crossRefStructureIds": [
+        "central-sulcus"
+      ],
+      "atlasLabels": [
+        "Angular gyrus",
+        "Intraparietal sulcus",
+        "Lat Fis-post",
+        "Parieto-occipital sulcus",
+        "Postcentral gyrus",
+        "Postcentral sulcus",
+        "Precuneus",
+        "Subparietal sulcus",
+        "Sulcus interm prim-Jensen",
+        "Superior parietal lobule",
+        "Supramarginal gyrus"
+      ],
+      "functionSystemIds": [
+        "somatosensory",
+        "language",
+        "executive"
+      ],
+      "circuitIds": [
+        "default_mode_network",
+        "central_executive_network"
+      ],
+      "disorderIds": [
+        "mdd",
+        "bipolar-1",
+        "bipolar-2",
+        "gad",
+        "sad",
+        "ocd",
+        "adhd",
+        "alzheimers-dementia"
+      ],
+      "tractIds": [
+        "superior-longitudinal-fasciculus-i",
+        "superior-longitudinal-fasciculus-ii"
+      ],
+      "vascularNote": {
+        "id": "ch2-vasc",
+        "text": "ACA supplies the medial paracentral leg strip and precuneus; MCA supplies the lateral postcentral gyrus (face/arm) and inferior parietal lobule (angular/supramarginal gyri).",
+        "evidence": "anatomy-textbook",
+        "sourceIds": [
+          "gray-anatomy-42",
+          "duus-neuroanatomy"
+        ],
+        "lastReviewed": "2027-01-01"
+      },
+      "camera": "dorsal",
+      "tourRef": null
+    },
+    {
+      "id": "temporal-lobe",
+      "number": 3,
+      "title": "Temporal Lobe",
+      "icon": "👂",
+      "color": "#2cb67d",
+      "kind": "region",
+      "lobeRegion": "Temporal lobe",
+      "oneLiner": "Primary audition (Heschl), language comprehension (Wernicke), semantic memory, and ventral visual object recognition.",
+      "overviewClaim": {
+        "id": "ch3-ov",
+        "text": "Lying inferior to the Sylvian fissure, the temporal lobe integrates primary auditory cortex (BA 41/42), Wernicke area (dominant posterior BA 22), middle/inferior temporal semantic and ventral-stream object cortex (BA 20/21/37), and the temporal pole (BA 38).",
+        "evidence": "anatomy-textbook",
+        "sourceIds": [
+          "gray-anatomy-42",
+          "duus-neuroanatomy",
+          "openstax-a-p"
+        ],
+        "lastReviewed": "2027-01-01"
+      },
+      "structureIds": [
+        "collateral-sulcus",
+        "inferior-temporal-gyrus",
+        "inferior-temporal-sulcus",
+        "lateral-occipitotemporal-gyrus",
+        "lateral-sulcus-sylvian",
+        "medial-occipitotemporal-gyrus",
+        "middle-temporal-gyrus",
+        "occipitotemporal-sulcus-lateral",
+        "posterior-transverse-collateral-sulcus",
+        "superior-temporal-gyrus",
+        "superior-temporal-sulcus",
+        "temporal-plane",
+        "temporal-pole",
+        "transverse-temporal-gyri"
+      ],
+      "crossRefStructureIds": [
+        "hippocampus",
+        "amygdala"
+      ],
+      "atlasLabels": [
+        "Collateral sulcus",
+        "Inferior temporal gyrus",
+        "Inferior temporal sulcus",
+        "Lateral occipitotemporal gyrus",
+        "Medial occipitotemporal gyrus (Parahippocampal)",
+        "Middle temporal gyrus",
+        "Occipitotemporal sulcus (Lateral part)",
+        "Posterior transverse collateral sulcus",
+        "Superior temporal gyrus (Lateral part)",
+        "Superior temporal sulcus",
+        "Temporal plane",
+        "Temporal pole",
+        "Transverse temporal gyri"
+      ],
+      "functionSystemIds": [
+        "audition",
+        "language",
+        "memory",
+        "vision"
+      ],
+      "circuitIds": [
+        "mesolimbic_pathway",
+        "default_mode_network",
+        "fear_extinction_circuit"
+      ],
+      "disorderIds": [
+        "schizophrenia",
+        "mdd",
+        "bipolar-1",
+        "bipolar-2",
+        "gad",
+        "sad",
+        "adhd",
+        "asd",
+        "alzheimers-dementia",
+        "vascular-cognitive-stroke"
+      ],
+      "tractIds": [
+        "uncinate-fasciculus"
+      ],
+      "vascularNote": {
+        "id": "ch3-vasc",
+        "text": "MCA inferior division supplies lateral superior and middle temporal gyri (including Wernicke area); PCA supplies the inferior/medial occipitotemporal (fusiform/parahippocampal) surface.",
+        "evidence": "anatomy-textbook",
+        "sourceIds": [
+          "gray-anatomy-42",
+          "duus-neuroanatomy"
+        ],
+        "lastReviewed": "2027-01-01"
+      },
+      "camera": "lateral",
+      "tourRef": null
+    },
+    {
+      "id": "occipital-visual",
+      "number": 4,
+      "title": "Occipital Lobe & Visual System",
+      "icon": "👁️",
+      "color": "#9a6ac9",
+      "kind": "region",
+      "lobeRegion": "Occipital lobe",
+      "oneLiner": "Retinotopic primary visual cortex (V1/BA 17), extrastriate colour/motion streams, and cortical visual syndromes.",
+      "overviewClaim": {
+        "id": "ch4-ov",
+        "text": "The occipital lobe centers on striate cortex (V1, BA 17) buried along the calcarine sulcus banks, surrounded by prestriate V2 (BA 18) and visual association areas V3/V4/V5 (BA 19) feeding dorsal (\"where/action\") and ventral (\"what/recognition\") streams.",
+        "evidence": "anatomy-textbook",
+        "sourceIds": [
+          "gray-anatomy-42",
+          "duus-neuroanatomy",
+          "openstax-a-p"
+        ],
+        "lastReviewed": "2027-01-01"
+      },
+      "structureIds": [
+        "anterior-occipital-sulcus",
+        "calcarine-sulcus",
+        "cuneus",
+        "inferior-occipital-gyrus-sulcus",
+        "lateral-occipital-gyrus",
+        "lingual-gyrus",
+        "lunate-sulcus",
+        "occipital-pole",
+        "superior-occipital-gyri",
+        "transverse-occipital-sulcus"
+      ],
+      "crossRefStructureIds": [
+        "parieto-occipital-sulcus",
+        "posterior-cerebral-artery"
+      ],
+      "atlasLabels": [
+        "Anterior occipital sulcus",
+        "Calcarine sulcus",
+        "Cuneus",
+        "Inferior occipital gyrus and sulcus",
+        "Lateral occipital gyrus (Middle occipital gyrus)",
+        "Lingual gyrus",
+        "Lunate sulcus",
+        "Occipital pole",
+        "Superior occipital gyri",
+        "Transverse occipital sulcus"
+      ],
+      "functionSystemIds": [
+        "vision"
+      ],
+      "circuitIds": [],
+      "disorderIds": [
+        "mdd",
+        "sad",
+        "ocd",
+        "vascular-cognitive-stroke"
+      ],
+      "tractIds": [],
+      "vascularNote": {
+        "id": "ch4-vasc",
+        "text": "PCA (calcarine branch) supplies V1 and cuneus/lingual cortex; dual MCA/PCA watershed perfusion at the occipital pole classically explains macular sparing in PCA stroke.",
+        "evidence": "anatomy-textbook",
+        "sourceIds": [
+          "gray-anatomy-42",
+          "duus-neuroanatomy"
+        ],
+        "lastReviewed": "2027-01-01"
+      },
+      "camera": "posterior",
+      "tourRef": null
+    },
+    {
+      "id": "limbic-cingulate",
+      "number": 5,
+      "title": "Limbic Lobe, Cingulate & Hippocampus",
+      "icon": "💛",
+      "color": "#e0b341",
+      "kind": "region",
+      "lobeRegion": "Limbic lobe",
+      "oneLiner": "Conflict monitoring (dACC), affective valuation (sgACC/PCC), Papez loop, and episodic memory consolidation.",
+      "overviewClaim": {
+        "id": "ch5-ov",
+        "text": "The medial limbic ring links anterior/dorsal cingulate (BA 24/25/32), posterior cingulate (BA 23/31), and the hippocampal formation (three-layer allocortex) into core emotion-regulation, salience, default-mode, and declarative memory circuits.",
+        "evidence": "anatomy-textbook",
+        "sourceIds": [
+          "gray-anatomy-42",
+          "duus-neuroanatomy",
+          "paxinos-human-brain-atlas"
+        ],
+        "lastReviewed": "2027-01-01"
+      },
+      "structureIds": [
+        "cingulate-gyrus-anterior",
+        "cingulate-gyrus-posterior",
+        "cingulate-gyrus-posteroventral",
+        "cingulate-posterodorsal",
+        "cingulate-sulcus-marginal",
+        "hippocampus"
+      ],
+      "crossRefStructureIds": [
+        "amygdala",
+        "septal-nuclei",
+        "habenula",
+        "fornix",
+        "mamillary-body",
+        "collateral-sulcus"
+      ],
+      "atlasLabels": [
+        "Cingulate gyrus (Posteroventral part)",
+        "Cingulate gyrus and sulcus (Middle anterior part)",
+        "Cingulate gyrus and sulcus (Middle posterior part)",
+        "Cingulate gyrus and sulcus (Posterior dorsal part)",
+        "Cingulate sulcus (Marginal part)",
+        "Hippocampus"
+      ],
+      "functionSystemIds": [
+        "emotion",
+        "memory"
+      ],
+      "circuitIds": [
+        "papez_circuit",
+        "frontolimbic_circuit",
+        "fear_extinction_circuit",
+        "hpa_axis",
+        "default_mode_network",
+        "salience_network"
+      ],
+      "disorderIds": [
+        "schizophrenia",
+        "mdd",
+        "bipolar-1",
+        "bipolar-2",
+        "gad",
+        "panic",
+        "sad",
+        "ptsd",
+        "adhd",
+        "alzheimers-dementia",
+        "epilepsy"
+      ],
+      "tractIds": [
+        "fornix"
+      ],
+      "vascularNote": {
+        "id": "ch5-vasc",
+        "text": "ACA pericallosal and callosomarginal branches supply cingulate cortex; PCA and anterior choroidal branches supply the hippocampal formation (CA1 Sommer sector is uniquely hypoxia-sensitive).",
+        "evidence": "anatomy-textbook",
+        "sourceIds": [
+          "gray-anatomy-42",
+          "duus-neuroanatomy"
+        ],
+        "lastReviewed": "2027-01-01"
+      },
+      "camera": "medial",
+      "tourRef": null
+    },
+    {
+      "id": "insula",
+      "number": 6,
+      "title": "Insula & Salience Hub",
+      "icon": "🫧",
+      "color": "#14b8a6",
+      "kind": "region",
+      "lobeRegion": "Insula",
+      "oneLiner": "Interoception, visceral pain, taste, disgust, craving, and switching between default-mode and executive networks.",
+      "overviewClaim": {
+        "id": "ch6-ov",
+        "text": "Tucked deep inside the lateral (Sylvian) fissure, the insular cortex integrates autonomic, visceral, gustatory, and pain states (via posterior→anterior gradients) and partners with dACC to anchor the Salience Network.",
+        "evidence": "anatomy-textbook",
+        "sourceIds": [
+          "gray-anatomy-42",
+          "duus-neuroanatomy",
+          "paxinos-human-brain-atlas"
+        ],
+        "lastReviewed": "2027-01-01"
+      },
+      "structureIds": [
+        "circular-sulcus-insula",
+        "insula"
+      ],
+      "crossRefStructureIds": [
+        "lateral-sulcus-sylvian",
+        "cingulate-gyrus-anterior"
+      ],
+      "atlasLabels": [
+        "Circular sulcus of insula",
+        "Insula (Subcentral gyrus and ant. and post. sulci)"
+      ],
+      "functionSystemIds": [
+        "emotion",
+        "somatosensory",
+        "arousal"
+      ],
+      "circuitIds": [
+        "salience_network",
+        "serotonergic_raphe_pathway"
+      ],
+      "disorderIds": [
+        "mdd",
+        "gad",
+        "panic",
+        "sad"
+      ],
+      "tractIds": [
+        "uncinate-fasciculus"
+      ],
+      "vascularNote": {
+        "id": "ch6-vasc",
+        "text": "Supplied predominantly by M2 insular branches of the middle cerebral artery traversing the Sylvian fissure.",
+        "evidence": "anatomy-textbook",
+        "sourceIds": [
+          "gray-anatomy-42"
+        ],
+        "lastReviewed": "2027-01-01"
+      },
+      "camera": "lateral",
+      "tourRef": null
+    },
+    {
+      "id": "deep-grey-thalamus",
+      "number": 7,
+      "title": "Basal Ganglia, Amygdala & Diencephalon",
+      "icon": "⚙️",
+      "color": "#0f766e",
+      "kind": "system",
+      "lobeRegion": null,
+      "oneLiner": "Striatum, pallidum, STN, substantia nigra, amygdala, thalamus, hypothalamus, and epithalamus.",
+      "overviewClaim": {
+        "id": "ch7-ov",
+        "text": "Deep subcortical grey nuclei and the diencephalon form the action-selection gate (direct/indirect basal ganglia), threat amplifier (amygdala), cortical sensory/cognitive relay (thalamus), neuroendocrine clock/homeostasis hub (hypothalamus), and anti-reward brake (habenula).",
+        "evidence": "anatomy-textbook",
+        "sourceIds": [
+          "gray-anatomy-42",
+          "duus-neuroanatomy",
+          "paxinos-human-brain-atlas"
+        ],
+        "lastReviewed": "2027-01-01"
+      },
+      "structureIds": [
+        "adenohypophysis",
+        "amygdala",
+        "anterior-hypothalamus",
+        "anterior-nuclei-thalamus",
+        "caudate-nucleus",
+        "globus-pallidus-external",
+        "globus-pallidus-internal",
+        "habenula",
+        "hypothalamus",
+        "intralaminar-lateral-posterior-nuclei",
+        "lateral-geniculate-body",
+        "lateral-hypothalamus",
+        "mamillary-body",
+        "medial-geniculate-body",
+        "mediodorsal-nucleus",
+        "neurohypophysis",
+        "nucleus-accumbens",
+        "optic-chiasm",
+        "pineal-gland",
+        "posterior-hypothalamus",
+        "preoptic-hypothalamus",
+        "pulvinar",
+        "putamen",
+        "septal-nuclei",
+        "substantia-nigra",
+        "subthalamic-nucleus",
+        "thalamus",
+        "tuberal-hypothalamus",
+        "ventral-anterior-nucleus",
+        "ventral-laterodorsal-nucleus",
+        "ventral-lateroventral-nucleus"
+      ],
+      "crossRefStructureIds": [
+        "hippocampus"
+      ],
+      "atlasLabels": [
+        "Adenohypophysis",
+        "Anterior hypothalamus",
+        "Anterior nuclei of thalamus",
+        "Basolateral complex",
+        "Caudate nucleus",
+        "Central nucleus",
+        "Corticomedial group",
+        "Globus pallidus external",
+        "Globus pallidus internal",
+        "Habenula",
+        "Intralaminar and lateral posterior nuclei",
+        "Lateral geniculate body",
+        "Lateral hypothalamus",
+        "Lateral nucleus",
+        "Mamillary body",
+        "Medial geniculate body",
+        "Mediodorsal nucleus",
+        "Neurohypophysis",
+        "Nucleus accumbens",
+        "Optic chiasm",
+        "Pineal gland",
+        "Posterior hypothalamus",
+        "Preoptic hypothalamus",
+        "Pulvinar",
+        "Putamen",
+        "Septal nuclei",
+        "Substantia nigra",
+        "Subthalamic nucleus",
+        "Tuberal hypothalamus",
+        "Ventral anterior nucleus",
+        "Ventral laterodorsal nucleus",
+        "Ventral lateroventral nucleus"
+      ],
+      "functionSystemIds": [
+        "motor",
+        "reward",
+        "emotion",
+        "arousal",
+        "memory"
+      ],
+      "circuitIds": [
+        "cstc_loop",
+        "direct_indirect_basal_ganglia",
+        "nigrostriatal_pathway",
+        "mesolimbic_pathway",
+        "tuberoinfundibular_pathway",
+        "sleep_circadian_pathway",
+        "hpa_axis",
+        "habenula_aversion_pathway"
+      ],
+      "disorderIds": [
+        "schizophrenia",
+        "mdd",
+        "bipolar-1",
+        "bipolar-2",
+        "gad",
+        "panic",
+        "sad",
+        "ptsd",
+        "ocd",
+        "adhd",
+        "asd",
+        "parkinsons-disease",
+        "vascular-cognitive-stroke",
+        "huntingtons-disease",
+        "tourettes-disorder",
+        "insomnia-sleep-disorders",
+        "alcohol-use-disorder",
+        "borderline-personality-disorder"
+      ],
+      "tractIds": [
+        "stria-terminalis",
+        "stria-medullaris-thalami"
+      ],
+      "vascularNote": {
+        "id": "ch7-vasc",
+        "text": "Lenticulostriate (MCA/ACA) perforators supply striatum and internal capsule (hypertensive lacunar/hemorrhagic strokes); thalamoperforators (PCA/PCom) supply thalamus; paramedian/tuberothalamic branches explain acute thalamic amnesia and coma.",
+        "evidence": "anatomy-textbook",
+        "sourceIds": [
+          "gray-anatomy-42",
+          "duus-neuroanatomy"
+        ],
+        "lastReviewed": "2027-01-01"
+      },
+      "camera": "anterior",
+      "tourRef": null
+    },
+    {
+      "id": "brainstem-cranial-nerves",
+      "number": 8,
+      "title": "Brainstem & Cranial Nerves",
+      "icon": "🧬",
+      "color": "#8b5cf6",
+      "kind": "system",
+      "lobeRegion": null,
+      "oneLiner": "Midbrain, pons, medulla, vital autonomic centres, monoamine origins, and cranial nerves I–XII.",
+      "overviewClaim": {
+        "id": "ch8-ov",
+        "text": "The brainstem carries ascending/descending long tracts, houses cranial nerve nuclei III–XII, sustains respiration/circulation/arousal, and contains the monoamine nuclei (SNc, VTA, raphe, locus coeruleus) whose diffuse projections drive psychiatric therapeutics.",
+        "evidence": "anatomy-textbook",
+        "sourceIds": [
+          "gray-anatomy-42",
+          "duus-neuroanatomy",
+          "openstax-a-p"
+        ],
+        "lastReviewed": "2027-01-01"
+      },
+      "structureIds": [
+        "abducens-nerve",
+        "accessory-nerve",
+        "accessory-nucleus-oculomotor",
+        "anterior-division-mandibular",
+        "base-of-peduncle",
+        "buccal-nerve",
+        "facial-nerve",
+        "glossopharyngeal-nerve",
+        "hypoglossal-nerve",
+        "inferior-alveolar-nerve",
+        "inferior-colliculus",
+        "interpeduncular-fossa",
+        "lingual-nerve",
+        "marker-lc",
+        "marker-raphe-drn",
+        "marker-raphe-medial",
+        "marker-vta",
+        "maxillary-nerve",
+        "medulla-oblongata",
+        "meningeal-branch-maxillary",
+        "mental-nerve",
+        "midbrain",
+        "motor-nucleus-facial",
+        "motor-root-trigeminal",
+        "nucleus-abducens",
+        "nucleus-oculomotor",
+        "oculomotor-nerve",
+        "olfactory-nerve",
+        "olive",
+        "ophthalmic-nerve",
+        "optic-nerve",
+        "pons",
+        "posterior-division-mandibular",
+        "pyramid-medulla",
+        "red-nucleus",
+        "sensory-root-trigeminal",
+        "superior-colliculus",
+        "superior-salivatory-nucleus",
+        "trigeminal-nerve",
+        "trochlear-nerve",
+        "vagus-nerve",
+        "vestibular-nuclei",
+        "vestibulocochlear-nerve"
+      ],
+      "crossRefStructureIds": [
+        "basilar-artery",
+        "fourth-ventricle"
+      ],
+      "atlasLabels": [
+        "Abducens nerve (VI)",
+        "Accessory nerve (XI)",
+        "Accessory nucleus of oculomotor nerve",
+        "Anterior division of mandibular nerve",
+        "Base of peduncle",
+        "Buccal nerve",
+        "Facial nerve (VII)",
+        "Hypoglossal nerve (XII)",
+        "Inferior alveolar nerve",
+        "Inferior colliculus",
+        "Interpeduncular fossa",
+        "Lingual nerve",
+        "Maxillary nerve",
+        "Medulla oblongata",
+        "Meningeal branch of maxillary nerve",
+        "Mental nerve",
+        "Midbrain",
+        "Motor nucleus of facial nerve",
+        "Motor root of trigeminal nerve",
+        "Nucleus of abducens nerve",
+        "Nucleus of oculomotor nerve",
+        "Oculomotor nerve (III)",
+        "Olfactory nerve (I)",
+        "Olive",
+        "Ophthalmic nerve",
+        "Optic nerve (II)",
+        "Pons",
+        "Posterior division of mandibular nerve",
+        "Pyramid of medulla oblongata",
+        "Red nucleus",
+        "Sensory root of trigeminal nerve",
+        "Superior colliculus",
+        "Superior salivatory nucleus",
+        "Trigeminal nerve (V)",
+        "Trochlear nerve (IV)",
+        "Vagus nerve (X)",
+        "Vestibular nerve",
+        "Vestibular nuclei"
+      ],
+      "functionSystemIds": [
+        "arousal",
+        "motor",
+        "somatosensory",
+        "audition"
+      ],
+      "circuitIds": [
+        "noradrenergic_lc_pathway",
+        "serotonergic_raphe_pathway",
+        "cerebello_thalamo_cortical"
+      ],
+      "disorderIds": [
+        "panic"
+      ],
+      "tractIds": [],
+      "vascularNote": {
+        "id": "ch8-vasc",
+        "text": "Supplied by vertebrobasilar paramedian, short circumferential, and long circumferential branches (PICA, AICA, SCA). Alternating (\"crossed\") cranial-nerve + contralateral long-tract deficits localize cleanly to brainstem stroke syndromes.",
+        "evidence": "anatomy-textbook",
+        "sourceIds": [
+          "gray-anatomy-42",
+          "duus-neuroanatomy"
+        ],
+        "lastReviewed": "2027-01-01"
+      },
+      "camera": "anterior",
+      "tourRef": null
+    },
+    {
+      "id": "cerebellum",
+      "number": 9,
+      "title": "Cerebellum & Motor/Cognitive Timing",
+      "icon": "🌿",
+      "color": "#b45309",
+      "kind": "system",
+      "lobeRegion": null,
+      "oneLiner": "Deep nuclei, vermis/hemispheres, peduncles, ataxia syndromes, and cognitive dysmetria.",
+      "overviewClaim": {
+        "id": "ch9-ov",
+        "text": "The cerebellum coordinates posture, gaze, motor smoothness, and timing of thought/emotion through Purkinje-cell GABAergic inhibition of deep nuclei and crossed dentatorubrothalamic projections to frontal cortex.",
+        "evidence": "anatomy-textbook",
+        "sourceIds": [
+          "gray-anatomy-42",
+          "duus-neuroanatomy"
+        ],
+        "lastReviewed": "2027-01-01"
+      },
+      "structureIds": [
+        "anterior-quadrangular-lobule",
+        "biventral-lobule",
+        "central-lobule",
+        "cerebellar-hemisphere-cortex",
+        "cerebellar-vermis",
+        "culmen",
+        "declive",
+        "flocculus",
+        "folium-of-vermis",
+        "gracile-lobule",
+        "inferior-cerebellar-peduncle",
+        "inferior-semilunar-lobule",
+        "lingula-of-cerebellum",
+        "middle-cerebellar-peduncle",
+        "nodule-of-vermis",
+        "peduncle-of-flocculus",
+        "posterior-quadrangular-lobule",
+        "superior-cerebellar-peduncle",
+        "superior-semilunar-lobule",
+        "tonsil-cerebellum",
+        "tuber-of-vermis",
+        "uvula-of-vermis",
+        "wing-of-central-lobule"
+      ],
+      "crossRefStructureIds": [
+        "pons",
+        "dentatorubrothalamic-tract"
+      ],
+      "atlasLabels": [
+        "Anterior quadrangular lobule",
+        "Biventral lobule",
+        "Central lobule",
+        "Culmen",
+        "Declive",
+        "Flocculus",
+        "Folium of vermis",
+        "Gracile lobule",
+        "Inferior cerebellar peduncle",
+        "Inferior semilunar lobule",
+        "Lingula of cerebellum",
+        "Middle cerebellar peduncle",
+        "Nodule of vermis",
+        "Peduncle of flocculus",
+        "Posterior quadrangular lobule",
+        "Pyramis of vermis",
+        "Superior cerebellar peduncle",
+        "Superior semilunar lobule",
+        "Tonsil of cerebellum",
+        "Tuber of vermis",
+        "Uvula of vermis",
+        "Wing of central lobule"
+      ],
+      "functionSystemIds": [
+        "coordination",
+        "motor"
+      ],
+      "circuitIds": [
+        "cerebello_thalamo_cortical"
+      ],
+      "disorderIds": [],
+      "tractIds": [],
+      "vascularNote": {
+        "id": "ch9-vasc",
+        "text": "Supplied by SCA (superior surface/dentate), AICA (anterior-inferior/flocculus), and PICA (inferior/vermis). Posterior-fossa swelling risks acute hydrocephalus and brainstem compression.",
+        "evidence": "anatomy-textbook",
+        "sourceIds": [
+          "gray-anatomy-42",
+          "duus-neuroanatomy"
+        ],
+        "lastReviewed": "2027-01-01"
+      },
+      "camera": "posterior",
+      "tourRef": null
+    },
+    {
+      "id": "white-matter-tracts",
+      "number": 10,
+      "title": "White-Matter Tracts & Connectomics",
+      "icon": "🧵",
+      "color": "#64748b",
+      "kind": "system",
+      "lobeRegion": null,
+      "oneLiner": "Projection, commissural, and association bundles wiring hubs together (disconnection syndromes).",
+      "overviewClaim": {
+        "id": "ch10-ov",
+        "text": "Large-scale myelinated tracts link cortical lobes and subcortical hubs: projection fibres (corona radiata/internal capsule), commissures (corpus callosum), and association bundles (SLF, uncinate, cingulum, fornix).",
+        "evidence": "anatomy-textbook",
+        "sourceIds": [
+          "gray-anatomy-42",
+          "duus-neuroanatomy"
+        ],
+        "lastReviewed": "2027-01-01"
+      },
+      "structureIds": [
+        "acoustic-radiation",
+        "anterior-commissure",
+        "anterior-thalamic-radiation",
+        "arcuate-fasciculus",
+        "corpus-callosum",
+        "corticobulbar-tract",
+        "corticopontine-tract",
+        "corticospinal-tract",
+        "corticostriatal-tract",
+        "dentatorubrothalamic-tract",
+        "fornix",
+        "frontal-aslant-tract",
+        "hippocampal-commissure",
+        "inferior-fronto-occipital-fasciculus",
+        "inferior-longitudinal-fasciculus",
+        "medial-lemniscus",
+        "middle-longitudinal-fasciculus",
+        "optic-radiation",
+        "optic-tract",
+        "posterior-commissure",
+        "posterior-thalamic-radiation",
+        "reticulospinal-tract",
+        "stria-medullaris-thalami",
+        "stria-terminalis",
+        "superior-longitudinal-fasciculus-i",
+        "superior-longitudinal-fasciculus-ii",
+        "superior-longitudinal-fasciculus-iii",
+        "superior-thalamic-radiation",
+        "uncinate-fasciculus",
+        "white-matter-telencephalon"
+      ],
+      "crossRefStructureIds": [
+        "middle-frontal-gyrus",
+        "hippocampus",
+        "thalamus"
+      ],
+      "atlasLabels": [
+        "Acoustic radiation",
+        "Anterior commissure",
+        "Anterior thalamic radiation",
+        "Arcuate fasciculus",
+        "Corpus callosum",
+        "Corticobulbar tract",
+        "Corticopontine tract (frontal)",
+        "Corticopontine tract (occipital)",
+        "Corticopontine tract (parietal)",
+        "Corticospinal tract",
+        "Corticostriatal tract (anterior)",
+        "Corticostriatal tract (posterior)",
+        "Corticostriatal tract (superior)",
+        "Dentatorubrothalamic tract",
+        "Fornix",
+        "Frontal aslant tract",
+        "Hippocampal commissure",
+        "Inferior fronto-occipital fasciculus",
+        "Inferior longitudinal fasciculus",
+        "Medial lemniscus",
+        "Middle longitudinal fasciculus",
+        "Optic radiation",
+        "Optic tract",
+        "Posterior commissure",
+        "Posterior thalamic radiation",
+        "Reticulospinal tract",
+        "Stria medullaris thalami",
+        "Stria terminalis",
+        "Superior longitudinal fasciculus I",
+        "Superior longitudinal fasciculus II",
+        "Superior longitudinal fasciculus III",
+        "Superior thalamic radiation",
+        "Uncinate fasciculus",
+        "White matter of telencephalon"
+      ],
+      "functionSystemIds": [
+        "tracts",
+        "executive",
+        "language",
+        "memory"
+      ],
+      "circuitIds": [
+        "papez_circuit",
+        "frontolimbic_circuit",
+        "central_executive_network",
+        "cholinergic_memory_arousal"
+      ],
+      "disorderIds": [
+        "schizophrenia",
+        "mdd",
+        "sad",
+        "ptsd",
+        "multiple-sclerosis"
+      ],
+      "tractIds": [],
+      "vascularNote": {
+        "id": "ch10-vasc",
+        "text": "Periventricular deep white matter and internal capsule lie in arterial end-zones sensitive to small-vessel lipohyalinosis, causing lacunar infarcts and vascular cognitive impairment.",
+        "evidence": "anatomy-textbook",
+        "sourceIds": [
+          "gray-anatomy-42",
+          "duus-neuroanatomy"
+        ],
+        "lastReviewed": "2027-01-01"
+      },
+      "camera": "lateral",
+      "tourRef": null
+    },
+    {
+      "id": "ventricles-csf-meninges-vasculature",
+      "number": 11,
+      "title": "Ventricles, CSF, Meninges & Vasculature",
+      "icon": "💧",
+      "color": "#2563eb",
+      "kind": "system",
+      "lobeRegion": null,
+      "oneLiner": "CSF flow, hydrocephalus, dural folds/sinuses, Circle of Willis, and stroke territories.",
+      "overviewClaim": {
+        "id": "ch11-ov",
+        "text": "CSF circulates from choroid plexus through lateral, third, aqueduct, and fourth ventricles into subarachnoid cisterns and arachnoid granulations; arterial supply originates from internal carotid and vertebrobasilar systems anastomosing at the Circle of Willis.",
+        "evidence": "anatomy-textbook",
+        "sourceIds": [
+          "gray-anatomy-42",
+          "openstax-a-p",
+          "duus-neuroanatomy"
+        ],
+        "lastReviewed": "2027-01-01"
+      },
+      "structureIds": [
+        "anterior-cerebral-artery",
+        "anterior-communicating-artery",
+        "anterior-inferior-cerebellar-artery",
+        "anterior-intercavernous-sinus",
+        "anterior-spinal-artery",
+        "aqueduct-of-midbrain",
+        "basilar-artery",
+        "basilar-venous-plexus",
+        "callosomarginal-artery",
+        "cavernous-sinus",
+        "choroid-plexus",
+        "distal-lateral-striate-branches",
+        "falx-cerebri",
+        "fourth-ventricle",
+        "frontal-branches-callosomarginal",
+        "inferior-petrosal-sinus",
+        "inferior-sagittal-sinus",
+        "insular-branches-mca-m2",
+        "internal-carotid-artery",
+        "lateral-pontine-branches-basilar",
+        "lateral-ventricle",
+        "mca-m3-segment",
+        "medial-pontine-branches-basilar",
+        "middle-cerebral-artery-m1",
+        "occipital-sinus",
+        "ophthalmic-artery",
+        "orbitofrontal-branches-aca",
+        "parietal-branches-mca",
+        "pericallosal-artery",
+        "posterior-cerebral-artery",
+        "posterior-communicating-artery",
+        "posterior-inferior-cerebellar-artery",
+        "posterior-intercavernous-sinus",
+        "proximal-lateral-striate-branches",
+        "septum-pellucidum",
+        "sigmoid-sinus",
+        "straight-sinus",
+        "superior-cerebellar-artery",
+        "superior-petrosal-sinus",
+        "superior-sagittal-sinus",
+        "temporal-branches-mca",
+        "tentorium-cerebelli",
+        "third-ventricle",
+        "transverse-sinus",
+        "vertebral-artery"
+      ],
+      "crossRefStructureIds": [
+        "precentral-gyrus",
+        "hippocampus"
+      ],
+      "atlasLabels": [
+        "Anterior cerebral artery",
+        "Anterior communicating artery",
+        "Anterior inferior cerebellar artery",
+        "Anterior intercavernous sinus",
+        "Anterior spinal artery",
+        "Aqueduct of midbrain",
+        "Basilar artery",
+        "Basilar venous plexus",
+        "Callosomarginal artery",
+        "Cavernous sinus",
+        "Choroid plexus",
+        "Distal lateral striate branches",
+        "Falx cerebri",
+        "Fourth ventricle",
+        "Frontal branches of callosomarginal artery",
+        "Inferior petrosal sinus",
+        "Inferior sagittal sinus",
+        "Insular branches of middle cerebral artery (M2)",
+        "Insular branches of middle cerebral artery (M2-segment)",
+        "Internal carotid artery",
+        "Lateral pontine branches of basilar artery",
+        "Lateral ventricle",
+        "Medial pontine branches of basilar artery",
+        "Middle cerebral artery (M1-segment)",
+        "Middle cerebral artery (M3 segment)",
+        "Middle cerebral artery (M3-segment)",
+        "Occipital sinus",
+        "Ophthalmic artery",
+        "Orbitofrontal branches of anterior cerebral artery",
+        "Parietal branches of middle cerebral artery",
+        "Pericallosal artery",
+        "Posterior cerebral artery",
+        "Posterior communicating artery",
+        "Posterior inferior cerebellar artery",
+        "Posterior intercavernous sinus",
+        "Proximal lateral striate branches",
+        "Septum pellucidum",
+        "Sigmoid sinus",
+        "Straight sinus",
+        "Superior cerebellar artery",
+        "Superior petrosal sinus",
+        "Superior sagittal sinus",
+        "Temporal branches of middle cerebral artery",
+        "Tentorium cerebelli",
+        "Third ventricle",
+        "Transverse sinus",
+        "Vertebral artery"
+      ],
+      "functionSystemIds": [
+        "csf"
+      ],
+      "circuitIds": [],
+      "disorderIds": [
+        "mdd",
+        "bipolar-1",
+        "bipolar-2",
+        "vascular-cognitive-stroke"
+      ],
+      "tractIds": [],
+      "vascularNote": {
+        "id": "ch11-vasc",
+        "text": "Anterior (ICA → ACA/MCA) and posterior (vertebral/basilar → PCA) circulations meet via ACom and PCom; dural venous sinus thrombosis presents with raised ICP, headache, and hemorrhagic venous infarction.",
+        "evidence": "anatomy-textbook",
+        "sourceIds": [
+          "gray-anatomy-42",
+          "duus-neuroanatomy"
+        ],
+        "lastReviewed": "2027-01-01"
+      },
+      "camera": "anterior",
+      "tourRef": null
+    },
+    {
+      "id": "circuits-networks",
+      "number": 12,
+      "title": "Large-Scale Circuits & Networks",
+      "icon": "🔁",
+      "color": "#0284c7",
+      "kind": "synthesis",
+      "lobeRegion": null,
+      "oneLiner": "Synthesis of all 19 directed psychiatric circuits and 11 sensory/integrative pathways in 3D.",
+      "overviewClaim": {
+        "id": "ch12-ov",
+        "text": "Psychiatric and neurologic syndromes emerge from dysregulated loops rather than isolated lesions — CSTC, direct/indirect basal ganglia, monoamine projections, Papez/frontolimbic circuits, HPA axis, and triple networks (DMN, Salience, CEN).",
+        "evidence": "strong",
+        "sourceIds": [
+          "duus-neuroanatomy",
+          "ocd-neurocircuit-taxonomy-2021",
+          "enigma-cross-disorder-2020"
+        ],
+        "lastReviewed": "2027-01-01"
+      },
+      "structureIds": [],
+      "crossRefStructureIds": [],
+      "atlasLabels": [],
+      "functionSystemIds": [
+        "executive",
+        "emotion",
+        "reward",
+        "motor"
+      ],
+      "circuitIds": [
+        "cstc_loop",
+        "direct_indirect_basal_ganglia",
+        "mesolimbic_pathway",
+        "mesocortical_pathway",
+        "nigrostriatal_pathway",
+        "tuberoinfundibular_pathway",
+        "serotonergic_raphe_pathway",
+        "noradrenergic_lc_pathway",
+        "cholinergic_memory_arousal",
+        "sleep_circadian_pathway",
+        "papez_circuit",
+        "frontolimbic_circuit",
+        "fear_extinction_circuit",
+        "hpa_axis",
+        "habenula_aversion_pathway",
+        "default_mode_network",
+        "salience_network",
+        "central_executive_network",
+        "cerebello_thalamo_cortical"
+      ],
+      "disorderIds": [],
+      "tractIds": [],
+      "vascularNote": {
+        "id": "ch12-vasc",
+        "text": "White-matter watershed or strategic single infarcts (e.g., caudate, anterior/paramedian thalamus, genu of internal capsule) can disrupt entire distributed circuits.",
+        "evidence": "anatomy-textbook",
+        "sourceIds": [
+          "duus-neuroanatomy"
+        ],
+        "lastReviewed": "2027-01-01"
+      },
+      "camera": "reset",
+      "tourRef": null
+    },
+    {
+      "id": "neurochemistry-pharmacology",
+      "number": 13,
+      "title": "Neurochemistry & Psychopharmacology",
+      "icon": "💊",
+      "color": "#9333ea",
+      "kind": "synthesis",
+      "lobeRegion": null,
+      "oneLiner": "Transmitter synthesis/degradation, 21 receptors, PDSP Ki profiles, and receptor→side-effect maps.",
+      "overviewClaim": {
+        "id": "ch13-ov",
+        "text": "Psychotropics act by shifting receptor occupancy and downstream signalling across dopamine, serotonin, norepinephrine, acetylcholine, glutamate, and GABA systems — explaining both therapeutic efficacy and receptor-mediated adverse effects.",
+        "evidence": "established",
+        "sourceIds": [
+          "iuphar",
+          "pdsp",
+          "nord-farde-2011"
+        ],
+        "lastReviewed": "2027-01-01"
+      },
+      "structureIds": [],
+      "crossRefStructureIds": [],
+      "atlasLabels": [],
+      "functionSystemIds": [
+        "reward",
+        "arousal",
+        "emotion"
+      ],
+      "circuitIds": [
+        "mesolimbic_pathway",
+        "mesocortical_pathway",
+        "nigrostriatal_pathway",
+        "tuberoinfundibular_pathway",
+        "serotonergic_raphe_pathway",
+        "noradrenergic_lc_pathway",
+        "cholinergic_memory_arousal"
+      ],
+      "disorderIds": [],
+      "tractIds": [],
+      "vascularNote": {
+        "id": "ch13-vasc",
+        "text": "Blood–brain barrier permeability and P-glycoprotein efflux govern CNS exposure; median eminence and pineal lie outside the BBB, enabling direct portal/hormonal signalling.",
+        "evidence": "anatomy-textbook",
+        "sourceIds": [
+          "openstax-a-p",
+          "iuphar"
+        ],
+        "lastReviewed": "2027-01-01"
+      },
+      "camera": "reset",
+      "tourRef": null
+    }
+  ]
+}
